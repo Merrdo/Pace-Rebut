@@ -4495,7 +4495,12 @@ document.addEventListener("keydown",function(e){
       var w=W;W=null;clearTimeout(wkTm);if(wkRaf){cancelAnimationFrame(wkRaf);wkRaf=0}
       if(wkTip)wkTip.hidden=true;
       if(w.mv||w.lift)WK.sup=Date.now();
-      if(!w.mv){w.el.classList.remove("lift","rs");if(w.pt==="pen"&&!w.lift&&Math.hypot(w.cx-w.px,w.cy-w.py)<10){WK.sup=Date.now();wkEdit(w.el)}return}
+      if(!w.mv){w.el.classList.remove("lift","rs");if(w.pt==="pen"&&!w.lift&&Math.hypot(w.cx-w.px,w.cy-w.py)<10){WK.sup=Date.now();
+        /* kalemden sonra gelen yapay click editörü kapatmasın: yakala ve yut */
+        var eat=function(ev){ev.stopImmediatePropagation();ev.preventDefault()};
+        window.addEventListener("click",eat,true);
+        setTimeout(function(){window.removeEventListener("click",eat,true)},600);
+        wkEdit(w.el)}return}
       var n=w.e-w.s,cw=WK.wo.getBoundingClientRect().width/7,fin=function(){
         if(w.gh&&w.gh.parentNode)w.gh.remove();
         if(!cancel){
