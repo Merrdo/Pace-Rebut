@@ -4198,6 +4198,7 @@ document.addEventListener("keydown",function(e){
     function end(tap,e){
       if(SCR){var v=SCR.v,old=e&&e.timeStamp-SCR.t>80;SCR=null;if(!old&&Math.abs(v)>.05)momGo(v);return}
       if(!D)return;var d=D;D=null;clearTimeout(d.tm);g.classList.remove("dr");if(sc)sc.style.overflowY="";
+      if(d.mv||d.el.classList.contains("lift")||(d.arm&&Math.abs(d.cx-d.px)>=10))WK.sup=Date.now();
       if(d.mv){d.el.classList.remove("lift");sv();relay()}
       else{d.el.classList.remove("lift");if(tap&&Math.abs(d.cx-d.px)<10)open(d.x,false)}}
     function onDown(e){
