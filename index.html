@@ -4280,7 +4280,7 @@ document.addEventListener("keydown",function(e){
     function tItem(a){return'<div class="tdi'+(a.d?" d":"")+'" data-id="'+esc(a.i)+'"><button class="te-ck" data-td="tk" aria-label="Tamamla">'+CK+'</button><textarea rows="1" placeholder="Görev" maxlength="600">'+esc(a.t)+'</textarea></div>'}
     function tdHtml(){
       if(!tdOn())return"";var v=tcur();
-      return'<div class="td-hm'+(isLk()?" lkd":"")+'"><div class="td-hd"><h2>Yapılacaklar</h2><div class="td-r"><em class="tdn">'+tcnt(v)+'</em><button class="td-pl" data-td="add" aria-label="Görev ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div><div class="td-ls">'+(v.t.length?v.t.map(tItem).join(""):'<div class="td-e">Bu gün için görev yok</div>')+'</div><div class="td-nt"><div class="td-nh"><h2>Notlar</h2></div><textarea class="tdt" maxlength="2000" placeholder="Not">'+esc(v.n||"")+'</textarea></div></div>'}
+      return'<div class="td-hm'+(isLk()?" lkd":"")+'"><div class="td-hd"><h2>Yapılacaklar</h2><div class="td-r"><em class="tdn">'+tcnt(v)+'</em><button class="td-pl" data-td="add" aria-label="Görev ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div><div class="td-ls">'+(v.t.length?v.t.map(tItem).join(""):'<div class="td-e">Bu gün için görev yok</div>')+'</div><div class="td-nt"><div class="td-nh"><h2>Notlar</h2></div><textarea class="tdt" maxlength="2000" placeholder="Not:">'+esc(v.n||"")+'</textarea></div></div>'}
     function tdFit(r){[].forEach.call((r||te).querySelectorAll(".tdi textarea"),function(x){x.style.height="auto";if(x.scrollHeight)x.style.height=x.scrollHeight+"px"})}
     function tdLk(){
       if(!te)return;var on=isLk(),h=te.querySelector(".td-hm");if(h)h.classList.toggle("lkd",on);
