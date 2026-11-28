@@ -4463,7 +4463,7 @@ document.addEventListener("keydown",function(e){
         var L=(T.d[wkDay(ci)]||[]).filter(function(a){return !a.ad&&a!==w.x});
         if(ci===di)L.push({id:"__d",s:ds,e:ds+n,_d:1});
         lay(L).forEach(function(r){
-          if(r.x._d){if(!w.rs){w.el.style.left="calc("+r.k+"*100%/"+r.n+" + 2px)";w.el.style.width="calc(100%/"+r.n+" - 4px)"}return}
+          if(r.x._d){w.ln={k:r.k,n:r.n};return}
           var el=col.querySelector('.wtc[data-i="'+r.x.id+'"]');
           if(el){el.style.left="calc("+r.k+"*100%/"+r.n+" + 2px)";el.style.width="calc(100%/"+r.n+" - 4px)"}})})}
     function wkUpd(){
@@ -4474,7 +4474,7 @@ document.addEventListener("keydown",function(e){
         wkTipAt(w,hm(w.s)+" \u2013 "+hm(w.ne));return}
       var fx=cl(w.cx-w.px,-w.idx*cw,(6-w.idx)*cw),fy=cl(dy,-w.s*HH/60,(1440-w.e)*HH/60);
       w.ns=cl(w.s+Math.round(dy/HH*4)*15,0,1440-n);w.ni=cl(w.idx+Math.round(fx/cw),0,6);
-      w.tf="translate3d("+(w.ni-w.idx)*cw+"px,0,0) scale(1.03)";w.el.style.transform=w.tf;w.el.style.top=w.ns*HH/60+"px";
+      w.tf="translate3d("+fx+"px,"+fy+"px,0) scale(1.03)";w.el.style.transform=w.tf;
       wkRelay(w);
       wkTipAt(w,GN[w.ni]+" "+addD(ws(S.dt),w.ni).getDate()+" \u00b7 "+hm(w.ns)+" \u2013 "+hm(w.ns+n))}
     function wkLoop(){
@@ -4511,7 +4511,14 @@ document.addEventListener("keydown",function(e){
       if(w.gh)w.gh.style.opacity=0;
       if(w.rs){if(cancel)w.el.style.height=n*HH/60+"px";fin();return}
       var tg=cancel?"translate3d(0,0,0) scale(1)":"translate3d("+(w.ni-w.idx)*cw+"px,"+(w.ns-w.s)*HH/60+"px,0) scale(1)";
-      fin()}
+      if(RM||!w.el.animate){fin();return}
+      var cL=w.el.offsetLeft,cW=w.el.offsetWidth,cT=w.s*HH/60,ln=w.ln||{k:0,n:1},
+      fL=w.ln?ln.k*cw/ln.n+2:cL,fW=w.ln?cw/ln.n-4:cW,
+      from={transform:w.tf||"none",left:cL+"px",width:cW+"px",top:cT+"px"},
+      to=cancel?{transform:"translate3d(0,0,0) scale(1)",left:cL+"px",width:cW+"px",top:cT+"px"}
+        :{transform:"translate3d("+(w.ni-w.idx)*cw+"px,0,0) scale(1)",left:fL+"px",width:fW+"px",top:(w.ns*HH/60)+"px"};
+      var an=w.el.animate([from,to],{duration:280,easing:"cubic-bezier(.22,1,.36,1)",fill:"forwards"});
+      an.onfinish=an.oncancel=fin}
     /* Boş alanda basılı tut + sürükle: süreyi belirleyerek yeni etkinlik */
     var N=null,nTm=0;
     function nDown(e){
