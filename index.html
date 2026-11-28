@@ -2324,6 +2324,14 @@ html[data-theme=dark]{color-scheme:dark;--bg:#000;--fg:#f4f4f2;--dim:#9c9a95;--s
 .tdc.xs{border-top-width:2px;border-bottom-width:2px}
 .tdc.sm .rz,.tdc.xs .rz{left:auto;right:8px;top:50%;bottom:auto;width:28px;height:6px;margin:-3px 0 0;border-radius:6px;background:var(--ink)}
 .tdc.sm .rz:before,.tdc.xs .rz:before{display:block;inset:-14px -8px -14px -16px}
+/* Özel günler: ay / hafta / gün için ortak, sade tasarım (renk noktası + metin) */
+.c1hv{padding:0 2px;border-radius:0;background:none;box-shadow:none;color:color-mix(in srgb,var(--hc) 58%,var(--fg));font-size:11px;font-weight:600;line-height:1.5}
+.c1hv:before{content:"";display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:var(--hc);vertical-align:middle;position:relative;top:-1px}
+.c1hv.more:before{display:none}
+.c1t .c1hv{font-size:10.5px}
+.c1hb .c1hv{font-size:13px;padding:2px 4px;border-radius:0}
+/* Hafta görünümü: karo başlığı biraz aşağı */
+.wtc{padding-top:3px}
 </style>
 </head>
 <body>
@@ -3940,7 +3948,7 @@ document.addEventListener("keydown",function(e){
   }
   function mon(){
     var y=S.dt.getFullYear(),m=S.dt.getMonth(),off=wi(new Date(y,m,1)),days=new Date(y,m+1,0).getDate(),rows=Math.ceil((off+days)/7),c="";
-    for(var i=0;i<rows*7;i++){var d=new Date(y,m,1-off+i),im=d.getMonth()===m;c+='<div class="c1t'+(im?"":" o")+(same(d,TD)?" t":"")+'" data-d="'+key(d)+'"><b>'+d.getDate()+'</b>'+(function(x){return x?'<div class="c1ev">'+x+'</div>':""})(hlist(d,2))+'</div>'}
+    for(var i=0;i<rows*7;i++){var d=new Date(y,m,1-off+i),im=d.getMonth()===m;c+='<div class="c1t'+(im?"":" o")+(same(d,TD)?" t":"")+'" data-d="'+key(d)+'"><b>'+d.getDate()+'</b>'+(function(x){return x?'<div class="c1ev">'+x+'</div>':""})(hlist(d,1))+'</div>'}
     return'<div class="c1w">'+GN.map(function(x){return"<span>"+x+"</span>"}).join("")+'</div><div class="c1g" style="grid-template-rows:repeat('+rows+',minmax(0,1fr))">'+c+'</div>';
   }
   function yr(){
