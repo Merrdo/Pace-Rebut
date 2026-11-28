@@ -608,7 +608,7 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 .tl{margin-top:5px}.ti{display:flex;align-items:center;gap:8px;height:20px;font:600 13px Inter,system-ui,sans-serif;white-space:nowrap}.ti span{overflow:hidden;text-overflow:ellipsis}
 .ti i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);flex:none}.ti.d i{background:var(--ink)}.ti.d span{text-decoration:line-through}.ti.mo{padding-left:20px;font-weight:800}
 .tdc.lift{transition:box-shadow .3s var(--ease),transform .4s var(--sp),left .3s cubic-bezier(.22,1,.36,1),width .3s cubic-bezier(.22,1,.36,1),top .14s cubic-bezier(.2,.8,.2,1),height .14s cubic-bezier(.2,.8,.2,1);z-index:2;cursor:grabbing;transform:scale(1.02);box-shadow:0 14px 28px -10px rgba(17,17,17,.35)}
-.rz{touch-action:none}.pen .tdc{touch-action:none}.rz:before{content:"";position:absolute;inset:-14px -10px}
+.rz{touch-action:none}.pen .tdc{touch-action:none}.pen .wtc,.wtc .wrz{touch-action:none}.rz:before{content:"";position:absolute;inset:-14px -10px}
 .tdq{position:absolute;left:0;right:0;top:0;height:0;z-index:3;pointer-events:none;opacity:0;will-change:transform;transition:opacity .2s var(--ease),transform .14s cubic-bezier(.2,.8,.2,1)}
 .tdq span{position:absolute;z-index:1;left:0;top:-12px;width:50px;height:24px;border-radius:12px;background:var(--fg);color:var(--bg);font:700 12px/24px Inter,system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
 .tdq:after{content:"";position:absolute;left:40px;right:0;top:-1px;height:2px;border-radius:2px;background:var(--fg)}
@@ -4495,7 +4495,7 @@ document.addEventListener("keydown",function(e){
       var w=W;W=null;clearTimeout(wkTm);if(wkRaf){cancelAnimationFrame(wkRaf);wkRaf=0}
       if(wkTip)wkTip.hidden=true;
       if(w.mv||w.lift)WK.sup=Date.now();
-      if(!w.mv){w.el.classList.remove("lift","rs");if(w.pt==="pen"&&!w.lift&&!cancel)w.el.click();return}
+      if(!w.mv){w.el.classList.remove("lift","rs");if(w.pt==="pen"&&!w.lift&&Math.hypot(w.cx-w.px,w.cy-w.py)<10){WK.sup=Date.now();wkEdit(w.el)}return}
       var n=w.e-w.s,cw=WK.wo.getBoundingClientRect().width/7,fin=function(){
         if(w.gh&&w.gh.parentNode)w.gh.remove();
         if(!cancel){
