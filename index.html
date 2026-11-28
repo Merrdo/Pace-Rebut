@@ -698,6 +698,8 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 .wkq{position:absolute;z-index:4;padding:5px 11px 4px;border-radius:999px;background:var(--fg);color:var(--bg);font:700 12px/1.3 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
 .c1hl{transition:opacity .25s var(--ease)}
 .c1hl.nh{opacity:0}
+/* Bitişik karolar arasında hafif dikey boşluk (üst/alt 3px şeffaf kenarlık = 6px ayrım) */
+.tdc,.wtc{border-top-width:3px;border-bottom-width:3px}
 .c1{--gw:76px}
 @media (max-width:640px){.c1{--gw:64px}}
 
@@ -3972,7 +3974,7 @@ document.addEventListener("keydown",function(e){
       h+='<div class="c1wcol">';
       var L=TDO.items(d),N=L.length;
       if(N)TDO.lay(L).forEach(function(r){
-        var x=r.x,hp=Math.max(16,(x.e-x.s)*HH/60),nw=r.n>1,sm=hp<34,inn=hp-6,
+        var x=r.x,hp=Math.max(16,(x.e-x.s)*HH/60),nw=r.n>1,sm=hp<34,inn=hp-8,
         tt=tstr(new Date(2000,0,1,0,x.s)),tr=tt+' – '+(x.e>=1440?"24:00":tstr(new Date(2000,0,1,0,x.e))),
         showT=sm?!nw:inn>=31,lc=Math.max(1,Math.floor((inn-(showT?14:0))/15.6));
         h+='<div class="wtc'+(x.id===WKF?" nw":"")+(sm?" sm":"")+(hp<22?" xs":"")+(nw?" nw":"")+'" role="button" tabindex="0" title="'+esc((x.t||"Plan")+" · "+tr)+'" data-d="'+key(d)+'" data-i="'+x.id+'" style="top:'+(x.s*HH/60)+'px;height:'+hp+'px;--lc:'+lc+';left:calc('+r.k+'*100%/'+r.n+' + 2px);width:calc(100%/'+r.n+' - 4px);background:'+esc(x.c)+'"><b>'+esc(x.t||"Plan")+'</b>'+(showT?'<small>'+(nw?tt:tr)+'</small>':'')+'</div>';
