@@ -6449,7 +6449,7 @@ function runFinish(force){
   function go(){
     runSave();var im=imap(),dur=Math.floor(R.acc/1000);
     var rec={id:uid(),ts:Date.now(),kind:R.kind,name:R.name,packId:R.packId,dur:dur,items:R.ids.map(function(i){var it=im[i],a=ansOf(i).trim();return{id:i,a:a,st:it?grade(it,a):"b"}})};
-    if(R.tmp){rec.tmp=1;TMPREC=rec;runStop();runDrop();applyMarks(rec,null,true);rsOpen(rec.id,true);refreshHub();return}
+    if(R.tmp){rec.tmp=1;TMPREC=rec;runStop();runDrop();applyMarks(rec);rsOpen(rec.id,true);refreshHub();return}
     HI.unshift(rec);if(HI.length>400)HI.length=400;sv(K_HI,HI);
     runStop();runDrop();applyMarks(rec);rsOpen(rec.id,true);refreshHub();
   }
@@ -6509,7 +6509,7 @@ function rsRender(top){
 }
 function rsOverride(i,st){
   var rec=recOf(RSID);if(!rec)return;var x=rec.items[i];if(!x)return;
-  x.st=st;x.o=1;if(rec.wt){sv(K_WT,WT);applyMarks(rec,x.id,true)}else if(!rec.tmp){sv(K_HI,HI);applyMarks(rec,x.id)}else applyMarks(rec,x.id,true);rsRender();Q.toast(st==="c"?(rec.tmp||rec.wt?"Doğru sayıldı":"Doğru sayıldı, çözüldü işaretlendi"):"Yanlış sayıldı, çözüldü işareti kaldırıldı");
+  x.st=st;x.o=1;if(rec.wt){sv(K_WT,WT)}else if(!rec.tmp){sv(K_HI,HI)}applyMarks(rec,x.id);rsRender();Q.toast(st==="c"?"Doğru sayıldı, çözüldü işaretlendi":"Yanlış sayıldı, çözüldü işareti kaldırıldı");
 }
 function rsAgain(wrongOnly){
   var rec=recOf(RSID);if(!rec)return;
