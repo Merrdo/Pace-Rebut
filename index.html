@@ -5420,6 +5420,9 @@ document.addEventListener("keydown",function(e){
     /* Boş alanda basılı tut + sürükle: süreyi belirleyerek yeni etkinlik */
     var N=null,nTm=0;
     function nDown(e){
+      WK.sup=0;
+      if(N&&N.gh&&N.gh.parentNode)N.gh.remove();
+      if(WK.wo)[].forEach.call(WK.wo.querySelectorAll(".wtn"),function(g){g.remove()});
       if(e.target.closest(".wtc")||WK.clip||W||ed||isLk()||(e.pointerType==="mouse"&&e.button!==0))return;
       var wr=WK.wo.getBoundingClientRect();if(e.clientX<wr.left||e.clientX>wr.right)return;
       N={id:e.pointerId,px:e.clientX,py:e.clientY,cx:e.clientX,cy:e.clientY,arm:false,mv:false};
@@ -5668,13 +5671,15 @@ document.addEventListener("keydown",function(e){
   /* ===== Panel dışına ilk dokunuş yalnızca paneli kapatır: alttaki içerik tetiklenmez ===== */
   function shield(ms){
     var until=Date.now()+(ms||600),ev=["pointerup","mouseup","touchend","click"];
-    function off(){ev.forEach(function(n){window.removeEventListener(n,blk,true)})}
+    function off(){ev.forEach(function(n){window.removeEventListener(n,blk,true)});window.removeEventListener("pointerdown",nd,true)}
+    /* Yeni bir dokunuş başladıysa kapatan dokunuşun kalıntıları bitmiştir: yeni dokunuşu engelleme */
+    function nd(){off()}
     function blk(e){
       if(Date.now()>until){off();return}
       if(e.target&&e.target.closest&&e.target.closest(".c1nt"))return;
       e.stopPropagation();if(e.cancelable)e.preventDefault();
       if(e.type==="click")off()}
-    ev.forEach(function(n){window.addEventListener(n,blk,true)});
+    ev.forEach(function(n){window.addEventListener(n,blk,true)});window.addEventListener("pointerdown",nd,true);
     setTimeout(off,until-Date.now()+30)}
   function shk(el){
     if(!el)return;el.classList.remove("shk");void el.offsetWidth;el.classList.add("shk");
