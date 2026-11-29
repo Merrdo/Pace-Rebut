@@ -34,6 +34,10 @@
   --tab-h:64px;            /* alt gezinme çubuğu yüksekliği */
   --pad:16px;              /* ekran kenar boşluğu */
   --tap:48px;              /* en küçük dokunma hedefi */
+
+  /* Ekran yüksekliği: tarayıcının bildirdiği en büyük değer (alt çubuk payı dahil).
+     JS gerçek ekran boyuyla bunu üzerine yazar. */
+  --app-h:max(100vh,100lvh,100dvh);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -41,7 +45,7 @@
 *::-webkit-scrollbar{display:none;width:0;height:0}
 
 html,body{
-  width:100%;height:100%;
+  width:100%;height:var(--app-h);min-height:-webkit-fill-available;
   background:var(--bg);color:var(--fg);
   overflow:hidden;
   font-family:"Baloo 2",ui-rounded,"Avenir Next",system-ui,sans-serif;
@@ -60,8 +64,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    #app    : tüm ekranı kaplar (dvh = tarayıcı çubukları değişince şaşmaz)
    #stage  : sayfaların yaşadığı alan
    Alt çubuk ve sayfalar sonraki adımlarda buraya eklenecek. */
-#app{position:fixed;inset:0;height:100dvh;background:var(--bg);overflow:hidden}
-#stage{position:absolute;inset:0;background:var(--bg)}
+#app{position:fixed;left:0;right:0;top:0;bottom:auto;height:var(--app-h);background:var(--bg);overflow:hidden}
+#stage{position:absolute;left:0;right:0;top:0;height:var(--app-h);background:var(--bg)}
 
 /* Sayfa katmanı: şimdilik boş; her sayfa .view olarak eklenecek */
 .view{
@@ -75,7 +79,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* TEST: ekran teyidi. Yazılar kesintisiz, sonsuz şekilde yukarıdan aşağı akar;
    üst ve alt kenarda kesilip kesilmediğine bak. */
-#t-ruler{position:fixed;left:0;top:0;width:100%;height:100dvh;z-index:99;overflow:hidden;pointer-events:none;--step:56px}
+#t-ruler{position:fixed;left:0;top:0;width:100%;height:var(--app-h);z-index:99;overflow:hidden;pointer-events:none;--step:56px}
 #t-ruler .strip{position:absolute;left:0;right:0;top:calc(var(--step) * -1);animation:t-flow 2.2s linear infinite;will-change:transform}
 #t-ruler .ln{height:var(--step);line-height:var(--step);padding:0 var(--pad);font:600 18px/var(--step) Inter,system-ui,sans-serif;color:#fff;white-space:nowrap}
 @keyframes t-flow{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,var(--step),0)}}
@@ -88,8 +92,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <!-- TEST: ekran teyidi. Doğrulayınca bu bloğu (ve yukarıdaki TEST stilini) sil. -->
 <div id="t-ruler"><div class="strip" id="t-strip"></div></div>
 <script>
+/* Ekranı genişlet: alttaki kesilmeyi önlemek için yüksekliği gerçek ekran boyuna kadar uzat */
+(function(){var r=document.documentElement;
+function fit(){var v=window.visualViewport,h=Math.max(innerHeight,v?v.height:0,screen.height||0,screen.availHeight||0);
+r.style.setProperty("--app-h",h+"px")}
+fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200)});
+if(window.visualViewport)visualViewport.addEventListener("resize",fit)})();
 /* TEST: ekran teyidi (bitince sil) */
-(function(){var st=document.getElementById("t-strip"),n=Math.ceil(innerHeight/56)+3,h="";
+(function(){var st=document.getElementById("t-strip"),n=Math.ceil(Math.max(innerHeight,screen.height||0)/56)+3,h="";
 for(var i=0;i<n;i++)h+='<div class="ln">▼ EKRAN TESTİ · Pace · safe area yok</div>';st.innerHTML=h})();
 /* Zoom ve iOS'un kendi kaydırma/sıkıştırma hareketlerini kapat */
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){
