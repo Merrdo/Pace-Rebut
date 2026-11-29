@@ -2437,18 +2437,26 @@ html[data-theme=dark]{color-scheme:dark;--bg:#000;--fg:#f4f4f2;--dim:#9c9a95;--s
 .wkEb.on{background:transparent}
 .wkE{border-radius:28px;box-shadow:0 26px 70px -16px rgba(0,0,0,.38),0 2px 10px rgba(0,0,0,.07)}
 /* Popover: açıldığı etkinliği ok ile işaret eder */
-.wkA{position:fixed;z-index:61;display:none;width:16px;height:16px;border-radius:4px;background:var(--bg);transform:rotate(45deg) scale(.4);opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);transition:opacity .15s var(--ease),transform .3s var(--ease),visibility 0s .3s}
-.wkA.on{opacity:1;visibility:visible;transform:rotate(45deg);transition:opacity .14s var(--ease),transform .36s cubic-bezier(.2,1.05,.3,1),visibility 0s}
 .wkE.vw{width:340px;border-radius:22px}
+.wkE{--pb:#fff;--wkr:rgba(0,0,0,.1)}
+[data-theme=dark] .wkE{--pb:#000;--wkr:rgba(255,255,255,.2)}
+.wkE{background:var(--pb);box-shadow:0 0 0 1px var(--wkr),0 26px 70px -16px rgba(0,0,0,.38),0 2px 10px rgba(0,0,0,.07)}
+[data-theme=dark] .wkE{box-shadow:0 0 0 1px var(--wkr),0 26px 70px -16px rgba(0,0,0,.9)}
+.wkE .te-h{background:var(--pb)}
+/* Çentik: panelin üstünde, kenarlıkla aynı çizgide; seçilen etkinliği işaret eder */
+.wkA{position:fixed;z-index:62;display:none;opacity:0;visibility:hidden;pointer-events:none;--pb:#fff;--wkr:rgba(0,0,0,.1);transition:opacity .15s var(--ease),visibility 0s .15s}
+[data-theme=dark] .wkA{--pb:#000;--wkr:rgba(255,255,255,.2)}
+.wkA.on{opacity:1;visibility:visible;transition:opacity .16s var(--ease),visibility 0s}
+.wkA svg{display:block;overflow:visible}
+.wkA path{fill:var(--pb);stroke:var(--wkr);stroke-width:1;stroke-linejoin:round}
 .wkE.vw .te-pn{padding:18px 20px 16px}
 .wk-r1{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
-.wk-r1 b{flex:1;min-width:0;font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.3px;word-break:break-word}
-.wk-ac{flex:none;display:flex;align-items:center;gap:16px;margin-top:1px}
-.wk-ed{padding:2px 0;font-size:17px;font-weight:600;color:#d12f35;transition:opacity .2s}
+.wk-r1 b{flex:1;min-width:0;font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.5px;word-break:break-word}
+.wk-ac{flex:none;display:flex;align-items:center;gap:16px;margin-top:4px}
+.wk-ed{padding:2px 0;font-size:14px;font-weight:600;color:var(--fg);transition:opacity .2s}
 .wk-ed:active{opacity:.55}
-[data-theme=dark] .wk-ed{color:#ff7a7f}
-.wk-tr{width:22px;height:22px;padding:0;display:grid;place-items:center;color:var(--dim);transition:color .2s,transform .3s var(--sp)}
-.wk-tr:active{color:#d12f35;transform:scale(.86)}
+.wk-tr{width:22px;height:22px;padding:0;display:grid;place-items:center;color:#e5383b;transition:opacity .2s,transform .3s var(--sp)}
+.wk-tr:active{opacity:.6;transform:scale(.86)}
 .wk-tr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wk-r2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;font-size:15px;font-weight:500;color:var(--dim)}
 .wk-r2 span:last-child{white-space:nowrap}
@@ -4768,18 +4776,25 @@ document.addEventListener("keydown",function(e){
       var vw=innerWidth,vh=innerHeight;
       wkE.classList.toggle("vw",!!(ed&&ed.view));
       if(vw<=820){wkE.style.left=wkE.style.top="";wkA.style.display="none";return}
-      var w=wkE.offsetWidth||Math.min(380,vw-24),h=Math.min(wkE.offsetHeight,vh-24),lf,sd="",G=16;
-      if(r.left-w-G>=12){lf=r.left-w-G;sd="l"}else if(r.right+G+w<=vw-12){lf=r.right+G;sd="r"}else lf=cl(r.left+r.width/2-w/2,12,vw-w-12);
-      var tp=cl(r.top+r.height/2-h/2,12,vh-h-12);
+      var w=wkE.offsetWidth||Math.min(380,vw-24),h=Math.min(wkE.offsetHeight,vh-24),lf,tp,sd="",G=20,ecx=r.left+r.width/2,ecy=r.top+r.height/2;
+      if(r.left-w-G>=12){sd="l";lf=r.left-w-G}else if(r.right+G+w<=vw-12){sd="r";lf=r.right+G}
+      if(sd)tp=cl(ecy-h/2,12,vh-h-12);
+      else{lf=cl(ecx-w/2,12,vw-w-12);
+        if(r.bottom+G+h<=vh-12){sd="b";tp=r.bottom+G}else if(r.top-G-h>=12){sd="t";tp=r.top-G-h}else tp=cl(ecy-h/2,12,vh-h-12)}
       wkE.style.left=lf+"px";wkE.style.top=tp+"px";
-      if(sd){var ay=cl(r.top+r.height/2,tp+30,tp+h-30);wkA.style.display="block";void wkA.offsetWidth;wkA.style.left=(sd==="l"?lf+w:lf)-8+"px";wkA.style.top=ay-8+"px";wkA.classList.add("on")}else wkA.style.display="none";
+      if(sd){
+        var sv=wkA.firstChild,pa=sv.firstChild,x0,y0;
+        if(sd==="l"||sd==="r"){var ay=cl(ecy,tp+34,tp+h-34);sv.setAttribute("width",12);sv.setAttribute("height",24);pa.setAttribute("d",sd==="l"?"M0 0L12 12L0 24":"M12 0L0 12L12 24");x0=sd==="l"?lf+w:lf-12;y0=ay-12}
+        else{var ax=cl(ecx,lf+34,lf+w-34);sv.setAttribute("width",24);sv.setAttribute("height",12);pa.setAttribute("d",sd==="b"?"M0 12L12 0L24 12":"M0 0L12 12L24 0");x0=ax-12;y0=sd==="b"?tp-12:tp+h}
+        wkA.style.display="block";void wkA.offsetWidth;wkA.style.left=x0+"px";wkA.style.top=y0+"px";wkA.classList.add("on")}
+      else wkA.style.display="none";
       wkE.style.setProperty("--ox",(r.left+r.width/2-lf)+"px");wkE.style.setProperty("--oy",(r.top+r.height/2-tp)+"px")}
     function wkOpen(x,isNew,k,r,vw){
       keep();x.k=x.k||[];x.n=x.n||"";
       if(!wkE){
         wkB=document.createElement("div");wkB.className="wkEb";wkE=document.createElement("div");wkE.className="wkE";
         wkE.setAttribute("role","dialog");wkE.setAttribute("aria-label","Etkinlik");
-        wkA=document.createElement("i");wkA.className="wkA";document.body.appendChild(wkB);document.body.appendChild(wkA);document.body.appendChild(wkE);
+        wkA=document.createElement("i");wkA.className="wkA";wkA.innerHTML='<svg><path/></svg>';document.body.appendChild(wkB);document.body.appendChild(wkA);document.body.appendChild(wkE);
         wkB.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();WK.sup=Date.now();keep();
           var u=function(){window.removeEventListener("pointerup",u,true);window.removeEventListener("pointercancel",u,true);WK.sup=Date.now()};
           window.addEventListener("pointerup",u,true);window.addEventListener("pointercancel",u,true)});wkB.addEventListener("click",function(e){e.stopPropagation()});
