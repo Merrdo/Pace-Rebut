@@ -2683,6 +2683,18 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 .wkCi .wkcp{margin-left:-16px}
 .c1hv.u.bd{padding:1px 7px;border-radius:5px 8px 6px 9px/7px 5px 8px 5px;background:color-mix(in srgb,var(--hc) 28%,transparent);color:color-mix(in srgb,var(--hc) 62%,var(--fg))}
 .c1t .c1hv.u.bd{padding:0 5px}
+
+/* ===== Tam gün işaretleri, yumuşak seçici, çok satırlı başlık ===== */
+.wk-eh{align-items:flex-start}
+.wk-et{display:block;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;padding:0;margin:0;-webkit-user-select:text;user-select:text}
+.wk-eh .wk-tr,.wk-eh .wk-x{margin-top:0}
+.wk-seg{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.wk-seg:before{background:color-mix(in srgb,var(--pc,var(--fg)) 15%,var(--pb,var(--bg)));box-shadow:none}
+.wk-seg button{font-weight:600;color:color-mix(in srgb,var(--dim) 85%,transparent)}
+.wk-seg button.on{color:color-mix(in srgb,var(--pc,var(--fg)) 62%,var(--fg))}
+.c1wb>.c1wd2.m{width:auto;height:5px;margin-left:0;background:none;transform:translateX(-50%);display:flex;gap:3px}
+.c1wd2.m u{display:block;width:5px;height:5px;border-radius:50%;background:var(--hc,#2fbf71);text-decoration:none}
+.c1wd2.m u.w{--hc:#9b6cff}
 </style>
 </head>
 <body>
@@ -4302,12 +4314,13 @@ document.addEventListener("keydown",function(e){
     return"<span>"+AY[d.getMonth()]+"</span>"+yb(d.getFullYear());
   }
   /* Ay görünümü: karolarda etkinlikler küçük yazı + baştaki renk çizgisi olarak görünür */
-  function meList(d){return TDO.occ(d).filter(function(x){return!x.bd}).map(function(x){return'<div class="c1me'+(x.ad?" ad":"")+'" data-i="'+x.id+'" style="--hc:'+esc(x.c)+'">'+esc(x.t||"Yeni etkinlik")+'</div>'}).join("")}
+  function meList(d){return TDO.occ(d).filter(function(x){return!x.bd&&!x.ad}).map(function(x){return'<div class="c1me'+(x.ad?" ad":"")+'" data-i="'+x.id+'" style="--hc:'+esc(x.c)+'">'+esc(x.t||"Yeni etkinlik")+'</div>'}).join("")}
   function monCells(y,m){
     var off=wi(new Date(y,m,1)),days=new Date(y,m+1,0).getDate(),rows=Math.ceil((off+days)/7),c="";
     for(var i=0;i<rows*7;i++){
       var d=new Date(y,m,1-off+i),im=d.getMonth()===m,
-      hv=TDO.occ(d).filter(function(x){return x.bd}).map(function(x){return'<span class="c1hv bd" data-i="'+x.id+'" style="--hc:'+esc(x.c)+'">'+esc(x.t||"Doğum günü")+'</span>'}).concat(hdy(d).map(function(x){return'<span class="c1hv '+hcl(x)+'">'+esc(x.n)+'</span>'})).slice(0,2).join(""),ml=meList(d);
+      hl2=TDO.occ(d).filter(function(x){return x.bd||x.ad}).map(function(x){return'<span class="c1hv bd" data-i="'+x.id+'" style="--hc:'+esc(x.c)+'">'+esc(x.t||(x.bd?"Doğum günü":"Etkinlik"))+'</span>'}).concat(hdy(d).map(function(x){return'<span class="c1hv '+hcl(x)+'">'+esc(x.n)+'</span>'})),
+      hv=(hl2.length>2?hl2.slice(0,1).concat('<span class="c1hv more">+'+(hl2.length-1)+'</span>'):hl2).join(""),ml=meList(d);
       c+='<div class="c1t'+(im?"":" o")+(same(d,TD)?" t":"")+(MP&&same(d,MP.d)?" sel":"")+'" data-d="'+key(d)+'"><b>'+d.getDate()+'</b>'+(hv?'<div class="c1ev">'+hv+'</div>':"")+(ml?'<div class="c1ml">'+ml+'</div>':"")+'</div>'}
     return{c:c,rows:rows}}
   function mon(){
@@ -4318,7 +4331,7 @@ document.addEventListener("keydown",function(e){
     var y=S.dt.getFullYear(),h='<div class="c1y">',wd='<span class="c1wd">'+["P","S","Ç","P","C","C","P"].map(function(x){return"<span>"+x+"</span>"}).join("")+"</span>";
     for(var mo=0;mo<12;mo++){
       var off=wi(new Date(y,mo,1)),days=new Date(y,mo+1,0).getDate(),c="";
-      for(var i=0;i<42;i++){var d=i-off+1;var dd=new Date(y,mo,d),hh=(d>=1&&d<=days)?hdy(dd):[],cc=(same(dd,TD)?" t":"")+(hh.length?" h"+(hh.some(function(x){return hcl(x)==="r"})?"":" w"):"");c+=(d>=1&&d<=days)?"<span"+(cc?' class="'+cc.trim()+'"':"")+(hh.length?' title="'+esc(hh.map(function(x){return x.n}).join(", "))+'"':"")+">"+d+"</span>":"<i></i>"}
+      for(var i=0;i<42;i++){var d=i-off+1;var dd=new Date(y,mo,d),ok=d>=1&&d<=days,hh=ok?hdy(dd):[],ee=ok?TDO.all(dd):[],cc=(same(dd,TD)?" t":"")+((hh.length||ee.length)?" h"+(ee.length||hh.some(function(x){return hcl(x)==="r"})?"":" w"):""),nm=ee.map(function(x){return x.t||(x.bd?"Doğum günü":"Etkinlik")}).concat(hh.map(function(x){return x.n}));c+=ok?"<span"+(cc?' class="'+cc.trim()+'"':"")+(ee.length?' style="--hc:'+esc(ee[0].c)+'"':"")+(nm.length?' title="'+esc(nm.join(", "))+'"':"")+">"+d+"</span>":"<i></i>"}
       h+='<button type="button" class="c1ym'+(y===TD.getFullYear()&&mo===TD.getMonth()?" cur":"")+'" data-m="'+mo+'"><span class="c1mn">'+AY[mo]+'</span>'+wd+'<span class="c1mg">'+c+'</span></button>';
     }
     return h+"</div>";
@@ -4335,8 +4348,12 @@ document.addEventListener("keydown",function(e){
     if(!nm&&l.length>k)h+='<span class="c1hv more">+'+(l.length-k)+'</span>';
     return h;
   }
-  function hbSync(){var hb=bd.querySelector(".c1hb");if(hb)hb.innerHTML=hbar(S.dt)}
-  function hdot(d){var l=hdy(d);return l.length?'<i class="c1wd2 '+(l.some(function(x){return hcl(x)==="r"})?"r":"w")+'"></i>':""}
+  function hbSync(){var hb=bd.querySelector(".c1hb");if(hb)hb.innerHTML=hbar(S.dt);
+    var wk=bd.querySelector(".c1wk");if(wk){var a=ws(S.dt),bs=wk.querySelectorAll(".c1wb");for(var i=0;i<bs.length&&i<7;i++){var od=bs[i].querySelector(".c1wd2");if(od)od.remove();var nd=hdot(addD(a,i));if(nd)bs[i].insertAdjacentHTML("afterbegin",nd)}}}
+  function hdot(d){var l=hdy(d),e=TDO.all(d),u=[];
+    e.forEach(function(x){u.push('<u style="--hc:'+esc(x.c)+'"></u>')});
+    if(l.length)u.push('<u class="'+(l.some(function(x){return hcl(x)==="r"})?"r":"w")+'"></u>');
+    return u.length?'<i class="c1wd2 m">'+u.slice(0,3).join("")+'</i>':""}
   function hbar(d){return hall(d).join("")}
   function hl(i){return i?(i<10?"0":"")+i+":00":""}
   function wkTiles(days){var h="";
@@ -4831,7 +4848,7 @@ document.addEventListener("keydown",function(e){
     function wh(k,n,st){var s2="",i;for(i=0;i<n;i++)s2+='<i>'+p2(i*st)+'</i>';return'<div class="te-w" data-w="'+k+'"><div>'+s2+'</div></div>'}
     function stW(a,i){return'<div class="sti wk'+(a.d?" d":"")+'" data-i="'+i+'"><button class="te-ck" data-a="tk" aria-label="Tamamla">'+CK+'</button><textarea class="wk-st" rows="1" maxlength="160" placeholder="Alt görev">'+esc(a.t)+'</textarea><button class="te-rm" data-a="rm" aria-label="Sil">'+XX+'</button></div>'}
     function fitT(el,mx){if(!el)return;el.style.height="auto";el.style.height=Math.min(mx||200,el.scrollHeight)+"px"}
-    function wkFit(){var tp=q("tep");if(!tp||!ed)return;[].forEach.call(tp.querySelectorAll(".sti textarea,#tea"),function(a){fitT(a,160)});fitN()}
+    function wkFit(){var tp=q("tep");if(!tp||!ed)return;[].forEach.call(tp.querySelectorAll(".sti textarea,#tea"),function(a){fitT(a,160)});fitT(tp.querySelector(".wk-et"),130);fitN()}
     function stH(a,i){return'<div class="sti'+(a.d?" d":"")+'" data-i="'+i+'"><button class="te-ck" data-a="tk" aria-label="Tamamla">'+CK+'</button><div class="sti-w"><input value="'+esc(a.t)+'" placeholder="Alt görev" maxlength="80"><span class="sti-m">'+esc(a.t)+'</span></div><button class="te-rm" data-a="rm" aria-label="Sil">'+XX+'</button></div>'}
     function sk(){var k=ed.x.k,d=k.filter(function(a){return a.d}).length,a=q("tek"),b=q("tpg");if(a)a.textContent=k.length?d+"/"+k.length:"";if(b)b.style.width=(k.length?d/k.length*100:0)+"%"}
     function wv(k){var x=ed.x;return k==="sh"?Math.floor(x.s/60):k==="sm"?Math.round(x.s%60/5):k==="eh"?Math.floor(x.e/60):Math.round(x.e%60/5)}
@@ -4869,7 +4886,7 @@ document.addEventListener("keydown",function(e){
       ed.tp=null;
       var tp0=q("tep"),cwI=ed.wk?"":'<div class="wkC wkCi"><button type="button" class="wkcb" data-a="cb" aria-label="Renk" aria-expanded="false" style="--c:'+x.c+'"></button><div class="wkcp" role="listbox" aria-label="Renk seç">'+CE.map(function(c,i){return'<button type="button" role="option" class="wkcs'+(c===x.c?" on":"")+'" data-c="'+c+'" aria-label="Renk '+(i+1)+'" style="--c:'+c+';--do:'+(i*38+30)+'ms;--dc:'+((CE.length-1-i)*22)+'ms">'+CK+'</button>'}).join("")+'</div></div>';
       tp0.style.setProperty("--pc",x.c);tp0.classList.toggle("wkd",!ed.wk);tp0.classList.remove("wkv");tp0.classList.toggle("bdm",!!x.bd);
-      tp0.innerHTML='<div class="wk-eh'+(ed.wk?"":" ci")+'" style="--n:0">'+cwI+'<input class="wk-et" id="tet" maxlength="60" placeholder="'+(x.bd?"Kişi adı":"Etkinlik adı")+'" value="'+esc(x.t)+'"><button type="button" class="wk-tr" data-a="del" aria-label="Etkinliği sil">'+TR+'</button>'+(ed.wk?'':'<button type="button" class="wk-x" data-a="ok" aria-label="Kapat">'+XX+'</button>')+'</div>'
+      tp0.innerHTML='<div class="wk-eh'+(ed.wk?"":" ci")+'" style="--n:0">'+cwI+'<textarea class="wk-et" id="tet" rows="1" maxlength="60" enterkeyhint="done" spellcheck="false" placeholder="'+(x.bd?"Kişi adı":"Etkinlik adı")+'">'+esc(x.t)+'</textarea><button type="button" class="wk-tr" data-a="del" aria-label="Etkinliği sil">'+TR+'</button>'+(ed.wk?'':'<button type="button" class="wk-x" data-a="ok" aria-label="Kapat">'+XX+'</button>')+'</div>'
       +'<div class="wk-seg" style="--n:1"><button type="button" data-a="bd" data-v="0" aria-pressed="'+(!x.bd)+'" class="'+(x.bd?"":"on")+'">Etkinlik</button><button type="button" data-a="bd" data-v="1" aria-pressed="'+(!!x.bd)+'" class="'+(x.bd?"on":"")+'">Doğum günü</button></div>'
       +'<div class="wk-es" style="--n:1">'
       +'<div class="wk-rw wk-tm" id="wkdr"><button type="button" class="wk-rh" data-a="dto" aria-expanded="false">'+I('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')+'<span>Tarih</span><svg class="wk-cv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><em id="wkdsum"></em></button><div class="wk-cl"><div><div class="cp" data-t="t"></div></div></div></div>'
@@ -4903,7 +4920,7 @@ document.addEventListener("keydown",function(e){
       else{var p=x._pre||{};x.ad=!!p.ad;if(p.r)x.r=p.r;else delete x.r;delete x._pre}
       var tp=q("tep");tp.classList.toggle("bdm",on);
       [].forEach.call(tp.querySelectorAll(".wk-seg button"),function(b){var o=(b.dataset.v==="1")===on;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
-      var ti=q("tet");if(ti)ti.placeholder=on?"Kişi adı":"Etkinlik adı";
+      var ti=q("tet");if(ti){ti.placeholder=on?"Kişi adı":"Etkinlik adı";if(ti.classList.contains("wk-et"))fitT(ti,130)}
       var tm=q("wktm");if(tm){tm.classList.toggle("ad",x.ad);if(on&&tm.classList.contains("open"))wkTime(null,1)}
       [].forEach.call(tp.querySelectorAll('.tg[data-a="ad"]'),function(b){b.classList.toggle("on",x.ad)});
       rUI();sy();live();if(ed.wk&&ed.r)wkPlace(ed.r)}
@@ -4961,11 +4978,11 @@ document.addEventListener("keydown",function(e){
     function onInput(e){
       if(!ed)return;var el=e.target;
       if(el.id==="ten"){ed.x.n=el.value;fitN();sv()}
-      else if(el.id==="tet"){ed.x.t=el.value;live()}
+      else if(el.id==="tet"){if(el.classList.contains("wk-et")){if(/[\r\n]/.test(el.value))el.value=el.value.replace(/[\r\n]+/g," ");fitT(el,130)}ed.x.t=el.value;live()}
       else if(el.id==="tea"){fitT(el,120)}
       else if(el.closest&&el.closest(".sti")){ed.x.k[+el.closest(".sti").dataset.i].t=el.value;if(el.nextSibling)el.nextSibling.textContent=el.value;if(el.classList.contains("wk-st"))fitT(el,160);live()}}
     function onKey(e){
-      if(e.key==="Enter"){if(e.target.id==="tea"){if(!e.shiftKey){e.preventDefault();addK()}}else if(e.target.id==="tet")e.target.blur();else if(e.target.classList&&e.target.classList.contains("wk-st")){e.preventDefault();e.target.blur()}}}
+      if(e.key==="Enter"){if(e.target.id==="tea"){if(!e.shiftKey){e.preventDefault();addK()}}else if(e.target.id==="tet"){e.preventDefault();e.target.blur()}else if(e.target.classList&&e.target.classList.contains("wk-st")){e.preventDefault();e.target.blur()}}}
     /* Sürükle: dokunmatikte uzun bas, kenara yaklaşınca otomatik kaydır */
     function qpos(){var m=D.m==="m"?D.x.s:D.x.e,b=q("tdq");b.style.transform="translateY("+m*H/60+"px)";b.firstChild.textContent=hm(m)}
     function upd(){
