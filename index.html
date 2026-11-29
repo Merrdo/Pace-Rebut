@@ -2721,7 +2721,11 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 .wk-et{display:block;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;padding:0;margin:0;-webkit-user-select:text;user-select:text}
 .wk-eh .wk-tr,.wk-eh .wk-x{margin-top:0}
 .c1wb>.c1wd2.m{width:auto;height:5px;margin-left:0;background:none;transform:translateX(-50%);display:flex;gap:3px}
-.c1wd2.m u{display:block;width:5px;height:5px;border-radius:50%;background:var(--hc,#2fbf71);text-decoration:none}
+.c1wd2.m u{display:block;width:6px;height:6px;border-radius:50%;background:var(--hc,#2fbf71);text-decoration:none;box-shadow:0 0 0 1.5px var(--bg),inset 0 0 0 .5px rgba(0,0,0,.28)}
+.c1wb>.c1wd2.m{height:6px;bottom:3px}
+.c1wb>.c1wd2.m.n5,.c1wb>.c1wd2.m.n6{gap:2px}
+.c1wd2.m.n5 u,.c1wd2.m.n6 u{width:5px;height:5px}
+.c1wk .c1wb.on .c1wd2.m u{box-shadow:0 0 0 1.5px #fff,inset 0 0 0 .5px rgba(0,0,0,.3)}
 .c1wd2.m u.w{--hc:#9b6cff}
 
 /* ===== Ekle (+) düğmesi, geniş ortalı panel, Görev paneli ===== */
@@ -2815,10 +2819,13 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 /* ===== Yıl: noktalar + yıldızlı günler ===== */
 .c1mg>span{position:relative}
 .c1mg .yd{position:absolute;left:50%;top:100%;display:flex;gap:.15em;transform:translate(-50%,-.1em);font-style:normal;pointer-events:none;line-height:0}
-.c1mg .yd u{display:block;width:.27em;height:.27em;border-radius:50%;background:var(--hc);text-decoration:none}
+.c1mg .yd u{display:block;width:.3em;height:.3em;border-radius:50%;background:var(--hc);text-decoration:none;box-shadow:0 0 0 .08em var(--bg),inset 0 0 0 .05em rgba(0,0,0,.22)}
+.c1mg .yd{gap:.2em}
 .c1mg .yd u.hd{background:#2fbf71}
 .c1mg .yd u.hd.w{background:#9b6cff}
-.c1mg>.t .yd,.c1mg>.s .yd{top:auto;bottom:.1em;transform:translateX(-50%)}
+.c1mg>.t .yd,.c1mg>.s .yd{top:auto;bottom:.14em;transform:translateX(-50%)}
+.c1mg>.t.d,.c1mg>.s.d{padding-top:0;padding-bottom:.42em}
+.c1mg>.t .yd u,.c1mg>.s .yd u{box-shadow:0 0 0 .1em #fff,inset 0 0 0 .05em rgba(0,0,0,.3)}
 .c1mg>.s{display:grid;place-items:center;padding-top:.12em;font-weight:800;height:min(2em,100%);aspect-ratio:1;border-radius:50%;background:var(--sg,var(--hc));color:var(--ink,#111)}
 .c1mg>.t.s{box-shadow:0 0 0 .13em var(--bg),0 0 0 .26em var(--fg)}
 
@@ -4558,7 +4565,7 @@ document.addEventListener("keydown",function(e){
   function hdot(d){var l=hdy(d),e=TDO.all(d),u=[];
     e.forEach(function(x){u.push('<u style="--hc:'+esc(x.c)+'"></u>')});
     if(l.length)u.push('<u class="'+(l.some(function(x){return hcl(x)==="r"})?"r":"w")+'"></u>');
-    return u.length?'<i class="c1wd2 m">'+u.slice(0,3).join("")+'</i>':""}
+    u=u.slice(0,6);return u.length?'<i class="c1wd2 m n'+u.length+'">'+u.join("")+'</i>':""}
   function hbar(d){return hall(d).join("")}
   function hl(i){return i?(i<10?"0":"")+i+":00":""}
   function wkTiles(days){var h="";
@@ -5854,8 +5861,8 @@ document.addEventListener("keydown",function(e){
       var ref=b.nextSibling;
       if(tp)t.insertBefore(tp,ref);
       if(rs)t.insertBefore(rs,ref)})}
-  function monFit(){
-    var g=bd.querySelector(".c1g");if(!g)return;monTop(g);
+  function monFit(r){
+    var g=(r&&r.querySelector?r:bd).querySelector(".c1g");if(!g)return;monTop(g);
     [].forEach.call(g.querySelectorAll(".c1ml"),function(l){
       [].forEach.call(l.querySelectorAll(".c1me.more"),function(m){m.remove()});
       var it=[].slice.call(l.children);it.forEach(function(c){c.style.display=""});
@@ -6074,7 +6081,7 @@ document.addEventListener("keydown",function(e){
       var nb;
       if(day){var tmp=document.createElement("div");tmp.innerHTML=h;nb=tmp.querySelector(".c1dl");
         nb.style.cssText="position:absolute;z-index:1;left:"+cur.offsetLeft+"px;top:"+cur.offsetTop+"px;width:"+cur.offsetWidth+"px;height:"+cur.offsetHeight+"px";host.appendChild(nb)}
-      else{nb=document.createElement("div");nb.className="c1gh";nb.innerHTML=h;bd.appendChild(nb)}
+      else{nb=document.createElement("div");nb.className="c1gh";nb.innerHTML=h;bd.appendChild(nb);if(S.v==="m"){try{monFit(nb)}catch(_){}}}
       nb.setAttribute("aria-hidden","true");nb.style.pointerEvents="none";
       [].forEach.call(nb.querySelectorAll("[id]"),function(x){x.removeAttribute("id")});
       var a=cur.querySelector(".c1ds"),b=nb.querySelector(".c1ds");if(a&&b)b.scrollTop=a.scrollTop;
