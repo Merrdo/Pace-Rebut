@@ -6115,7 +6115,7 @@ document.addEventListener("keydown",function(e){
       if(!G)return;var k=G.k,w=G.w,ok=Math.abs(dx)>w*.33||(Math.abs(vx)>.4&&(vx<0)===(dx<0)&&Math.abs(dx)>12);
       sup=Date.now();
       /* Başlık, sayfa oturmayı beklemeden bırakılır bırakılmaz yeni tarihe geçer */
-      if(ok){var sv0=S.dt;S.dt=step(k);try{hd.innerHTML=title();tdSync()}finally{S.dt=sv0}}
+      if(ok){var sv0=S.dt;S.dt=step(k);try{hd.innerHTML=title();tdSync()}finally{S.dt=sv0}if(MP)mpClose()}
       if(RM){if(ok)commit(k);else clean();return}
       spring(dx,ok?-k*w:0,vx*1000,function(){if(ok)commit(k);else clean()})}
     bd.addEventListener("pointerdown",function(e){
