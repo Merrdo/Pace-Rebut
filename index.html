@@ -73,18 +73,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .view.on{opacity:1;visibility:visible;transition-delay:0s}
 
-/* TEST: ekran teyidi. Yazı ekranın en üst kenarından en alt kenarına kadar iner. */
-#t-ruler{
-  position:fixed;left:0;right:0;top:0;z-index:99;
-  padding:0 var(--pad);
-  font:600 18px/1 Inter,system-ui,sans-serif;color:#fff;white-space:nowrap;
-  pointer-events:none;
-  animation:t-fall 6s linear infinite;
-}
-@keyframes t-fall{
-  from{transform:translateY(0)}
-  to{transform:translateY(calc(100dvh - 18px))}
-}
+/* TEST: ekran teyidi. Yazılar kesintisiz, sonsuz şekilde yukarıdan aşağı akar;
+   üst ve alt kenarda kesilip kesilmediğine bak. */
+#t-ruler{position:fixed;left:0;top:0;width:100%;height:100dvh;z-index:99;overflow:hidden;pointer-events:none;--step:56px}
+#t-ruler .strip{position:absolute;left:0;right:0;top:calc(var(--step) * -1);animation:t-flow 2.2s linear infinite;will-change:transform}
+#t-ruler .ln{height:var(--step);line-height:var(--step);padding:0 var(--pad);font:600 18px/var(--step) Inter,system-ui,sans-serif;color:#fff;white-space:nowrap}
+@keyframes t-flow{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,var(--step),0)}}
 </style>
 </head>
 <body>
@@ -92,8 +86,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <main id="stage"></main>
 </div>
 <!-- TEST: ekran teyidi. Doğrulayınca bu bloğu (ve yukarıdaki TEST stilini) sil. -->
-<div id="t-ruler">EKRAN TESTİ · Pace · yukarıdan aşağı</div>
+<div id="t-ruler"><div class="strip" id="t-strip"></div></div>
 <script>
+/* TEST: ekran teyidi (bitince sil) */
+(function(){var st=document.getElementById("t-strip"),n=Math.ceil(innerHeight/56)+3,h="";
+for(var i=0;i<n;i++)h+='<div class="ln">▼ EKRAN TESTİ · Pace · safe area yok</div>';st.innerHTML=h})();
 /* Zoom ve iOS'un kendi kaydırma/sıkıştırma hareketlerini kapat */
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){
   document.addEventListener(t,function(e){e.preventDefault()});
