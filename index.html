@@ -2977,19 +2977,34 @@ html.phone,html.phone body{background:#000!important;height:var(--app-h)!importa
 html.phone body>*{display:none!important}
 html.phone body>#ph{display:block!important}
 #ph{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:#000;overflow:hidden;z-index:1}
-/* TEST: ekran teyidi (bitince sil) */
-#ph .t-strip{position:absolute;left:0;right:0;top:-56px;animation:t-flow 2.2s linear infinite;will-change:transform}
-#ph .ln{height:56px;padding:0 var(--pad);font:600 18px/56px Inter,system-ui,sans-serif;color:#fff;white-space:nowrap}
-@keyframes t-flow{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,56px,0)}}
+/* Alt gezinme çubuğu: yalnızca ikon, ekranın en altına yapışık */
+#phn{position:absolute;left:0;right:0;bottom:0;height:var(--tab-h);display:flex;background:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+#phn button{flex:1;min-width:var(--tap);height:100%;display:flex;align-items:center;justify-content:center;color:#9c9a95;transition:color .25s var(--ease),transform .35s var(--sp)}
+#phn button:active{transform:scale(.88)}
+#phn button.on{color:#f4f4f2}
+#phn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#phn svg text{fill:currentColor;stroke:none;font:800 7.4px Inter,system-ui,sans-serif}
 </style>
 </head>
 <body>
-<div id="ph"><div class="t-strip" id="t-strip"></div></div>
+<div id="ph">
+  <nav id="phn" aria-label="Ana gezinme">
+    <button class="on" data-v="topics" aria-label="Konular"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></button>
+    <button data-v="timer" aria-label="Süre"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></button>
+    <button data-v="cal" aria-label="Takvim"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><text id="pdkd" x="12" y="18" text-anchor="middle"></text></svg></button>
+    <button data-v="questions" aria-label="Sorular"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-4.5-4.5-8.5 8.5"/></svg></button>
+    <button data-v="settings" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
+  </nav>
+</div>
 <script>
-/* TEST: ekran teyidi (bitince sil) */
-(function(){var st=document.getElementById("t-strip");if(!st||!document.documentElement.classList.contains("phone"))return;
-var n=Math.ceil(Math.max(innerHeight,screen.height||0)/56)+3,h="";
-for(var i=0;i<n;i++)h+='<div class="ln">▼ EKRAN TESTİ · Pace · safe area yok</div>';st.innerHTML=h})();
+/* Telefon gezinme çubuğu: aktif sekmeyi işaretler, tablet arayüzündeki sekme düğmesini de tetikler */
+(function(){var R=document.documentElement;if(!R.classList.contains("phone"))return;
+var nav=document.getElementById("phn"),bs=nav.querySelectorAll("button");
+nav.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  bs.forEach(function(x){x.classList.toggle("on",x===b)});
+  var o=document.querySelector('#dock .db[data-v="'+b.dataset.v+'"]');if(o)o.click()});
+var d=document.getElementById("dkd"),p=document.getElementById("pdkd");
+p.textContent=d&&d.textContent?d.textContent:String(new Date().getDate())})();
 </script>
 <div class="app">
   <nav class="dock" id="dock">
