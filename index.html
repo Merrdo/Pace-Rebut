@@ -2722,6 +2722,7 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 .wk-eh .wk-tr,.wk-eh .wk-x{margin-top:0}
 .c1wb>.c1wd2.m{width:auto;height:5px;margin-left:0;background:none;transform:translateX(-50%);display:flex;gap:3px}
 .c1wd2.m u{display:block;width:5px;height:5px;border-radius:50%;background:var(--hc,#2fbf71);text-decoration:none}
+.c1wk .c1wb.on .c1wd2.m u{box-shadow:0 0 0 1px rgba(20,20,20,.55)}
 .c1wd2.m u.w{--hc:#9b6cff}
 
 /* ===== Ekle (+) düğmesi, geniş ortalı panel, Görev paneli ===== */
@@ -2819,7 +2820,7 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 .c1mg .yd u.hd{background:#2fbf71}
 .c1mg .yd u.st{width:.52em;height:.52em;margin:-.125em -.07em;background:#f5b400;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .c1mg .yd u.hd.w{background:#9b6cff}
-.c1mg>.t .yd,.c1mg>.s .yd{top:auto;bottom:.1em;transform:translateX(-50%)}
+
 .c1mg>.s{display:grid;place-items:center;padding-top:.12em;font-weight:800;height:min(2em,100%);aspect-ratio:1;border-radius:50%;background:var(--sg,var(--hc));color:var(--ink,#111)}
 .c1mg>.t.s{box-shadow:0 0 0 .13em var(--bg),0 0 0 .26em var(--fg)}
 
@@ -4530,7 +4531,7 @@ document.addEventListener("keydown",function(e){
       for(var i=0;i<42;i++){var d=i-off+1;var dd=new Date(y,mo,d),ok=d>=1&&d<=days;
         if(!ok){c+="<i></i>";continue}
         var hh=hdy(dd),ee=TDO.all(dd),sts=ee.filter(isSt),oth=ee.filter(function(x){return!isSt(x)}),
-        dots=sts.map(function(){return'<u class="st"></u>'}).concat(oth.map(function(x){return'<u style="--hc:'+esc(x.c)+'"></u>'})).concat(hh.map(function(x){return'<u class="hd '+hcl(x)+'"></u>'})).slice(0,same(dd,TD)?3:4),
+        dots=sts.map(function(){return'<u class="st"></u>'}).concat(oth.map(function(x){return'<u style="--hc:'+esc(x.c)+'"></u>'})).concat(hh.map(function(x){return'<u class="hd '+hcl(x)+'"></u>'})).slice(0,4),
         cc=(same(dd,TD)?"t":"")+(dots.length?" d":""),
         nm=ee.map(function(x){return(x.t||(x.bd?"Doğum günü":"Etkinlik"))}).concat(hh.map(function(x){return x.n})),
         sg="";
@@ -5694,7 +5695,7 @@ document.addEventListener("keydown",function(e){
   var ADD=(function(){
     var c1=document.getElementById("c1");if(!c1)return;
     var SV=function(d){return'<svg viewBox="0 0 24 24">'+d+'</svg>'},
-    IT=[["b","Doğum günü","#ff90e8",SV('<path d="M4.5 20.5h15M6 20.5v-6a2 2 0 012-2h8a2 2 0 012 2v6M12 12.5V9M12 5c.9.9.9 1.8 0 2.8-.9-1-.9-1.9 0-2.8z"/>')],
+    IT=[["b","Doğum günü","#ff90e8",SV('<path d="M3.5 21h17M5 21v-7.5A1.5 1.5 0 016.5 12h11a1.5 1.5 0 011.5 1.5V21M5 16a2.33 2 0 004.67 0 2.33 2 0 004.66 0A2.33 2 0 0019 16M8.5 12V9.5M12 12V9.5M15.5 12V9.5M8.5 4.2c.8.8.8 1.6 0 2.4-.8-.8-.8-1.6 0-2.4zM12 4.2c.8.8.8 1.6 0 2.4-.8-.8-.8-1.6 0-2.4zM15.5 4.2c.8.8.8 1.6 0 2.4-.8-.8-.8-1.6 0-2.4z"/>')],
         ["e","Etkinlik","#8ecbff",SV('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')],
         ["g","Görev","#9be7a8",SV('<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.5 2.5 4.5-5"/>')]],
     fab=document.createElement("div"),open=false;
