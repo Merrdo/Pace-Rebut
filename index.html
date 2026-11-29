@@ -727,39 +727,35 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 .kb{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--surf);transition:transform .5s var(--sp),background .3s}
 .kb:active{transform:scale(.92)}
 .kb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.cset{position:absolute;inset:0;z-index:4;background:var(--bg);overflow:auto;padding:34px 24px var(--dock-space);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s var(--ease),transform .65s var(--ease),visibility 0s .45s}
+.cset{position:absolute;inset:0;z-index:6;background:var(--bg);overflow:hidden;padding:0;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s var(--ease),transform .65s var(--ease),visibility 0s .45s}
 .cset.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-/* Takvim ayarları: tam ekran düzen (sol: ayarlar, sağ: gün listesi) */
-#cset{padding:0;overflow:hidden}
-#cset .cs{height:100%;display:flex;flex-direction:column;padding:calc(34px + env(safe-area-inset-top,0px)) clamp(16px,3.4vw,48px) 0}
-#cset .cs-h{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
-#cset .cs-h h1{font-size:clamp(32px,4vw,50px);font-weight:800;letter-spacing:-1px;line-height:1}
-#cset .cs-h p{margin-top:8px;font-size:15px;font-weight:500;color:var(--dim)}
-#cset .cs-h .btn{flex:none;height:46px;padding:0 26px}
-#cset .cs-b{flex:1;min-height:0;display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));transition:padding .5s var(--ease)}
-.app.c1dk #cset .cs-b{padding-bottom:var(--dock-space)}
-#cset .cs-l{overflow:auto;overscroll-behavior:contain;margin:0 -8px;padding:0 8px 4px}
-#cset .cs-t{margin:0 2px 12px;font-size:20px;font-weight:800;letter-spacing:-.2px}
-#cset .cs-t:not(:first-child){margin-top:26px}
-#cset .cs-row{cursor:pointer;gap:14px;padding:16px 18px}
-#cset .cs-row:active{transform:scale(.985)}
-#cset .cs-row>.ic{flex:none;width:46px;height:46px;border-radius:15px}
-#cset .cs-row>.ic svg{width:24px;height:24px;fill:none;stroke:#111;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-#cset .cs-tx{flex:1;min-width:0}
-#cset .cs-tx p{font-size:13.5px;line-height:1.4}
-#cset .cs-r{display:flex;flex-direction:column;min-height:0;margin:0;padding:22px 22px 10px}
-#cset .cs-rh{flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px}
-#cset .cs-rh .gy{margin-top:0}
-#cset .gl{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:14px;padding-bottom:12px}
-@media (max-width:900px){
-  #cset .cs-b{display:block;overflow:auto;overscroll-behavior:contain}
-  #cset .cs-l{overflow:visible;margin:0;padding:0}
-  #cset .cs-r{display:block;margin-top:26px}
-  #cset .gl{overflow:visible}
-}
-@media (max-width:640px){#cset .cs-h .btn{height:42px;padding:0 20px}#cset .cs-r{padding:18px 16px 8px}}
-/* Ayarlar açıkken sağ alttaki Ekle (+) butonu ve Bitir çubuğu görünmesin */
-#v-cal.cson .c1fab,#v-cal.cson .rzb{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+/* Takvim ayarları: tam ekran. Solda başlık + Bitti, sağda geniş içerik. Ekle (+) düğmesi bu sayfada görünmez. */
+#v-cal:has(#cset.on) .c1fab{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(18px) scale(.9)}
+.cs{display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr);height:100%}
+.cs-rail{display:flex;flex-direction:column;min-height:0;padding:34px 20px calc(34px + env(safe-area-inset-bottom,0px)) 28px}
+.cs-badge{display:grid;place-items:center;width:64px;height:64px;margin-bottom:22px;border-radius:22px;background:var(--fg);color:var(--bg);box-shadow:0 14px 28px -12px rgba(17,17,17,.45)}
+.cs-badge svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cs-rail h1{margin-bottom:10px;font-size:50px;font-weight:800;letter-spacing:-1px;line-height:1}
+.cs-rail>p{max-width:260px;font-size:16px;font-weight:500;line-height:1.35;color:var(--dim)}
+.cs-done{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:auto;width:100%;height:56px;border-radius:20px;background:var(--fg);color:var(--bg);font-size:18px;font-weight:800;box-shadow:0 14px 28px -12px rgba(17,17,17,.45);transition:transform .5s var(--sp)}
+.cs-done:active{transform:scale(.96)}
+.cs-done svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cs-main{min-height:0;overflow:auto;padding:34px 48px var(--dock-space) 28px;overscroll-behavior:contain}
+.cs-in{max-width:1100px}
+.cs-sec{margin-bottom:40px}
+.cs-grp{margin:0 2px 14px;font-size:13px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--dim)}
+.cs-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cs-g>.card{margin-bottom:0;display:flex;align-items:center;gap:16px;padding:22px}
+.cs-g .cs-t{flex:1;min-width:0}
+.cs-g .ic{width:52px;height:52px;border-radius:18px}
+.cs-g .ic svg{width:26px;height:26px}
+.cs-list.card{padding:24px;margin-bottom:0}
+.cs-lh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cs-list .gy{margin-top:0}
+.cs-list .gl{margin-top:18px}
+@media (min-width:1100px){.cs-list .gl{column-count:2;column-gap:28px}.cs-list .gl .gm{break-after:avoid;break-inside:avoid}.cs-list .gl .gr{break-inside:avoid}}
+@media (max-width:1000px){.cs{grid-template-columns:230px minmax(0,1fr)}.cs-rail{padding-left:22px}.cs-main{padding:28px 28px var(--dock-space) 16px}.cs-g{grid-template-columns:1fr}}
+@media (max-width:860px){.cs{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.cs-rail{flex-direction:row;align-items:center;gap:14px;padding:22px 24px 0}.cs-badge{width:48px;height:48px;margin:0;border-radius:16px;flex:none}.cs-badge svg{width:24px;height:24px}.cs-rail h1{margin:0;font-size:30px;flex:1}.cs-rail>p{display:none}.cs-done{margin:0;width:auto;height:46px;padding:0 20px;border-radius:999px;font-size:16px}.cs-main{padding:18px 24px var(--dock-space)}}
 .tg{position:relative;width:58px;height:34px;border-radius:999px;background:var(--surf2);flex:none;transition:background .35s}
 .tg i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .55s var(--sp)}
 .tg.on{background:var(--tgc,var(--fg))}.tg.on i{transform:translateX(24px)}.tg[style*="--tgc"].on i{background:#fff}
@@ -4387,25 +4383,29 @@ function glist(){
   return out||'<p class="em">Bu yıl için kayıt yok.</p>';
 }
 function updL(){$("#gyv").textContent=cl.y;$$("[data-lt]").forEach(function(b){b.classList.toggle("on",b.dataset.lt===cl.t)});var g=$("#gl");g.className="gl "+cl.t;g.innerHTML=glist()}
-var KI={r:["#8be3b0",'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],w:["#c9b3ff",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>'],td:["#ff90e8",'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>'],al:["#ffd479",'<rect x="5" y="11" width="14" height="9.5" rx="3"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>']};
-function csRow(k){
-  var tc={r:"#2fbf71",w:"#9b6cff"}[k[0]],ic=KI[k[0]];
-  return'<div class="card lc cs-row"><div class="ic" style="--c:'+ic[0]+'"><svg viewBox="0 0 24 24">'+ic[1]+'</svg></div><div class="cs-tx"><h2>'+k[1]+'</h2><p>'+k[2]+'</p></div><button class="tg'+(CS.set[k[0]]?" on":"")+'" '+(tc?'style="--tgc:'+tc+'" ':"")+'data-g="'+k[0]+'" aria-label="'+k[1]+'"><i></i></button></div>';
-}
 function paintS(){
-  $("#cset").innerHTML='<div class="cs"><div class="cs-h"><div><h1>Takvim ayarları</h1><p>Özel günler, To Do ve otomatik kilit.</p></div><button class="btn pr" data-x="1">Bitti</button></div>'+
-  '<div class="cs-b"><div class="cs-l"><div class="cs-t">Özel günler</div>'+KS.map(csRow).join("")+'<div class="cs-t">Gün ve hafta görünümü</div>'+KX.map(csRow).join("")+'</div>'+
-  '<section class="card cs-r"><div class="cs-rh"><div><h2>Gün listesi</h2><p>Hangi gün hangi tarihe denk geliyor.</p></div><div class="gy"><button class="kb" data-ly="-1" aria-label="Önceki yıl"><svg viewBox="0 0 24 24">'+IC.p+'</svg></button><b id="gyv">'+cl.y+'</b><button class="kb" data-ly="1" aria-label="Sonraki yıl"><svg viewBox="0 0 24 24">'+IC.n+'</svg></button><button class="chip'+(cl.t==="r"?" on":"")+'" data-lt="r">Türkiye</button><button class="chip'+(cl.t==="w"?" on":"")+'" data-lt="w">Uluslararası</button></div></div><div class="gl '+cl.t+'" id="gl">'+glist()+'</div></section></div></div>';
+  var SI={
+    r:['#2fbf71','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],
+    w:['#9b6cff','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/>'],
+    td:['#8ecbff','<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.5 2.5 4.5-5"/>'],
+    al:['#ffd36b','<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>']
+  };
+  function card(k){var x=SI[k[0]];return'<div class="card"><div class="ic" style="--c:'+x[0]+'"><svg viewBox="0 0 24 24">'+x[1]+'</svg></div><div class="cs-t"><h2>'+k[1]+'</h2><p>'+k[2]+'</p></div><button class="tg'+(CS.set[k[0]]?" on":"")+'" '+(({r:"#2fbf71",w:"#9b6cff"})[k[0]]?'style="--tgc:'+({r:"#2fbf71",w:"#9b6cff"})[k[0]]+'" ':"")+'data-g="'+k[0]+'" aria-label="'+k[1]+'"><i></i></button></div>'}
+  $("#cset").innerHTML='<div class="cs">'+
+    '<aside class="cs-rail"><div class="cs-badge"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5h7"/></svg></div><h1>Takvim ayarları</h1><p>Özel günler, To Do ve otomatik kilit.</p><button class="cs-done" data-x="1" type="button"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bitti</button></aside>'+
+    '<div class="cs-main"><div class="cs-in">'+
+      '<section class="cs-sec"><div class="cs-grp">Özel günler</div><div class="cs-g">'+KS.map(card).join("")+'</div></section>'+
+      '<section class="cs-sec"><div class="cs-grp">Davranış</div><div class="cs-g">'+KX.map(card).join("")+'</div></section>'+
+      '<section class="cs-sec"><div class="cs-grp">Gün listesi</div><div class="card cs-list"><div class="cs-lh"><div><h2>Hangi gün hangi tarihe denk geliyor</h2><p>Yıl ve liste türünü seçerek özel günleri incele.</p></div><div class="gy"><button class="kb" data-ly="-1" aria-label="Önceki yıl"><svg viewBox="0 0 24 24">'+IC.p+'</svg></button><b id="gyv">'+cl.y+'</b><button class="kb" data-ly="1" aria-label="Sonraki yıl"><svg viewBox="0 0 24 24">'+IC.n+'</svg></button><button class="chip'+(cl.t==="r"?" on":"")+'" data-lt="r">Türkiye</button><button class="chip'+(cl.t==="w"?" on":"")+'" data-lt="w">Uluslararası</button></div></div><div class="gl '+cl.t+'" id="gl">'+glist()+'</div></div></section>'+
+    '</div></div></div>';
+  $("#cset .cs-main").scrollTop=0;
 }
 $("#cset").addEventListener("click",function(e){
-  var b=e.target.closest("button");
-  if(!b){var rw=e.target.closest(".cs-row");b=rw&&rw.querySelector(".tg")}
-  if(!b)return;
+  var b=e.target.closest("button");if(!b)return;
   if(b.dataset.x){$("#cset").classList.remove("on")}
   else if(b.dataset.g){CS.set[b.dataset.g]=CS.set[b.dataset.g]?0:1;b.classList.toggle("on",!!CS.set[b.dataset.g]);csv();if(b.dataset.g==="al"&&window.c1LkReset)window.c1LkReset();if(window.c1Refresh)window.c1Refresh()}
   else if(b.dataset.ly||b.dataset.lt){if(b.dataset.ly)cl.y+=+b.dataset.ly;else cl.t=b.dataset.lt;updL()}
 });
-(function(){var cs=$("#cset"),v=$("#v-cal");function sy(){var on=cs.classList.contains("on");v.classList.toggle("cson",on);if(on){var f=$("#c1fab");if(f)f.classList.remove("open")}}new MutationObserver(sy).observe(cs,{attributes:true,attributeFilter:["class"]});sy()})();
 function dkDay(){var e=$("#dkd"),d=String(new Date().getDate());if(e&&e.textContent!==d)e.textContent=d}
 dkDay();setInterval(dkDay,30000);document.addEventListener("visibilitychange",dkDay);
 
