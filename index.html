@@ -729,6 +729,67 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 .kb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .cset{position:absolute;inset:0;z-index:4;background:var(--bg);overflow:auto;padding:34px 24px var(--dock-space);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s var(--ease),transform .65s var(--ease),visibility 0s .45s}
 .cset.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+/* Takvim ayarları: tam ekran, solda bölüm menüsü, sağda geniş içerik. Ayarlar sayfasıyla aynı iskelet (.sp). */
+.cset{z-index:9;padding:0;overflow:hidden}
+#v-cal:has(.cset.on) .c1fab{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(18px) scale(.9)}
+.cset h1{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.02;margin-bottom:10px}
+.cset .sp-rail{position:relative}
+.cs-done{margin-top:18px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:16px;font-size:17px}
+.cs-done svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cset .sp-sec{margin-bottom:40px;scroll-margin-top:8px}
+.cset .grp{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.cset .sp-g>.card{display:flex;flex-direction:column}
+.cset .sp-g>.card.lc{flex-direction:row}
+.cset .sp-g>.card.lc h2,.cset .sp-g .cs-h h2{display:flex;align-items:center;gap:10px}
+.cs-tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--surf2);font:700 11px Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--dim)}
+.cs-h{display:flex;align-items:flex-start;gap:16px}.cs-h>div:first-child{flex:1;min-width:0}
+/* Önizleme alanı */
+.cs-pv{position:relative;overflow:hidden;margin-top:16px;height:150px;flex:1;min-height:150px;border-radius:16px;background:var(--surf2)}
+.cs-pv:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--surf2),transparent 14%,transparent 86%,var(--surf2))}
+.cs-wk{position:absolute;top:14px;bottom:14px;left:0;display:flex;gap:6px;width:max-content;animation:csWk 7s cubic-bezier(.65,0,.35,1) infinite}
+.cs-wk>div{flex:none;width:58px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.cs-wk b{font:800 13px Inter,system-ui,sans-serif;color:var(--dim)}
+.cs-wk span{position:relative;flex:1;width:100%;border-radius:10px;background:var(--surf)}
+.cs-wk span i{position:absolute;left:5px;right:5px;border-radius:6px;background:var(--c);opacity:.9}
+.cs-wk>div:nth-child(3n+1) span i{top:16%;height:26%}.cs-wk>div:nth-child(3n+2) span i{top:46%;height:34%;background:#8ecbff}.cs-wk>div:nth-child(3n) span i{top:24%;height:22%;background:#ffd166}
+@keyframes csWk{0%,12%{transform:translateX(0)}44%,56%{transform:translateX(-216px)}88%,100%{transform:translateX(0)}}
+.cs-off .cs-wk{animation:none}
+.cs-arr{position:absolute;top:50%;z-index:2;width:30px;height:30px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;background:var(--surf);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.cs-arr svg{width:16px;height:16px;fill:none;stroke:var(--fg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cs-arr.l{left:10px}.cs-arr.r{right:10px}
+/* Ay: yön seçenekleri */
+.cs-md{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.cs-opt{display:flex;flex-direction:column;text-align:left;padding:10px;border-radius:18px;background:var(--surf2);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .3s var(--ease),transform .5s var(--sp),background .3s}
+.cs-opt:active{transform:scale(.97)}
+.cs-opt.on{box-shadow:inset 0 0 0 2.5px var(--fg);background:var(--surf)}
+.cs-mv{position:relative;overflow:hidden;height:104px;border-radius:12px;background:var(--bg)}
+.cs-opt.on .cs-mv{background:var(--surf2)}
+.cs-mo{position:absolute;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:7px;width:96px;height:84px;border-radius:9px;background:var(--surf)}
+.cs-mo i{border-radius:3px;background:color-mix(in srgb,var(--fg) 12%,transparent)}.cs-mo i.t{background:var(--c)}
+.cs-mv.p .cs-mo{left:50%;top:10px;margin-left:-48px}
+.cs-mv.h .cs-trk{position:absolute;top:10px;left:0;display:flex;gap:8px;animation:csH 5s cubic-bezier(.65,0,.35,1) infinite}
+.cs-mv.h .cs-mo,.cs-mv.v .cs-mo{position:relative;flex:none}
+.cs-mv.v .cs-trk{position:absolute;left:50%;top:0;margin-left:-48px;display:flex;flex-direction:column;gap:8px;animation:csV 5s cubic-bezier(.65,0,.35,1) infinite}
+.cs-mv.h .cs-trk{left:calc(50% - 48px)}
+@keyframes csH{0%,15%{transform:translateX(0)}45%,60%{transform:translateX(-104px)}90%,100%{transform:translateX(0)}}
+@keyframes csV{0%,15%{transform:translateY(8px)}45%,60%{transform:translateY(-84px)}90%,100%{transform:translateY(8px)}}
+.cs-mv.p .cs-mo{animation:csP 5s var(--ease) infinite}
+@keyframes csP{0%,40%{opacity:1}50%{opacity:.15}60%,100%{opacity:1}}
+.cs-ol{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.cs-ol b{font-size:15px;font-weight:700;line-height:1.15}.cs-ol small{display:block;margin-top:2px;font:500 12px Inter,system-ui,sans-serif;color:var(--dim)}
+.cs-ck{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--fg) 22%,transparent);transition:background .3s,border-color .3s}
+.cs-ck svg{width:14px;height:14px;fill:none;stroke:var(--bg);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .25s}
+.cs-opt.on .cs-ck{background:var(--fg);border-color:var(--fg)}.cs-opt.on .cs-ck svg{opacity:1}
+.cs-note{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font:500 13px/1.4 Inter,system-ui,sans-serif;color:var(--dim)}
+.cs-note svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* Gün listesi: geniş ekranda sütunlara bölünür */
+.cset .gl{column-width:300px;column-gap:28px}
+.cset .gl .gm{break-after:avoid}.cset .gl .gr{break-inside:avoid}
+.cset .gl .em{column-span:all}
+@media (max-width:1000px){.cs-md{grid-template-columns:1fr}.cs-mv{height:96px}}
+@media (max-width:860px){.cset .sp{grid-template-columns:minmax(0,1fr)}.cset .sp-rail,.cset .sp-main{min-width:0}.cset h1{font-size:32px;margin-bottom:0;padding-right:96px}.cs-done{position:absolute;top:22px;right:24px;width:auto;margin:0;padding:10px 18px}.cset .sp-rail>p{display:none}.cset .sp-foot{display:block;padding:0;margin:0}.cset .sp-nav{margin-top:14px;overflow-x:auto;scrollbar-width:none}.cset .sp-nav::-webkit-scrollbar{display:none}.cset .sp-nav button{flex:none;padding:10px 14px;font-size:15px;white-space:nowrap}.cset .sp-nav svg{width:18px;height:18px}.cs-md{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cs-ol small{display:none}.cs-mv{height:84px}}
+@media (max-width:560px){.cs-md{grid-template-columns:1fr}.cs-opt{flex-direction:row;align-items:center;gap:12px}.cs-mv{flex:none;width:96px;height:78px}.cs-ol{flex:1;margin-top:0}.cs-ol small{display:block}.cs-pv{height:128px}}
+@media (prefers-reduced-motion:reduce){.cs-wk,.cs-trk,.cs-mo{animation:none!important}}
 .tg{position:relative;width:58px;height:34px;border-radius:999px;background:var(--surf2);flex:none;transition:background .35s}
 .tg i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .55s var(--sp)}
 .tg.on{background:var(--tgc,var(--fg))}.tg.on i{transform:translateX(24px)}.tg[style*="--tgc"].on i{background:#fff}
@@ -4310,7 +4371,7 @@ wk();sync();paint();ctlPoke();setInterval(tick,40);
 
 
 /* Takvim */
-var CK="dd-cal",CS={items:[],set:{r:1,d:1,a:1,w:1,td:1,al:0},nid:1},HC={},TD=new Date();
+var CK="dd-cal",CS={items:[],set:{r:1,d:1,a:1,w:1,td:1,al:0,ws:1,md:"h"},nid:1},HC={},TD=new Date();
 try{var cj=JSON.parse(localStorage.getItem(CK));if(cj){if(Array.isArray(cj.items))CS.items=cj.items.filter(function(i){return i&&typeof i.t==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(i.d)});Object.assign(CS.set,cj.set||{});CS.nid=+cj.nid||1}}catch(e){}
 function csv(){try{localStorage.setItem(CK,JSON.stringify(CS))}catch(e){}}
 var MN=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],WD=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"],WS=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],
@@ -4357,15 +4418,55 @@ function glist(){
 }
 function updL(){$("#gyv").textContent=cl.y;$$("[data-lt]").forEach(function(b){b.classList.toggle("on",b.dataset.lt===cl.t)});var g=$("#gl");g.className="gl "+cl.t;g.innerHTML=glist()}
 function paintS(){
-  $("#cset").innerHTML='<div class="setw"><div class="sh-h"><div><h1>Takvim ayarları</h1><p>Özel günler, To Do ve otomatik kilit.</p></div><button class="btn pr" data-x="1">Bitti</button></div>'+KS.concat(KX).map(function(k){return'<div class="card lc"><div><h2>'+k[1]+'</h2><p>'+k[2]+'</p></div><button class="tg'+(CS.set[k[0]]?" on":"")+'" '+({r:"#2fbf71",w:"#9b6cff"}[k[0]]?' style="--tgc:'+{r:"#2fbf71",w:"#9b6cff"}[k[0]]+'"':"")+' data-g="'+k[0]+'" aria-label="'+k[1]+'"><i></i></button></div>'}).join("")+
-  '<div class="card"><h2>Gün listesi</h2><p>Hangi gün hangi tarihe denk geliyor.</p><div class="gy"><button class="kb" data-ly="-1" aria-label="Önceki yıl"><svg viewBox="0 0 24 24">'+IC.p+'</svg></button><b id="gyv">'+cl.y+'</b><button class="kb" data-ly="1" aria-label="Sonraki yıl"><svg viewBox="0 0 24 24">'+IC.n+'</svg></button><button class="chip'+(cl.t==="r"?" on":"")+'" data-lt="r">Türkiye</button><button class="chip'+(cl.t==="w"?" on":"")+'" data-lt="w">Uluslararası</button></div><div class="gl '+cl.t+'" id="gl">'+glist()+'</div></div></div>';
+  var P={
+    hol:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 12.6l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/>',
+    scr:'<path d="M4 12h16M7.5 8.5L4 12l3.5 3.5M16.5 8.5L20 12l-3.5 3.5"/>',
+    day:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    lst:'<path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4" cy="6.5" r=".9"/><circle cx="4" cy="12" r=".9"/><circle cx="4" cy="17.5" r=".9"/>'
+  };
+  function I(k){return'<svg viewBox="0 0 24 24">'+P[k]+'</svg>'}
+  var TC={r:"#2fbf71",w:"#9b6cff"};
+  function tg(k){return'<button class="tg'+(CS.set[k[0]]?" on":"")+'" '+(TC[k[0]]?' style="--tgc:'+TC[k[0]]+'"':"")+' data-g="'+k[0]+'" aria-label="'+k[1]+'" role="switch" aria-checked="'+(CS.set[k[0]]?"true":"false")+'"><i></i></button>'}
+  function row(k){return'<div class="card lc"><div><h2>'+k[1]+'</h2><p>'+k[2]+'</p></div>'+tg(k)+'</div>'}
+  var days=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz","Pzt","Sal","Çar","Per","Cum"],wk=days.map(function(d){return'<div><b>'+d+'</b><span><i></i></span></div>'}).join("");
+  function mo(n,t){var x="";for(var i=0;i<35;i++)x+='<i'+(t&&i===t?' class="t"':'')+'></i>';return'<div class="cs-mo">'+x+'</div>'}
+  var CKI='<span class="cs-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  var MO=[["p","Sayfa sayfa","Klasik: ay ay geçiş","p",mo(0,9)],["h","Yatay sonsuz","Sağa / sola kaydır","h",'<div class="cs-trk">'+mo(0,4)+mo(0,16)+mo(0,9)+'</div>'],["v","Dikey sonsuz","Aşağı / yukarı kaydır","v",'<div class="cs-trk">'+mo(0,4)+mo(0,16)+mo(0,9)+'</div>']];
+  $("#cset").innerHTML='<div class="sp">'+
+  '<aside class="sp-rail"><h1>Takvim ayarları</h1><p>Özel günleri, kaydırma stilini ve gün/hafta davranışını düzenle.</p>'+
+    '<nav class="sp-nav" id="csn"><button data-s="hol" class="on">'+I("hol")+'Özel günler</button><button data-s="scr">'+I("scr")+'Kaydırma</button><button data-s="day">'+I("day")+'Gün ve hafta</button><button data-s="lst">'+I("lst")+'Gün listesi</button></nav>'+
+    '<div class="sp-foot"><button class="btn pr cs-done" data-x="1" type="button"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bitti</button></div></aside>'+
+  '<div class="sp-main" id="csm"><div class="sp-in">'+
+    '<section class="sp-sec" id="cs-hol"><div class="grp">Özel günler</div><p class="sp-lead">Takvimde hangi özel günlerin görüneceğini seç.</p><div class="sp-g">'+KS.map(row).join("")+'</div></section>'+
+    '<section class="sp-sec" id="cs-scr"><div class="grp">Kaydırma</div><p class="sp-lead">Takvimi iPad’deki gibi durmadan kaydırarak gez. Hafta ve ay görünümü için ayrı ayrı ayarlanır.</p><div class="sp-g">'+
+      '<div class="card'+(CS.set.ws?"":" cs-off")+'" id="cs-wc"><div class="cs-h"><div><h2>Hafta görünümü <span class="cs-tag">Yakında</span></h2><p>Sağa veya sola istediğin kadar kaydır, haftalar sonsuza kadar devam eder.</p></div>'+tg(["ws","Hafta görünümünde sonsuz kaydırma"])+'</div>'+
+        '<div class="cs-pv"><span class="cs-arr l"><svg viewBox="0 0 24 24">'+IC.p+'</svg></span><span class="cs-arr r"><svg viewBox="0 0 24 24">'+IC.n+'</svg></span><div class="cs-wk">'+wk+'</div></div></div>'+
+      '<div class="card"><div class="cs-h"><div><h2>Ay görünümü <span class="cs-tag">Yakında</span></h2><p>Aylar hangi yöne akacak? İstersen yan yana, istersen alt alta sonsuz kaydır.</p></div></div>'+
+        '<div class="cs-md" id="csmd" role="radiogroup" aria-label="Ay görünümü kaydırma yönü">'+MO.map(function(o){var on=CS.set.md===o[0];return'<button type="button" class="cs-opt'+(on?" on":"")+'" data-md="'+o[0]+'" role="radio" aria-checked="'+on+'"><div class="cs-mv '+o[3]+'">'+o[4]+'</div><div class="cs-ol"><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span>'+CKI+'</div></button>'}).join("")+'</div>'+
+        '<div class="cs-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Bu ayarlar kaydedilir. Kaydırma davranışı bir sonraki adımda takvime bağlanacak.</span></div></div>'+
+    '</div></section>'+
+    '<section class="sp-sec" id="cs-day"><div class="grp">Gün ve hafta</div><p class="sp-lead">Gün görünümündeki yan panel ve otomatik kilit davranışı.</p><div class="sp-g">'+KX.map(row).join("")+'</div></section>'+
+    '<section class="sp-sec" id="cs-lst"><div class="grp">Gün listesi</div><div class="sp-g"><div class="card wide"><h2>Gün listesi</h2><p>Hangi gün hangi tarihe denk geliyor.</p><div class="gy"><button class="kb" data-ly="-1" aria-label="Önceki yıl"><svg viewBox="0 0 24 24">'+IC.p+'</svg></button><b id="gyv">'+cl.y+'</b><button class="kb" data-ly="1" aria-label="Sonraki yıl"><svg viewBox="0 0 24 24">'+IC.n+'</svg></button><button class="chip'+(cl.t==="r"?" on":"")+'" data-lt="r">Türkiye</button><button class="chip'+(cl.t==="w"?" on":"")+'" data-lt="w">Uluslararası</button></div><div class="gl '+cl.t+'" id="gl">'+glist()+'</div></div></div></section>'+
+  '</div></div></div>';
+  csNav();
+}
+function csNav(){
+  var m=$("#csm"),n=$("#csn");if(!m||!n)return;
+  function act(){var k="hol",t=m.scrollTop+40;["hol","scr","day","lst"].forEach(function(id){var e=$("#cs-"+id);if(e&&e.offsetTop<=t)k=id});if(m.scrollHeight-m.scrollTop-m.clientHeight<4)k="lst";$$("#csn button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k)})}
+  m.addEventListener("scroll",act,{passive:true});
+  n.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=$("#cs-"+b.dataset.s);if(t)m.scrollTo({top:t.offsetTop-6,behavior:"smooth"})});
 }
 $("#cset").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   if(b.dataset.x){$("#cset").classList.remove("on")}
-  else if(b.dataset.g){CS.set[b.dataset.g]=CS.set[b.dataset.g]?0:1;b.classList.toggle("on",!!CS.set[b.dataset.g]);csv();if(b.dataset.g==="al"&&window.c1LkReset)window.c1LkReset();if(window.c1Refresh)window.c1Refresh()}
+  else if(b.dataset.md){CS.set.md=b.dataset.md;$$("#csmd .cs-opt").forEach(function(o){var on=o.dataset.md===CS.set.md;o.classList.toggle("on",on);o.setAttribute("aria-checked",on)});csv();csSc()}
+  else if(b.dataset.g){var g=b.dataset.g;CS.set[g]=CS.set[g]?0:1;b.classList.toggle("on",!!CS.set[g]);b.setAttribute("aria-checked",!!CS.set[g]);csv();
+    if(g==="ws"){var wc=$("#cs-wc");if(wc)wc.classList.toggle("cs-off",!CS.set.ws);csSc()}
+    else{if(g==="al"&&window.c1LkReset)window.c1LkReset();if(window.c1Refresh)window.c1Refresh()}}
   else if(b.dataset.ly||b.dataset.lt){if(b.dataset.ly)cl.y+=+b.dataset.ly;else cl.t=b.dataset.lt;updL()}
 });
+/* Kaydırma ayarı değişince haber verir; sonsuz kaydırma bağlandığında burayı dinleyecek: detail.ws (1/0), detail.md ("p" sayfa, "h" yatay, "v" dikey) */
+function csSc(){try{document.dispatchEvent(new CustomEvent("c1scroll",{detail:{ws:!!CS.set.ws,md:CS.set.md}}))}catch(e){}}
 function dkDay(){var e=$("#dkd"),d=String(new Date().getDate());if(e&&e.textContent!==d)e.textContent=d}
 dkDay();setInterval(dkDay,30000);document.addEventListener("visibilitychange",dkDay);
 
