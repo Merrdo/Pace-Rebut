@@ -5849,10 +5849,10 @@ document.addEventListener("keydown",function(e){
       ch.forEach(function(c){mz.appendChild(c)});t.appendChild(mz);
       var ws2=ch.map(function(c){return c.offsetWidth});mz.remove();
       var fi=-1,i;for(i=0;i<ch.length;i++)if(ws2[i]<=avail+1){fi=i;break}
-      var top=fi>-1?ch[fi]:null,rest=ch.filter(function(c){return c!==top}),more=0;
+      var top=fi>-1?ch[fi]:null;b.style.marginLeft=(top&&slack)?(-slack)+"px":"";var rest=ch.filter(function(c){return c!==top}),more=0;
       if(ch.length>2){if(top){more=rest.length;rest=[]}else{more=rest.length-1;rest=rest.slice(0,1)}}
       var tp=null,rs=null;
-      if(top){tp=document.createElement("div");tp.className="c1ev mtp";if(slack)tp.style.marginRight=(-slack)+"px";tp.appendChild(top)}
+      if(top){tp=document.createElement("div");tp.className="c1ev mtp";tp.appendChild(top)}
       if(rest.length||more){rs=document.createElement("div");rs.className="c1ev mrs";rest.forEach(function(c){rs.appendChild(c)});
         if(more){var mo=document.createElement("span");mo.className="c1hv more";mo.textContent="+"+more;rs.appendChild(mo)}}
       var ref=b.nextSibling;
