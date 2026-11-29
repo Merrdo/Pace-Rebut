@@ -730,6 +730,8 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 .cset{position:absolute;inset:0;z-index:4;background:var(--bg);overflow:auto;padding:34px 24px var(--dock-space);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s var(--ease),transform .65s var(--ease),visibility 0s .45s}
 .cset.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 /* Takvim ayarları: tam ekran, solda bölüm menüsü, sağda geniş içerik. Ayarlar sayfasıyla aynı iskelet (.sp). */
+.c1b.c1ysc,.c1b.c1ysc *{touch-action:none}
+.c1sl{position:absolute;top:0;bottom:0;right:0;overflow:hidden;z-index:2;pointer-events:none;contain:layout paint}
 .cset{z-index:9;padding:0;overflow:hidden}
 #v-cal:has(.cset.on) .c1fab{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(18px) scale(.9)}
 .cset h1{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.02;margin-bottom:10px}
@@ -746,13 +748,12 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 /* Önizleme alanı */
 .cs-pv{position:relative;overflow:hidden;margin-top:16px;height:150px;flex:1;min-height:150px;border-radius:16px;background:var(--surf2)}
 .cs-pv:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--surf2),transparent 14%,transparent 86%,var(--surf2))}
-.cs-wk{position:absolute;top:14px;bottom:14px;left:0;display:flex;gap:6px;width:max-content;animation:csWk 7s cubic-bezier(.65,0,.35,1) infinite}
+.cs-wk{position:absolute;top:14px;bottom:14px;left:0;display:flex;gap:6px;width:max-content;animation:csWk 9s linear infinite}
 .cs-wk>div{flex:none;width:58px;display:flex;flex-direction:column;gap:6px;align-items:center}
 .cs-wk b{font:800 13px Inter,system-ui,sans-serif;color:var(--dim)}
 .cs-wk span{position:relative;flex:1;width:100%;border-radius:10px;background:var(--surf)}
 .cs-wk span i{position:absolute;left:5px;right:5px;border-radius:6px;background:var(--c);opacity:.9}
-.cs-wk>div:nth-child(3n+1) span i{top:16%;height:26%}.cs-wk>div:nth-child(3n+2) span i{top:46%;height:34%;background:#8ecbff}.cs-wk>div:nth-child(3n) span i{top:24%;height:22%;background:#ffd166}
-@keyframes csWk{0%,12%{transform:translateX(0)}44%,56%{transform:translateX(-216px)}88%,100%{transform:translateX(0)}}
+@keyframes csWk{to{transform:translateX(-448px)}}
 .cs-off .cs-wk{animation:none}
 .cs-arr{position:absolute;top:50%;z-index:2;width:30px;height:30px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;background:var(--surf);box-shadow:0 2px 8px rgba(0,0,0,.14)}
 .cs-arr svg{width:16px;height:16px;fill:none;stroke:var(--fg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -767,12 +768,11 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 .cs-mo{position:absolute;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:7px;width:96px;height:84px;border-radius:9px;background:var(--surf)}
 .cs-mo i{border-radius:3px;background:color-mix(in srgb,var(--fg) 12%,transparent)}.cs-mo i.t{background:var(--c)}
 .cs-mv.p .cs-mo{left:50%;top:10px;margin-left:-48px}
-.cs-mv.h .cs-trk{position:absolute;top:10px;left:0;display:flex;gap:8px;animation:csH 5s cubic-bezier(.65,0,.35,1) infinite}
+.cs-mv.h .cs-trk{position:absolute;top:10px;left:calc(50% - 48px - 208px);display:flex;gap:8px;animation:csH 6s linear infinite}
 .cs-mv.h .cs-mo,.cs-mv.v .cs-mo{position:relative;flex:none}
-.cs-mv.v .cs-trk{position:absolute;left:50%;top:0;margin-left:-48px;display:flex;flex-direction:column;gap:8px;animation:csV 5s cubic-bezier(.65,0,.35,1) infinite}
-.cs-mv.h .cs-trk{left:calc(50% - 48px)}
-@keyframes csH{0%,15%{transform:translateX(0)}45%,60%{transform:translateX(-104px)}90%,100%{transform:translateX(0)}}
-@keyframes csV{0%,15%{transform:translateY(8px)}45%,60%{transform:translateY(-84px)}90%,100%{transform:translateY(8px)}}
+.cs-mv.v .cs-trk{position:absolute;left:50%;top:-174px;margin-left:-48px;display:flex;flex-direction:column;gap:8px;animation:csV 6s linear infinite}
+@keyframes csH{to{transform:translateX(-208px)}}
+@keyframes csV{to{transform:translateY(-184px)}}
 .cs-mv.p .cs-mo{animation:csP 5s var(--ease) infinite}
 @keyframes csP{0%,40%{opacity:1}50%{opacity:.15}60%,100%{opacity:1}}
 .cs-ol{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
@@ -4428,10 +4428,10 @@ function paintS(){
   var TC={r:"#2fbf71",w:"#9b6cff"};
   function tg(k){return'<button class="tg'+(CS.set[k[0]]?" on":"")+'" '+(TC[k[0]]?' style="--tgc:'+TC[k[0]]+'"':"")+' data-g="'+k[0]+'" aria-label="'+k[1]+'" role="switch" aria-checked="'+(CS.set[k[0]]?"true":"false")+'"><i></i></button>'}
   function row(k){return'<div class="card lc"><div><h2>'+k[1]+'</h2><p>'+k[2]+'</p></div>'+tg(k)+'</div>'}
-  var days=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz","Pzt","Sal","Çar","Per","Cum"],wk=days.map(function(d){return'<div><b>'+d+'</b><span><i></i></span></div>'}).join("");
+  var days=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],EV=[[16,26,"var(--c)"],[46,34,"#8ecbff"],[24,22,"#ffd166"],[58,26,"#9be7a8"],[34,30,"var(--c)"],[10,20,"#c7b3ff"],[52,24,"#8ecbff"]],wk=days.concat(days).map(function(d,i){var e=EV[i%7];return'<div><b>'+d+'</b><span><i style="top:'+e[0]+'%;height:'+e[1]+'%;background:'+e[2]+'"></i></span></div>'}).join("");
   function mo(n,t){var x="";for(var i=0;i<35;i++)x+='<i'+(t&&i===t?' class="t"':'')+'></i>';return'<div class="cs-mo">'+x+'</div>'}
   var CKI='<span class="cs-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
-  var MO=[["p","Sayfa sayfa","Klasik: ay ay geçiş","p",mo(0,9)],["h","Yatay sonsuz","Sağa / sola kaydır","h",'<div class="cs-trk">'+mo(0,4)+mo(0,16)+mo(0,9)+'</div>'],["v","Dikey sonsuz","Aşağı / yukarı kaydır","v",'<div class="cs-trk">'+mo(0,4)+mo(0,16)+mo(0,9)+'</div>']];
+  var TR=mo(0,4)+mo(0,16)+mo(0,4)+mo(0,16)+mo(0,4)+mo(0,16),MO=[["p","Sayfa sayfa","Klasik: ay ay geçiş","p",mo(0,9)],["h","Yatay sonsuz","Sağa / sola kaydır","h",'<div class="cs-trk">'+TR+'</div>'],["v","Dikey sonsuz","Aşağı / yukarı kaydır","v",'<div class="cs-trk">'+TR+'</div>']];
   $("#cset").innerHTML='<div class="sp">'+
   '<aside class="sp-rail"><h1>Takvim ayarları</h1><p>Özel günleri, kaydırma stilini ve gün/hafta davranışını düzenle.</p>'+
     '<nav class="sp-nav" id="csn"><button data-s="hol" class="on">'+I("hol")+'Özel günler</button><button data-s="scr">'+I("scr")+'Kaydırma</button><button data-s="day">'+I("day")+'Gün ve hafta</button><button data-s="lst">'+I("lst")+'Gün listesi</button></nav>'+
@@ -4439,11 +4439,11 @@ function paintS(){
   '<div class="sp-main" id="csm"><div class="sp-in">'+
     '<section class="sp-sec" id="cs-hol"><div class="grp">Özel günler</div><p class="sp-lead">Takvimde hangi özel günlerin görüneceğini seç.</p><div class="sp-g">'+KS.map(row).join("")+'</div></section>'+
     '<section class="sp-sec" id="cs-scr"><div class="grp">Kaydırma</div><p class="sp-lead">Takvimi iPad’deki gibi durmadan kaydırarak gez. Hafta ve ay görünümü için ayrı ayrı ayarlanır.</p><div class="sp-g">'+
-      '<div class="card'+(CS.set.ws?"":" cs-off")+'" id="cs-wc"><div class="cs-h"><div><h2>Hafta görünümü <span class="cs-tag">Yakında</span></h2><p>Sağa veya sola istediğin kadar kaydır, haftalar sonsuza kadar devam eder.</p></div>'+tg(["ws","Hafta görünümünde sonsuz kaydırma"])+'</div>'+
+      '<div class="card'+(CS.set.ws?"":" cs-off")+'" id="cs-wc"><div class="cs-h"><div><h2>Hafta görünümü</h2><p>Sağa veya sola istediğin kadar kaydır, haftalar sonsuza kadar devam eder.</p></div>'+tg(["ws","Hafta görünümünde sonsuz kaydırma"])+'</div>'+
         '<div class="cs-pv"><span class="cs-arr l"><svg viewBox="0 0 24 24">'+IC.p+'</svg></span><span class="cs-arr r"><svg viewBox="0 0 24 24">'+IC.n+'</svg></span><div class="cs-wk">'+wk+'</div></div></div>'+
-      '<div class="card"><div class="cs-h"><div><h2>Ay görünümü <span class="cs-tag">Yakında</span></h2><p>Aylar hangi yöne akacak? İstersen yan yana, istersen alt alta sonsuz kaydır.</p></div></div>'+
+      '<div class="card"><div class="cs-h"><div><h2>Ay görünümü</h2><p>Aylar hangi yöne akacak? İstersen yan yana, istersen alt alta sonsuz kaydır.</p></div></div>'+
         '<div class="cs-md" id="csmd" role="radiogroup" aria-label="Ay görünümü kaydırma yönü">'+MO.map(function(o){var on=CS.set.md===o[0];return'<button type="button" class="cs-opt'+(on?" on":"")+'" data-md="'+o[0]+'" role="radio" aria-checked="'+on+'"><div class="cs-mv '+o[3]+'">'+o[4]+'</div><div class="cs-ol"><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span>'+CKI+'</div></button>'}).join("")+'</div>'+
-        '<div class="cs-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Bu ayarlar kaydedilir. Kaydırma davranışı bir sonraki adımda takvime bağlanacak.</span></div></div>'+
+        '<div class="cs-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Seçimin takvime hemen uygulanır. Kaydırırken parmağını bıraktığında hıza göre birkaç hafta veya ay birden akar, sonra en yakın sayfaya oturur.</span></div></div>'+
     '</div></section>'+
     '<section class="sp-sec" id="cs-day"><div class="grp">Gün ve hafta</div><p class="sp-lead">Gün görünümündeki yan panel ve otomatik kilit davranışı.</p><div class="sp-g">'+KX.map(row).join("")+'</div></section>'+
     '<section class="sp-sec" id="cs-lst"><div class="grp">Gün listesi</div><div class="sp-g"><div class="card wide"><h2>Gün listesi</h2><p>Hangi gün hangi tarihe denk geliyor.</p><div class="gy"><button class="kb" data-ly="-1" aria-label="Önceki yıl"><svg viewBox="0 0 24 24">'+IC.p+'</svg></button><b id="gyv">'+cl.y+'</b><button class="kb" data-ly="1" aria-label="Sonraki yıl"><svg viewBox="0 0 24 24">'+IC.n+'</svg></button><button class="chip'+(cl.t==="r"?" on":"")+'" data-lt="r">Türkiye</button><button class="chip'+(cl.t==="w"?" on":"")+'" data-lt="w">Uluslararası</button></div><div class="gl '+cl.t+'" id="gl">'+glist()+'</div></div></div></section>'+
@@ -4772,7 +4772,7 @@ document.addEventListener("keydown",function(e){
   }
   function fabSync(){var f=document.getElementById("c1fab");if(f){var off=S.v!=="w"&&S.v!=="m";f.classList.toggle("off",off);if(off){f.classList.remove("open");if(typeof TDO!=="undefined"&&TDO&&TDO.rzOn&&TDO.rzOn())TDO.rzEnd()}}}
   function sync(){
-    fabSync();sw.style.setProperty("--s",IX[S.v]);
+    fabSync();sw.style.setProperty("--s",IX[S.v]);if(window.c1Strip)c1Strip.cls();
     Array.prototype.forEach.call(sw.querySelectorAll("button"),function(b){var on=b.dataset.v===S.v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
   }
   var EASE="cubic-bezier(.22,1,.36,1)",SNAP=false;
@@ -6148,8 +6148,10 @@ document.addEventListener("keydown",function(e){
   E("c1td").addEventListener("click",function(){if(!isNow())go(function(){S.dt=TD},S.dt<TD?1:-1)});
   function go(mut,dx){
     var pv=S.v,pdt=S.dt;
+    if(!SNAP&&window.c1Strip)c1Strip.abort();
     TDO.keep();
     mut();sync();
+    if(!first&&!SNAP&&dx&&pv===S.v&&window.c1Strip){var kk=c1Strip.diff(pdt,S.dt);if(kk&&c1Strip.can(kk)){var nd=S.dt;S.dt=pdt;if(c1Strip.glide(kk,nd))return;S.dt=nd}}
     if(MP&&(S.v!=="m"||pdt.getMonth()!==S.dt.getMonth()||pdt.getFullYear()!==S.dt.getFullYear()))mpClose();
     hd.innerHTML=title();tdSync();
     if(!first&&!SNAP&&pv==="d"&&S.v==="d"&&dayUpd(dx||0,pdt))return;
@@ -6177,6 +6179,138 @@ document.addEventListener("keydown",function(e){
       if(dc.classList.contains("c1t")){mpOpen(d,dc);return}
       if(S.v==="w")go(function(){S.dt=d;S.v="d"},0)}
   });
+  /* Sonsuz kaydırma (iPad Takvim gibi): sayfa değiştirmek yerine tek parça bir şerit.
+     Hafta ve ay (yatay / dikey) görünümünde parmak şeridi 1:1 izler, bırakınca hızına göre birkaç hafta/ay birden akar ve en yakın sayfaya yumuşakça oturur.
+     Hafta görünümünde saat sütunu yerinde kalır, günler altından kayar. Ayarlar: CS.set.ws (hafta), CS.set.md ("p" kapalı, "h" yatay, "v" dikey). */
+  (function(){
+    var id=null,sx=0,sy=0,lx=0,ly=0,lt=0,v=0,lk=0,sup=0,RAF=0,wT=0,wTot=0,wl=0,wv=0,P=null,pos=0,base=0,p0=0;
+    function ax(){var s=CS.set;if(S.v==="w")return s.ws?"x":null;if(S.v==="m")return s.md==="h"?"x":s.md==="v"?"y":null;return null}
+    function cls(){bd.classList.toggle("c1ysc",ax()==="y")}
+    function tr(x){return P.a==="x"?"translate3d("+x+"px,0,0)":"translate3d(0,"+x+"px,0)"}
+    function nid(el){[].forEach.call(el.querySelectorAll("[id]"),function(x){x.removeAttribute("id")})}
+    function begin(){
+      var a=ax(),cur=bd.querySelector(".c1pg");if(!a||!cur)return null;
+      var gw=S.v==="w"?(parseFloat(getComputedStyle(bd).getPropertyValue("--gw"))||0):0,ext=a==="x"?bd.clientWidth:bd.clientHeight;
+      if(!ext)return null;
+      var q={a:a,cur:cur,gw:gw,ext:ext,step:a==="x"?ext-gw:ext,pg:{},n:0,wrap:document.createElement("div"),gut:null};
+      q.wrap.className="c1sl";q.wrap.setAttribute("aria-hidden","true");q.wrap.style.left=gw+"px";
+      bd.appendChild(q.wrap);
+      if(gw){
+        var g=document.createElement("div");g.className="c1gh c1gut";g.setAttribute("aria-hidden","true");g.innerHTML=cur.innerHTML;nid(g);
+        g.style.clipPath="inset(0 calc(100% - "+gw+"px) 0 0)";g.style.zIndex=3;
+        bd.appendChild(g);var a1=cur.querySelector(".c1ds"),b1=g.querySelector(".c1ds");if(a1&&b1)b1.scrollTop=a1.scrollTop;q.gut=g}
+      cur.style.visibility="hidden";
+      return q}
+    function page(k){
+      if(P.pg[k])return P.pg[k];
+      var sv=S.dt,h;S.dt=step(k);try{h=body()}finally{S.dt=sv}
+      var d=document.createElement("div");d.className="c1gh";d.setAttribute("aria-hidden","true");d.style.pointerEvents="none";d.style.zIndex=1;d.style.willChange="transform";
+      if(P.gw){d.style.left=(-P.gw)+"px";d.style.right="auto";d.style.width=P.ext+"px";d.style.clipPath="inset(0 0 0 "+P.gw+"px)"}
+      d.innerHTML=h;nid(d);P.wrap.appendChild(d);
+      var a=P.cur.querySelector(".c1ds"),b=d.querySelector(".c1ds");if(a&&b)b.scrollTop=a.scrollTop;
+      if(S.v==="m"){try{monFit(d)}catch(_){}}
+      return P.pg[k]=d}
+    function place(){
+      var st=P.step,t=-pos/st,lo=Math.floor(t),i;
+      for(i=lo;i<=lo+1;i++)if(Math.abs(pos+i*st)<st)page(i);
+      Object.keys(P.pg).forEach(function(k){
+        var el=P.pg[k],x=pos+k*st;
+        if(Math.abs(k-t)>3){el.remove();delete P.pg[k];return}
+        el.style.visibility=Math.abs(x)<st?"":"hidden";el.style.transform=tr(x)});
+      var n=Math.round(t);
+      if(n!==P.n){P.n=n;var sv=S.dt;S.dt=step(n);try{hd.innerHTML=title();tdSync()}finally{S.dt=sv}}}
+    function clean(){
+      if(!P)return;
+      P.wrap.remove();if(P.gut)P.gut.remove();P.cur.style.visibility="";
+      P=null;hd.innerHTML=title();tdSync()}
+    function anim(to,vel,T,done){
+      var x=pos,w=2*Math.PI/T,last=performance.now();
+      RAF=requestAnimationFrame(function f(now){
+        var dt=Math.min(.032,(now-last)/1000);last=now;
+        vel+=(-w*w*(x-to)-2*w*vel)*dt;x+=vel*dt;pos=x;
+        if(Math.abs(x-to)<.4&&Math.abs(vel)<10){pos=to;place();RAF=0;done();return}
+        place();RAF=requestAnimationFrame(f)})}
+    function commit(n,nd){
+      P=null;SNAP=true;
+      try{go(function(){S.dt=nd||step(n)},n)}finally{SNAP=false}}
+    function settle(vel){
+      if(!P)return;
+      var st=P.step,t=-pos/st,dir=pos<p0?1:pos>p0?-1:0,n=Math.round(-(pos+vel*220)/st+(Math.abs(vel)<.35?dir*.17:0)),r=Math.round(t);
+      if(Math.abs(vel)>.35){if(vel<0)n=Math.max(n,Math.ceil(t-.02));else n=Math.min(n,Math.floor(t+.02))}
+      n=Math.max(r-14,Math.min(r+14,n));
+      sup=Date.now();
+      var T=.4+.1*Math.sqrt(Math.abs(n-t));
+      if(RM){if(n)commit(n);else clean();return}
+      anim(-n*st,vel*1000,T,function(){if(n)commit(n);else clean()})}
+    function stop(){if(RAF){cancelAnimationFrame(RAF);RAF=0}clearTimeout(wT)}
+    function grabbed(){return!!P}
+    window.c1Strip={
+      on:function(){return!!ax()},
+      cls:cls,
+      abort:function(){stop();if(P){P.wrap.remove();if(P.gut)P.gut.remove();P.cur.style.visibility=""}P=null;id=null;lk=0},
+      diff:function(a,b){
+        if(S.v==="w"){var u=function(d){var m=ws(d);return Date.UTC(m.getFullYear(),m.getMonth(),m.getDate())};return Math.round((u(b)-u(a))/6048e5)}
+        if(S.v==="m")return(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();
+        return 0},
+      can:function(k){return!!ax()&&!P&&Math.abs(k)<=4},
+      glide:function(k,nd){
+        P=begin();if(!P)return false;
+        pos=0;p0=0;if(MP)mpClose();TDO.keep();
+        var sv=S.dt;S.dt=nd;try{hd.innerHTML=title();tdSync()}finally{S.dt=sv}
+        P.n=k;sup=Date.now();
+        if(RM){commit(k,nd);return true}
+        anim(-k*P.step,0,Math.abs(k)>1?.58:.5,function(){commit(k,nd)});
+        return true}
+    };
+    document.addEventListener("c1scroll",cls);
+    bd.addEventListener("pointerdown",function(e){
+      id=null;if(e.pointerType==="mouse"&&e.button!==0)return;
+      if(!ax())return;
+      var t=e.target.closest?e.target:null;if(!t||t.closest(".c1pn"))return;
+      if(e.pointerType!=="touch"&&t.closest(".wtc,.tdc"))return;
+      id=e.pointerId;sx=lx=e.clientX;sy=ly=e.clientY;lt=e.timeStamp;v=0;lk=0;
+      if(grabbed()){
+        /* Hareket sürerken dokununca şerit yakalanır, parmakla devam edilir */
+        stop();lk=1;sup=Date.now();base=pos;p0=pos;wTot=0;
+        try{bd.setPointerCapture(id)}catch(_){}}
+    });
+    bd.addEventListener("pointermove",function(e){
+      if(e.pointerId!==id)return;
+      var a=P?P.a:ax(),mx=e.clientX-sx,my=e.clientY-sy;
+      if(!lk){
+        if(TDO.dragging()||TDO.busy()){id=null;return}
+        if(Math.abs(mx)<10&&Math.abs(my)<10)return;
+        if(a==="x"?Math.abs(mx)<Math.abs(my)*1.3:Math.abs(my)<Math.abs(mx)*1.3){id=null;return}
+        if(a==="y"&&sy>window.innerHeight-56)return;
+        TDO.keep();if(MP)mpClose();
+        P=begin();if(!P){id=null;return}
+        lk=1;base=0;pos=0;p0=0;try{bd.setPointerCapture(id)}catch(_){}}
+      pos=base+(a==="x"?mx:my);place();
+      var dt=e.timeStamp-lt;if(dt>0)v=v*.5+((a==="x"?e.clientX-lx:e.clientY-ly)/dt)*.5;lx=e.clientX;ly=e.clientY;lt=e.timeStamp});
+    function up(e,cancel){
+      if(e.pointerId!==id)return;id=null;
+      if(lk){lk=0;if(e.timeStamp-lt>90)v=0;settle(v);return}
+      if(cancel||TDO.busy())return;
+      var ex=e.clientX-sx,ey=e.clientY-sy;
+      if(sy>window.innerHeight-56&&ey<-36&&Math.abs(ey)>Math.abs(ex)){sup=Date.now();ap.classList.add("c1dk")}}
+    bd.addEventListener("pointerup",function(e){up(e,false)});
+    bd.addEventListener("pointercancel",function(e){up(e,true)});
+    bd.addEventListener("click",function(e){if(Date.now()-sup<350){e.stopPropagation();e.preventDefault()}},true);
+    /* Fare tekerleği / dokunmatik yüzey: aynı şerit, bırakınca oturur */
+    bd.addEventListener("wheel",function(e){
+      var a=ax();if(!a||e.ctrlKey)return;
+      if(e.target.closest&&e.target.closest(".c1pn"))return;
+      var dx=e.deltaX,dy=e.deltaY,d=a==="x"?(Math.abs(dx)>Math.abs(dy)*1.2?dx:(e.shiftKey?dy:0)):(Math.abs(dy)>=Math.abs(dx)?dy:0);
+      if(!d)return;
+      e.preventDefault();if(e.deltaMode===1)d*=16;
+      if(!P){TDO.keep();if(MP)mpClose();P=begin();if(!P)return;pos=0;p0=0;wTot=0;wl=0;wv=0}
+      stop();
+      var dt=wl?Math.max(8,e.timeStamp-wl):16;wl=e.timeStamp;wv=wv*.6+(-d/dt)*.4;wTot-=d;
+      pos-=d;place();
+      wT=setTimeout(function(){wl=0;var s=wv;if(Math.abs(s)<.4&&Math.abs(wTot)>30)s=(wTot<0?-1:1)*.45;wTot=0;settle(Math.max(-2.5,Math.min(2.5,s)))},110)
+    },{passive:false});
+    cls();
+  })();
   /* iPad Takvim gibi: sayfa parmağı izler, bırakınca yay gibi oturur */
   (function(){
     var id=null,sx=0,sy=0,lx=0,lt=0,vx=0,dx=0,lk=0,sup=0,G=null,SP=0;
@@ -6220,7 +6354,7 @@ document.addEventListener("keydown",function(e){
       if(RM){if(ok)commit(k);else clean();return}
       spring(dx,ok?-k*w:0,vx*1000,function(){if(ok)commit(k);else clean()})}
     bd.addEventListener("pointerdown",function(e){
-      id=null;if(SP||(e.pointerType==="mouse"&&e.button!==0))return;
+      id=null;if(window.c1Strip&&c1Strip.on())return;if(SP||(e.pointerType==="mouse"&&e.button!==0))return;
       var t=e.target.closest?e.target:null;if(!t||t.closest(".c1pn"))return;
       if(e.pointerType!=="touch"&&t.closest(".wtc,.tdc"))return;
       id=e.pointerId;sx=lx=e.clientX;sy=e.clientY;lt=e.timeStamp;vx=0;dx=0;lk=0});
