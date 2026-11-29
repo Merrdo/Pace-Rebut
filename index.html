@@ -5800,7 +5800,18 @@ window.ddSheetGuard=function(){var bad=[];$$(".sheet").forEach(function(sh){if(s
 try{setTimeout(function(){var b=window.ddSheetGuard();if(b.length)console.warn("[KORUMA] Sheet açılış koruması bozulmuş. CSS'teki KORUMA bloğunu kontrol et.")},1500)}catch(e){}
 
 window.ddLessons=function(){return vis().map(function(l){return{g:l.g,n:l.n,c:l.c,ct:l.ct}})};
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}
+(function(){
+  /* Sürüm değişince eski servis çalışanı ve önbellek temizlenir: güncel dosya her zaman yüklenir */
+  var BUILD="2026-11-29-r3";
+  if(!("serviceWorker" in navigator)||location.protocol.indexOf("http")!==0)return;
+  var last=null;try{last=localStorage.getItem("dd-build")}catch(e){}
+  var reg=function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})};
+  if(last===BUILD){reg();return}
+  try{localStorage.setItem("dd-build",BUILD)}catch(e){}
+  navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))})
+  .then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0})
+  .then(function(){location.reload()},function(){reg()})
+})();
 })();
 </script>
 <script>
