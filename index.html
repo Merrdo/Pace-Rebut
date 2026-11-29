@@ -2659,6 +2659,18 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 @keyframes mdline{from{opacity:0;transform:translateX(-8px)}}
 .c1t .mdgh{position:absolute;left:8px;right:7px;z-index:2;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.mdp.fx .mdh,.mdp.fx .md-sh,.mdp.fx .md-r,.mdp.fx .md-e,.c1me.nw{animation:none}}
+/* ===== Doğum günü: etkinlik türü seçici ve işaretleyici ===== */
+.wk-seg{flex:none;display:flex;gap:6px;padding:2px 20px 6px}
+.wk-seg button{flex:1;height:34px;border-radius:11px;background:var(--surf2);font:700 13px Inter,system-ui,sans-serif;color:var(--dim);transition:background .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--sp)}
+.wk-seg button:active{transform:scale(.95)}
+.wk-seg button.on{color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+.wk-ex{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s var(--ease),opacity .3s var(--ease)}
+.wk-ex>div{min-height:0;overflow:hidden}
+.bdm .wk-ex{grid-template-rows:0fr;opacity:0;pointer-events:none}
+.wkE.ee:has(.bdm){height:min(380px,calc(100dvh - 24px))}
+@media (max-width:820px){.wkE.ee:has(.bdm){height:min(420px,82dvh)}}
+.c1hv.u.bd{padding:1px 7px;border-radius:5px 8px 6px 9px/7px 5px 8px 5px;background:color-mix(in srgb,var(--hc) 28%,transparent);color:color-mix(in srgb,var(--hc) 62%,var(--fg))}
+.c1t .c1hv.u.bd{padding:0 5px}
 </style>
 </head>
 <body>
@@ -4278,12 +4290,12 @@ document.addEventListener("keydown",function(e){
     return"<span>"+AY[d.getMonth()]+"</span>"+yb(d.getFullYear());
   }
   /* Ay görünümü: karolarda etkinlikler küçük yazı + baştaki renk çizgisi olarak görünür */
-  function meList(d){return TDO.occ(d).map(function(x){return'<div class="c1me'+(x.ad?" ad":"")+'" data-i="'+x.id+'" style="--hc:'+esc(x.c)+'">'+esc(x.t||"Yeni etkinlik")+'</div>'}).join("")}
+  function meList(d){return TDO.occ(d).filter(function(x){return!x.bd}).map(function(x){return'<div class="c1me'+(x.ad?" ad":"")+'" data-i="'+x.id+'" style="--hc:'+esc(x.c)+'">'+esc(x.t||"Yeni etkinlik")+'</div>'}).join("")}
   function monCells(y,m){
     var off=wi(new Date(y,m,1)),days=new Date(y,m+1,0).getDate(),rows=Math.ceil((off+days)/7),c="";
     for(var i=0;i<rows*7;i++){
       var d=new Date(y,m,1-off+i),im=d.getMonth()===m,
-      hv=hdy(d).slice(0,2).map(function(x){return'<span class="c1hv '+hcl(x)+'">'+esc(x.n)+'</span>'}).join(""),ml=meList(d);
+      hv=TDO.occ(d).filter(function(x){return x.bd}).map(function(x){return'<span class="c1hv bd" data-i="'+x.id+'" style="--hc:'+esc(x.c)+'">'+esc(x.t||"Doğum günü")+'</span>'}).concat(hdy(d).map(function(x){return'<span class="c1hv '+hcl(x)+'">'+esc(x.n)+'</span>'})).slice(0,2).join(""),ml=meList(d);
       c+='<div class="c1t'+(im?"":" o")+(same(d,TD)?" t":"")+(MP&&same(d,MP.d)?" sel":"")+'" data-d="'+key(d)+'"><b>'+d.getDate()+'</b>'+(hv?'<div class="c1ev">'+hv+'</div>':"")+(ml?'<div class="c1ml">'+ml+'</div>':"")+'</div>'}
     return{c:c,rows:rows}}
   function mon(){
@@ -4303,7 +4315,7 @@ document.addEventListener("keydown",function(e){
   var PR={r:0,d:1,a:2,w:3};
   function hdy(d){return hs(d.getFullYear(),d.getMonth(),d.getDate()).slice().sort(function(a,b){return PR[a.g]-PR[b.g]})}
   function hcl(x){return x.g==="w"?"w":"r"}
-  function uch(x,d){return'<span class="c1hv u" style="--hc:'+esc(x.c)+'" data-i="'+x.id+'" data-d="'+key(d)+'">'+esc(x.t||"Etkinlik")+'</span>'}
+  function uch(x,d){return'<span class="c1hv u'+(x.bd?" bd":"")+'" style="--hc:'+esc(x.c)+'" data-i="'+x.id+'" data-d="'+key(d)+'">'+esc(x.t||"Etkinlik")+'</span>'}
   function hall(d){return TDO.all(d).map(function(x){return uch(x,d)}).concat(hdy(d).map(function(x){return'<span class="c1hv '+hcl(x)+'">'+esc(x.n)+'</span>'}))}
   function hlist(d,max,nm){
     var l=hall(d);if(!l.length)return"";
@@ -4512,7 +4524,7 @@ document.addEventListener("keydown",function(e){
     var RQ=null;
     function askDel(x,k,cb){
       var o=x._o||x;
-      if(!o.r||!o.r.f){cb("a");return}
+      if(!o.r||!o.r.f||o.bd){cb("a");return}
       var ok=okey(o);
       if(!RQ){
         RQ=document.createElement("div");RQ.className="rqb";RQ.hidden=true;
@@ -4574,6 +4586,7 @@ document.addEventListener("keydown",function(e){
       cpFill("t");sy();wkRender()}
     function exAct(b,s2){
       var a=s2.a;if(!a||!ed)return false;var x=ed.x,P;
+      if(a==="bd"){if(isLk())nope();else setBd(s2.v==="1");return true}
       if(a==="dto"){var bx=q("wkdr"),o=!bx.classList.contains("open");bx.classList.toggle("open",o);b.setAttribute("aria-expanded",o);if(o){ed.dp=ed.dp||{};ed.dp.t=null;cpFill("t")}return true}
       if(a==="cpm"){P=ed.dp[s2.t];var mm=P.m+(+s2.d);if(mm<0){P.y--;mm=11}else if(mm>11){P.y++;mm=0}P.m=mm;cpFill(s2.t);return true}
       if(a==="cpd"){
@@ -4745,17 +4758,19 @@ document.addEventListener("keydown",function(e){
       var act=(isLk()?'':'<button type="button" class="wk-tr" data-a="del" aria-label="Etkinliği sil">'+TR+'</button><button type="button" class="wk-ed" data-a="edit">Düzenle</button>')+(ed.wk?'':'<button type="button" class="wk-x" data-a="ok" aria-label="Kapat">'+XX+'</button>');
       tp.innerHTML='<div class="wk-v" style="--n:0"><div class="wk-r1"><b>'+esc(x.t||"Başlıksız")+'</b>'+(act?'<div class="wk-ac">'+act+'</div>':'')+'</div>'
       +'<div class="wk-r2"><span><i class="wk-dt"></i>'+dd.getDate()+' '+AY[dd.getMonth()]+' '+GF[wi(dd)]+'</span><span>'+(x.ad?"Tüm gün":hm(x.s)+' – '+hm(x.e))+'</span></div>'
-      +((x.r&&x.r.f)?'<div class="wk-rp"><svg class="wk-ic" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9.5A3.5 3.5 0 017.5 6H20M7 21l-3-3 3-3M20 13v1.5a3.5 3.5 0 01-3.5 3.5H4"/></svg><span>'+esc(rtxt(x.r))+'</span></div>':'')
+      +((x.r&&x.r.f)?'<div class="wk-rp"><svg class="wk-ic" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9.5A3.5 3.5 0 017.5 6H20M7 21l-3-3 3-3M20 13v1.5a3.5 3.5 0 01-3.5 3.5H4"/></svg><span>'+esc((x.bd?"Doğum günü · ":"")+rtxt(x.r))+'</span></div>':'')
       +((x.n||"").trim()?'<div class="vi-n">'+esc(x.n)+'</div>':'')
       +(kk.length?'<div class="vi-s"><div class="vi-sh"><h3>Alt görevler</h3><em id="vic">'+dn+'/'+kk.length+'</em></div>'+kk.map(function(a,i){return'<div class="vi-it'+(a.d?' d':'')+'"><button type="button" class="vi-ck" data-a="itk" data-k="'+i+'" aria-label="Tamamla">'+CK+'</button><span>'+esc(a.t)+'</span></div>'}).join("")+'</div>':'')+'</div>'}
     function buildWk(){
       var x=ed.x,I=function(d){return'<svg class="wk-ic" viewBox="0 0 24 24">'+d+'</svg>'};
       ed.tp=null;
       var tp0=q("tep"),cwI=ed.wk?"":'<div class="wkC wkCi"><button type="button" class="wkcb" data-a="cb" aria-label="Renk" aria-expanded="false" style="--c:'+x.c+'"></button><div class="wkcp" role="listbox" aria-label="Renk seç">'+CE.map(function(c,i){return'<button type="button" role="option" class="wkcs'+(c===x.c?" on":"")+'" data-c="'+c+'" aria-label="Renk '+(i+1)+'" style="--c:'+c+';--do:'+(i*38+30)+'ms;--dc:'+((CE.length-1-i)*22)+'ms">'+CK+'</button>'}).join("")+'</div></div>';
-      tp0.style.setProperty("--pc",x.c);tp0.classList.toggle("wkd",!ed.wk);tp0.classList.remove("wkv");
-      tp0.innerHTML='<div class="wk-eh'+(ed.wk?"":" ci")+'" style="--n:0">'+cwI+'<input class="wk-et" id="tet" maxlength="60" placeholder="Etkinlik adı" value="'+esc(x.t)+'"><button type="button" class="wk-tr" data-a="del" aria-label="Etkinliği sil">'+TR+'</button>'+(ed.wk?'':'<button type="button" class="wk-x" data-a="ok" aria-label="Kapat">'+XX+'</button>')+'</div>'
+      tp0.style.setProperty("--pc",x.c);tp0.classList.toggle("wkd",!ed.wk);tp0.classList.remove("wkv");tp0.classList.toggle("bdm",!!x.bd);
+      tp0.innerHTML='<div class="wk-eh'+(ed.wk?"":" ci")+'" style="--n:0">'+cwI+'<input class="wk-et" id="tet" maxlength="60" placeholder="'+(x.bd?"Kişi adı":"Etkinlik adı")+'" value="'+esc(x.t)+'"><button type="button" class="wk-tr" data-a="del" aria-label="Etkinliği sil">'+TR+'</button>'+(ed.wk?'':'<button type="button" class="wk-x" data-a="ok" aria-label="Kapat">'+XX+'</button>')+'</div>'
+      +'<div class="wk-seg" style="--n:1"><button type="button" data-a="bd" data-v="0" aria-pressed="'+(!x.bd)+'" class="'+(x.bd?"":"on")+'">Etkinlik</button><button type="button" data-a="bd" data-v="1" aria-pressed="'+(!!x.bd)+'" class="'+(x.bd?"on":"")+'">Doğum günü</button></div>'
       +'<div class="wk-es" style="--n:1">'
       +'<div class="wk-rw wk-tm" id="wkdr"><button type="button" class="wk-rh" data-a="dto" aria-expanded="false">'+I('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')+'<span>Tarih</span><svg class="wk-cv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><em id="wkdsum"></em></button><div class="wk-cl"><div><div class="cp" data-t="t"></div></div></div></div>'
+      +'<div class="wk-ex"><div>'
       +'<div class="wk-rw wk-tm'+(x.ad?" ad":"")+'" id="wktm"><button type="button" class="wk-rh" data-a="tmo" aria-expanded="false">'+I('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')+'<span>Saat</span><svg class="wk-cv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><em id="wksum"></em></button>'
         +'<div class="wk-cl"><div>'
           +'<div class="wk-trow"><span>Tüm gün</span><button type="button" class="tg'+(x.ad?" on":"")+'" data-a="ad" aria-label="Tüm gün"><i></i></button></div>'
@@ -4769,7 +4784,7 @@ document.addEventListener("keydown",function(e){
       +'<div class="wk-rw wk-tm" id="wkrp"><button type="button" class="wk-rh" data-a="rpo" aria-expanded="false">'+I('<path d="M17 3l3 3-3 3M4 11V9.5A3.5 3.5 0 017.5 6H20M7 21l-3-3 3-3M20 13v1.5a3.5 3.5 0 01-3.5 3.5H4"/>')+'<span>Tekrar</span><svg class="wk-cv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><em id="wkrsum"></em></button><div class="wk-cl"><div><div id="wkrpb" class="rp"></div></div></div></div>'
       +'<div class="wk-rw wk-sb"><div id="tes">'+x.k.map(stW).join("")+'</div><div class="wk-add"><button type="button" class="wk-pl" data-a="add" aria-label="Alt görev ekle">'+I('<path d="M12 5v14M5 12h14"/>')+'</button><textarea id="tea" rows="1" maxlength="160" placeholder="Alt görev ekle"></textarea><em id="tek"></em></div></div>'
       +'<div class="wk-rw wk-nt">'+I('<path d="M5 7h14M5 12h14M5 17h9"/>')+'<textarea id="ten" maxlength="500" rows="1" placeholder="Not ekle">'+esc(x.n||"")+'</textarea></div>'
-      +'</div>';
+      +'</div></div></div>';
       fitN();sy();sk();[].forEach.call(EL(".te-w"),function(w){w.scrollTop=wv(w.dataset.w)*WH})}
     function wkTime(p,blk){
       var bx=q("wktm");if(!bx||!ed)return;
@@ -4779,6 +4794,16 @@ document.addEventListener("keydown",function(e){
       [].forEach.call(EL(".wk-wp"),function(w){w.classList.toggle("open",w.dataset.p===ed.tp)});
       [].forEach.call(EL(".wk-chip"),function(c){c.classList.toggle("on",c.dataset.p===ed.tp)});
       sy()}
+    function setBd(on){
+      if(!ed||!!ed.x.bd===on)return;var x=ed.x;x.bd=on;
+      if(on){x._pre={ad:!!x.ad,r:x.r?JSON.parse(JSON.stringify(x.r)):null};x.ad=true;x.r={f:"y",n:1}}
+      else{var p=x._pre||{};x.ad=!!p.ad;if(p.r)x.r=p.r;else delete x.r;delete x._pre}
+      var tp=q("tep");tp.classList.toggle("bdm",on);
+      [].forEach.call(tp.querySelectorAll(".wk-seg button"),function(b){var o=(b.dataset.v==="1")===on;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
+      var ti=q("tet");if(ti)ti.placeholder=on?"Kişi adı":"Etkinlik adı";
+      var tm=q("wktm");if(tm){tm.classList.toggle("ad",x.ad);if(on&&tm.classList.contains("open"))wkTime(null,1)}
+      [].forEach.call(tp.querySelectorAll('.tg[data-a="ad"]'),function(b){b.classList.toggle("on",x.ad)});
+      rUI();sy();live();if(ed.wk&&ed.r)wkPlace(ed.r)}
     function toEdit(){if(!ed||!ed.view||isLk())return;ed.view=false;buildWk();if(ed.wk&&ed.r)wkPlace(ed.r);else wkFit()}
     function editX(x,k,el){
       if(ed&&ed.x===x){toEdit();return}
@@ -5270,7 +5295,7 @@ document.addEventListener("keydown",function(e){
     var m={};
     [].forEach.call(g.querySelectorAll(".c1t"),function(t){
       var tr=t.getBoundingClientRect(),o={};
-      [].forEach.call(t.querySelectorAll(".c1me[data-i]"),function(e){
+      [].forEach.call(t.querySelectorAll(".c1me[data-i],.c1hv.bd[data-i]"),function(e){
         if(e.style.display==="none")return;
         o[e.dataset.i]={y:e.getBoundingClientRect().top-tr.top,html:e.outerHTML}});
       m[t.dataset.d]=o});
@@ -5280,7 +5305,7 @@ document.addEventListener("keydown",function(e){
     [].forEach.call(g.querySelectorAll(".c1t"),function(t){
       var old=sn[t.dataset.d];if(!old)return;
       var cur={};
-      [].forEach.call(t.querySelectorAll(".c1me[data-i]"),function(e){
+      [].forEach.call(t.querySelectorAll(".c1me[data-i],.c1hv.bd[data-i]"),function(e){
         if(e.style.display==="none")return;
         cur[e.dataset.i]=1;if(!old[e.dataset.i])e.classList.add("nw")});
       Object.keys(old).forEach(function(id){
@@ -5343,7 +5368,7 @@ document.addEventListener("keydown",function(e){
   function mpRender(){
     if(!MP||!mpEl||mpEl.classList.contains("bk"))return;
     var d=MP.d,L=TDO.occ(d),H=hdy(d),ad=L.filter(function(x){return x.ad}),tm=L.filter(function(x){return!x.ad}),n=L.length,
-    sub=function(x){return x.r&&x.r.f?'<small>'+MI.r+esc(TDO.rtxt(x.r))+'</small>':((x.n||"").trim()?'<small>'+esc(x.n.trim().split("\n")[0].slice(0,60))+'</small>':"")},
+    sub=function(x){return x.bd?'<small>Doğum günü</small>':x.r&&x.r.f?'<small>'+MI.r+esc(TDO.rtxt(x.r))+'</small>':((x.n||"").trim()?'<small>'+esc(x.n.trim().split("\n")[0].slice(0,60))+'</small>':"")},
     h='<div class="mdh"><div class="md-t"><b>'+d.getDate()+' '+AY[d.getMonth()]+'</b><small>'+GF[wi(d)]+(same(d,TD)?' · Bugün':'')+' · '+(n?n+' etkinlik':'Etkinlik yok')+'</small></div>'
       +'<button type="button" class="md-b" data-a="day" aria-label="Gün görünümünde aç">'+MI.g+'</button><button type="button" class="md-b" data-a="add" aria-label="Etkinlik ekle">'+MI.p+'</button><button type="button" class="md-b" data-a="x" aria-label="Kapat">'+MI.x+'</button></div><div class="md-s">';
     if(ad.length||H.length){
