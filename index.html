@@ -463,7 +463,6 @@ div.hl small{display:block;font-size:14px;font-weight:500;color:var(--dim);curso
 .pm-cr{display:block}.pm-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pm-pick .chip{min-width:48px;padding:10px 0;text-align:center;font-family:Outfit,Inter,system-ui,sans-serif;font-size:18px;font-weight:500}
 @media (max-width:1000px){#v-topics{grid-template-columns:300px 1fr}.topics{padding:28px 28px var(--dock-space)}.th h1{font-size:38px}.pc b{font-size:88px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media (max-width:767px){.app:before{content:"Bu uygulama şimdilik tablet için tasarlandı.";position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--bg);color:var(--dim);text-align:center;padding:30px}}
 
 /* Takvim */
 .c1{--ln:color-mix(in srgb,var(--fg) 13%,var(--bg));--tn:color-mix(in srgb,var(--fg) 7%,transparent);--gw:56px;position:absolute;inset:0;display:flex;flex-direction:column;padding:46px 0 0;overflow:hidden}
@@ -2942,6 +2941,99 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 .c1fab.rzon .c1fm{display:none}
 @media (max-width:640px){.rzb{right:86px;max-width:calc(100% - 106px);padding:0 16px 0 12px}}
 @media (prefers-reduced-motion:reduce){.rzh.pop,.rzb,.c1fb .ic-ck{animation:none;transition:none}}
+
+/* ===================================================================
+   TELEFON (≤767px) — yalnızca bu blok telefonu etkiler, tablet düzeni aynen kalır.
+   =================================================================== */
+.tback{display:none}
+@media (max-width:767px){
+:root{--nav-h:64px;--nav-gap:10px;--dock-space:calc(var(--nav-h) + var(--nav-gap) + 22px + env(safe-area-inset-bottom,0px));--pt:calc(env(safe-area-inset-top,0px) + 14px)}
+
+/* --- Alt çubuk: ikon + küçük etiket, ekrana sığar --- */
+.dock{--tw:min(64px,calc((100vw - 40px)/5));--th:52px;padding:6px}
+.ind{border-radius:26px}
+.db{flex-direction:column;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:.1px;border-radius:26px}
+.db svg{width:22px;height:22px}
+.db svg text{font-size:7px}
+
+/* --- Konular: önce ders listesi, derse dokununca konular ekranı sağdan gelir --- */
+#v-topics{display:block;overflow:hidden}
+.subs{position:absolute;inset:0;padding:var(--pt) 16px var(--dock-space)}
+.hero{margin-bottom:6px}
+.pc b{font-size:84px;letter-spacing:-4px}
+.pc span{font-size:28px}
+div.hl{font-size:18px}
+.grp{font-size:20px;margin:24px 2px 12px}
+.sg{gap:10px}
+.sub{padding:14px 14px 32px;border-radius:18px}
+.sub b{font-size:17px}
+.sub .pb{left:14px;right:14px;bottom:13px}
+.topics{position:absolute;inset:0;z-index:2;background:var(--bg);padding:calc(var(--pt) + 54px) 18px var(--dock-space);transform:translateX(104%);visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s}
+#v-topics.det .topics{transform:none;visibility:visible;transition-delay:0s}
+.th{gap:12px;align-items:flex-end}
+.th h1{font-size:34px;min-width:0;overflow-wrap:anywhere}
+.cn{font-size:38px;letter-spacing:-1.5px}
+.cn small{font-size:17px}
+.bar{height:12px;margin:14px 0 18px}
+.tp{padding:13px 15px;gap:13px;font-size:17px;border-radius:16px;margin-bottom:8px}
+.tback{position:absolute;z-index:3;top:var(--pt);left:14px;height:42px;padding:0 16px 0 10px;border-radius:999px;display:flex;align-items:center;gap:2px;background:var(--glass2,rgba(255,255,255,.88));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--glass-sh2,0 8px 24px rgba(0,0,0,.1));font-size:16px;font-weight:700;opacity:0;pointer-events:none;transform:translateX(-12px);transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.tback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#v-topics.det .tback{opacity:1;pointer-events:auto;transform:none;transition-delay:.1s}
+.tback:active{transform:scale(.94)}
+
+/* --- Süre --- */
+.tw{padding:var(--pt) 16px var(--dock-space)}
+.tswt .swt-nav{gap:22px}
+.tswt .swt-nav button{font-size:1.12rem;white-space:nowrap}
+.fsb,.stb,.mn{top:var(--pt)}
+.stb{left:16px}.fsb{right:16px}
+
+/* --- Takvim: başlık üstte, kontroller ikinci satırda --- */
+.c1{padding-top:var(--pt)}
+.c1h{margin:0 16px 70px;font-size:28px}
+.c1st,.c1sw{top:calc(var(--pt) + 44px)}
+.c1td{left:12px;right:auto}
+.c1nv{left:58px;right:auto}
+.c1st:not(.c1nv):not(.c1td){right:12px}
+.c1sw{right:60px;left:auto;--sw:46px}
+.c1sw button{font-size:13px}
+.c1{--gw:44px}
+.c1wb{flex-direction:column;gap:3px;height:54px;font-size:12px;padding-top:0}
+.c1wb b{font-size:16px}
+.c1hl{font-size:11px;padding-right:6px}
+.c1dn{flex-direction:column;gap:3px;height:44px;font-size:12px;padding-top:0}
+.c1dn b{font-size:16px}
+.c1dc{padding:0 2px 8px}
+
+/* --- Sorular --- */
+.qw{padding-top:var(--pt)}
+.qh{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:18px}
+.qh h1{font-size:36px}
+.qh h1 em{font-size:20px}
+.qa{gap:8px}
+.qa .qb{flex:1;justify-content:center;gap:6px;padding:0 8px;height:46px;font-size:14.5px;white-space:nowrap}
+.qa .qb svg{width:18px;height:18px}
+.qsr{flex-wrap:wrap}
+.qsr .qsb{flex:1 1 100%}
+.qsr>.qb{flex:1;justify-content:center;padding:0 12px}
+
+/* --- Ayarlar: tek sütun --- */
+.sp{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.sp-rail,.sp-main,.sp-in{min-width:0;max-width:100%}
+.sp-rail{padding:var(--pt) 16px 0}
+.sp-rail h1{font-size:36px;margin:0 0 10px}
+.sp-nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.sp-nav button{flex:none;white-space:nowrap;padding:10px 15px;font-size:16px;gap:8px}
+.sp-main{padding:12px 16px var(--dock-space)}
+.sp-g{grid-template-columns:minmax(0,1fr)}
+.card{padding:16px}
+.kbc{display:none}
+.card.lc{flex-wrap:wrap;gap:12px}
+.card.lc>div:first-child{flex:1 1 100%}
+.card.lc>.btn{flex:1 1 100%}
+.sp-g .lpm{flex:1 1 100%;width:100%;min-width:0}
+.lpm button{height:auto;min-height:46px;padding:6px 8px;line-height:1.15}
+}
 </style>
 <script>/* Yazı tipleri açılışta yüklensin: Yıl görünümüne girince yazılar yer değiştirmesin */
 try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo 2\"")});["400","500","600"].forEach(function(w){document.fonts.load(w+" 16px Inter")});}catch(e){}
@@ -8426,6 +8518,25 @@ document.addEventListener("visibilitychange",function(){if(document.hidden&&R)ru
 window.addEventListener("pagehide",function(){if(R)runSave()});
 window.ddTz={open:hubOpen,fromSel:fromSel};
 $("#qtz").onclick=function(){hubOpen()};
+})();
+</script>
+<script>
+/* Telefon: Konular ekranında ders → konu geçişi (ana-ayrıntı). Tablet davranışı değişmez. */
+(function(){
+  var mq=window.matchMedia("(max-width:767px)");
+  var v=document.getElementById("v-topics"),subs=document.getElementById("subs");
+  if(!v||!subs)return;
+  var back=document.createElement("button");
+  back.className="tback";back.type="button";back.setAttribute("aria-label","Ders listesine dön");
+  back.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Geri';
+  v.appendChild(back);
+  function close(){v.classList.remove("det")}
+  back.addEventListener("click",close);
+  subs.addEventListener("click",function(e){if(mq.matches&&e.target.closest(".sub"))v.classList.add("det")});
+  var dk=document.querySelector('.db[data-v="topics"]');
+  if(dk)dk.addEventListener("click",function(){if(v.classList.contains("on"))close()});
+  var fn=function(){if(!mq.matches)close()};
+  if(mq.addEventListener)mq.addEventListener("change",fn);else if(mq.addListener)mq.addListener(fn);
 })();
 </script>
 </body>
