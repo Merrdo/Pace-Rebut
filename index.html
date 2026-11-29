@@ -790,24 +790,6 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 @media (max-width:860px){.cset .sp{grid-template-columns:minmax(0,1fr)}.cset .sp-rail,.cset .sp-main{min-width:0}.cset h1{font-size:32px;margin-bottom:0;padding-right:96px}.cs-done{position:absolute;top:22px;right:24px;width:auto;margin:0;padding:10px 18px}.cset .sp-rail>p{display:none}.cset .sp-foot{display:block;padding:0;margin:0}.cset .sp-nav{margin-top:14px;overflow-x:auto;scrollbar-width:none}.cset .sp-nav::-webkit-scrollbar{display:none}.cset .sp-nav button{flex:none;padding:10px 14px;font-size:15px;white-space:nowrap}.cset .sp-nav svg{width:18px;height:18px}.cs-md{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cs-ol small{display:none}.cs-mv{height:84px}}
 @media (max-width:560px){.cs-md{grid-template-columns:1fr}.cs-opt{flex-direction:row;align-items:center;gap:12px}.cs-mv{flex:none;width:96px;height:78px}.cs-ol{flex:1;margin-top:0}.cs-ol small{display:block}.cs-pv{height:128px}}
 @media (prefers-reduced-motion:reduce){.cs-wk,.cs-trk,.cs-mo{animation:none!important}}
-/* ===== Takvim ayarları v2: tam ekran düzen, ekle (+) butonu burada yok ===== */
-#v-cal.cs-open .c1fab,#v-cal.cs-open .c1fm,#v-cal.cs-open .c1fb{display:none!important}
-.cset .sp{grid-template-columns:clamp(260px,24vw,340px) minmax(0,1fr)}
-.cset .sp-rail{border-right:1px solid color-mix(in srgb,var(--fg) 8%,transparent)}
-.cset .sp-main{padding:34px clamp(24px,4vw,56px) var(--dock-space) clamp(24px,3vw,44px)}
-.cset .sp-in{max-width:none;width:100%}
-.cset .sp-g{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
-.cset .sp-g>.wide{grid-column:1/-1}
-.cset .sp-sec:last-child{min-height:calc(100% - 8px);margin-bottom:0}
-.cset .sp-sec .grp{font-size:14px;margin-bottom:8px}
-.cset .sp-lead{max-width:720px;margin-bottom:18px}
-.cset .cs-pv{height:clamp(150px,22vh,220px)}
-.cset .cs-mv{height:clamp(104px,16vh,150px)}
-.cset .cs-md{gap:16px}
-.cset .gl{column-width:280px}
-.cset .gl .gr{padding:9px 12px}
-.cset .gy{position:sticky;top:-1px;z-index:2;padding:8px 0;background:var(--surf)}
-@media (max-width:860px){.cset .sp-rail{border-right:0}.cset .sp-main{padding:18px 20px var(--dock-space)}.cset .sp-g{grid-template-columns:1fr}}
 .tg{position:relative;width:58px;height:34px;border-radius:999px;background:var(--surf2);flex:none;transition:background .35s}
 .tg i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .55s var(--sp)}
 .tg.on{background:var(--tgc,var(--fg))}.tg.on i{transform:translateX(24px)}.tg[style*="--tgc"].on i{background:#fff}
@@ -4418,7 +4400,6 @@ var IC={p:'<path d="M15 5l-7 7 7 7"/>',n:'<path d="M9 5l7 7-7 7"/>'};
 function wkMon(y,m,d){var t=new Date(y,m,d);t.setDate(t.getDate()-wdx(t.getFullYear(),t.getMonth(),t.getDate()));return t}
 function wkRange(y,m,d){var a=wkMon(y,m,d),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+6),sh=function(x){return MN[x.getMonth()].slice(0,3)};return a.getMonth()===b.getMonth()?a.getDate()+"\u2013"+b.getDate()+" "+MN[a.getMonth()]:a.getDate()+" "+sh(a)+" \u2013 "+b.getDate()+" "+sh(b)}
 $("#c1st").addEventListener("click",function(){paintS();$("#cset").classList.add("on")});
-(function(){var c=$("#cset"),v=$("#v-cal");function sy(){var o=c.classList.contains("on");v.classList.toggle("cs-open",o);if(o){var f=$("#c1fab");if(f)f.classList.remove("open")}}new MutationObserver(sy).observe(c,{attributes:true,attributeFilter:["class"]});sy()})();
 $("#c1nv").addEventListener("click",function(){$(".app").classList.toggle("c1dk")});
 document.addEventListener("pointerdown",function(e){var a=$(".app");if(a.classList.contains("c1dk")&&!e.target.closest("#dock,#c1nv"))a.classList.remove("c1dk")},true);
 var KS=[["r","Resmi tatiller ve özel günler","Türkiye: resmi tatiller, dini ve milli bayramlar, anma günleri, Anneler/Babalar Günü"],["w","Uluslararası özel günler","Dünya: Noel, Cadılar Bayramı, Yılbaşı Gecesi, Dünya Erkekler Günü, Sevgililer Günü…"]],cl={y:TD.getFullYear(),t:"r"},KX=[["td","To Do ve not alanı","Gün görünümünde bir görev seçili değilken sağ tarafta günlük yapılacaklar listesi ve not alanı görünür. Kalabalık yapıyorsa kapatabilirsin."],["al","Otomatik kilit","Gün görünümü gün bitince, hafta görünümü hafta bitince kendiliğinden kilitlenir. Kilidi istediğin zaman açabilirsin."]];
@@ -4458,9 +4439,9 @@ function paintS(){
   '<div class="sp-main" id="csm"><div class="sp-in">'+
     '<section class="sp-sec" id="cs-hol"><div class="grp">Özel günler</div><p class="sp-lead">Takvimde hangi özel günlerin görüneceğini seç.</p><div class="sp-g">'+KS.map(row).join("")+'</div></section>'+
     '<section class="sp-sec" id="cs-scr"><div class="grp">Kaydırma</div><p class="sp-lead">Takvimi iPad’deki gibi durmadan kaydırarak gez. Hafta ve ay görünümü için ayrı ayrı ayarlanır.</p><div class="sp-g">'+
-      '<div class="card wide'+(CS.set.ws?"":" cs-off")+'" id="cs-wc"><div class="cs-h"><div><h2>Hafta görünümü <span class="cs-tag">Yakında</span></h2><p>Sağa veya sola istediğin kadar kaydır, haftalar sonsuza kadar devam eder.</p></div>'+tg(["ws","Hafta görünümünde sonsuz kaydırma"])+'</div>'+
+      '<div class="card'+(CS.set.ws?"":" cs-off")+'" id="cs-wc"><div class="cs-h"><div><h2>Hafta görünümü <span class="cs-tag">Yakında</span></h2><p>Sağa veya sola istediğin kadar kaydır, haftalar sonsuza kadar devam eder.</p></div>'+tg(["ws","Hafta görünümünde sonsuz kaydırma"])+'</div>'+
         '<div class="cs-pv"><span class="cs-arr l"><svg viewBox="0 0 24 24">'+IC.p+'</svg></span><span class="cs-arr r"><svg viewBox="0 0 24 24">'+IC.n+'</svg></span><div class="cs-wk">'+wk+'</div></div></div>'+
-      '<div class="card wide"><div class="cs-h"><div><h2>Ay görünümü <span class="cs-tag">Yakında</span></h2><p>Aylar hangi yöne akacak? İstersen yan yana, istersen alt alta sonsuz kaydır.</p></div></div>'+
+      '<div class="card"><div class="cs-h"><div><h2>Ay görünümü <span class="cs-tag">Yakında</span></h2><p>Aylar hangi yöne akacak? İstersen yan yana, istersen alt alta sonsuz kaydır.</p></div></div>'+
         '<div class="cs-md" id="csmd" role="radiogroup" aria-label="Ay görünümü kaydırma yönü">'+MO.map(function(o){var on=CS.set.md===o[0];return'<button type="button" class="cs-opt'+(on?" on":"")+'" data-md="'+o[0]+'" role="radio" aria-checked="'+on+'"><div class="cs-mv '+o[3]+'">'+o[4]+'</div><div class="cs-ol"><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span>'+CKI+'</div></button>'}).join("")+'</div>'+
         '<div class="cs-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Bu ayarlar kaydedilir. Kaydırma davranışı bir sonraki adımda takvime bağlanacak.</span></div></div>'+
     '</div></section>'+
