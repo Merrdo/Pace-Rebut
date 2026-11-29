@@ -2721,11 +2721,7 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 .wk-et{display:block;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;padding:0;margin:0;-webkit-user-select:text;user-select:text}
 .wk-eh .wk-tr,.wk-eh .wk-x{margin-top:0}
 .c1wb>.c1wd2.m{width:auto;height:5px;margin-left:0;background:none;transform:translateX(-50%);display:flex;gap:3px}
-.c1wd2.m u{display:block;width:6px;height:6px;border-radius:50%;background:var(--hc,#2fbf71);text-decoration:none;box-shadow:0 0 0 1.5px var(--bg),inset 0 0 0 .5px rgba(0,0,0,.28)}
-.c1wb>.c1wd2.m{height:6px;bottom:3px}
-.c1wb>.c1wd2.m.n5,.c1wb>.c1wd2.m.n6{gap:2px}
-.c1wd2.m.n5 u,.c1wd2.m.n6 u{width:5px;height:5px}
-.c1wk .c1wb.on .c1wd2.m u{box-shadow:0 0 0 1.5px #fff,inset 0 0 0 .5px rgba(0,0,0,.3)}
+.c1wd2.m u{display:block;width:5px;height:5px;border-radius:50%;background:var(--hc,#2fbf71);text-decoration:none}
 .c1wd2.m u.w{--hc:#9b6cff}
 
 /* ===== Ekle (+) düğmesi, geniş ortalı panel, Görev paneli ===== */
@@ -2819,13 +2815,10 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 /* ===== Yıl: noktalar + yıldızlı günler ===== */
 .c1mg>span{position:relative}
 .c1mg .yd{position:absolute;left:50%;top:100%;display:flex;gap:.15em;transform:translate(-50%,-.1em);font-style:normal;pointer-events:none;line-height:0}
-.c1mg .yd u{display:block;width:.3em;height:.3em;border-radius:50%;background:var(--hc);text-decoration:none;box-shadow:0 0 0 .08em var(--bg),inset 0 0 0 .05em rgba(0,0,0,.22)}
-.c1mg .yd{gap:.2em}
+.c1mg .yd u{display:block;width:.27em;height:.27em;border-radius:50%;background:var(--hc);text-decoration:none}
 .c1mg .yd u.hd{background:#2fbf71}
 .c1mg .yd u.hd.w{background:#9b6cff}
-.c1mg>.t .yd,.c1mg>.s .yd{top:auto;bottom:.14em;transform:translateX(-50%)}
-.c1mg>.t.d,.c1mg>.s.d{padding-top:0;padding-bottom:.42em}
-.c1mg>.t .yd u,.c1mg>.s .yd u{box-shadow:0 0 0 .1em #fff,inset 0 0 0 .05em rgba(0,0,0,.3)}
+.c1mg>.t .yd,.c1mg>.s .yd{top:auto;bottom:.1em;transform:translateX(-50%)}
 .c1mg>.s{display:grid;place-items:center;padding-top:.12em;font-weight:800;height:min(2em,100%);aspect-ratio:1;border-radius:50%;background:var(--sg,var(--hc));color:var(--ink,#111)}
 .c1mg>.t.s{box-shadow:0 0 0 .13em var(--bg),0 0 0 .26em var(--fg)}
 
@@ -5847,7 +5840,11 @@ document.addEventListener("keydown",function(e){
       var ch=t._ch;if(!ch.length||!t.clientWidth)return;
       [].forEach.call(t.querySelectorAll(".c1ev"),function(e){e.remove()});
       var b=t.querySelector("b"),cs=getComputedStyle(t),gp=parseFloat(cs.columnGap)||6,
-      avail=t.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-b.offsetWidth-gp,
+      slack=0,
+      avail=0;
+      if(!t.classList.contains("t")&&b.firstChild){try{var rg=document.createRange();rg.selectNodeContents(b);slack=Math.max(0,Math.floor((b.offsetWidth-rg.getBoundingClientRect().width)/2)-1)}catch(_){slack=0}}
+      avail=t.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-b.offsetWidth-gp+slack;
+      var __x,
       mz=document.createElement("div");mz.className="c1ev mmz";
       ch.forEach(function(c){mz.appendChild(c)});t.appendChild(mz);
       var ws2=ch.map(function(c){return c.offsetWidth});mz.remove();
@@ -5855,7 +5852,7 @@ document.addEventListener("keydown",function(e){
       var top=fi>-1?ch[fi]:null,rest=ch.filter(function(c){return c!==top}),more=0;
       if(ch.length>2){if(top){more=rest.length;rest=[]}else{more=rest.length-1;rest=rest.slice(0,1)}}
       var tp=null,rs=null;
-      if(top){tp=document.createElement("div");tp.className="c1ev mtp";tp.appendChild(top)}
+      if(top){tp=document.createElement("div");tp.className="c1ev mtp";if(slack)tp.style.marginRight=(-slack)+"px";tp.appendChild(top)}
       if(rest.length||more){rs=document.createElement("div");rs.className="c1ev mrs";rest.forEach(function(c){rs.appendChild(c)});
         if(more){var mo=document.createElement("span");mo.className="c1hv more";mo.textContent="+"+more;rs.appendChild(mo)}}
       var ref=b.nextSibling;
