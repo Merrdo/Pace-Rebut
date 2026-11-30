@@ -8464,7 +8464,7 @@ function rsRender(top){
   /* Üst çubuk: solda başlık, ortada tarih, sağda geri dön */
   var h='<div class="rsh"><h1>Sonuç</h1><span class="rsd8">'+dd.getDate()+" "+MONF[dd.getMonth()]+" "+dd.getFullYear()+'</span><button class="qb" id="tzsx" type="button">'+(RSLIVE?"Kapat":"Geri dön")+'</button></div>';
   /* Özet paneli */
-  h+='<div class="rsp" style="--c:'+col+';--i:0"><div class="rsp-t"><div class="big">'+(p==null?"—":"%"+p)+'</div>'
+  h+='<div class="rsp" style="--c:'+col+';--pc:'+(p==null?0:p)+';--i:0"><div class="rsp-t"><div class="big">'+(p==null?"—":"%"+p)+'</div>'
     +'<div class="rsp-i"><div class="rsp-n">'+esc(rec.name)+'</div><div class="rsp-m">'+(isT?'<span class="hct">Test</span>':'')+tot+' soru · '+fdur(rec.dur)+'</div></div>'
     +'<div class="rsp-s"><span class="c"><b>'+s.c+'</b><small>Doğru</small></span><span class="w"><b>'+s.w+'</b><small>Yanlış</small></span><span class="b"><b>'+s.b+'</b><small>Boş</small></span>'+(s.u?'<span class="u"><b>'+s.u+'</b><small>Kontrol edilmedi</small></span>':'')+'</div></div>'
     +'<div class="rsbar"><i class="bc" style="flex-grow:'+s.c+'"></i><i class="bw" style="flex-grow:'+s.w+'"></i><i class="bb" style="flex-grow:'+s.b+'"></i><i class="bu" style="flex-grow:'+s.u+'"></i></div></div>';
@@ -8675,7 +8675,7 @@ function pvOpen(id){
   revAll(PVU);PVU=[];PV={id:id,ids:ids};
   var h='<div class="tzh"><div><h1 style="font-size:38px">'+esc(p.name)+'</h1><p>'+ids.length+' soru'+(st.n?' · '+st.n+' tur':'')+'<br>Oluşturulma: '+(p.ts?fdateY(p.ts):"—")+'</p></div><button class="qb" id="tzpvx" type="button">Geri dön</button></div>';
   h+='<div class="tzac tzpva"><button class="tzb pr" type="button" data-a="pvgo"'+(ids.length?"":" disabled")+'>Başlat</button><button class="tzb" type="button" data-a="pvst">İstatistik</button>'+pvColHtml(p,im)+'</div>';
-  h+='<div class="tzdh">Sorular</div>';
+  h+='<div class="tzdh">Sorular<em>'+ids.length+'</em></div>';
   if(!ids.length)h+='<div class="tzemp"><b>Pakette soru kalmamış</b><span>Paketi basılı tutup düzenleyerek soru ekleyebilirsin.</span></div>';
   else{
     h+='<div class="tzpgd tzpvg">';
@@ -9127,6 +9127,171 @@ html.phone .view.on .card,html.phone .view.on .sp-rail{animation:none!important}
 /* Sorular ızgarası: ekran dışı render atlama görselleri geç getiriyordu */
 html.phone .qi{content-visibility:visible;contain-intrinsic-size:none}
 html.phone .qi img,html.phone .tzpi img,html.phone .rsq-th img{content-visibility:visible}
+</style>
+<style id="phone-test-redesign">
+/* ═════════ TELEFON: Test akışı yeniden tasarımı ═════════
+   Soru sayısı paneli (alt panel) · Sonuç · Geçmiş / Yanlış Testleri · Paket
+   Yalnızca html.phone altında geçerli; tablet etkilenmez. Safe area kullanılmaz (--top sabit). */
+html.phone :is(#tz,#tzs,#tzwt,#tzpv,#tzpd,#tzq){--bg:#000;--fg:#f4f4f2;--dim:#9c9a95;--surf:#121212;--surf2:#202020;--mut:#b9b7b2}
+
+/* Ortak: sayfa kabuğu. Eski overflow-x:hidden dikeyde de kırpıyordu (Paket'teki kesik görünüm) */
+html.phone :is(#tzs,#tzwt,#tzpv,#tzpd){overflow-x:hidden;overflow-y:auto}
+html.phone :is(#tzs,#tzwt,#tzpv,#tzpd) .tzw{min-height:100%;overflow:visible;padding:calc(var(--top) + 12px) 16px 44px}
+html.phone #tz .tzw{padding:calc(var(--top) + 12px) 16px 40px;overflow:visible;min-height:100%}
+html.phone .tzh h1{font-size:34px;letter-spacing:-.6px}
+html.phone .tzh p{font-size:13px;line-height:1.5}
+html.phone .tzh .qb{height:42px;padding:0 16px;font-size:14px;background:var(--surf2);box-shadow:none}
+
+/* ───────── Test / Paketler / Geçmiş başlığı: bölmeli sekme + yuvarlak kapat ───────── */
+html.phone #tz .tzh-top{grid-template-columns:minmax(0,1fr) 52px;gap:10px;margin-bottom:18px}
+html.phone #tz .tzn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;height:52px;padding:4px;border-radius:999px;background:var(--surf);overflow:visible}
+html.phone #tz .tzn button{height:44px;padding:0;border-radius:999px;font:700 15px/1 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--dim);opacity:1;transition:background .25s,color .25s}
+html.phone #tz .tzn button:after{display:none}
+html.phone #tz .tzn button.on{background:var(--fg);color:#000}
+html.phone #tz .tzn button:not(.on):active{opacity:1;transform:none;background:var(--surf2)}
+html.phone #tz #tzx{width:52px;height:52px;padding:0;border-radius:50%;font-size:0;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4f4f2' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:none}
+html.phone #tz #tzwb{width:100%;height:56px;padding:0 18px;justify-content:space-between;border-radius:20px;background:var(--surf);box-shadow:none;font-size:16px}
+html.phone #tz #tzwb:before{content:"";width:9px;height:9px;margin-right:-2px;border-radius:50%;background:#ff5a4d;flex:none}
+html.phone #tz #tzwb:after{content:"";width:20px;height:20px;margin-left:auto;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239c9a95' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/20px no-repeat}
+html.phone #tz #tzwb{gap:10px}
+html.phone #tz #tzuh{height:44px}
+
+/* ───────── Geçmiş + Yanlış Testleri ───────── */
+html.phone :is(#tz,#tzwt) .hst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+html.phone :is(#tz,#tzwt) .hsc{min-width:0;padding:16px;border-radius:22px;gap:6px;box-shadow:none}
+html.phone :is(#tz,#tzwt) .hsc small{font:700 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--dim)}
+html.phone :is(#tz,#tzwt) .hsc>b{margin-top:2px;font-size:36px;letter-spacing:-1px}
+html.phone :is(#tz,#tzwt) .hsc>span{font-size:12.5px;color:var(--dim)}
+html.phone :is(#tz,#tzwt) .hsc:nth-child(3){order:1;grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:20px;row-gap:8px;padding:18px}
+html.phone :is(#tz,#tzwt) .hsc:nth-child(3) small{grid-column:1/-1}
+html.phone :is(#tz,#tzwt) .hsc:nth-child(3)>b{margin:0;font-size:56px;letter-spacing:-2px}
+html.phone :is(#tz,#tzwt) .hsc:nth-child(3) .hpb{height:10px;border-radius:10px}
+html.phone :is(#tz,#tzwt) .hsc.g{order:2;grid-column:1/-1}
+html.phone :is(#tz,#tzwt) .hsc.g .hbi{height:84px;gap:6px;margin-top:6px}
+html.phone :is(#tz,#tzwt) .hsc.g .hbi i{max-width:none}
+html.phone :is(#tz,#tzwt) .hsc:nth-child(1){order:3}
+html.phone :is(#tz,#tzwt) .hsc:nth-child(2){order:4}
+html.phone :is(#tz,#tzwt) .hlg{gap:3px 12px}
+html.phone :is(#tz,#tzwt) .hlg em{color:var(--fg)}
+html.phone :is(#tz,#tzwt) .hsec{display:flex;align-items:center;margin:26px 2px 12px;font-size:22px}
+html.phone :is(#tz,#tzwt) .hlist{grid-template-columns:minmax(0,1fr);gap:10px}
+
+html.phone :is(#tz,#tzwt) .hcd{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m m" "n p" "q l" "b b";align-items:center;gap:0 12px;min-height:0;padding:16px 16px 14px;border-radius:24px;box-shadow:none}
+html.phone :is(#tz,#tzwt) .hcd .hch,html.phone :is(#tz,#tzwt) .hcd .hcf{display:contents}
+html.phone :is(#tz,#tzwt) .hcd .hcm{grid-area:m;display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 13px/1 Inter,system-ui,sans-serif;color:var(--mut)}
+html.phone :is(#tz,#tzwt) .hcd .hct{margin:0;height:24px;padding:0 11px;border-radius:12px}
+html.phone :is(#tz,#tzwt) .hcd .hcn{grid-area:n;font-size:21px;line-height:1.15;-webkit-line-clamp:2}
+html.phone :is(#tz,#tzwt) .hcd .hcp{grid-area:p;justify-self:end;align-self:start;height:34px;padding:0 14px;border-radius:17px;font-size:18px}
+html.phone :is(#tz,#tzwt) .hcd .hcq{grid-area:q;margin-top:10px;font:600 14px/1 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--mut)}
+html.phone :is(#tz,#tzwt) .hcd .hlg{grid-area:l;justify-self:end;flex:none;margin-top:10px;gap:0 12px;padding:0}
+html.phone :is(#tz,#tzwt) .hcd .hlg em{font-size:14px;font-weight:800;gap:5px}
+html.phone :is(#tz,#tzwt) .hcd .hlg em:before{width:8px;height:8px}
+html.phone :is(#tz,#tzwt) .hcd .hcbar{grid-area:b;height:6px;margin-top:14px}
+
+/* ───────── Sonuç ───────── */
+html.phone .rsh{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:16px}
+html.phone .rsh h1{font-size:34px;letter-spacing:-.6px}
+html.phone .rsh .rsd8{font-size:14px;color:var(--dim)}
+html.phone .rsh .qb{height:42px;padding:0 18px;font-size:14px;background:var(--surf2);box-shadow:none}
+html.phone .rsp{padding:18px;border-radius:28px;margin-bottom:12px}
+html.phone .rsp-t{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px 16px;align-items:center}
+html.phone .rsp .big{position:relative;display:grid;place-items:center;width:96px;height:96px;font-size:26px;letter-spacing:-.8px}
+html.phone .rsp .big:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c) calc(var(--pc,0)*1%),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px))}
+html.phone .rsp-n{font-size:20px;line-height:1.2;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+html.phone .rsp-m{margin-top:8px;gap:6px 0;font-size:13px;color:var(--mut)}
+html.phone .rsp-s{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+html.phone .rsp-s span{gap:8px;min-width:0;padding:12px 12px 11px;border-radius:16px;background:rgba(0,0,0,.3)}
+html.phone .rsp-s b{font-size:28px;letter-spacing:-.6px}
+html.phone .rsp-s small{font-size:12px;line-height:1.15;color:var(--mut);white-space:normal}
+html.phone .rsbar{height:8px;margin-top:14px;background:rgba(255,255,255,.1)}
+html.phone .rsbar .bb{background:#4a4a48}
+html.phone .rsa{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:0}
+html.phone .rsa .tzb{height:56px;font-size:16px}
+html.phone .rssec{margin:26px 2px 12px;font-size:22px}
+html.phone .rsl{grid-template-columns:minmax(0,1fr);gap:10px}
+html.phone .rsq{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-radius:24px;box-shadow:none}
+html.phone .rsq-th{grid-column:1;grid-row:1;width:100%;border-radius:14px}
+html.phone .rsq-b{display:contents}
+html.phone .rsq-h{grid-column:2;grid-row:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;align-self:center}
+html.phone .rsq-t b{font-size:20px}
+html.phone .rsq-t small{margin-top:4px;white-space:normal}
+html.phone .rsq-p{height:28px;padding:0 13px;font-size:12px}
+html.phone .rsq-a{grid-column:1/-1;grid-row:2;gap:8px;padding-top:0}
+html.phone .rsq-v{padding:10px 14px 11px;border-radius:16px;background:rgba(0,0,0,.3)}
+html.phone .rsq-v b{font-size:24px;margin-top:6px}
+html.phone .rsq-v b.lg{font-size:15px}
+html.phone .rsq.st-c .rsq-v.mine b{color:#5ee59c}
+html.phone .rsq.st-w .rsq-v.mine b{color:#ff8478}
+html.phone .rsq .tzov{grid-column:1/-1}
+html.phone .rsfab{right:16px;bottom:28px}
+
+/* ───────── Paket ───────── */
+html.phone .tzpv .tzh{align-items:flex-start;margin-bottom:18px}
+html.phone .tzpv .tzh h1{font-size:36px!important}
+html.phone .tzpv .tzh p{margin-top:6px}
+html.phone .tzpva{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:0}
+html.phone .tzpva .tzb{height:56px;font-size:16px}
+html.phone .tzpva .tzb.pr{flex:1 1 0;min-width:0}
+html.phone .tzpva .tzb:not(.pr){flex:none;padding:0 22px}
+/* Renk seçici: dikey açılır liste yerine, düğmenin altında kendi satırında */
+html.phone .tzcw{display:contents}
+html.phone .tzcb{flex:none;width:54px;height:54px;margin-right:3px;border-width:5px}
+html.phone .tzcp{display:none;position:static;flex:1 0 100%;margin:0;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:12px;padding:12px 4px 2px;border-radius:20px}
+html.phone .tzcw.open .tzcp{display:flex}
+html.phone .tzcs{width:46px;height:46px}
+html.phone .tzpv .tzdh{display:flex;align-items:center;margin:26px 2px 12px;font-size:22px}
+html.phone .tzpvg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.phone .tzpvg .tzpi{border-radius:18px}
+
+/* ───────── Soru sayısı: alttan açılan panel ───────── */
+html.phone .qz{align-items:end;justify-items:stretch;padding:0;background:rgba(0,0,0,.6)}
+html.phone .qzc{width:100%;height:auto;max-height:calc(var(--app-h) - var(--top) - 12px);padding:10px 16px 30px;border-radius:32px 32px 0 0;background:#0c0c0c;box-shadow:0 -1px 0 rgba(255,255,255,.08),0 -20px 60px rgba(0,0,0,.6);transform:translateY(36px)}
+html.phone .qz.on .qzc{transform:none}
+html.phone .qzc:before{content:"";flex:none;align-self:center;width:42px;height:5px;margin:0 0 12px;border-radius:5px;background:rgba(255,255,255,.2)}
+html.phone .qzh{padding:0 0 14px;gap:10px}
+html.phone .qzh h3{font-size:26px}
+html.phone .qzh button{width:44px;height:44px}
+html.phone .qzv{flex:0 1 auto;margin:0 -16px;padding:2px 16px 8px;-webkit-overflow-scrolling:touch}
+html.phone .qzs,html.phone .qzinfo{grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}
+html.phone .qzp{padding:14px 16px;border-radius:24px;opacity:1;transform:none;background:var(--surf);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.06)}
+html.phone .qzp:not(.on){opacity:.7}
+html.phone .qzp.on{background:var(--surf);box-shadow:inset 0 0 0 2px var(--fg)}
+html.phone .qzp.dis{opacity:.4}
+html.phone .qzp:not(.on) .qzb{display:none}
+html.phone .qzph{gap:12px}
+html.phone .qzic{width:44px;height:44px;background:var(--surf2)}
+html.phone .qzic svg{width:22px;height:22px}
+html.phone .qzp.on .qzic{background:var(--fg);color:#000}
+html.phone .qzph b{font-size:20px}
+html.phone .qzph small{font-size:13px;line-height:1.3;color:var(--dim)}
+html.phone .qzpick{padding:8px 13px;background:var(--surf2);color:var(--fg)}
+html.phone .qzwhy{margin-top:10px}
+html.phone .qzbi{padding-top:16px}
+html.phone .qzbig{gap:6px;justify-content:space-between}
+html.phone .qzst{width:56px;height:56px;background:var(--surf2)}
+html.phone .qzn{flex:1;width:auto;min-width:0;height:76px;font-size:60px}
+html.phone .qzu{margin-top:0;font-size:14px}
+html.phone .qzbi .tzchs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+html.phone .tzch{height:46px;padding:0;font-size:16px;background:var(--surf2);color:var(--mut)}
+html.phone .tzch.on{background:var(--fg);color:#000}
+html.phone .qzbi .tzhint{margin-top:14px;font-size:13px;line-height:1.4}
+html.phone .qzrs{max-height:none;overflow:visible;margin:0;padding:0}
+html.phone .qzr{gap:10px;padding:11px 0}
+html.phone .qzr span{font-size:16px}
+html.phone .qzr .qzst{width:40px;height:40px}
+html.phone .qzin{width:52px;height:44px;font-size:19px}
+html.phone .qzf{align-items:center;gap:12px;padding:16px 2px 0}
+html.phone .qzft{flex-direction:column;align-items:flex-start;gap:3px}
+html.phone .qzft b{font-size:40px;letter-spacing:-1.5px;line-height:.95}
+html.phone .qzft span{max-width:100%;font-size:13px}
+html.phone .qzok{height:58px;padding:0 38px;font-size:17px;background:var(--fg);color:#000}
+html.phone .qzcd{padding:18px;border-radius:24px;background:var(--surf)}
+html.phone .qzcd.cur{box-shadow:inset 0 0 0 2px var(--fg)}
+html.phone .qzcd .qzic{background:var(--fg);color:#000}
+html.phone .qzbd{background:var(--fg);color:#000}
+html.phone .qzit p{font-size:14.5px;color:#d6d4cf}
+html.phone .qzex{background:var(--surf2);color:var(--fg)}
+html.phone .qzfoot{padding:2px 4px 0;font-size:13px}
 </style>
 
 <script>
