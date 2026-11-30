@@ -2965,9 +2965,8 @@ try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo
   var ph=f?f==="phone":short<600;
   if(ph){
     r.classList.add("phone");
-    r.setAttribute("data-theme","dark");  /* telefon görünümü her zaman koyu (saf siyah); kayıtlı tema tercihi değişmez */
-    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#000000");
-    var s=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(s)s.setAttribute("content","black-translucent");
+    var st=null;try{st=localStorage.getItem("dd-theme")}catch(e){}
+    if(st===null){r.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#000000");var sb=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(sb)sb.setAttribute("content","black")}  /* telefonda kayıtlı tercih yoksa varsayılan koyu; Ayarlar > Görünüm ile açık/koyu seçilir */
     function fit(){var v=window.visualViewport,land=innerWidth>innerHeight,sw=screen.width||0,sh=screen.height||0,
       sd=land?Math.min(sw,sh):Math.max(sw,sh); /* iOS screen.* yöne göre değişmez: yatayda kısa kenarı al */
       var h=Math.max(innerHeight,v?v.height:0,sd||0);
@@ -2989,23 +2988,23 @@ try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo
 <style id="phone-css">
 /* Yalnızca html.phone altında geçerli. Tablet görünümü etkilenmez. */
 html.phone{--app-h:max(100vh,100lvh,100dvh);--pad:16px;--tab-h:96px;--tab-pb:30px;--tap:48px;--sa-t:0px;--sa-r:0px;--sa-b:0px;--sa-l:0px;
-  color-scheme:dark;--bg:#000}
-html.phone,html.phone body{background:#000!important;height:var(--app-h)!important;overflow:hidden!important}
+  color-scheme:light}
+html.phone,html.phone body{background:var(--bg)!important;height:var(--app-h)!important;overflow:hidden!important}
 /* Şimdilik tablet arayüzünün tamamı gizli: saf siyah temel. Sayfaları tek tek buradan açacağız. */
 /* Tablet arayüzünden yalnızca telefona uyarlanan parçalar kullanılır; geri kalanı gizli kalır */
 html.phone .app:before{display:none!important}  /* "tablet için tasarlandı" uyarısı telefonda kapalı */
 html.phone .dock{display:none!important}
 html.phone main>.view:not(#v-timer):not(#v-settings):not(#v-questions):not(#v-cal){display:none!important}
-html.phone .app{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:#000;z-index:0;overflow:hidden}
+html.phone .app{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:var(--bg);z-index:0;overflow:hidden}
 html.phone main{height:var(--app-h)}
 #ph{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:transparent;overflow:hidden;z-index:1;pointer-events:none}
 #ph>*{pointer-events:auto}
 /* Alt gezinme çubuğu: yalnızca ikon, ekranın en altına yapışık */
-#phn{position:absolute;left:0;right:0;bottom:0;height:var(--tab-h);display:flex;background:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+#phn{position:absolute;left:0;right:0;bottom:0;height:var(--tab-h);display:flex;background:var(--bg);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--fg) 12%,transparent)}
 #phn button{flex:1;min-width:var(--tap);height:100%;padding:0 0 var(--tab-pb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 11px/1 Inter,system-ui,sans-serif;color:#9c9a95;transition:color .25s var(--ease),transform .35s var(--sp)}
 #phn button:active{transform:scale(.9)}
 #phn button{transition:color .4s var(--ease),transform .45s var(--sp)}
-#phn button.on{color:#f4f4f2}
+#phn button.on{color:var(--fg)}
 /* Geçiş: seçilen sekmenin ikonu yaylanarak yükselir, yazı yumuşakça belirginleşir; bırakılan ikon yerine oturur */
 #phn svg{transition:transform .6s var(--sp),stroke-width .35s var(--ease)}
 #phn button.on svg{transform:translateY(-3px) scale(1.12);stroke-width:2.3}
@@ -3020,14 +3019,14 @@ html.phone main{height:var(--app-h)}
    --top: durum çubuğunun altında kalmak için SABİT üst boşluk (cihazdan okunmaz). Tam ekran sayfada 0 yapılır.
    --shade: durum çubuğu saatini içerikten ayıran kısa gölge yüksekliği. */
 html.phone{--top:52px;--shade:44px}
-#ph{--fg:#f4f4f2;--dim:#9c9a95;--surf:#121212;--surf2:#202020;color:var(--fg);font-family:"Baloo 2",ui-rounded,"Avenir Next",system-ui,sans-serif}
-#ph::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--shade);background:linear-gradient(#000 45%,rgba(0,0,0,0));z-index:4;pointer-events:none}
+#ph{color:var(--fg);font-family:"Baloo 2",ui-rounded,"Avenir Next",system-ui,sans-serif}
+#ph::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--shade);background:linear-gradient(var(--bg) 45%,transparent);z-index:4;pointer-events:none}
 #phn{z-index:6}
 .phv{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(10px) scale(.985);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .4s}
 .phv.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .pk-list,.pk-sub{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .pk-list{padding:calc(var(--top) + 8px) 16px calc(var(--tab-h) + 28px);transition:transform .55s var(--ease),opacity .55s var(--ease)}
-.pk-sub{display:flex;flex-direction:column;overflow:hidden;background:#000;transform:translateX(100%);visibility:hidden;touch-action:pan-y;transition:transform .55s var(--ease),visibility 0s .55s}
+.pk-sub{display:flex;flex-direction:column;overflow:hidden;background:var(--bg);transform:translateX(100%);visibility:hidden;touch-action:pan-y;transition:transform .55s var(--ease),visibility 0s .55s}
 .pk-open .pk-sub{transform:none;visibility:visible;transition-delay:0s}
 .pk-open .pk-list{transform:translateX(-22%);opacity:.35}
 
@@ -3108,7 +3107,7 @@ html.phone .mn{overflow:visible}
 html.phone .mn.on{width:46px;box-shadow:none}
 html.phone .mn::before{content:"";position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:rgba(0,0,0,.6);opacity:0;visibility:hidden;z-index:-1;transition:opacity .4s var(--ease),visibility 0s .4s}
 html.phone .mn.on::before{opacity:1;visibility:visible;transition-delay:0s}
-html.phone .mnw{position:fixed;left:12px;right:12px;bottom:26px;width:auto;display:block;overflow:hidden;border-radius:28px;background:#161616;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.6);padding:8px;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s}
+html.phone .mnw{position:fixed;left:12px;right:12px;bottom:26px;width:auto;display:block;overflow:hidden;border-radius:28px;background:var(--surf);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.6);padding:8px;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s}
 html.phone .mn.on .mnw{transform:none;visibility:visible;transition-delay:0s}
 html.phone .mnl{overflow:visible}
 html.phone .mni{width:100%;height:58px;margin:0;padding:0 16px;gap:16px;font-size:18px;border-radius:20px;opacity:1;transform:none;transition:background .25s}
@@ -3140,7 +3139,7 @@ html.phone #stbody .card{padding:18px}
 /* Tablet sayfa ve pencerelerinin telefon uyarlaması (safe area yok, tam ekran) */
 html.phone .sheet{right:0;padding:calc(var(--top) + 56px) 16px 40px;z-index:20}
 /* Kaydırırken içerik "Kapat" düğmesinin altında yumuşakça solar (düğmenin üstüne binmez) */
-html.phone .sheet::before{content:"";position:fixed;left:0;top:0;width:100%;height:calc(var(--top) + 58px);background:linear-gradient(#000 65%,rgba(0,0,0,0));z-index:2;pointer-events:none}
+html.phone .sheet::before{content:"";position:fixed;left:0;top:0;width:100%;height:calc(var(--top) + 58px);background:linear-gradient(var(--bg) 65%,transparent);z-index:2;pointer-events:none}
 html.phone .fl-l,html.phone .fl-r{z-index:6}
 html.phone #stsheet .shw{padding-top:0}
 html.phone .sh-h h1{font-size:38px;letter-spacing:-.8px}
@@ -3224,7 +3223,7 @@ html.phone .stb{font-size:0;gap:0;padding:0 12px}
    Bölüm menüsü yok: tek akışta, başlıklı gruplar halinde tam genişlikte kartlar.
    Görünüm bölümü (telefon hep koyu) ve klavye kısa yolları kartı gizli. */
 html.phone{--dock-space:calc(var(--tab-h) + 28px)}
-html.phone #sp-gor,html.phone #spn,html.phone .kbc,html.phone .sp-foot,html.phone .sp-rail>p{display:none!important}
+html.phone #spn,html.phone .kbc,html.phone .sp-foot,html.phone .sp-rail>p{display:none!important}
 html.phone .drop small{display:none}
 /* Yatay kaymayı önle: her seviyede min-width:0 */
 html.phone #set,html.phone .sp,html.phone .sp-main,html.phone .sp-in,html.phone .sp-sec,html.phone .sp-g,html.phone .card{min-width:0;max-width:100%}
@@ -9152,7 +9151,7 @@ html.phone #tz .tzh-top{grid-template-columns:minmax(0,1fr) 52px;gap:10px;margin
 html.phone #tz .tzn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;height:52px;padding:4px;border-radius:999px;background:var(--surf);overflow:visible}
 html.phone #tz .tzn button{height:44px;padding:0;border-radius:999px;font:700 15px/1 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--dim);opacity:1;transition:background .25s,color .25s}
 html.phone #tz .tzn button:after{display:none}
-html.phone #tz .tzn button.on{background:var(--fg);color:#000}
+html.phone #tz .tzn button.on{background:var(--fg);color:var(--bg)}
 html.phone #tz .tzn button:not(.on):active{opacity:1;transform:none;background:var(--surf2)}
 html.phone #tz #tzx{width:52px;height:52px;padding:0;border-radius:50%;font-size:0;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4f4f2' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:none}
 html.phone #tz #tzwb{width:100%;height:56px;padding:0 18px;justify-content:space-between;border-radius:20px;background:var(--surf);box-shadow:none;font-size:16px}
@@ -9263,7 +9262,7 @@ html.phone .qzp:not(.on) .qzb{display:none}
 html.phone .qzph{gap:12px}
 html.phone .qzic{width:44px;height:44px;background:var(--surf2)}
 html.phone .qzic svg{width:22px;height:22px}
-html.phone .qzp.on .qzic{background:var(--fg);color:#000}
+html.phone .qzp.on .qzic{background:var(--fg);color:var(--bg)}
 html.phone .qzph b{font-size:20px}
 html.phone .qzph small{font-size:13px;line-height:1.3;color:var(--dim)}
 html.phone .qzpick{padding:8px 13px;background:var(--surf2);color:var(--fg)}
@@ -9275,7 +9274,7 @@ html.phone .qzn{flex:1;width:auto;min-width:0;height:76px;font-size:60px}
 html.phone .qzu{margin-top:0;font-size:14px}
 html.phone .qzbi .tzchs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
 html.phone .tzch{height:46px;padding:0;font-size:16px;background:var(--surf2);color:var(--mut)}
-html.phone .tzch.on{background:var(--fg);color:#000}
+html.phone .tzch.on{background:var(--fg);color:var(--bg)}
 html.phone .qzbi .tzhint{margin-top:14px;font-size:13px;line-height:1.4}
 html.phone .qzrs{max-height:none;overflow:visible;margin:0;padding:0}
 html.phone .qzr{gap:10px;padding:11px 0}
@@ -9286,11 +9285,11 @@ html.phone .qzf{align-items:center;gap:12px;padding:16px 2px 0}
 html.phone .qzft{flex-direction:column;align-items:flex-start;gap:3px}
 html.phone .qzft b{font-size:40px;letter-spacing:-1.5px;line-height:.95}
 html.phone .qzft span{max-width:100%;font-size:13px}
-html.phone .qzok{height:58px;padding:0 38px;font-size:17px;background:var(--fg);color:#000}
+html.phone .qzok{height:58px;padding:0 38px;font-size:17px;background:var(--fg);color:var(--bg)}
 html.phone .qzcd{padding:18px;border-radius:24px;background:var(--surf)}
 html.phone .qzcd.cur{box-shadow:inset 0 0 0 2px var(--fg)}
-html.phone .qzcd .qzic{background:var(--fg);color:#000}
-html.phone .qzbd{background:var(--fg);color:#000}
+html.phone .qzcd .qzic{background:var(--fg);color:var(--bg)}
+html.phone .qzbd{background:var(--fg);color:var(--bg)}
 html.phone .qzit p{font-size:14.5px;color:#d6d4cf}
 html.phone .qzex{background:var(--surf2);color:var(--fg)}
 html.phone .qzfoot{padding:2px 4px 0;font-size:13px}
@@ -9318,7 +9317,7 @@ html.phone :is(#tz,#tzwt) .hcd,html.phone :is(#tz,#tzwt) .hsc,html.phone .tzpk,h
 html.phone .qi{transition:transform .5s var(--sp)}
 html.phone .qi:active{transform:scale(.96)}
 /* Alt gezinme: buğulu cam */
-html.phone #phn{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
+html.phone #phn{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
 
 /* Bildirimler: genişliği içeriğe göre, metin sığar, cam görünümlü */
 html.phone .qs,html.phone .qun{left:0;right:0;width:max-content;max-width:calc(100% - 32px);margin:0 auto;height:auto;min-height:48px;padding:13px 22px;border-radius:26px;background:rgba(28,28,28,.98);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(255,255,255,.09),0 18px 40px -12px rgba(0,0,0,.8);color:#f4f4f2;font:600 15px/1.35 Inter,system-ui,sans-serif;text-align:center;justify-content:center;white-space:normal;transform:translateY(-110px);opacity:0;transition:transform .6s var(--ease),opacity .35s var(--ease)}
@@ -9353,25 +9352,25 @@ new MutationObserver(sch).observe(R,{subtree:true,attributes:true,attributeFilte
 <style id="phone-cal">
 /* ═════════ TELEFON: TAKVİM ═════════
    Aynı takvim motoru (Gün / Hafta / Ay / Yıl, etkinlik, To Do) kullanılır; yalnızca telefona uygun yerleşim ve hareket eklenir. */
-html.phone #v-cal{--pt:calc(var(--top,52px) + env(safe-area-inset-top,0px));--pb:calc(var(--tab-h,96px) + env(safe-area-inset-bottom,0px));--nl:#4f9dff;background:#000}
-html.phone #v-cal .c1{--gw:40px;padding:var(--pt) 0 var(--pb);background:#000}
+html.phone #v-cal{--pt:calc(var(--top,52px) + env(safe-area-inset-top,0px));--pb:calc(var(--tab-h,96px) + env(safe-area-inset-bottom,0px));--nl:#4f9dff;background:var(--bg)}
+html.phone #v-cal .c1{--gw:40px;padding:var(--pt) 0 var(--pb);background:var(--bg)}
 /* Başlık satırı: solda ay/yıl, sağda Bugün + Ayarlar. Çakışma yok. */
 html.phone #v-cal .c1h{margin:0 124px 0 16px;height:44px;align-items:center;gap:7px;font-size:30px;letter-spacing:-.03em;min-width:0;overflow:hidden}
 html.phone #v-cal .c1h>*{flex:none;white-space:nowrap}
 html.phone #v-cal .c1nv{display:none}
-html.phone #v-cal .c1st{top:var(--pt);width:44px;height:44px;background:#161616;animation:pcIn .5s var(--ease) both}
+html.phone #v-cal .c1st{top:var(--pt);width:44px;height:44px;background:var(--surf);animation:pcIn .5s var(--ease) both}
 html.phone #v-cal .c1st:not(.c1td){right:14px}
 html.phone #v-cal .c1td{right:66px;animation-delay:.05s}
 @keyframes pcIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 /* Görünüm anahtarı: tam genişlik, 4 eşit parça */
-html.phone #v-cal .c1sw{position:relative;top:auto;left:auto;right:auto;margin:12px 16px 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:auto;padding:3px;background:#141414;transform:none}
+html.phone #v-cal .c1sw{position:relative;top:auto;left:auto;right:auto;margin:12px 16px 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:auto;padding:3px;background:var(--surf);transform:none}
 html.phone #v-cal .c1sw i{width:calc((100% - 6px)/4);background:var(--nl)}
 html.phone #v-cal .c1sw button{height:36px;font-size:14px;min-width:0;padding:1px 0 0}
 html.phone #v-cal .c1b{min-height:0}
 /* Ay: gün adları + ızgara */
 html.phone #v-cal .c1w{margin:0 6px 2px}
 html.phone #v-cal .c1w span{padding:4px 0 6px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--dim)}
-html.phone #v-cal .c1w span:nth-child(6),html.phone #v-cal .c1w span:nth-child(7){color:#6d6b67}
+html.phone #v-cal .c1w span:nth-child(6),html.phone #v-cal .c1w span:nth-child(7){color:color-mix(in srgb,var(--dim) 70%,var(--bg))}
 html.phone #v-cal .c1g{margin:0 6px;gap:0}
 html.phone #v-cal .c1t{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:center;align-content:stretch;gap:3px;padding:4px 2px 2px;min-width:0;overflow:hidden}
 html.phone #v-cal .c1t .c1ev{align-self:stretch;flex:none;max-width:100%;margin:0}
@@ -9390,7 +9389,7 @@ html.phone #v-cal .c1hp{top:6px;bottom:6px;border-radius:14px}
 html.phone #v-cal .c1hl{font-size:11px;padding-right:6px}
 /* Gün: yan panel yerine alttan açılan sayfa */
 html.phone #v-cal .c1dv{grid-template-columns:minmax(0,1fr);position:relative}
-html.phone #v-cal .c1dv>.c1pn{position:absolute;inset:0;z-index:6;background:#0b0b0b;border-left:0;border-radius:24px 24px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+html.phone #v-cal .c1dv>.c1pn{position:absolute;inset:0;z-index:6;background:var(--bg);border-left:0;border-radius:24px 24px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
 html.phone #v-cal .c1dv>.c1pn.on{transform:none;visibility:visible;transition-delay:0s}
 /* Ekle (+) düğmesi alt çubuğun üstünde */
 html.phone #v-cal .c1fab{right:14px;bottom:calc(var(--pb) + 10px)}
@@ -9399,7 +9398,7 @@ html.phone #v-cal .c1fb{width:52px;height:52px}
 html.phone #v-cal .c1dv .c1nl:after{right:auto;left:8px;font-size:11px}
 html.phone #v-cal .c1wk .c1wb.on small{color:#0b2a4a}
 /* Takvim ayarları: alt gezinme çubuğunun üstünde biter, durum çubuğuna girmez */
-html.phone #v-cal .cset{inset:0 0 var(--pb) 0;padding-top:calc(var(--pt) - 22px);background:#000}
+html.phone #v-cal .cset{inset:0 0 var(--pb) 0;padding-top:calc(var(--pt) - 22px);background:var(--bg)}
 /* Sayfa geçişleri */
 html.phone #v-cal .c1b.an{animation:pcSw .45s var(--ease) both}
 @keyframes pcSw{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:none}}
