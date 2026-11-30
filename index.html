@@ -9286,7 +9286,6 @@ html.phone .qzfoot{padding:2px 4px 0;font-size:13px}
 </style>
 <style id="phone-motion">
 /* ═════════ TELEFON: hareket, bildirim, yatay soru ═════════ */
-@keyframes phRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes phToast{0%{transform:translateY(-26px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
 /* Tam sayfalar: aşağıdan yumuşakça yükselir, kapanırken hafifçe çöker */
 html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc){transform:translateY(30px) scale(.985);transition:opacity .38s var(--ease),transform .65s var(--ease),visibility 0s .38s}
@@ -9294,6 +9293,14 @@ html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc).on{transform:none;transition-d
 html.phone .qv{transition:opacity .35s var(--ease),visibility 0s .35s}
 html.phone .qz{transition:opacity .4s var(--ease),visibility 0s .4s}
 html.phone .qzc{transition:transform .65s var(--ease)}
+/* Giriş animasyonları içeriği saklamasın: tam saydamlık yerine yarı saydamdan başlar, hareket aynı kalır */
+@keyframes phRise{from{opacity:.55;transform:translateY(14px)}to{opacity:1;transform:none}}
+html.phone .fresh .gn-a,html.phone .fresh .hsc,html.phone .fresh .tzhi,html.phone .fresh .tzpk,html.phone .fresh .tzx,html.phone .fresh>.tzbar,html.phone .fresh>.tzc,html.phone .fresh>.tzchart,html.phone .fresh>.tzchs,html.phone .fresh>.tzdh,html.phone .fresh>.tzemp,html.phone .fresh>.tzg,html.phone .fresh>.tzres,html.phone .fresh>.tzst,html.phone .gn-lg li,html.phone .lw,html.phone .qab.on,html.phone .qd,html.phone .qdw.on,html.phone .ql,html.phone .qpv.on,html.phone .qzr,html.phone .qzv.qzsw>*,html.phone .rsa,html.phone .rsp,html.phone .rsq,html.phone .rssec,html.phone .tzbar,html.phone .tzd.on .tzdb,html.phone .tzd.on .tzdc .tzni,html.phone .tzd.on .tzdc h3,html.phone .tzd.on .tzdc p,html.phone .tzd.on .tzdl button,html.phone .tzdr,html.phone .tzit,html.phone .tzmh,html.phone .tzmo,html.phone .tzmt .qb,html.phone .tzpgw .qi.rise,html.phone .tzpv .tzdh,html.phone .tzpv .tzh,html.phone .tzpv .tzpva,html.phone .tzpvg .tzpi,html.phone .tzres,html.phone .tzsc2,html.phone .tzst div,html.phone .tztr .va,html.phone .view.on .card,html.phone .view.on .sp-rail,html.phone .view.on .tw>*{animation-name:phRise!important}
+/* Geçişten önce katman hazır: açılırken yeniden çizim (görsellerin geç gelmesi) olmasın */
+html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc).on{will-change:transform,opacity}
+html.phone .view{transition:opacity .3s var(--ease),transform .6s var(--ease),visibility 0s .3s}
+html.phone .view.on{transition-delay:0s}
+html.phone .tzpi img,html.phone .qi img,html.phone .rsq-th img{opacity:1;transition:none}
 /* Giriş animasyonları kısa kalsın: uzun sıralı gecikme içeriği geç getirmesin */
 html.phone [style*="--i"]{animation-delay:calc(min(var(--i,0),6)*45ms)!important}
 html.phone :is(#tz,#tzwt) .hcd,html.phone :is(#tz,#tzwt) .hsc,html.phone .tzpk,html.phone .rsq{transition:transform .5s var(--sp),background .3s var(--ease)}
