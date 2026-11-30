@@ -9118,12 +9118,6 @@ html.phone .qi .qok{background:rgba(0,0,0,.28)}
 html.phone .qi .qok svg{height:44%}
 
 /* ===== TELEFON: hızlı açılış. Giriş animasyonları içeriği gizli tutuyordu (backwards dolgu); kaldırıldı, geçişler kısa ve yalnızca opacity ===== */
-html.phone .view{transform:none!important;transition:opacity .16s linear,visibility 0s .16s!important}
-html.phone .view.on{transition-delay:0s!important}
-html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qv,.qc,.sheet){transform:none!important;transition:opacity .16s linear,visibility 0s .16s!important}
-html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qv,.qc,.sheet).on{transition-delay:0s!important}
-html.phone :is(#tz,#tzp,#tzr,#tzs,#tzwt,#tzpv,#tzpd,#tzm,#tzd,#tzl,#qbody,#qv,#qc,#v-questions,#v-settings) *:not(circle){animation:none!important}
-html.phone .view.on .card,html.phone .view.on .sp-rail{animation:none!important}
 /* Sorular ızgarası: ekran dışı render atlama görselleri geç getiriyordu */
 html.phone .qi{content-visibility:visible;contain-intrinsic-size:none}
 html.phone .qi img,html.phone .tzpi img,html.phone .rsq-th img{content-visibility:visible}
@@ -9229,16 +9223,13 @@ html.phone .rsfab{right:16px;bottom:28px}
 html.phone .tzpv .tzh{align-items:flex-start;margin-bottom:18px}
 html.phone .tzpv .tzh h1{font-size:36px!important}
 html.phone .tzpv .tzh p{margin-top:6px}
-html.phone .tzpva{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:0}
+html.phone .tzpva{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;margin-bottom:0}
 html.phone .tzpva .tzb{height:56px;font-size:16px}
 html.phone .tzpva .tzb.pr{flex:1 1 0;min-width:0}
 html.phone .tzpva .tzb:not(.pr){flex:none;padding:0 22px}
 /* Renk seçici: dikey açılır liste yerine, düğmenin altında kendi satırında */
-html.phone .tzcw{display:contents}
-html.phone .tzcb{flex:none;width:54px;height:54px;margin-right:3px;border-width:5px}
-html.phone .tzcp{display:none;position:static;flex:1 0 100%;margin:0;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:12px;padding:12px 4px 2px;border-radius:20px}
-html.phone .tzcw.open .tzcp{display:flex}
-html.phone .tzcs{width:46px;height:46px}
+html.phone .tzcb{flex:none;width:54px;height:54px;border-width:5px}
+html.phone .tzcp{margin-left:-22px}
 html.phone .tzpv .tzdh{display:flex;align-items:center;margin:26px 2px 12px;font-size:22px}
 html.phone .tzpvg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 html.phone .tzpvg .tzpi{border-radius:18px}
@@ -9292,6 +9283,45 @@ html.phone .qzbd{background:var(--fg);color:#000}
 html.phone .qzit p{font-size:14.5px;color:#d6d4cf}
 html.phone .qzex{background:var(--surf2);color:var(--fg)}
 html.phone .qzfoot{padding:2px 4px 0;font-size:13px}
+</style>
+<style id="phone-motion">
+/* ═════════ TELEFON: hareket, bildirim, yatay soru ═════════ */
+@keyframes phRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes phToast{0%{transform:translateY(-26px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
+/* Tam sayfalar: aşağıdan yumuşakça yükselir, kapanırken hafifçe çöker */
+html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc){transform:translateY(30px) scale(.985);transition:opacity .38s var(--ease),transform .65s var(--ease),visibility 0s .38s}
+html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc).on{transform:none;transition-delay:0s}
+html.phone .qv{transition:opacity .35s var(--ease),visibility 0s .35s}
+html.phone .qz{transition:opacity .4s var(--ease),visibility 0s .4s}
+html.phone .qzc{transition:transform .65s var(--ease)}
+/* Giriş animasyonları kısa kalsın: uzun sıralı gecikme içeriği geç getirmesin */
+html.phone [style*="--i"]{animation-delay:calc(min(var(--i,0),6)*45ms)!important}
+html.phone :is(#tz,#tzwt) .hcd,html.phone :is(#tz,#tzwt) .hsc,html.phone .tzpk,html.phone .rsq{transition:transform .5s var(--sp),background .3s var(--ease)}
+html.phone .qi{transition:transform .5s var(--sp)}
+html.phone .qi:active{transform:scale(.96)}
+/* Alt gezinme: buğulu cam */
+html.phone #phn{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
+
+/* Bildirimler: genişliği içeriğe göre, metin sığar, cam görünümlü */
+html.phone .qs,html.phone .qun{left:0;right:0;width:max-content;max-width:calc(100% - 32px);margin:0 auto;height:auto;min-height:48px;padding:13px 22px;border-radius:26px;background:rgba(28,28,28,.98);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(255,255,255,.09),0 18px 40px -12px rgba(0,0,0,.8);color:#f4f4f2;font:600 15px/1.35 Inter,system-ui,sans-serif;text-align:center;justify-content:center;white-space:normal;transform:translateY(-110px);opacity:0;transition:transform .6s var(--ease),opacity .35s var(--ease)}
+html.phone .qs.on,html.phone .qun.on{transform:none;opacity:1}
+html.phone .qun{padding:6px 6px 6px 22px;justify-content:space-between;gap:14px;white-space:nowrap}
+html.phone .qun button{height:38px;background:rgba(255,255,255,.14)}
+
+/* Yatay: soru görseli ekranı doldursun (üst/alt boşluklar küçüldü, kontroller görselin üstünde yüzer) */
+@media (orientation:landscape) and (max-height:520px){
+html.phone .qvs{padding:8px 12px}
+html.phone .qv img{border-radius:14px}
+html.phone .qvm{top:10px;left:12px;background:rgba(18,18,18,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html.phone .qva{bottom:10px;right:12px}
+html.phone .qvb{bottom:10px}
+/* Test çözme: görsel solda büyük, cevaplar sağda dar sütunda */
+html.phone .tzrb{grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:minmax(0,1fr);gap:14px;padding:0 16px 10px}
+html.phone .tzrs{overflow-y:auto;min-height:0}
+html.phone .tzrd{flex-wrap:wrap;overflow:visible}
+html.phone .tzrt{padding-top:10px}
+}
+@media (prefers-reduced-motion:reduce){html.phone *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
 <script>
