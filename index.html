@@ -3213,38 +3213,42 @@ html.phone .stb{font-size:0;gap:0;padding:0 12px}
 </style>
 <style id="phone-settings-css">
 /* ───────── Ayarlar (telefon) ─────────
-   Tablet sayfasının içeriği aynen kullanılır (buildSettings); yalnızca yerleşim telefona uyarlanır.
-   Telefon her zaman koyu tema olduğu için "Görünüm" bölümü ve klavye kısa yolları kartı gizli. */
+   Bölüm menüsü yok: tek akışta, başlıklı gruplar halinde tam genişlikte kartlar.
+   Görünüm bölümü (telefon hep koyu) ve klavye kısa yolları kartı gizli. */
 html.phone{--dock-space:calc(var(--tab-h) + 28px)}
-html.phone #sp-gor,html.phone #spn [data-s="gor"],html.phone .kbc{display:none!important}
+html.phone #sp-gor,html.phone #spn,html.phone .kbc,html.phone .sp-foot,html.phone .sp-rail>p{display:none!important}
 html.phone .drop small{display:none}
-html.phone .sp{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
-html.phone .sp-rail{padding:calc(var(--top) + 8px) 16px 0}
-html.phone .sp-rail>p,html.phone .sp-foot{display:none}
-html.phone .sp-rail h1{font-size:38px;letter-spacing:-.8px;margin-bottom:14px}
-html.phone .sp-nav{flex-direction:row;gap:8px}
-html.phone .sp-nav button{flex:1;justify-content:center;padding:12px 10px;gap:8px;font-size:16px;border-radius:999px;background:var(--surf)}
-html.phone .sp-nav button.on{background:var(--fg);color:var(--bg)}
-html.phone .sp-nav svg{width:20px;height:20px}
-html.phone .sp-main{padding:18px 16px var(--dock-space)}
-html.phone .sp-sec{margin-bottom:30px}
-html.phone .sp-sec .grp{font-size:20px;margin-bottom:12px}
-html.phone .sp-g{grid-template-columns:1fr;gap:12px}
-html.phone .card{padding:18px;border-radius:22px}
-html.phone .card.lc{gap:12px}
-html.phone .card .btn{min-height:46px}
-html.phone .lpm{flex-direction:column}
-html.phone .lpm button{height:auto;min-height:48px;padding:10px 12px;line-height:1.2}
+/* Yatay kaymayı önle: her seviyede min-width:0 */
+html.phone #set,html.phone .sp,html.phone .sp-main,html.phone .sp-in,html.phone .sp-sec,html.phone .sp-g,html.phone .card{min-width:0;max-width:100%}
+html.phone .sp{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+html.phone .sp-rail{padding:calc(var(--top) + 8px) 18px 0}
+html.phone .sp-rail h1{font-size:38px;letter-spacing:-.8px;margin:0}
+html.phone .sp-main{overflow-x:hidden;padding:8px 16px var(--dock-space)}
+html.phone .sp-in{max-width:none}
+html.phone .sp-sec{margin-bottom:26px}
+html.phone .sp-sec .grp{font-size:20px;margin:14px 2px 12px}
+html.phone .sp-lead{margin:-4px 2px 14px;font-size:14px;line-height:1.4}
+html.phone .sp-g{grid-template-columns:minmax(0,1fr);gap:12px}
+html.phone .card{padding:18px;border-radius:22px;overflow-wrap:anywhere}
+html.phone .card h2{font-size:19px;line-height:1.2}
+html.phone .card p{line-height:1.4}
+/* Satır düzenli kartlar: metin üstte, eylem altta tam genişlikte */
+html.phone .card.lc{flex-direction:column;align-items:stretch;gap:14px}
+html.phone .card.lc>div:first-child{flex:none}
+html.phone .dots{flex-wrap:wrap;row-gap:6px}
+html.phone .card .btn{min-height:48px;width:100%;justify-content:center;text-align:center}
+html.phone .card .row{margin-top:14px}
+html.phone .lpm{flex-direction:column;width:100%;margin-top:0}
+html.phone .lpm button{flex:none;width:100%;height:auto;min-height:48px;padding:10px 12px;line-height:1.2}
+html.phone .dmc>.row,html.phone #dib>.row{display:block}
 html.phone .dgc{flex-direction:column;align-items:stretch;gap:14px}
-html.phone .dgr{text-align:left}
-html.phone .dgr .btn{width:100%;justify-content:center}
-html.phone .dmc>.row .btn,html.phone #dib>.row .btn{width:100%}
+html.phone .dgr{text-align:left;flex:none}
+html.phone .chips{margin-top:12px}
 @media (orientation:landscape) and (max-height:520px){
-html.phone .sp-rail{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:var(--top) 20px 0}
-html.phone .sp-rail h1{margin:0;font-size:30px}
-html.phone .sp-nav{flex:0 1 360px}
-html.phone .sp-main{padding:14px 20px var(--dock-space)}
-html.phone .sp-g{grid-template-columns:1fr 1fr}
+html.phone .sp-rail{padding:var(--top) 20px 0}
+html.phone .sp-rail h1{font-size:30px}
+html.phone .sp-main{padding:10px 20px var(--dock-space)}
+html.phone .sp-g{grid-template-columns:repeat(2,minmax(0,1fr))}
 html.phone .sp-g>.wide{grid-column:1/-1}
 html.phone .lpm{flex-direction:row}
 }
