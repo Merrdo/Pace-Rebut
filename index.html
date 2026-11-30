@@ -550,8 +550,8 @@ div.hl small{display:block;font-size:14px;font-weight:500;color:var(--dim);curso
 .c1hb{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:9px 14px 9px calc(var(--gw) + 6px);border-bottom:1px solid var(--ln)}
 .c1hb:empty{display:none}
 .c1hb .c1hv{font-size:14px;padding:3px 11px 2px 12px;border-radius:9px;max-width:100%}
-.c1{--nl:#2b7de9}
-html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5aa2ff}
+.c1{--nl:var(--cac-l,#2b7de9)}
+html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:var(--cac-d,#5aa2ff)}
 .c1 .c1nl,.c1 .c1nl:before{background:var(--nl)}
 /* Takvim: geçiş katmanları + saat etiketleri */
 .c1b{position:relative;overflow:hidden}
@@ -777,6 +777,27 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 .cs-main .card{will-change:auto}
 @media (max-width:1000px){.cs{grid-template-columns:230px minmax(0,1fr)}.cs-rail{padding-left:22px}.cs-main{padding:28px 28px var(--dock-space) 16px}.cs-g{grid-template-columns:1fr}}
 @media (max-width:860px){.cs{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.cs-rail{flex-direction:row;align-items:center;gap:14px;padding:22px 24px 0}.cs-badge{width:48px;height:48px;margin:0;border-radius:16px;flex:none}.cs-badge svg{width:24px;height:24px}.cs-rail h1{margin:0;font-size:30px;flex:1}.cs-rail>p,.cs-rail .sp-nav,.cs-sum{display:none}.cs-done{margin:0;width:auto;height:46px;padding:0 20px;border-radius:999px;font-size:16px}.cs-main{padding:18px 24px var(--dock-space)}}
+/* Vurgu rengi seçici */
+.dp{--nl:var(--cac-l,#2b7de9)}
+.cs-ac.card{display:block;padding:24px}
+.cs-ac .cs-ah{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.cs-ac .cs-ah .ic{width:52px;height:52px;border-radius:18px;background:var(--nl);color:#fff;display:grid;place-items:center;flex:none;transition:background .3s}
+.cs-ac .cs-ah .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cs-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.cs-sw button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border-radius:18px;background:var(--surf2);font-size:14px;font-weight:700;transition:transform .5s var(--sp),box-shadow .3s}
+.cs-sw button:active{transform:scale(.94)}
+.cs-sw button i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cs-sw button i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);transition:opacity .25s,transform .5s var(--sp)}
+.cs-sw button.on{box-shadow:inset 0 0 0 2.5px var(--k)}
+.cs-sw button.on i svg{opacity:1;transform:none}
+.cs-sw .cus input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.cs-sw .cus i{background:conic-gradient(#e5484d,#f08a24,#e8c21a,#2fa866,#14a8b8,#2b7de9,#8b5cf6,#e5489b,#e5484d)}
+.cs-pv{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.cs-pv span{padding:8px 16px;border-radius:999px;background:var(--nl);color:#fff;font-size:14px;font-weight:700}
+.cs-pv b{font:700 15px Inter,system-ui,sans-serif;color:var(--nl);box-shadow:inset 0 -3px 0 var(--nl);padding:4px 6px 5px}
+.cs-pv em{font-style:normal;font-size:14px;font-weight:600;color:var(--dim)}
+.cs-ac{--nl:var(--cac-l,#2b7de9)}
+html[data-theme=dark] .cs-ac,html[data-theme=dark] .dp{--nl:var(--cac-d,var(--cac-l,#5aa2ff))}
 .tg{position:relative;width:58px;height:34px;border-radius:999px;background:var(--surf2);flex:none;transition:background .35s}
 .tg i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .55s var(--sp)}
 .tg.on{background:var(--tgc,var(--fg))}.tg.on i{transform:translateX(24px)}.tg[style*="--tgc"].on i{background:#fff}
@@ -2656,7 +2677,7 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 .cp-g button{height:36px;border-radius:50%;font:600 14px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg);transition:background .2s,transform .3s var(--sp)}
 .cp-g button:active{transform:scale(.88)}
 .cp-g button.o{color:color-mix(in srgb,var(--fg) 30%,var(--bg))}
-.cp-g button.t{color:var(--nl,#2b7de9);font-weight:800}
+.cp-g button.t{color:var(--nl,var(--cac-l,#2b7de9));font-weight:800}
 .cp-g button.on{color:var(--ink,#111);font-weight:800}
 /* ===== Ekleme bildirimi ===== */
 .c1nt{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:90;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(560px,calc(100vw - 24px));padding:10px 10px 10px 12px;border-radius:22px;background:var(--glass2,rgba(255,255,255,.92));color:var(--fg);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 8%,transparent),0 18px 44px -12px rgba(0,0,0,.35);transform:translate(-50%,-130%) scale(.96);opacity:0;touch-action:none;transition:transform .6s cubic-bezier(.32,1.3,.5,1),opacity .35s var(--ease)}
@@ -2685,7 +2706,7 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 .cp-g button{position:relative;isolation:isolate;background:none!important;transition:color .25s var(--ease),transform .35s var(--sp)}
 .cp-g button::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;z-index:-1;background:var(--pc,var(--fg));opacity:0;transform:scale(.55);transition:transform .5s var(--sp),opacity .25s var(--ease)}
 .cp-g button.on::before{opacity:1;transform:none;box-shadow:0 6px 14px -7px color-mix(in srgb,var(--pc,var(--fg)) 95%,#000),inset 0 0 0 1px color-mix(in srgb,#fff 28%,transparent)}
-.cp-g button.t:not(.on)::before{opacity:1;transform:none;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--nl,#2b7de9) 55%,transparent)}
+.cp-g button.t:not(.on)::before{opacity:1;transform:none;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--nl,var(--cac-l,#2b7de9)) 55%,transparent)}
 .cp-g button.on.t::before{box-shadow:0 6px 14px -7px color-mix(in srgb,var(--pc,var(--fg)) 95%,#000),inset 0 0 0 1px color-mix(in srgb,#fff 28%,transparent)}
 .cp-g button.on{color:var(--ink,#111)}
 @media (hover:hover){.cp-g button:not(.on):hover::before{opacity:1;transform:none;background:var(--surf2)}}
@@ -4358,9 +4379,13 @@ wk();sync();paint();ctlPoke();setInterval(tick,40);
 
 
 /* Takvim */
-var CK="dd-cal",CS={items:[],set:{r:1,d:1,a:1,w:1,td:1,al:0},nid:1},HC={},TD=new Date();
-try{var cj=JSON.parse(localStorage.getItem(CK));if(cj){if(Array.isArray(cj.items))CS.items=cj.items.filter(function(i){return i&&typeof i.t==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(i.d)});Object.assign(CS.set,cj.set||{});CS.nid=+cj.nid||1}}catch(e){}
+var CK="dd-cal",CS={items:[],set:{r:1,d:1,a:1,w:1,td:1,al:0},ac:"blue",nid:1},HC={},TD=new Date();
+try{var cj=JSON.parse(localStorage.getItem(CK));if(cj){if(Array.isArray(cj.items))CS.items=cj.items.filter(function(i){return i&&typeof i.t==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(i.d)});Object.assign(CS.set,cj.set||{});if(typeof cj.ac==="string")CS.ac=cj.ac;CS.nid=+cj.nid||1}}catch(e){}
 function csv(){try{localStorage.setItem(CK,JSON.stringify(CS))}catch(e){}}
+var ACP=[["blue","Mavi","#2b7de9","#5aa2ff"],["purple","Mor","#8b5cf6","#a78bfa"],["pink","Pembe","#e5489b","#ff7ac0"],["red","Kırmızı","#e5484d","#ff7b7f"],["orange","Turuncu","#e8780f","#ffa04d"],["green","Yeşil","#22a05a","#4cd98a"],["teal","Turkuaz","#0e9fb0","#4fd1e0"],["gray","Grafit","#55524d","#c9c6c0"]];
+function acGet(){var k=CS.ac,i;for(i=0;i<ACP.length;i++)if(ACP[i][0]===k)return ACP[i];if(/^#[0-9a-f]{6}$/i.test(k))return["custom","Özel",k,"color-mix(in srgb,"+k+" 70%,#fff)"];return ACP[0]}
+function acApply(){var a=acGet(),r=document.documentElement.style;if(a[0]==="blue"){r.removeProperty("--cac-l");r.removeProperty("--cac-d")}else{r.setProperty("--cac-l",a[2]);r.setProperty("--cac-d",a[3])}}
+acApply();
 var MN=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],WD=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"],WS=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],
 RB={2026:[[2,20],[4,27]],2027:[[2,9],[4,16]],2028:[[1,26],[4,5]],2029:[[1,14],[3,24]],2030:[[1,4],[3,14]]},
 KN={2026:[[11,10,"Regaip Kandili"]],2027:[[0,4,"Miraç Kandili"],[0,22,"Berat Kandili"],[1,8,"Ramazan Ayının Başlangıcı"]]},
@@ -4414,9 +4439,10 @@ function paintS(){
   };
   function card(k){var x=SI[k[0]];return'<div class="card"><div class="ic" style="--c:'+x[0]+'"><svg viewBox="0 0 24 24">'+x[1]+'</svg></div><div class="cs-t"><h2>'+k[1]+'</h2><p>'+k[2]+'</p></div><button class="tg'+(CS.set[k[0]]?" on":"")+'" '+(({r:"#2fbf71",w:"#9b6cff"})[k[0]]?'style="--tgc:'+({r:"#2fbf71",w:"#9b6cff"})[k[0]]+'" ':"")+'data-g="'+k[0]+'" aria-label="'+k[1]+'"><i></i></button></div>'}
   $("#cset").innerHTML='<div class="cs">'+
-    '<aside class="cs-rail"><div class="cs-badge"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5h7"/></svg></div><h1>Takvim ayarları</h1><p>Özel günler, To Do ve otomatik kilit.</p><nav class="sp-nav" aria-label="Bölümler"><button type="button" data-cs="0" class="on"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Özel günler</button><button type="button" data-cs="1"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Davranış</button><button type="button" data-cs="2"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Gün listesi</button></nav><div class="cs-sum" id="cssum"></div><button class="cs-done" data-x="1" type="button"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bitti</button></aside>'+
+    '<aside class="cs-rail"><div class="cs-badge"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5h7"/></svg></div><h1>Takvim ayarları</h1><p>Özel günler, To Do ve otomatik kilit.</p><nav class="sp-nav" aria-label="Bölümler"><button type="button" data-cs="0" class="on"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Özel günler</button><button type="button" data-cs="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18c1.4 0 2-1 1.5-2.2-.5-1.2.2-2.3 1.6-2.3H17a4 4 0 004-4c0-4.4-4-9.5-9-9.5z"/></svg>Vurgu rengi</button><button type="button" data-cs="2"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Davranış</button><button type="button" data-cs="3"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Gün listesi</button></nav><div class="cs-sum" id="cssum"></div><button class="cs-done" data-x="1" type="button"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bitti</button></aside>'+
     '<div class="cs-main"><div class="cs-in">'+
       '<section class="cs-sec"><div class="cs-grp">Özel günler</div><div class="cs-g">'+KS.map(card).join("")+'</div></section>'+
+      '<section class="cs-sec"><div class="cs-grp">Vurgu rengi</div>'+acCard()+'</section>'+
       '<section class="cs-sec"><div class="cs-grp">Davranış</div><div class="cs-g">'+KX.map(card).join("")+'</div></section>'+
       '<section class="cs-sec"><div class="cs-grp">Gün listesi</div><div class="card cs-list"><div class="cs-lh"><div><h2>Hangi gün hangi tarihe denk geliyor</h2><p>Yıl ve liste türünü seçerek özel günleri incele.</p></div><div class="gy"><button class="kb" data-ly="-1" aria-label="Önceki yıl"><svg viewBox="0 0 24 24">'+IC.p+'</svg></button><b id="gyv">'+cl.y+'</b><button class="kb" data-ly="1" aria-label="Sonraki yıl"><svg viewBox="0 0 24 24">'+IC.n+'</svg></button><button class="chip'+(cl.t==="r"?" on":"")+'" data-lt="r">Türkiye</button><button class="chip'+(cl.t==="w"?" on":"")+'" data-lt="w">Uluslararası</button></div></div><div class="gl '+cl.t+'" id="gl">'+glist()+'</div></div></section>'+
     '</div></div></div>';
@@ -4427,6 +4453,14 @@ function paintS(){
   mn.addEventListener("scroll",function(){if(!tk)tk=requestAnimationFrame(spy)},{passive:true});
   nv.forEach(function(b){b.addEventListener("click",function(){var e=secs[+b.dataset.cs];if(e)mn.scrollTo({top:mn.scrollTop+rel(e)-4,behavior:"smooth"})})});
 }
+function acCard(){
+  var a=acGet(),cus=a[0]==="custom";
+  var ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var sw=ACP.map(function(c){return'<button type="button" data-ac="'+c[0]+'" class="'+(a[0]===c[0]?"on":"")+'" style="--k:'+c[2]+'" aria-label="'+c[1]+'" aria-pressed="'+(a[0]===c[0])+'"><i>'+ck+'</i>'+c[1]+'</button>'}).join("");
+  sw+='<button type="button" class="cus'+(cus?" on":"")+'" style="--k:'+(cus?a[2]:"#8a8782")+'" aria-label="Özel renk"><i>'+ck+'</i>Özel<input type="color" id="acc" value="'+(cus?a[2]:"#2b7de9")+'" aria-label="Özel renk seç"></button>';
+  return'<div class="card cs-ac"><div class="cs-ah"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18c1.4 0 2-1 1.5-2.2-.5-1.2.2-2.3 1.6-2.3H17a4 4 0 004-4c0-4.4-4-9.5-9-9.5z"/></svg></div><div class="cs-t"><h2>Vurgu rengi</h2><p>Bugünün işareti, şimdi çizgisi, görünüm anahtarı ve tarih seçicideki vurgular bu renkte olur.</p></div></div><div class="cs-sw">'+sw+'</div><div class="cs-pv"><span>Gün</span><b>Bugün</b><em>Önizleme</em></div></div>'
+}
+function acSet(k){CS.ac=k;acApply();csv();var el=$("#cset .cs-ac");if(el){var n=document.createElement("div");n.innerHTML=acCard();el.replaceWith(n.firstChild)}if(window.c1Refresh)window.c1Refresh()}
 function csSum(){
   var el=$("#cssum");if(!el)return;
   var it=[["r","Resmi tatiller","#2fbf71"],["w","Uluslararası günler","#9b6cff"],["td","To Do ve not alanı","#8ecbff"],["al","Otomatik kilit","#ffd36b"]],n=0;
@@ -4436,9 +4470,11 @@ function csSum(){
 $("#cset").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   if(b.dataset.x){$("#cset").classList.remove("on")}
+  else if(b.dataset.ac){acSet(b.dataset.ac)}
   else if(b.dataset.g){CS.set[b.dataset.g]=CS.set[b.dataset.g]?0:1;b.classList.toggle("on",!!CS.set[b.dataset.g]);csv();csSum();if(b.dataset.g==="al"&&window.c1LkReset)window.c1LkReset();if(window.c1Refresh)window.c1Refresh()}
   else if(b.dataset.ly||b.dataset.lt){if(b.dataset.ly)cl.y+=+b.dataset.ly;else cl.t=b.dataset.lt;updL()}
 });
+$("#cset").addEventListener("input",function(e){if(e.target.id==="acc"){var v=e.target.value;CS.ac=v;acApply();csv();var b=e.target.closest("button"),a=acGet();$$("#cset .cs-sw button").forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});if(b)b.style.setProperty("--k",v)}});
 function dkDay(){var e=$("#dkd"),d=String(new Date().getDate());if(e&&e.textContent!==d)e.textContent=d}
 dkDay();setInterval(dkDay,30000);document.addEventListener("visibilitychange",dkDay);
 
