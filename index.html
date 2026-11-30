@@ -2968,9 +2968,11 @@ try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo
     r.setAttribute("data-theme","dark");  /* telefon görünümü her zaman koyu (saf siyah); kayıtlı tema tercihi değişmez */
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#000000");
     var s=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(s)s.setAttribute("content","black-translucent");
-    function fit(){var v=window.visualViewport,h=Math.max(innerHeight,v?v.height:0,screen.height||0,screen.availHeight||0);
+    function fit(){var v=window.visualViewport,land=innerWidth>innerHeight,sw=screen.width||0,sh=screen.height||0,
+      sd=land?Math.min(sw,sh):Math.max(sw,sh); /* iOS screen.* yöne göre değişmez: yatayda kısa kenarı al */
+      var h=Math.max(innerHeight,v?v.height:0,sd||0);
       r.style.setProperty("--app-h",h+"px")}
-    fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200)});
+    fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200);setTimeout(fit,600)});
     if(window.visualViewport)visualViewport.addEventListener("resize",fit);
     ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()})});
   }
@@ -3140,6 +3142,65 @@ html.phone .mod{z-index:25;padding:16px}
 html.phone .mc .row{display:flex;flex-wrap:wrap;gap:10px}
 html.phone .mc .row .btn{flex:1 1 calc(50% - 10px);min-height:48px;justify-content:center}
 </style>
+<style id="phone-landscape-css">
+/* ───────── Telefon YATAY (Kronometre / Geri sayım / Pomodoro) ─────────
+   Düzen: üstte araçlar + sekmeler, solda saat, sağda dikey kontrol düğmeleri, altta ince gezinme çubuğu.
+   Safe area kullanılmaz; yalnızca sabit değerler. */
+@media (orientation:landscape) and (max-height:520px){
+html.phone{--top:10px;--shade:0px;--tab-h:52px;--tab-pb:0px;--tap:44px}
+html.phone #ph::before{display:none}
+html.phone #phn button{gap:2px;font-size:10px}
+html.phone #phn svg{width:22px;height:22px}
+html.phone #phn button.on svg{transform:translateY(-1px) scale(1.08)}
+html.phone #phn button.on span{transform:none}
+
+/* Üst araçlar */
+html.phone .stb{top:var(--top);left:28px}
+html.phone .fsb{top:var(--top);right:28px}
+html.phone .mn{top:var(--top);right:84px}
+
+/* Kabuk: üst 10px, altta gezinme çubuğu kadar boşluk */
+html.phone .tw{padding:var(--top) 0 var(--tab-h)}
+html.phone .app.fs .tw{padding:var(--top) 0 12px}
+html.phone .tswt .swt-nav{height:46px;gap:24px}
+html.phone .tswt .swt-nav button{font-size:1rem}
+html.phone .tswt .swt-page{padding:56px 116px 8px 28px}  /* sağ 116px: kontrol sütunu için yer */
+html.phone .app.fs .tswt .swt-page{padding-top:0}
+
+/* Saat: yüksekliğe göre sınırlı, taşmaz */
+html.phone .clk{font-size:min(18vw,31vh);margin:4px 0 2px}
+html.phone .clk.h{font-size:min(12.5vw,31vh)}
+html.phone .app.fs .clk{font-size:min(22vw,50vh)}
+html.phone .app.fs .clk.h{font-size:min(15vw,50vh)}
+html.phone .ts{margin-bottom:6px;font-size:16px}
+
+/* Kontroller: sağda dikey sütun */
+html.phone .tctl{position:absolute;z-index:3;right:28px;top:calc(var(--top) + 52px);bottom:var(--tab-h);margin:auto 0;height:max-content;width:72px;flex-direction:column;align-items:center;gap:14px}
+html.phone .app.fs .tctl{top:0;bottom:0}
+html.phone .cb{width:52px;height:52px}
+html.phone .cb.main{width:72px;height:72px}
+html.phone .cb svg{width:24px;height:24px}
+html.phone .cb.main svg{width:30px;height:30px}
+
+/* Geri sayım hazır süreleri: tek satır (−5 · 15 · 25 · 40 · 60 · 90 · +5) */
+html.phone .pre{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:min(560px,calc(100vw - 172px))}
+html.phone .chip,html.phone .chip[data-a],html.phone .chip[data-a="-5"],html.phone .chip[data-a="5"]{grid-column:auto;order:0;height:38px;font-size:14px}
+
+/* Araçlar paneli: sağ altta küçük kart */
+html.phone .mnw{left:auto;right:16px;bottom:12px;width:min(340px,calc(100vw - 32px))}
+html.phone .mni{height:50px}
+
+/* Pencereler */
+html.phone .mod{padding:10px 16px}
+html.phone .mc{max-height:calc(var(--app-h) - 20px)}
+html.phone .mc .row .btn{flex:1 1 0}
+}
+/* Çok dar yatay ekranlarda İstatistikler yalnızca ikon */
+@media (orientation:landscape) and (max-height:520px) and (max-width:720px){
+html.phone .stb{font-size:0;gap:0;padding:0 12px}
+}
+</style>
+
 </head>
 <body>
 <div id="ph">
