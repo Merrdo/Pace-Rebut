@@ -2987,7 +2987,7 @@ html.phone,html.phone body{background:#000!important;height:var(--app-h)!importa
 /* Tablet arayüzünden yalnızca telefona uyarlanan parçalar kullanılır; geri kalanı gizli kalır */
 html.phone .app:before{display:none!important}  /* "tablet için tasarlandı" uyarısı telefonda kapalı */
 html.phone .dock{display:none!important}
-html.phone main>.view:not(#v-timer):not(#v-settings){display:none!important}
+html.phone main>.view:not(#v-timer):not(#v-settings):not(#v-questions){display:none!important}
 html.phone .app{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:#000;z-index:0;overflow:hidden}
 html.phone main{height:var(--app-h)}
 #ph{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:transparent;overflow:hidden;z-index:1;pointer-events:none}
@@ -3109,7 +3109,7 @@ html.phone .mni svg{width:26px;height:26px}
 html.phone .mni+.mni{margin-top:2px}
 /* Tam ekran (odak) modunda alt gezinme çubuğu aşağı kayıp gizlenir */
 #phn{transition:transform .6s var(--ease)}
-#ph.fs #phn,html.phone:has(.sheet.on,.mod.on,.qv.on,.qc.on,.mn.on) #phn{transform:translateY(105%);pointer-events:none}
+#ph.fs #phn,html.phone:has(.sheet.on,.mod.on,.qv.on,.qc.on,.mn.on,.app.qsel,.tz.on,.tzp.on,.tzpv.on,.tzr.on,.tzs.on,.tzm.on,.qk.on) #phn{transform:translateY(105%);pointer-events:none}
 /* İstatistikler (telefon): sıkışmayan aylık takvim, iki sütunlu alt özet */
 html.phone #stbody .mcal{padding:18px 12px 16px}
 html.phone #stbody .mh{padding:0 4px}
@@ -3262,6 +3262,41 @@ html.phone .lpm{flex-direction:row}
 .lh>.dl{order:2}
 .lh>.grip{order:3;margin-right:-6px}
 </style>
+<style id="phone-questions-css">
+/* ───────── Sorular (telefon) ─────────
+   Üst: başlık + Test; altında Fotoğraf çek / Yükle. Arama tam genişlikte, altında üç araç düğmesi (ikon + küçük yazı).
+   Kartlar 2 sütun (yatayda 4). */
+html.phone #v-questions{padding:calc(var(--top) + 8px) 16px var(--dock-space);overflow-x:hidden}
+html.phone #v-questions:not(.on){visibility:hidden;opacity:0;will-change:auto}  /* telefonda katman canlı tutma hilesi kapalı */
+html.phone .qw{max-width:none;min-width:0}
+html.phone .qh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;align-items:center;margin-bottom:16px}
+html.phone .qa{display:contents}
+html.phone .qh h1{grid-column:1;grid-row:1;font-size:38px;letter-spacing:-.8px;white-space:nowrap}
+html.phone .qh h1 em{font-size:20px;margin-left:8px}
+html.phone .qh .qb{height:50px;justify-content:center;padding:0 12px;font-size:16px;min-width:0}
+html.phone #qtz{grid-column:2;grid-row:1;justify-self:end;height:44px;padding:0 18px}
+html.phone #qcam{grid-column:1;grid-row:2}
+html.phone #qadd{grid-column:2;grid-row:2}
+html.phone .qsr{flex-wrap:wrap;gap:10px;margin:0 0 16px}
+html.phone .qsb{flex:1 1 100%}
+html.phone .qsr .qb{flex:1 1 0;min-width:0;width:auto;flex-direction:column;justify-content:center;gap:2px;height:58px;padding:0 6px;border-radius:18px;font-size:11px}
+html.phone #qsrc span,html.phone #qsort span,html.phone #qun2 span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.phone .qg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.phone .qe{padding:50px 20px}
+html.phone .qs,html.phone .qun{top:calc(var(--top) - 4px)}
+html.phone .qbar{bottom:28px}
+@media (orientation:landscape) and (max-height:520px){
+html.phone #v-questions{padding:var(--top) 20px var(--dock-space)}
+html.phone .qh{grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;margin-bottom:12px}
+html.phone .qh h1{font-size:30px}
+html.phone #qtz,html.phone #qcam,html.phone #qadd{grid-row:1;height:44px;padding:0 16px}
+html.phone #qtz{grid-column:2}html.phone #qcam{grid-column:3}html.phone #qadd{grid-column:4}
+html.phone .qsb{flex:1 1 220px}
+html.phone .qsr .qb{flex:0 0 100px}
+html.phone .qg{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+
 
 
 
