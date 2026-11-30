@@ -2975,6 +2975,14 @@ try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo
     fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200);setTimeout(fit,600)});
     if(window.visualViewport)visualViewport.addEventListener("resize",fit);
     ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()})});
+    /* Büyüteç / metin seçimi / çift dokunma yakınlaştırması: input dışında hepsi kapalı */
+    var _ed="input,textarea,[contenteditable]",_lt=0;
+    function _el(t){return t&&(t.nodeType===3?t.parentNode:t)}
+    document.addEventListener("selectstart",function(e){var t=_el(e.target);if(!(t&&t.closest&&t.closest(_ed)))e.preventDefault()},true);
+    document.addEventListener("contextmenu",function(e){var t=_el(e.target);if(!(t&&t.closest&&t.closest(_ed)))e.preventDefault()},true);
+    document.addEventListener("touchend",function(e){var n=Date.now(),t=_el(e.target);
+      if(n-_lt<350&&!(t&&t.closest&&t.closest(_ed+",button,a,label,select,[role=button],[data-a],.grip,.tzfm")))e.preventDefault();
+      _lt=n},{passive:false,capture:true});
   }
 })();
 </script>
@@ -7934,7 +7942,7 @@ function rGen(b){
     +'<div class="gn-nm"><div class="gn-ttl" id="tzss"></div><button type="button" class="gn-ed" id="tzed" aria-label="Test adını değiştir" title="Test adını değiştir"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button></div></div>'
     +'<div class="gn-bar" aria-hidden="true">'+gi.sc.map(function(c,i){return gi.counts[i]>0?'<i style="flex:'+gi.counts[i]+' 1 0;--c:'+(c.col||"#cfcbc4")+'"></i>':''}).join("")+'</div>'
     +'<ul class="gn-lg">'+(gi.sc.length?gi.sc.map(function(c,i){
-        return'<li style="--c:'+(c.col||"#cfcbc4")+'"><span>'+esc(c.lab)+'</span>'+'<b>'+gi.counts[i]+'</b></li>'}).join(""):'<li class="gn-em">Soldan bir ya da birkaç seçenek işaretle.</li>')+'</ul>';
+        return'<li style="--c:'+(c.col||"#cfcbc4")+'"><span>'+esc(c.lab)+'</span>'+'<b>'+gi.counts[i]+'</b></li>'}).join(""):'<li class="gn-em">'+(document.documentElement.classList.contains("phone")?'Yukarıdan':'Soldan')+' bir ya da birkaç seçenek işaretle.</li>')+'</ul>';
   var mt=!gi.sc.length?'':gi.per?'Her biri için ayrı':gi.bump?'Her seçenekten en az 1 soru':(G.all?'Tümü':'Toplam sayı')+(multi?' · eşit dağıtım':'');
   h+=mt?'<div class="gn-mode">'+(gi.per?QIP:QIT)+'<span>'+mt+'</span></div>':'';
   h+='<div class="gn-ac"><button type="button" class="gn-go" id="tzgo"><span>Testi başlat</span>'+ARR+'</button><button type="button" class="gn-mk" id="tzmk">Paket yap</button></div></div></aside></div>';
@@ -8908,5 +8916,118 @@ window.ddTz={open:hubOpen,fromSel:fromSel};
 $("#qtz").onclick=function(){hubOpen()};
 })();
 </script>
+<style id="phone-test-css">
+/* ===== TELEFON: Test sayfası (Test / Paketler / Geçmiş) + büyüteç engeli ===== */
+/* Çift dokunma / basılı tutma büyüteci: metin seçimi, çağrı menüsü ve çift-tık yakınlaştırma kapalı (input'lar hariç) */
+html.phone{touch-action:manipulation}
+html.phone,html.phone *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html.phone input,html.phone textarea,html.phone [contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+html.phone img{-webkit-user-drag:none;user-drag:none}
+html.phone .tzpfr .qfi.qsi,html.phone .tzin,html.phone .tzni{font-size:16px}  /* iOS odaklanınca yakınlaştırmasın */
+
+/* Kaydırıcıyı ekran dışına taşıyan kural telefonda kapalı: sağa taşma buradan geliyordu */
+html.phone .tz,html.phone .tzs{right:0;padding-right:0}
+html.phone #tz{overflow-x:hidden;overflow-y:auto}
+html.phone #tz [hidden]{display:none!important}
+html.phone #tz .tzw{width:100%;max-width:100%;min-height:100%;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+
+/* Başlık: sekmeler + Kapat tek satır, Çözülmeyenler altta */
+html.phone #tz .tzh-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 10px;margin-bottom:16px}
+html.phone #tz .tzhr{display:contents}
+html.phone #tz .tzn{grid-column:1;grid-row:1;gap:14px;min-width:0;overflow:hidden}
+html.phone #tz .tzn button{font-size:clamp(20px,6.3vw,26px);letter-spacing:-.4px}
+html.phone #tz .tzn button:after{bottom:-5px;height:3px}
+html.phone #tz #tzx{grid-column:2;grid-row:1;height:38px;padding:0 14px;font-size:14px;white-space:nowrap}
+html.phone #tz #tzuh,html.phone #tz #tzwb{grid-column:1/-1;grid-row:2;justify-self:start;height:40px;margin-top:2px}
+
+/* Devam eden test kartı: metin üstte, düğmeler altta */
+html.phone #tz .tzres{flex-direction:column;align-items:stretch;gap:12px;padding:16px;border-radius:22px;margin-bottom:12px}
+html.phone #tz .tzres>div:first-child{min-width:0}
+html.phone #tz .tzres b{font-size:17px;line-height:1.2}
+html.phone #tz .tzres small{margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.phone #tz .tzres>div:last-child{display:grid!important;grid-template-columns:1fr 1.7fr;gap:8px!important}
+html.phone #tz .tzres .tzb{height:46px;padding:0 12px}
+
+/* Test oluştur: liste kaydırılır, özet kartı altta sabit durur */
+html.phone #tz.gnp{overflow-x:hidden;overflow-y:auto}
+html.phone #tz.gnp .tzw{height:auto;min-height:100%;padding-bottom:0}
+html.phone #tz.gnp #tzb{display:flex;flex-direction:column;flex:1;min-height:0}
+html.phone #tz .gn{display:flex;flex-direction:column;gap:0;flex:1;min-height:0;width:100%}
+html.phone #tz.gnp .gn-main{flex:1 0 auto;overflow:visible;padding:0;margin:0}
+html.phone .gn-top{flex-wrap:nowrap;gap:10px;margin:0 0 14px}
+html.phone .gn-mt{gap:18px;min-width:0}
+html.phone .gn-mt button{font-size:22px}
+html.phone .gn-all{flex:none;height:36px;padding:0 14px}
+html.phone .gn-g{grid-template-columns:minmax(0,1fr);gap:8px}
+html.phone .gn .tzo{padding:12px 14px 12px 12px;border-radius:18px;gap:12px}
+html.phone .gn .tzo .tt b{font-size:16px}
+html.phone .gn .tzo em{font-size:18px}
+
+html.phone #tz .gn-sum{position:sticky;bottom:0;z-index:4;margin:14px -16px 0;padding:18px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 72%,transparent);pointer-events:none}
+html.phone #tz .gn-sumc{height:auto;padding:14px 16px 16px;border-radius:26px;pointer-events:auto;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 -8px 28px -10px rgba(0,0,0,.7)}
+html.phone .gn-r1{flex-wrap:nowrap;align-items:center;gap:10px}
+html.phone .gn-big{margin-top:0;gap:6px;min-width:0}
+html.phone .gn-big b{font-size:50px;letter-spacing:-2.5px}
+html.phone .gn-big span{font-size:17px}
+html.phone .gn-set{flex:none;height:40px;padding:0 14px 0 11px;font-size:13px;gap:7px}
+html.phone .gn-set svg{width:17px;height:17px}
+html.phone .gn-nm{margin-top:8px;gap:8px}
+html.phone .gn-ttl{font-size:17px}
+html.phone .gn-ed{width:34px;height:34px}
+html.phone .gn-bar{height:8px;margin-top:10px}
+html.phone .gn-lg{display:none}
+html.phone .gn-lg:has(.gn-em){display:block;flex:none;min-height:0;margin-top:6px}
+html.phone .gn-lg li.gn-em{padding:0;font-size:13px}
+html.phone .gn-mode{margin-top:8px}
+html.phone .gn-ac{flex-direction:row;gap:8px;margin-top:12px}
+html.phone .gn-go{flex:1;min-width:0;height:52px;font-size:16px}
+html.phone .gn-mk{flex:none;height:52px;padding:0 20px}
+
+/* Paketler + Geçmiş */
+html.phone #tz .tzpg{grid-template-columns:minmax(0,1fr);gap:10px}
+html.phone #tz .tzpk{min-height:0;padding:16px;border-radius:22px}
+html.phone #tz .tzpk h3{font-size:21px}
+html.phone #tz .tzpk .ac{padding-top:14px}
+html.phone #tz .tzpk .ac .tzb{height:44px;padding:0 18px;font-size:15px}
+html.phone #tz .tzdh{margin:20px 2px 10px;font-size:20px}
+html.phone #tz .hst{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html.phone #tz .hst .hsc:last-child{grid-column:1/-1}
+html.phone #tz .hsc{padding:14px;border-radius:20px}
+html.phone #tz .hsc>b{font-size:32px}
+html.phone #tz .hsc small{font-size:13px}
+html.phone #tz .hcd{min-height:0;padding:16px;border-radius:22px}
+html.phone #tz .hcd .hcn,html.phone #tz .hcd .hcq{font-size:20px}
+html.phone #tz .hcd .hch{gap:10px}
+html.phone #tz .hcd .hcf{flex-wrap:wrap;gap:10px;padding-top:12px}
+html.phone #tz .hcd .hcp{height:38px;padding:0 14px;font-size:20px}
+html.phone .tzfab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px}
+
+/* Paket düzenleme */
+html.phone .tzph{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 8px}
+html.phone .tzptm,html.phone .tzpti{font-size:30px}
+html.phone .tzpb{padding-bottom:0}
+html.phone .tzpfr{flex-wrap:wrap;gap:8px;padding:2px 16px 10px}
+html.phone .tzpfr .qsb{flex:1 1 100%}
+html.phone .tzpfr .tzfs{margin-left:auto}
+html.phone .tzfm.on{width:min(var(--w1,520px),calc(100vw - 32px))}
+html.phone .tzfw{width:100%}
+html.phone .tzpfs{grid-template-columns:minmax(0,1fr)}
+html.phone .tzpgw{padding:0 14px calc(100px + env(safe-area-inset-bottom,0px))}
+html.phone .tzpgd,html.phone .tzpgw .qg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+/* Test çözme, sonuç, mod seçimi */
+html.phone .tzrt{padding:calc(12px + env(safe-area-inset-top,0px)) 16px 8px}
+html.phone .tzrc b{font-size:24px}
+html.phone .tzrp{margin:0 16px 10px}
+html.phone .tzrb{padding:0 16px calc(14px + env(safe-area-inset-bottom,0px))}
+html.phone #tzs .tzw,html.phone #tzwt .tzw{padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
+html.phone .tzh h1{font-size:32px}
+html.phone .tzth{width:96px}
+html.phone .tzmg{grid-template-columns:minmax(0,1fr);gap:12px}
+html.phone .tzmo{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:0;padding:18px}
+html.phone .tzmh h1{font-size:30px}
+html.phone .tzmb{padding:10px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+</style>
+
 </body>
 </html>
