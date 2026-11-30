@@ -2995,7 +2995,7 @@ html.phone,html.phone body{background:#000!important;height:var(--app-h)!importa
 /* Tablet arayüzünden yalnızca telefona uyarlanan parçalar kullanılır; geri kalanı gizli kalır */
 html.phone .app:before{display:none!important}  /* "tablet için tasarlandı" uyarısı telefonda kapalı */
 html.phone .dock{display:none!important}
-html.phone main>.view:not(#v-timer):not(#v-settings):not(#v-questions){display:none!important}
+html.phone main>.view:not(#v-timer):not(#v-settings):not(#v-questions):not(#v-cal){display:none!important}
 html.phone .app{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:#000;z-index:0;overflow:hidden}
 html.phone main{height:var(--app-h)}
 #ph{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:transparent;overflow:hidden;z-index:1;pointer-events:none}
@@ -9339,5 +9339,61 @@ function chk(){q=0;R.classList.toggle("ovl",!!document.querySelector(SEL));R.cla
 function sch(){if(!q)q=requestAnimationFrame(chk)}
 new MutationObserver(sch).observe(R,{subtree:true,attributes:true,attributeFilter:["class"]});chk()})();
 </script>
+<style id="phone-cal">
+/* ═════════ TELEFON: TAKVİM ═════════
+   Aynı takvim motoru (Gün / Hafta / Ay / Yıl, etkinlik, To Do) kullanılır; yalnızca telefona uygun yerleşim ve hareket eklenir. */
+html.phone #v-cal{--pt:calc(var(--top,52px) + env(safe-area-inset-top,0px));--pb:calc(var(--tab-h,96px) + env(safe-area-inset-bottom,0px));--nl:#4f9dff;background:#000}
+html.phone #v-cal .c1{--gw:40px;padding:var(--pt) 0 var(--pb);background:#000}
+/* Başlık satırı: solda ay/yıl, sağda Bugün + Ayarlar. Çakışma yok. */
+html.phone #v-cal .c1h{margin:0 124px 0 16px;height:44px;align-items:center;gap:7px;font-size:30px;letter-spacing:-.03em;min-width:0;overflow:hidden}
+html.phone #v-cal .c1h>*{flex:none;white-space:nowrap}
+html.phone #v-cal .c1nv{display:none}
+html.phone #v-cal .c1st{top:var(--pt);width:44px;height:44px;background:#161616;animation:pcIn .5s var(--ease) both}
+html.phone #v-cal .c1st:not(.c1td){right:14px}
+html.phone #v-cal .c1td{right:66px;animation-delay:.05s}
+@keyframes pcIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+/* Görünüm anahtarı: tam genişlik, 4 eşit parça */
+html.phone #v-cal .c1sw{position:relative;top:auto;left:auto;right:auto;margin:12px 16px 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:auto;padding:3px;background:#141414;transform:none}
+html.phone #v-cal .c1sw i{width:calc((100% - 6px)/4);background:var(--nl)}
+html.phone #v-cal .c1sw button{height:36px;font-size:14px;min-width:0;padding:1px 0 0}
+html.phone #v-cal .c1b{min-height:0}
+/* Ay: gün adları + ızgara */
+html.phone #v-cal .c1w{margin:0 6px 2px}
+html.phone #v-cal .c1w span{padding:4px 0 6px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--dim)}
+html.phone #v-cal .c1w span:nth-child(6),html.phone #v-cal .c1w span:nth-child(7){color:#6d6b67}
+html.phone #v-cal .c1g{margin:0 6px;gap:0}
+html.phone #v-cal .c1t{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:center;align-content:stretch;gap:3px;padding:4px 2px 2px;min-width:0;overflow:hidden}
+html.phone #v-cal .c1t .c1ev{align-self:stretch;flex:none;max-width:100%;margin:0}
+html.phone #v-cal .c1t b{min-width:30px;height:30px;font-size:15px}
+html.phone #v-cal .c1ev{width:100%;gap:2px;overflow:hidden}
+/* Ay hücresi: yazı yerine ince renkli çubuk (okunur kalsın diye ayrıntı Gün görünümünde) */
+html.phone #v-cal .c1mg .c1hv,html.phone #v-cal .c1g .c1hv{width:calc(100% - 10px);height:5px;min-height:5px;margin:0 auto;padding:0;border-radius:3px;font-size:0;line-height:0;overflow:hidden;color:transparent;background:var(--hc,#2fbf71);opacity:.9}
+html.phone #v-cal .c1g .c1ev{gap:3px;padding-top:2px}
+/* Gün adı + tarih şeridi: üst üste, sıkışmaz */
+html.phone #v-cal .c1dn,html.phone #v-cal .c1wb{flex-direction:column;gap:1px;line-height:1.1;font-size:12px}
+html.phone #v-cal .c1dn b,html.phone #v-cal .c1wb b{font-size:17px}
+html.phone #v-cal .c1dn small,html.phone #v-cal .c1wb small{font-size:11px;font-weight:600;color:var(--dim)}
+html.phone #v-cal .c1dc{padding:0 1px 6px}
+html.phone #v-cal .c1wk{padding:6px 0}
+html.phone #v-cal .c1hp{top:6px;bottom:6px;border-radius:14px}
+html.phone #v-cal .c1hl{font-size:11px;padding-right:6px}
+/* Gün: yan panel yerine alttan açılan sayfa */
+html.phone #v-cal .c1dv{grid-template-columns:minmax(0,1fr);position:relative}
+html.phone #v-cal .c1dv>.c1pn{position:absolute;inset:0;z-index:6;background:#0b0b0b;border-left:0;border-radius:24px 24px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+html.phone #v-cal .c1dv>.c1pn.on{transform:none;visibility:visible;transition-delay:0s}
+/* Ekle (+) düğmesi alt çubuğun üstünde */
+html.phone #v-cal .c1fab{right:14px;bottom:calc(var(--pb) + 10px)}
+html.phone #v-cal .c1fb{width:52px;height:52px}
+/* Gün: şimdi etiketi çizginin üstünde, kesilmez */
+html.phone #v-cal .c1dv .c1nl:after{right:auto;left:8px;font-size:11px}
+html.phone #v-cal .c1wk .c1wb.on small{color:#0b2a4a}
+/* Takvim ayarları: alt gezinme çubuğunun üstünde biter, durum çubuğuna girmez */
+html.phone #v-cal .cset{inset:0 0 var(--pb) 0;padding-top:calc(var(--pt) - 22px);background:#000}
+/* Sayfa geçişleri */
+html.phone #v-cal .c1b.an{animation:pcSw .45s var(--ease) both}
+@keyframes pcSw{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.phone #v-cal .c1h{animation:pcIn .45s var(--ease) both}
+@media (prefers-reduced-motion:reduce){html.phone #v-cal *{animation:none!important}}
+</style>
 </body>
 </html>
