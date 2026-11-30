@@ -40,7 +40,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:light;--bg:#f4f2ee;--fg:#111;--dim:#8a8782;--surf:#fff;--surf2:#e9e6e0;--ink:#111;--ac:#111;--c:#ff90e8;--ct:#b8189a;--sp:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1);--nav-h:58px;--nav-gap:18px;--dock-space:calc(var(--nav-h) + var(--nav-gap) + 28px + env(safe-area-inset-bottom,0px))}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -3117,7 +3117,7 @@ html.phone .mni svg{width:26px;height:26px}
 html.phone .mni+.mni{margin-top:2px}
 /* Tam ekran (odak) modunda alt gezinme çubuğu aşağı kayıp gizlenir */
 #phn{transition:transform .6s var(--ease)}
-#ph.fs #phn,html.phone:has(.sheet.on,.mod.on,.qv.on,.qc.on,.mn.on,.app.qsel,.tz.on,.tzp.on,.tzpv.on,.tzr.on,.tzs.on,.tzm.on,.qk.on) #phn{transform:translateY(105%);pointer-events:none}
+#ph.fs #phn,html.phone.ovl #phn{transform:translateY(105%);pointer-events:none}
 /* İstatistikler (telefon): sıkışmayan aylık takvim, iki sütunlu alt özet */
 html.phone #stbody .mcal{padding:18px 12px 16px}
 html.phone #stbody .mh{padding:0 4px}
@@ -3157,8 +3157,8 @@ html.phone .mc .row .btn{flex:1 1 calc(50% - 10px);min-height:48px;justify-conte
 @media (orientation:landscape) and (max-height:520px){
 html.phone{--top:10px;--shade:0px;--tab-h:52px;--tab-pb:0px;--tap:44px}
 html.phone #ph::before{display:none}
-html.phone:has(#v-timer.on){--tab-h:0px}
-html.phone:has(#v-timer.on) #phn{display:none}
+html.phone.tmr{--tab-h:0px}
+html.phone.tmr #phn{display:none}
 html.phone #phn button{gap:2px;font-size:10px}
 html.phone #phn svg{width:22px;height:22px}
 html.phone #phn button.on svg{transform:translateY(-1px) scale(1.08)}
@@ -6905,7 +6905,7 @@ try{setTimeout(function(){var b=window.ddSheetGuard();if(b.length)console.warn("
 window.ddLessons=function(){return vis().map(function(l){return{g:l.g,n:l.n,c:l.c,ct:l.ct}})};
 (function(){
   /* Sürüm değişince eski servis çalışanı ve önbellek temizlenir: güncel dosya her zaman yüklenir */
-  var BUILD="2026-11-29-r4";
+  var BUILD="2026-11-30-r5";
   if(!("serviceWorker" in navigator)||location.protocol.indexOf("http")!==0)return;
   var last=null;try{last=localStorage.getItem("dd-build")}catch(e){}
   var reg=function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})};
@@ -9116,7 +9116,26 @@ html.phone .tzta{font-size:16px}
 /* Çözüldü işaretli soru kartında görsel hep okunur kalsın */
 html.phone .qi .qok{background:rgba(0,0,0,.28)}
 html.phone .qi .qok svg{height:44%}
+
+/* ===== TELEFON: hızlı açılış. Giriş animasyonları içeriği gizli tutuyordu (backwards dolgu); kaldırıldı, geçişler kısa ve yalnızca opacity ===== */
+html.phone .view{transform:none!important;transition:opacity .16s linear,visibility 0s .16s!important}
+html.phone .view.on{transition-delay:0s!important}
+html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qv,.qc,.sheet){transform:none!important;transition:opacity .16s linear,visibility 0s .16s!important}
+html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qv,.qc,.sheet).on{transition-delay:0s!important}
+html.phone :is(#tz,#tzp,#tzr,#tzs,#tzwt,#tzpv,#tzpd,#tzm,#tzd,#tzl,#qbody,#qv,#qc,#v-questions,#v-settings) *:not(circle){animation:none!important}
+html.phone .view.on .card,html.phone .view.on .sp-rail{animation:none!important}
+/* Sorular ızgarası: ekran dışı render atlama görselleri geç getiriyordu */
+html.phone .qi{content-visibility:visible;contain-intrinsic-size:none}
+html.phone .qi img,html.phone .tzpi img,html.phone .rsq-th img{content-visibility:visible}
 </style>
 
+<script>
+/* Telefon: html:has(...) her sınıf değişiminde tüm sayfayı yeniden hesaplatıyordu; yerine hafif bir gözlemci */
+(function(){var R=document.documentElement;if(!R.classList.contains("phone"))return;
+var SEL=".sheet.on,.mod.on,.qv.on,.qc.on,.mn.on,.app.qsel,.tz.on,.tzp.on,.tzpv.on,.tzr.on,.tzs.on,.tzm.on,.qk.on",q=0;
+function chk(){q=0;R.classList.toggle("ovl",!!document.querySelector(SEL));R.classList.toggle("tmr",!!document.querySelector("#v-timer.on"))}
+function sch(){if(!q)q=requestAnimationFrame(chk)}
+new MutationObserver(sch).observe(R,{subtree:true,attributes:true,attributeFilter:["class"]});chk()})();
+</script>
 </body>
 </html>
