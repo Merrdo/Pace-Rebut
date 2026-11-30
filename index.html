@@ -7109,11 +7109,17 @@ function putItems(list){
   return Promise.all(list.map(function(it){return Promise.all([blobCopy(it.blob),blobCopy(it.thumb)]).then(function(r){if(r[0])it.blob=r[0];if(r[1])it.thumb=r[1];return it})})).then(function(a){
     return tx("readwrite",function(st){a.forEach(function(it){st.put(it)})})
   }).then(function(){
+    /* WebKit eski dosyayı silebildiği için görselleri taze kopyaya bağlarız; ama önce arka planda çözüp sonra değiştiririz (titreme/kasma olmasın) */
+    function swap(img,blob,after){
+      var u=URL.createObjectURL(blob),pre=new Image();pre.src=u;
+      var go=function(){if(typeof URLS!=="undefined")URLS.push(u);img.src=u;if(after)after(u)};
+      (pre.decode?pre.decode():Promise.resolve()).then(go,go);
+    }
     list.forEach(function(it){
       var c=document.querySelector('#qbody .qi[data-id="'+it.id+'"] img');
-      if(c&&(it.thumb||it.blob)){var u=URL.createObjectURL(it.thumb||it.blob);if(typeof URLS!=="undefined")URLS.push(u);c.src=u}
+      if(c&&(it.thumb||it.blob))swap(c,it.thumb||it.blob);
       var qv=document.getElementById("qv");
-      if(qv&&qv.classList.contains("on")&&typeof qvCur!=="undefined"&&qvCur===it.id&&(it.blob||it.thumb)&&typeof qvSetImg==="function")qvSetImg(it);
+      if(qv&&qv.classList.contains("on")&&typeof qvCur!=="undefined"&&qvCur===it.id&&(it.blob||it.thumb)&&typeof qvSetImg==="function")qvSetImg(it,true);
     });
   });
 }
@@ -7490,14 +7496,16 @@ function card(icon,label,main,sub){
   t.appendChild(el("div","l",label));t.appendChild(el("div","v",main));if(sub)t.appendChild(el("div","s",sub));
   c.appendChild(i);c.appendChild(t);return c;
 }
+function qPaint(it,card,noFlush){
+  var c=card||document.querySelector('#qbody .qi[data-id="'+it.id+'"]');
+  if(!c)return;
+  if(it.solved&&!c.querySelector(".qok")){c.insertAdjacentHTML("beforeend",OKH);if(!noFlush)void c.offsetWidth}
+  if(!noFlush)c.classList.toggle("ok",!!it.solved);
+}
 function setSolved(id,val,quiet){
   var it=null;for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id){it=ITEMS[i];break}
   if(!it)return;val=!!val;
-  function paint(){
-    var c=document.querySelector('#qbody .qi[data-id="'+id+'"]');
-    if(c){if(it.solved&&!c.querySelector(".qok")){c.insertAdjacentHTML("beforeend",OKH);void c.offsetWidth}c.classList.toggle("ok",!!it.solved)}
-    if(UNS)applyFilter();
-  }
+  function paint(){qPaint(it);if(UNS)applyFilter()}
   it.solved=val;if(val)it.solvedTs=Date.now();else delete it.solvedTs;paint();
   if(!quiet)toast(val?"Çözüldü olarak işaretlendi":"Çözüldü işareti kaldırıldı");
   putItems([it]).then(null,function(){it.solved=!val;paint();toast("Kaydedilemedi")});
@@ -7697,17 +7705,28 @@ function qvAnsShow(on){
   $("#qvat").textContent=on?"Cevap":"Cevabı gör";$("#qvaa").textContent=on?qvAnsV:"";
   a.setAttribute("aria-label",on?"Cevabı gizle":"Cevabı göster");
 }
-function qvRevoke(im){if(im._u){URL.revokeObjectURL(im._u);im._u=null}if(im._f){URL.revokeObjectURL(im._f);im._f=null}}
 /* Hızlı açılış: önce küçük (640px) görsel anında gösterilir, tam çözünürlük arka planda çözülünce yerine geçer */
-function qvSetImg(it){
-  var im=$("#qvi");qvRevoke(im);qvCur=it.id;
+function qvRevoke(im){if(im._u){URL.revokeObjectURL(im._u);im._u=null}if(im._f){URL.revokeObjectURL(im._f);im._f=null}}
+function qvSetImg(it,keep){
+  var im=$("#qvi"),old=im._u,oldf=im._f;qvCur=it.id;
+  if(keep){
+    /* Aynı soru yeniden kaydedildi: görseli sessizce taze kopyaya bağla (sıfırlama/titreme yok) */
+    var kb=it.blob||it.thumb,ku=URL.createObjectURL(kb),kp=new Image();kp.src=ku;im._f=ku;
+    var kg=function(){if(qvCur!==it.id||im._f!==ku){URL.revokeObjectURL(ku);return}im.src=ku;im._u=null;if(old)URL.revokeObjectURL(old);if(oldf&&oldf!==ku)URL.revokeObjectURL(oldf)};
+    (kp.decode?kp.decode():Promise.resolve()).then(kg,kg);return;
+  }
+  qvRevoke(im);
   if(!it.thumb||!it.blob){im._u=URL.createObjectURL(it.blob||it.thumb);im.src=im._u;return}
-  var id=it.id,fu=URL.createObjectURL(it.blob),pre=new Image();
+  /* Hızlı açılış: önce hazır küçük görsel gösterilir; tam çözünürlük arka planda çözülür ve animasyon bittikten sonra yerine geçer */
+  var id=it.id,fu=URL.createObjectURL(it.blob),pre=new Image(),t0=performance.now();
   im._u=URL.createObjectURL(it.thumb);im.src=im._u;im._f=fu;
   pre.src=fu;
   var up=function(){
-    if(qvCur!==id||im._f!==fu)return;
-    var tu=im._u;im.src=fu;im._u=null;if(tu)URL.revokeObjectURL(tu);
+    var wait=Math.max(0,480-(performance.now()-t0));
+    setTimeout(function(){
+      if(qvCur!==id||im._f!==fu)return;
+      var tu=im._u;im.src=fu;im._u=null;if(tu)URL.revokeObjectURL(tu);
+    },wait);
   };
   (pre.decode?pre.decode():Promise.resolve()).then(up,up);
 }
@@ -7950,7 +7969,14 @@ document.addEventListener("keydown",function(e){if(qkOn&&e.key==="Escape"){qk(fa
 window.ddQ={items:function(){return ITEMS},lcol:lcol,toast:toast,open:qvOpenList,mark:function(map){
   var ch=[];ITEMS.forEach(function(it){if(Object.prototype.hasOwnProperty.call(map,it.id)){var v=!!map[it.id];if(!!it.solved!==v){it.solved=v;if(v)it.solvedTs=Date.now();else delete it.solvedTs;ch.push(it)}}});
   if(!ch.length)return Promise.resolve(0);
-  render();
+  /* Tüm ızgarayı yeniden kurmak yerine yalnızca değişen kartları boya (tek yerleşim hesabı) */
+  var g=document.querySelector("#qbody .qg"),cm={};
+  if(g){[].forEach.call(g.children,function(c){if(c.dataset&&c.dataset.id)cm[c.dataset.id]=c});
+    ch.forEach(function(it){var c=cm[it.id];if(c)qPaint(it,c,true)});
+    void g.offsetWidth;
+    ch.forEach(function(it){var c=cm[it.id];if(c)c.classList.toggle("ok",!!it.solved)});
+    if(UNS)applyFilter();
+  }else render();
   return putItems(ch).then(function(){return ch.length},function(){toast("Kaydedilemedi");return 0});
 }};
 open().then(function(d){DB=d;return loadAll()}).then(render,function(){
@@ -9474,7 +9500,15 @@ html.phone .qzfoot{padding:2px 4px 0;font-size:13px}
 /* Tam sayfalar: aşağıdan yumuşakça yükselir, kapanırken hafifçe çöker */
 html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc){transform:translateY(30px) scale(.985);transition:opacity .38s var(--ease),transform .65s var(--ease),visibility 0s .38s}
 html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc).on{transform:none;transition-delay:0s}
-html.phone .qv{transition:opacity .18s var(--ease),visibility 0s .18s}
+/* Soru görüntüleyici: aşağıdan yumuşakça yükselen, GPU'da çalışan açılış (yalnızca opacity/transform) */
+html.phone .qv{transform:translate3d(0,26px,0) scale(.985);will-change:transform,opacity;backface-visibility:hidden;transition:opacity .3s var(--ease),transform .5s var(--ease),visibility 0s .3s}
+html.phone .qv.on{transform:none;transition-delay:0s}
+/* Alt seçim çubuğu: koyu temada beyaz kalmasın (silme düğmesi kırmızı kalır) */
+html.phone[data-theme=dark] .qbar{background:var(--surf2);color:var(--fg);box-shadow:0 14px 30px -10px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+html.phone[data-theme=dark] .qbar button:not(.qbd){background:rgba(255,255,255,.1);color:var(--fg)}
+html.phone[data-theme=dark] .qbar button:not(.qbd):active{background:rgba(255,255,255,.18)}
+/* Kart seçimi/işaretlemesi: yalnızca transform+opacity, ağır gölge yeniden çizimi yok */
+html.phone .qi .qok{transition:opacity .25s var(--ease)}
 html.phone .qz{transition:opacity .4s var(--ease),visibility 0s .4s}
 html.phone .qzc{transition:transform .65s var(--ease)}
 /* Giriş animasyonları içeriği saklamasın: tam saydamlık yerine yarı saydamdan başlar, hareket aynı kalır */
