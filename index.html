@@ -4493,10 +4493,13 @@ function stRender(first){
    '<div class="lb">'+SDAY.map(function(n,j){return'<span'+(D[j][0]===tk?' class="td"':"")+'>'+n+'</span>'}).join("")+'</div></div>';
   var my=new Date(now.getFullYear(),now.getMonth()+STS.mo,1),off=(my.getDay()+6)%7,dim=new Date(my.getFullYear(),my.getMonth()+1,0).getDate(),mt=0,wd=0,gd=0,lg=0,lgd=0,el=0,cl="";
   function fc(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+"sa"+(m?" <span>"+m+"dk</span>":""):m?m+"dk":s?"<1dk":"0dk"}
+  /* Telefon: paylaşım görselindeki gibi değer + küçük birim (45 / dk, 2:10 / sa) */
+  var PHN=document.documentElement.classList.contains("phone");
+  function fcp(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?'<i class="h">'+h+":"+(m<10?"0":"")+m+"</i><u>sa</u>":m?"<i>"+m+"</i><u>dk</u>":"<i>&lt;1</i><u>dk</u>"}
   for(i=0;i<off;i++)cl+='<span class="mdy e"></span>';
   for(i=1;i<=dim;i++){k=ds(my.getFullYear(),my.getMonth(),i);v=sg(k);mt+=v;if(k<=tk)el++;if(v)wd++;if(v>=G)gd++;if(v>lg){lg=v;lgd=i}
-    cl+='<button class="mdy'+((off+i-1)%7>4?" wk":"")+(v>=G?" g":"")+(k===tk?" td":"")+(k===sel?" on":"")+'" data-a="d" data-k="'+k+'"'+(k>tk?" disabled":"")+' aria-label="'+i+' '+MN[my.getMonth()]+', '+(v?ft(v):"çalışma yok")+'"><span class="n">'+i+'</span>'+(v?'<b>'+fc(v)+'</b>':'')+'</button>'}
-  h+='<div class="card mcal"><div class="hd mh"><button data-a="mp" aria-label="Önceki ay">'+CHV+'</button><h2>'+MN[my.getMonth()]+' '+my.getFullYear()+'</h2><button data-a="mn" aria-label="Sonraki ay"'+(STS.mo>=0?" disabled":"")+'>'+CHN+'</button><button class="msh" data-share aria-label="Paylaş">'+SHI+'</button></div>'+
+    cl+='<button class="mdy'+((off+i-1)%7>4?" wk":"")+(v>=G?" g":"")+(k===tk?" td":"")+(k===sel?" on":"")+'" data-a="d" data-k="'+k+'"'+(k>tk?" disabled":"")+' aria-label="'+i+' '+MN[my.getMonth()]+', '+(v?ft(v):"çalışma yok")+'"><span class="n">'+i+'</span>'+(v?'<b>'+(PHN?fcp(v):fc(v))+'</b>':(PHN&&k<=tk?'<b class="z">0dk</b>':''))+'</button>'}
+  h+='<div class="card mcal"><div class="hd mh"><button data-a="mp" aria-label="Önceki ay">'+CHV+'</button><h2>'+MN[my.getMonth()]+' <span class="y">'+my.getFullYear()+'</span></h2><button data-a="mn" aria-label="Sonraki ay"'+(STS.mo>=0?" disabled":"")+'>'+CHN+'</button><button class="msh" data-share aria-label="Paylaş">'+SHI+'</button></div>'+
    '<div class="mgrid">'+SDAY.map(function(n){return'<b>'+n+'</b>'}).join("")+cl+'</div>'+'<p class="mhint">Süre eklemek için bir günü seçip tekrar dokun.</p>'+
    '<div class="mft"><div class="mfl"><div>Çalışılan gün<b>'+wd+'</b></div><div>Hedefi tutan gün<b>'+gd+'</b></div><div>Günlük ortalama<b>'+(el?fc(Math.round(mt/el)):"—")+'</b></div><div>En uzun gün<b>'+(lg?fc(lg):"—")+'</b>'+(lg?'<small>'+lgd+' '+MN[my.getMonth()]+'</small>':'')+'</div></div>'+
    '<div class="mfr">Ay toplamı<b>'+fc(mt)+'</b></div></div></div>';
@@ -9429,6 +9432,22 @@ html.phone .ic{width:46px;height:46px;border-radius:15px}
 html.phone .dgc .dmh{align-items:flex-start}
 html.phone .card .btn{min-height:50px;border-radius:16px}
 html.phone .drop{min-height:112px;border-radius:18px}
+/* ── İstatistik takvimi (telefon): paylaşım görselindeki gibi kareye yakın hücreler ──
+   Sayı sol üstte, süre ortada, altında küçük birim. Geçmişte çalışılmamış günler soluk "0dk". */
+html.phone #stbody .mcal{padding:16px 10px 14px}
+html.phone #stbody .mgrid{gap:5px}
+html.phone #stbody .mgrid>b{padding-bottom:4px;font-size:10.5px;letter-spacing:.04em}
+html.phone #stbody .mdy{height:auto;min-height:0;aspect-ratio:1/1.1;padding:5px 5px 4px;border-radius:13px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0}
+html.phone #stbody .mdy .n{font-size:11px;line-height:1}
+html.phone #stbody .mdy b{flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 14px/1 Inter,system-ui,sans-serif;letter-spacing:-.3px}
+html.phone #stbody .mdy b i{font-style:normal}
+html.phone #stbody .mdy b i.h{font-size:12.5px}
+html.phone #stbody .mdy b u{text-decoration:none;font-size:9px;font-weight:700;letter-spacing:0;opacity:.7}
+html.phone #stbody .mdy b.z{font-size:11px;font-weight:700;color:var(--dim);opacity:.7}
+html.phone #stbody .mdy:disabled{opacity:.32}
+html.phone #stbody .mdy.td,html.phone #stbody .mdy.on{box-shadow:inset 0 0 0 2px var(--fg)}
+html.phone #stbody .mh h2 .y{color:var(--dim)}
+@media (orientation:landscape) and (max-height:520px){html.phone #stbody .mdy{aspect-ratio:auto;height:54px}}
 </style>
 
 <script>
