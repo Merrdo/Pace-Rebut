@@ -3907,9 +3907,16 @@ function buildSettings(){
     ul:'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/>',
     tr:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
     fl:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
-    gor:'<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>'
+    gor:'<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>',
+    thm:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>',
+    rt:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/>',
+    chv:'<path d="M9 5l7 7-7 7"/>'
   };
   function I(k){return'<svg viewBox="0 0 24 24">'+P[k]+'</svg>'}
+  var PH=document.documentElement.classList.contains("phone");
+  var TH=window.DDTHEMES=[["light","Açık","Sıcak krem arkaplan"],["dark","Koyu","Saf siyah arkaplan"]];
+  /* Veri yönetimi satırı: dokununca ilgili panel açılır */
+  function DMI(a,t,d,k,ic){return'<button type="button" class="dm-i'+(a==="rs"?" dm-rs":"")+'" data-dm="'+a+'" style="--k:var('+k+')"><span class="dm-ic">'+I(ic)+'</span><span class="dm-t"><b>'+t+'</b><small>'+d+'</small></span><svg class="dm-ch" viewBox="0 0 24 24">'+P.chv+'</svg></button>'}
   var DROP='<button class="drop" id="dip" type="button">'+I("ul")+'<b>Yedek dosyasını seç</b><small>ya da buraya sürükleyip bırak</small></button>';
   var lb=BK.last();
   $("#set").innerHTML='<div class="sp">'+
@@ -3922,13 +3929,13 @@ function buildSettings(){
       '<div class="card lc kbc"><button class="kbo" id="kbo"><div><h2>Klavye kısa yolları</h2><p>Sayfa geçişi, süre, konular ve takvim için kısa yolları gör ve özelleştir.</p></div><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="tg'+(KB.on?" on":"")+'" data-kb="tg" aria-label="Klavye kısa yolları"><i></i></button></div>'+
       '<div class="card lc wide"><div><h2>Soruda basılı tutma</h2><p>Bir soruya basılı tutunca ne olsun? İkisini deneyip birini seç.</p></div><div class="lpm" id="lpm"><button type="button" data-m="pop">Bastığım yerde panel</button><button type="button" data-m="bar">Seçim + alt çubuk</button></div></div>'+
     '</div></section>'+
+    (PH?'<section class="sp-sec" id="sp-gor"><div class="grp">Görünüm</div><div class="dm-l"><div class="dm-g"><button type="button" class="dm-i" id="tmo" data-tm="open" style="--k:var(--k-th)"><span class="dm-ic">'+I("thm")+'</span><span class="dm-t"><b>Temalar</b><small id="tmcur"></small></span><svg class="dm-ch" viewBox="0 0 24 24">'+P.chv+'</svg></button></div></div></section>':
     '<section class="sp-sec" id="sp-gor"><div class="grp">Görünüm</div><p class="sp-lead">Uygulamanın arkaplanını seç. Koyu tema saf siyah kullanır, OLED ekranlarda pil tasarrufu sağlar ve gece gözünü yormaz.</p><div class="sp-g"><div class="card wide"><h2>Arkaplan</h2><p>Tüm ekranlara anında uygulanır, bu cihazda hatırlanır.</p><div class="bgp" id="bgp" role="radiogroup" aria-label="Arkaplan">'+
-      [["light","Açık","Sıcak krem arkaplan"],["dark","Koyu","Saf siyah arkaplan"]].map(function(r){return'<button type="button" class="bgt" data-t="'+r[0]+'" role="radio" aria-checked="false"><span class="bgv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="bgl"><span>'+r[1]+'<small>'+r[2]+'</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button>'}).join("")+
-    '</div></div></div></section>'+
-    '<section class="sp-sec" id="sp-dat"><div class="grp">Veri yönetimi</div><p class="sp-lead">Uygulamadaki her şey tek bir yedek dosyasında toplanır: ilerleme, çalışma süreleri, dersler, soru görselleri, testler, takvim, kısa yollar ve ayarlar.</p><div class="sp-g">'+
-      '<div class="card dmc"><div class="dmh"><div class="ic" style="--c:#c6f36b">'+I("dl")+'</div><div><h2>Dışa aktar</h2><p>Tüm verilerini bir dosyaya yedekle.</p></div></div><div class="chips" id="dxc"></div><div class="row"><button class="btn pr" id="dxb">Yedeği indir</button></div><div class="msg" id="dxm">'+(lb?"Son yedek: "+BK.when(lb):"Henüz yedek almadın.")+'</div></div>'+
-      '<div class="card dmc" id="di"><div class="dmh"><div class="ic" style="--c:#6ec6ff">'+I("ul")+'</div><div><h2>İçe aktar</h2><p>Daha önce aldığın yedeği yükle. Mevcut veriler yedektekilerle değiştirilir.</p></div></div><div id="dib">'+DROP+'</div><input type="file" id="dif" accept=".json,.txt,application/json,text/plain" style="display:none"><div class="msg" id="dim"></div></div>'+
-      '<div class="card dmc dgc wide"><div class="dmh"><div class="ic" style="--c:#ff8a8a">'+I("tr")+'</div><div><h2>Tüm verileri sıfırla</h2><p>Konular, çalışma süreleri, istatistikler, dersler, takvim, soru görselleri, testler, kısa yollar ve ayarlar silinir. Uygulama ilk açıldığı hâle döner. Geri alınamaz, önce yedek almanı öneririz.</p></div></div><div class="dgr"><button class="btn dg" id="rs" data-hold>Sıfırla</button><div class="msg" id="rm"></div></div></div>'+
+      TH.map(function(r){return'<button type="button" class="bgt" data-t="'+r[0]+'" role="radio" aria-checked="false"><span class="bgv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="bgl"><span>'+r[1]+'<small>'+r[2]+'</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button>'}).join("")+
+    '</div></div></div></section>')+
+    '<section class="sp-sec" id="sp-dat"><div class="grp">Veri yönetimi</div><p class="sp-lead">Yedek al, yedekten geri yükle ya da uygulamayı baştan başlat.</p><div class="dm-l">'+
+      '<div class="dm-g">'+DMI("bk","Yedek al","Verilerini tek dosyada sakla","--k-bk","dl")+DMI("im","Yedekten geri yükle","Daha önce aldığın dosyayı yükle","--k-im","ul")+'</div>'+
+      '<div class="dm-g">'+DMI("rs","Tüm verileri sıfırla","Uygulamayı baştan başlat","--k-rs","rt")+'</div>'+
     '</div></section>'+
   '</div></div></div>';
   var mn=$("#spm");if(keep)mn.scrollTop=keep;
@@ -3958,11 +3965,68 @@ function buildSettings(){
   $$("#spn button").forEach(function(b){b.onclick=function(){mn.scrollTo({top:$("#sp-"+b.dataset.s).offsetTop,behavior:"smooth"})}});
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){var f=$("#spf");if(f&&e&&e.usage)f.textContent="Bu cihazda kullanılan alan: "+BK.size(e.usage)},function(){});
 
-  /* Dışa aktar */
-  BK.countQ().then(function(qn){
-    var c=$("#dxc");if(!c)return;
-    c.innerHTML=BK.summary(BK.lsAll(true),qn).map(function(r){return'<span>'+r[0]+' <b>'+r[1]+'</b></span>'}).join("")+'<span>Ders düzeni ve renkler</span><span>Kısa yollar</span><span>Sesler</span><span>Tüm ayarlar</span>';
-  });
+  var tcu=$("#tmcur");if(tcu){var tr=TH.filter(function(x){return x[0]===DDTheme.get()})[0];if(tr)tcu.textContent=tr[1]+" · "+tr[2]}
+}
+buildSubs();buildSettings();showSub(false);
+/* ───── Ayarlar · Veri yönetimi panelleri ve Temalar sayfası ─────
+   Veri yönetimi: satıra dokununca panel açılır (telefon: alttan açılan sayfa, tablet: ortada pencere). Ayrıntılar panelin içinde gösterilir.
+   Temalar sayfası yalnızca telefonda vardır; tablette Görünüm bölümü olduğu gibi kalır. */
+(function(){
+  var PH=document.documentElement.classList.contains("phone"),cur=null;
+  function sv(d,c){return'<svg viewBox="0 0 24 24"'+(c?' class="'+c+'"':'')+'>'+d+'</svg>'}
+  var IC={
+    dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
+    ul:'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/>',
+    rt:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/>',
+    fl:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+    x:'<path d="M6 6l12 12M18 6L6 18"/>',
+    ck:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    bk:'<path d="M15 5l-7 7 7 7"/>',
+    chv:'<path d="M9 5l7 7-7 7"/>'
+  };
+  function panel(id,k,ic,title,desc,body){
+    return'<div class="mod dm-mod" id="'+id+'"><div class="mc dmp" tabindex="-1" role="dialog" aria-modal="true" aria-label="'+title+'"><i class="dmp-gr"></i><button type="button" class="dmp-x" data-dm="x" aria-label="Kapat">'+sv(IC.x)+'</button>'+
+      '<div class="dmp-h"><span class="dm-ic" style="--k:var('+k+')">'+sv(ic)+'</span><h2>'+title+'</h2><p>'+desc+'</p></div>'+body+'</div></div>';
+  }
+  var DROP='<button class="drop" id="dip" type="button">'+sv(IC.ul)+'<b>Yedek dosyasını seç</b><small>ya da buraya sürükleyip bırak</small></button>';
+  var h=
+    panel("dm-bk","--k-bk",IC.dl,"Yedek al","Uygulamadaki her şey tek bir dosyada toplanır.",
+      '<div class="dmp-b"><div class="dmp-ls" id="dmbl"></div><p class="dmp-nt">Ders düzeni ve renkler, kısa yollar, sesler ve tüm ayarlar da yedeğe dahildir.</p><div class="msg" id="dxm"></div></div>'+
+      '<div class="dmp-f"><button type="button" class="btn" data-dm="x">Vazgeç</button><button type="button" class="btn pr" id="dxb">Yedeği indir</button></div>')+
+    panel("dm-im","--k-im",IC.ul,"Yedekten geri yükle","Daha önce aldığın yedek dosyasını seç. Mevcut veriler yedektekilerle değiştirilir.",
+      '<div class="dmp-b"><div id="dib">'+DROP+'</div><input type="file" id="dif" accept=".json,.txt,application/json,text/plain" style="display:none"><div class="msg" id="dim"></div></div>')+
+    panel("dm-rs","--k-rs",IC.rt,"Tüm verileri sıfırla","Uygulama ilk açıldığı hâle döner. Bu işlem geri alınamaz.",
+      '<div class="dmp-b"><p class="dmp-tx">Konular, çalışma süreleri, istatistikler, dersler, takvim, soru görselleri, testler, kısa yollar ve ayarlar silinir.</p><button type="button" class="dmp-hint" data-dm="bk2">Önce yedek al'+sv(IC.chv)+'</button><div class="msg" id="rm"></div></div>'+
+      '<div class="dmp-f"><button type="button" class="btn" data-dm="x">Vazgeç</button><button type="button" class="btn dm-danger" id="rs" data-hold style="--hf:#c4504f"><span>Sıfırla</span></button></div>');
+  if(PH){
+    var TH=window.DDTHEMES||[];
+    h+='<div class="sheet tm-sheet" id="tmsheet"><div class="tm-top"><button type="button" class="tm-bk" data-tm="x" aria-label="Geri">'+sv(IC.bk)+'</button><h1>Temalar</h1></div><p class="tm-lead">Uygulamanın görünümünü seç. Seçim hemen uygulanır ve bu cihazda hatırlanır.</p><div class="tm-list" id="tml" role="radiogroup" aria-label="Tema">'+
+      TH.map(function(r){return'<button type="button" class="tmc" data-t="'+r[0]+'" role="radio" aria-checked="false"><span class="tmv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="tml"><span><b>'+r[1]+'</b><small>'+r[2]+'</small></span><span class="tmk">'+sv(IC.ck)+'</span></span></button>'}).join("")+'</div></div>';
+  }
+  document.body.insertAdjacentHTML("beforeend",h);
+
+  /* ── panel aç / kapat ── */
+  function open(id){
+    var m=document.getElementById(id);if(!m)return;
+    if(cur&&cur!==m)cur.classList.remove("on");
+    if(id==="dm-bk")fillBk();
+    if(id==="dm-im")imReset();
+    if(id==="dm-rs"){var rm=$("#rm");rm.className="msg";rm.textContent=""}
+    cur=m;m.classList.add("on");
+    setTimeout(function(){var c=m.querySelector(".dmp");if(c&&cur===m)c.focus({preventScroll:true})},80);
+  }
+  function close(){if(cur){cur.classList.remove("on");cur=null}}
+
+  /* ── Yedek al ── */
+  function fillBk(){
+    var L=$("#dmbl"),lb=BK.last(),m=$("#dxm"),b=$("#dxb");
+    m.className="msg";m.textContent=lb?"Son yedek: "+BK.when(lb):"Henüz yedek almadın.";
+    b.disabled=false;b.textContent="Yedeği indir";
+    L.innerHTML='<div class="dmp-r"><span>Hazırlanıyor…</span></div>';
+    BK.countQ().then(function(qn){
+      L.innerHTML=BK.summary(BK.lsAll(true),qn).map(function(r){return'<div class="dmp-r"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("");
+    });
+  }
   $("#dxb").onclick=function(){
     var b=this,m=$("#dxm");if(b.disabled)return;
     b.disabled=true;b.textContent="Hazırlanıyor…";m.className="msg";m.textContent="";
@@ -3972,8 +4036,8 @@ function buildSettings(){
     },function(){m.className="msg er";m.textContent="Yedek oluşturulamadı."}).then(function(){b.disabled=false;b.textContent="Yedeği indir"});
   };
 
-  /* İçe aktar */
-  var inp=$("#dif"),card=$("#di");
+  /* ── Yedekten geri yükle ── */
+  var inp=$("#dif"),pn=$("#dm-im .dmp");
   function imMsg(t,c){var m=$("#dim");m.className="msg"+(c?" "+c:"");m.textContent=t}
   function bindDrop(){$("#dip").onclick=function(){inp.click()}}
   function imReset(){inp.value="";$("#dib").innerHTML=DROP;bindDrop();imMsg("")}
@@ -3982,7 +4046,7 @@ function buildSettings(){
     return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.readAsText(f)});
   }
   function showPv(b,f){
-    var h='<div class="pv"><div class="pvh">'+I("fl")+'<div><b>'+esc(f.name)+'</b><small>'+BK.size(f.size)+(b.created&&BK.when(b.created)?" · "+BK.when(b.created):"")+'</small></div></div>',note;
+    var h='<div class="pv"><div class="pvh">'+sv(IC.fl)+'<div><b>'+esc(f.name)+'</b><small>'+BK.size(f.size)+(b.created&&BK.when(b.created)?" · "+BK.when(b.created):"")+'</small></div></div>',note;
     if(b.kind==="full"){
       var qn=0,d=b.idb["dd-q"];
       if(d)d.stores.forEach(function(s){if(s&&s.name==="q"&&Array.isArray(s.rows))qn=s.rows.length});
@@ -3992,7 +4056,7 @@ function buildSettings(){
       h+='<div class="pvr"><span>Yedek türü</span><b>Eski biçim</b></div>';
       note="Bu eski bir yedek. Yalnızca konu ilerlemesi, çalışma süreleri ve hedef yüklenir, diğer verilerin korunur.";
     }
-    h+='</div><p class="pvn">'+note+'</p><div class="row"><button class="btn pr" id="dic" data-hold style="--hf:#0a76b8">Yedeği yükle</button><button class="btn" id="din">Vazgeç</button></div>';
+    h+='</div><p class="pvn">'+note+'</p><div class="dmp-f"><button type="button" class="btn" id="din">Vazgeç</button><button type="button" class="btn pr" id="dic" data-hold style="--hf:#0a76b8"><span>Yedeği yükle</span></button></div>';
     $("#dib").innerHTML=h;imMsg("");
     $("#din").onclick=imReset;
     $("#dic").onclick=function(){if(!ddHold.ok(this))return;apply(b)};
@@ -4013,19 +4077,48 @@ function buildSettings(){
       showPv(b,f);
     },function(){imMsg("Dosya okunamadı.","er")});
   }
-  bindDrop();
   inp.onchange=function(){pick(inp.files&&inp.files[0])};
-  card.ondragover=function(e){e.preventDefault();card.classList.add("over")};
-  card.ondragleave=function(e){if(!card.contains(e.relatedTarget))card.classList.remove("over")};
-  card.ondrop=function(e){e.preventDefault();card.classList.remove("over");pick(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])};
+  pn.ondragover=function(e){e.preventDefault();pn.classList.add("over")};
+  pn.ondragleave=function(e){if(!pn.contains(e.relatedTarget))pn.classList.remove("over")};
+  pn.ondrop=function(e){e.preventDefault();pn.classList.remove("over");pick(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])};
 
-  /* Sıfırla */
+  /* ── Sıfırla ── */
   $("#rs").onclick=function(){
     if(!ddHold.ok(this))return;
     $("#rm").textContent="Siliniyor…";wipeAll();
   };
-}
-buildSubs();buildSettings();showSub(false);
+
+  /* ── Temalar sayfası (telefon) ── */
+  function tmPaint(c){
+    var cu=$("#tmcur"),r=(window.DDTHEMES||[]).filter(function(x){return x[0]===c})[0];
+    $$("#tml .tmc").forEach(function(b){var on=b.dataset.t===c;b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false")});
+    if(cu&&r)cu.textContent=r[1]+" · "+r[2];
+  }
+  function tmOpen(){var t=$("#tmsheet");if(!t)return;tmPaint(DDTheme.get());t.scrollTop=0;t.classList.add("on")}
+  function tmClose(){var t=$("#tmsheet");if(t)t.classList.remove("on")}
+
+  document.addEventListener("click",function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    if(t.classList.contains("dm-mod")){close();return}
+    var tc=t.closest("#tml .tmc");
+    if(tc){DDTheme.set(tc.dataset.t);tmPaint(tc.dataset.t);return}
+    var b=t.closest("[data-dm],[data-tm]");if(!b)return;
+    if(b.dataset.tm){if(b.dataset.tm==="open")tmOpen();else tmClose();return}
+    var a=b.dataset.dm;
+    if(a==="x")close();
+    else if(a==="bk")open("dm-bk");
+    else if(a==="im")open("dm-im");
+    else if(a==="rs")open("dm-rs");
+    else if(a==="bk2"){close();setTimeout(function(){open("dm-bk")},220)}
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    var t=$("#tmsheet");
+    if(cur){e.preventDefault();e.stopPropagation();close()}
+    else if(t&&t.classList.contains("on")){e.preventDefault();e.stopPropagation();tmClose()}
+  },true);
+})();
+
 
 /* ───── TELEFON · Konular ───── */
 (function(){
@@ -6846,7 +6939,7 @@ document.addEventListener("keydown",function(e){
   if(!KB.on||e.defaultPrevented||e.altKey||e.isComposing)return;
   var a=document.activeElement;
   if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;
-  if(DP.on||$("#pset").classList.contains("on")||$("#sset").classList.contains("on")||$("#stsheet").classList.contains("on")||$("#sheet").classList.contains("on")||$("#ksheet").classList.contains("on")||$("#ssheet").classList.contains("on"))return;
+  if(DP.on||$("#pset").classList.contains("on")||$("#sset").classList.contains("on")||$("#stsheet").classList.contains("on")||$("#sheet").classList.contains("on")||$("#ksheet").classList.contains("on")||$("#ssheet").classList.contains("on")||document.querySelector(".dm-mod.on,#tmsheet.on"))return;
   var v=kView(),fs=$(".app").classList.contains("fs"),cs=$("#cset").classList.contains("on");
   if(e.key==="Escape"&&!e.ctrlKey&&!e.metaKey){
     if(fs){e.preventDefault();kFs()}
@@ -9556,5 +9649,115 @@ html.phone #v-cal .c1sw button.on,#v-cal .c1sw button.on{color:var(--nlt,#fff)}
 #v-cal .ac.on{color:var(--fg);background:color-mix(in srgb,var(--k) 18%,var(--surf2))}
 #v-cal .ac.on i{transform:scale(1.08);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--k)}
 </style>
+<style id="dm-css">
+/* ═════════ AYARLAR: Veri yönetimi (satırlar + paneller) ve Temalar sayfası ═════════
+   Ortak: yumuşak renkli ince çizgi ikonlar, satıra dokununca panel. Tablet: yan yana üç karo + ortada pencere.
+   Telefon: gruplu liste + alttan açılan sayfa; Temalar sayfası yalnızca telefonda. */
+:root{--k-bk:#4a9a2a;--k-im:#2f7fc4;--k-rs:#c4504f;--k-th:#7b6bd6}
+html[data-theme=dark]{--k-bk:#a9db6c;--k-im:#78baf3;--k-rs:#f29090;--k-th:#b6aaf2}
+
+.dm-ic{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:14px;background:color-mix(in srgb,var(--k) 13%,transparent);color:var(--k)}
+.dm-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dm-i{color:var(--fg);text-align:left}
+.dm-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dm-t b{font-size:17px;font-weight:700;line-height:1.2}
+.dm-t small{font:500 13px/1.35 Inter,system-ui,sans-serif;color:var(--dim)}
+.dm-ch{width:17px;height:17px;flex:none;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+.dm-rs .dm-t b{color:var(--k-rs)}
+
+/* Tablet: üç karo yan yana */
+html:not(.phone) .dm-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html:not(.phone) .dm-g{display:contents}
+html:not(.phone) .dm-i{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:30px;min-height:168px;padding:20px;border-radius:26px;background:var(--surf);transition:transform .5s var(--sp),background .3s}
+html:not(.phone) .dm-i:active{transform:scale(.975)}
+html:not(.phone) .dm-i .dm-ch{position:absolute;top:22px;right:20px}
+@media (hover:hover){html:not(.phone) .dm-i:hover{background:var(--surf2)}}
+@media (max-width:700px){html:not(.phone) .dm-l{grid-template-columns:1fr}html:not(.phone) .dm-i{flex-direction:row;align-items:center;min-height:0;gap:14px}html:not(.phone) .dm-i .dm-ch{position:static}html:not(.phone) .dm-t{flex:1}}
+
+/* Telefon: gruplu liste */
+html.phone .dm-l{display:flex;flex-direction:column;gap:10px}
+html.phone .dm-g{overflow:hidden;border-radius:26px;background:var(--surf)}
+html.phone .dm-i{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:13px 16px;transition:background .25s}
+html.phone .dm-i+.dm-i::before{content:"";position:absolute;top:0;left:72px;right:0;height:1px;background:color-mix(in srgb,var(--fg) 8%,transparent)}
+html.phone .dm-i:active{background:var(--surf2)}
+html.phone .dm-t{flex:1}
+
+/* Paneller (tablet: ortada pencere) */
+.mc.dmp{position:relative;display:flex;flex-direction:column;width:min(480px,100%);padding:28px 28px 24px;border-radius:30px;background:var(--surf);color:var(--fg)}
+.dmp-gr{display:none}
+.dmp-x{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--surf2);color:var(--dim)}
+.dmp-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dmp-h{display:flex;flex-direction:column;align-items:flex-start}
+.dmp-h h2{margin-top:16px;font-size:25px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.dmp-h p{margin-top:7px;font:500 14.5px/1.45 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmp-b{margin-top:18px}
+.dmp-ls{max-height:min(300px,38vh);overflow:auto;overscroll-behavior:contain}
+.dmp-r{display:flex;justify-content:space-between;gap:12px;padding:11px 0;font:500 15px Inter,system-ui,sans-serif;border-bottom:1px solid color-mix(in srgb,var(--fg) 8%,transparent)}
+.dmp-r:last-child{border-bottom:0}
+.dmp-r span{color:var(--dim)}
+.dmp-r b{font-weight:700;font-variant-numeric:tabular-nums}
+.dmp-nt,.dmp-tx{margin-top:10px;font:500 13.5px/1.5 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmp-tx{margin-top:0;font-size:14.5px;color:var(--mut,var(--dim))}
+.dmp-b .msg{margin-top:12px;font-size:13.5px}
+.dmp-hint{display:inline-flex;align-items:center;gap:4px;margin-top:14px;padding:9px 12px 9px 15px;border-radius:999px;background:var(--surf2);font-size:14px;font-weight:700;transition:transform .45s var(--sp)}
+.dmp-hint:active{transform:scale(.96)}
+.dmp-hint svg{width:15px;height:15px;fill:none;stroke:var(--dim);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dmp-f{display:flex;gap:10px;margin-top:22px}
+.dmp-f .btn{display:flex;flex:1;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:16px;font-size:16px}
+.btn.dm-danger{background:color-mix(in srgb,var(--k-rs) 14%,transparent);color:var(--k-rs);box-shadow:none}
+.dm-mod .pv{margin-top:0;background:var(--surf2)}
+.dm-mod .drop{width:100%;min-height:128px;border-radius:20px}
+.dm-mod .pvn{margin-top:12px;font-size:13.5px;font-weight:600;color:var(--k-rs)}
+.dm-mod.on .dmp.over .drop,.dmp.over .drop{border-color:var(--fg);background:var(--surf2)}
+
+/* Telefon: alttan açılan sayfa */
+html.phone .dm-mod{place-items:end center;padding:0}
+html.phone .mc.dmp{width:100%;max-height:calc(var(--app-h,100vh) - 56px);padding:10px 20px 26px;border-radius:28px 28px 0 0;opacity:1;transform:translateY(105%);transition:transform .6s var(--ease)}
+html.phone .dm-mod.on .mc.dmp{transform:none}
+html.phone .dmp-gr{display:block;width:38px;height:5px;margin:0 auto 14px;border-radius:3px;background:color-mix(in srgb,var(--fg) 18%,transparent)}
+html.phone .dmp-x{display:none}
+html.phone .dmp-h h2{font-size:23px}
+html.phone .dmp-f .btn{min-height:52px}
+html.phone .dm-mod .drop small{display:none}
+@media (orientation:landscape) and (max-height:520px){html.phone .dmp-ls{max-height:90px}html.phone .mc.dmp{padding-bottom:16px}}
+
+/* Temalar sayfası (yalnızca telefon): temalar alt alta */
+.tm-sheet{display:none}
+html.phone .tm-sheet{display:block;padding:calc(var(--top) + 4px) 16px 40px;transform:translateX(26px);transition:opacity .5s var(--ease),transform .6s var(--ease),visibility 0s .5s}
+html.phone .tm-sheet.on{transform:none;transition-delay:0s}
+html.phone .tm-sheet::before{display:none}
+.tm-top{display:flex;align-items:center;gap:12px;min-height:52px}
+.tm-bk{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--surf);transition:transform .45s var(--sp)}
+.tm-bk:active{transform:scale(.92)}
+.tm-bk svg{width:20px;height:20px;fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tm-top h1{font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.05}
+.tm-lead{margin:12px 4px 20px;font:500 14px/1.45 Inter,system-ui,sans-serif;color:var(--dim)}
+.tm-list{display:flex;flex-direction:column;gap:12px}
+.tmc{--tb:#f4f2ee;--ts:#fff;--tf:#111;--td:#8a8782;--tl:rgba(17,17,17,.1);display:flex;flex-direction:column;gap:12px;width:100%;padding:10px 10px 14px;border-radius:26px;background:var(--surf);text-align:left;color:var(--fg);box-shadow:inset 0 0 0 2px transparent;transition:transform .5s var(--sp),box-shadow .3s}
+.tmc[data-t=dark]{--tb:#000;--ts:#1b1b1b;--tf:#f4f4f2;--td:#8f8d88;--tl:rgba(255,255,255,.14)}
+.tmc:active{transform:scale(.98)}
+.tmc.on{box-shadow:inset 0 0 0 2.5px var(--fg)}
+.tmv{position:relative;display:block;height:156px;overflow:hidden;border-radius:18px;background:var(--tb);box-shadow:inset 0 0 0 1px var(--tl)}
+.tmv i{position:absolute;display:block}
+.tmv .tx{left:16px;top:16px;width:30%;height:9px;border-radius:5px;background:var(--tf)}
+.tmv .tx2{left:16px;top:32px;width:20%;height:6px;border-radius:3px;background:var(--td)}
+.tmv .c1{left:14px;top:52px;width:calc(50% - 20px);height:46px;border-radius:13px;background:var(--ts)}
+.tmv .c2{right:14px;top:52px;width:calc(50% - 20px);height:46px;border-radius:13px;background:var(--ts)}
+.tmv .c3{left:14px;right:14px;top:106px;height:18px;border-radius:9px;background:var(--ts)}
+.tmv .dk{left:0;right:0;bottom:0;height:24px;background:var(--ts);box-shadow:0 -1px 0 var(--tl)}
+.tmv .dk:before,.tmv .dk:after{content:"";position:absolute;top:8px;bottom:8px;border-radius:4px}
+.tmv .dk:after{left:12%;width:12%;background:var(--tf)}
+.tmv .dk:before{left:36%;right:12%;background:repeating-linear-gradient(90deg,var(--td) 0 38%,transparent 38% 100%);background-size:33.33% 100%;opacity:.55}
+.tml{display:flex;align-items:center;gap:10px;padding:0 6px}
+.tml>span:first-child{flex:1;min-width:0}
+.tml b{display:block;font-size:17px;font-weight:700;line-height:1.2}
+.tml small{display:block;margin-top:2px;font:500 13px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+.tmk{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px var(--dim);transition:background .25s,box-shadow .25s}
+.tmk svg{width:15px;height:15px;fill:none;stroke:var(--bg);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.tmc.on .tmk{background:var(--fg);box-shadow:none}
+.tmc.on .tmk svg{opacity:1}
+@media (prefers-reduced-motion:reduce){html.phone .tm-sheet,html.phone .mc.dmp{transition-duration:.01s}}
+</style>
+
 </body>
 </html>
