@@ -6931,6 +6931,21 @@ function tx(mode,fn){return new Promise(function(res,rej){
   var t=DB.transaction("q",mode),st=t.objectStore("q"),out=fn(st);
   t.oncomplete=function(){res(out&&out.result)};t.onerror=t.onabort=function(){rej(t.error)};
 })}
+/* iOS/WebKit: IndexedDB'den okunan Blob'u aynı kayda geri yazınca eski dosya silinip görsel bozulabiliyor.
+   Güncellemelerde görselleri bellekte taze Blob'a kopyalayıp öyle yazıyoruz; bellekteki kayıt da kopyayı kullanır. */
+function blobCopy(b){if(!b||typeof b.arrayBuffer!=="function")return Promise.resolve(b);return b.arrayBuffer().then(function(buf){return buf.byteLength?new Blob([buf],{type:b.type}):b},function(){return b})}
+function putItems(list){
+  return Promise.all(list.map(function(it){return Promise.all([blobCopy(it.blob),blobCopy(it.thumb)]).then(function(r){if(r[0])it.blob=r[0];if(r[1])it.thumb=r[1];return it})})).then(function(a){
+    return tx("readwrite",function(st){a.forEach(function(it){st.put(it)})})
+  }).then(function(){
+    list.forEach(function(it){
+      var c=document.querySelector('#qbody .qi[data-id="'+it.id+'"] img');
+      if(c&&(it.thumb||it.blob)){var u=URL.createObjectURL(it.thumb||it.blob);if(typeof URLS!=="undefined")URLS.push(u);c.src=u}
+      var qv=document.getElementById("qv");
+      if(qv&&qv.classList.contains("on")&&typeof qvCur!=="undefined"&&qvCur===it.id&&(it.blob||it.thumb)&&typeof qvSetImg==="function")qvSetImg(it);
+    });
+  });
+}
 var SORT="new";try{if(localStorage.getItem("dd-qsort")==="old")SORT="old"}catch(e){}
 function sortItems(a){return a.sort(function(x,y){return SORT==="old"?x.ts-y.ts:y.ts-x.ts})}
 function loadAll(){return tx("readonly",function(st){return st.getAll()}).then(function(a){ITEMS=sortItems(a||[])})}
@@ -7314,7 +7329,7 @@ function setSolved(id,val,quiet){
   }
   it.solved=val;if(val)it.solvedTs=Date.now();else delete it.solvedTs;paint();
   if(!quiet)toast(val?"Çözüldü olarak işaretlendi":"Çözüldü işareti kaldırıldı");
-  tx("readwrite",function(st){st.put(it)}).then(null,function(){it.solved=!val;paint();toast("Kaydedilemedi")});
+  putItems([it]).then(null,function(){it.solved=!val;paint();toast("Kaydedilemedi")});
 }
 
 $("#qadd").onclick=function(){$("#qfile").click()};
@@ -7357,7 +7372,7 @@ function trShow(){
 function trAdd(items){TR=TR.concat(items);trShow()}
 $("#qunb").onclick=function(){
   var L=TR;TR=[];clearTimeout(trT);$("#qun").classList.remove("on");if(!L.length)return;
-  tx("readwrite",function(st){L.forEach(function(it){st.put(it)})}).then(loadAll).then(function(){render();toast(L.length===1?"Soru geri alındı":L.length+" soru geri alındı")},function(){toast("Geri alınamadı")});
+  putItems(L).then(loadAll).then(function(){render();toast(L.length===1?"Soru geri alındı":L.length+" soru geri alındı")},function(){toast("Geri alınamadı")});
 };
 function selDelete(){
   var L=selList();if(!L.length)return;
@@ -7752,7 +7767,7 @@ window.ddQ={items:function(){return ITEMS},lcol:lcol,toast:toast,open:qvOpenList
   var ch=[];ITEMS.forEach(function(it){if(Object.prototype.hasOwnProperty.call(map,it.id)){var v=!!map[it.id];if(!!it.solved!==v){it.solved=v;if(v)it.solvedTs=Date.now();else delete it.solvedTs;ch.push(it)}}});
   if(!ch.length)return Promise.resolve(0);
   render();
-  return tx("readwrite",function(st){ch.forEach(function(it){st.put(it)})}).then(function(){return ch.length},function(){toast("Kaydedilemedi");return 0});
+  return putItems(ch).then(function(){return ch.length},function(){toast("Kaydedilemedi");return 0});
 }};
 open().then(function(d){DB=d;return loadAll()}).then(render,function(){
   $("#qbody").innerHTML='<div class="qe"><b>Depolama açılamadı</b><span>Tarayıcı bu cihazda fotoğraf saklamaya izin vermiyor (özel gezinti açık olabilir).</span></div>';
@@ -9027,6 +9042,80 @@ html.phone .tzmg{grid-template-columns:minmax(0,1fr);gap:12px}
 html.phone .tzmo{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:0;padding:18px}
 html.phone .tzmh h1{font-size:30px}
 html.phone .tzmb{padding:10px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+
+/* ===== Sonuç sayfası (#tzs) ve Yanlış Testleri (#tzwt) ===== */
+html.phone #tzs,html.phone #tzwt,html.phone .tzpv{overflow-x:hidden;overflow-y:auto}
+html.phone #tzs .tzw,html.phone #tzwt .tzw,html.phone .tzpv .tzw,html.phone #tzpd .tzw{width:100%;max-width:100%;overflow-x:hidden;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
+html.phone .tzh{align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:16px}
+html.phone .rsh{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:14px}
+html.phone .rsh h1{font-size:30px;grid-column:1;grid-row:1}
+html.phone .rsh .qb{grid-column:2;grid-row:1;height:38px;padding:0 14px;font-size:14px}
+html.phone .rsh .rsd8{grid-column:1/-1;grid-row:2;font-size:14px}
+html.phone .rsp{padding:16px;border-radius:22px}
+html.phone .rsp-t{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center}
+html.phone .rsp .big{font-size:46px;letter-spacing:-1.5px}
+html.phone .rsp-n{font-size:18px}
+html.phone .rsp-m{margin-top:5px;font-size:13px}
+html.phone .rsp-s{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+html.phone .rsp-s span{gap:5px;min-width:0}
+html.phone .rsp-s b{font-size:26px}
+html.phone .rsp-s small{font-size:12px;white-space:normal;align-items:flex-start;line-height:1.15}
+html.phone .rsp-s small:before{margin-top:2px;flex:none;width:9px;height:9px}
+html.phone .rsbar{margin-top:14px}
+html.phone .rsa{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:4px}
+html.phone .rsa .tzb{height:50px;font-size:15px}
+html.phone .rssec{margin:20px 2px 10px;flex-wrap:wrap}
+html.phone .rsl{grid-template-columns:minmax(0,1fr);gap:10px}
+html.phone .rsq{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px;border-radius:20px}
+html.phone .rsq-th{border-radius:12px}
+html.phone .rsq-h{flex-direction:column;align-items:flex-start;gap:6px}
+html.phone .rsq-t b{font-size:18px}
+html.phone .rsq-p{height:26px;padding:0 11px;font-size:12px}
+html.phone .rsq-a{gap:6px;padding-top:10px}
+html.phone .rsq-v{padding:8px 10px 9px;border-radius:12px}
+html.phone .rsq-v b{font-size:20px;margin-top:4px}
+html.phone .rsq-v b.lg{font-size:14px}
+html.phone .rsq .tzov{margin-top:8px}
+html.phone .rsq .tzov .tzb{flex:1}
+html.phone .rsfab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));height:54px;padding:0 22px 0 18px;font-size:16px;border-radius:27px}
+html.phone .tzit{gap:10px;padding:10px}
+
+/* ===== Paket düzenleme başlığı ===== */
+html.phone .tzph{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 10px}
+html.phone .tzptw{grid-column:1;grid-row:1;min-width:0;gap:8px}
+html.phone .tzpts{flex:1;min-width:0}
+html.phone .tzptm,html.phone .tzpti{font-size:28px}
+html.phone .tzpcn{font-size:14px;flex:none}
+html.phone .tzpb{display:contents}
+html.phone #tzpx{grid-column:2;grid-row:1;height:38px;padding:0 14px;font-size:14px;white-space:nowrap}
+html.phone #tzpu{grid-column:1/-1;grid-row:2;justify-self:start;height:40px}
+html.phone .tzpfr .tzfs{margin-left:0}
+html.phone .tzpfr #tzpa{margin-left:auto}
+html.phone .tzfm{left:0;right:auto}
+
+/* ===== Test çözme ===== */
+html.phone .tzrt{gap:8px}
+html.phone .tzrt .fl{height:40px;padding:0 14px;font-size:14px}
+html.phone .tzrr{gap:8px}
+html.phone .tzrm{font-size:14px}
+html.phone .tzri img{border-radius:14px}
+html.phone .tzrb{gap:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+html.phone .tzrs{gap:10px;overflow:visible;margin:0;padding:0}
+html.phone .tzrq{padding:0;border:0}
+html.phone .tzrh{display:none}
+html.phone .tzra{padding:0}
+html.phone .tzal{font-size:15px;margin:0 2px 8px}
+html.phone .tzlt{gap:8px}
+html.phone .tzlb{max-width:none;height:52px;aspect-ratio:auto;border-radius:16px;font-size:21px}
+html.phone .tzrd{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:4px 2px}
+html.phone .tzrd button{flex:none;min-width:40px;height:40px}
+html.phone .tzrn{grid-template-columns:1fr 1.4fr;margin-top:0}
+html.phone .tzrn .fl{height:50px;font-size:16px}
+html.phone .tzta{font-size:16px}
+
+/* Çözüldü işaretli soru kartında görsel hep okunur kalsın */
+html.phone .qi .qok{background:rgba(0,0,0,.28)}
+html.phone .qi .qok svg{height:44%}
 </style>
 
 </body>
