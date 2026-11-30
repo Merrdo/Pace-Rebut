@@ -55,6 +55,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<style id="font-gate">
+/* Yazı tipleri hazır olmadan uygulama gösterilmez: yedek fontla çizilip sonradan yer değiştirmesin (tüm uygulama) */
+html:not(.fr){background:var(--bg,#000)}
+html:not(.fr) body{opacity:0}
+html.fr body{opacity:1;transition:opacity .2s ease}
+</style>
+<script>
+(function(){var R=document.documentElement,d=0;
+function go(){if(d)return;d=1;R.classList.add("fr")}
+setTimeout(go,3000); /* ağ yoksa uygulama yine açılır */
+function fonts(){var F=document.fonts;if(!F||!F.load)return go();
+  var T="Aa0Kasım ÇĞİÖŞÜçğıöşü";
+  Promise.all(["500 16px 'Baloo 2'","700 16px 'Baloo 2'","800 16px 'Baloo 2'","400 16px Inter","500 16px Inter","600 16px Inter","500 16px Outfit"].map(function(x){return F.load(x,T)}))
+   .then(function(){return F.ready}).then(go,go)}
+try{var l=document.querySelector('link[href*="fonts.googleapis.com"][rel=stylesheet]');
+  if(!l)fonts();else if(l.sheet)fonts();else{l.addEventListener("load",fonts);l.addEventListener("error",go)}
+}catch(e){go()}
+})();
+</script>
 <style>
 :root{color-scheme:light;--bg:#f4f2ee;--fg:#111;--dim:#8a8782;--surf:#fff;--surf2:#e9e6e0;--ink:#111;--ac:#111;--c:#ff90e8;--ct:#b8189a;--sp:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1);--nav-h:58px;--nav-gap:18px;--dock-space:calc(var(--nav-h) + var(--nav-gap) + 28px + env(safe-area-inset-bottom,0px))}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -9359,19 +9378,10 @@ html.phone .tzrt{padding-top:10px}
 /* ═════════ TELEFON: mat alt çubuk + telefona özgü Ayarlar ═════════
    Kural: tablet düzeni küçültülmez; burada telefon için ayrıca kurulur. Yalnızca html.phone. */
 
-/* ── Alt gezinme çubuğu: mat, üst köşeleri yuvarlak, ince ışıklı ayrım çizgisi ── */
-html.phone #phn{
-  background:var(--surf);
-  -webkit-backdrop-filter:none;backdrop-filter:none;
-  border-radius:26px 26px 0 0;
-  box-shadow:0 -18px 36px -20px rgba(0,0,0,.34)}
-/* Ayrım: kenarlara doğru sönümlenen ince çizgi (düz kenarlık yerine) */
-html.phone #phn::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;
-  background:linear-gradient(90deg,transparent 0,color-mix(in srgb,var(--fg) 20%,transparent) 20%,color-mix(in srgb,var(--fg) 20%,transparent) 80%,transparent 100%)}
-@media (orientation:landscape) and (max-height:520px){
-  html.phone #phn{border-radius:0;box-shadow:none}
-  html.phone #phn::before{background:color-mix(in srgb,var(--fg) 12%,transparent)}
-}
+/* ── Alt gezinme çubuğu: sade, düz, mat; ekranın altıyla tek parça. Köşe/çizgi/gölge yok ── */
+html.phone #phn{background:var(--bg);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.phone #phn::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18px;pointer-events:none;
+  background:linear-gradient(to top,var(--bg),transparent)}  /* çizgi değil: içerik çubuğun altına yumuşakça girer */
 
 /* ── Ayarlar: üst başlık sabit, içerik altından yumuşakça kaybolur ── */
 html.phone .sp-rail{position:relative;z-index:2;padding:calc(var(--top) + 6px) 20px 4px}
