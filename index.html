@@ -463,7 +463,6 @@ div.hl small{display:block;font-size:14px;font-weight:500;color:var(--dim);curso
 .pm-cr{display:block}.pm-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pm-pick .chip{min-width:48px;padding:10px 0;text-align:center;font-family:Outfit,Inter,system-ui,sans-serif;font-size:18px;font-weight:500}
 @media (max-width:1000px){#v-topics{grid-template-columns:300px 1fr}.topics{padding:28px 28px var(--dock-space)}.th h1{font-size:38px}.pc b{font-size:88px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media (max-width:767px){.app:before{content:"Bu uygulama şimdilik tablet için tasarlandı.";position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--bg);color:var(--dim);text-align:center;padding:30px}}
 
 /* Takvim */
 .c1{--ln:color-mix(in srgb,var(--fg) 13%,var(--bg));--tn:color-mix(in srgb,var(--fg) 7%,transparent);--gw:56px;position:absolute;inset:0;display:flex;flex-direction:column;padding:46px 0 0;overflow:hidden}
@@ -2942,12 +2941,124 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 .c1fab.rzon .c1fm{display:none}
 @media (max-width:640px){.rzb{right:86px;max-width:calc(100% - 106px);padding:0 16px 0 12px}}
 @media (prefers-reduced-motion:reduce){.rzh.pop,.rzb,.c1fb .ic-ck{animation:none;transition:none}}
+/* ===== Yakala (Kumanda) modu: telefonda tek ekran, safe area yok, tam ekran ===== */
+#kmd{display:none}
+html.kmd,html.kmd body{height:100%;height:100lvh;min-height:100lvh;overflow:hidden}
+html.kmd body>*:not(#kmd){display:none!important}
+html.kmd #kmd{display:block}
+#kmd{position:fixed;left:0;top:0;width:100vw;height:100%;height:100lvh;z-index:200;background:var(--bg);color:var(--fg);overflow:hidden;touch-action:manipulation;--kd:184px}
+#kmd .kmg{position:absolute;left:50%;top:46%;width:130vw;height:130vw;max-width:760px;max-height:760px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 38%,transparent),transparent);opacity:.85;pointer-events:none;animation:kmgl 6s ease-in-out infinite,kmfd 1.2s var(--ease) backwards}
+:where(html[data-theme=dark]) #kmd .kmg{opacity:.32}
+#kmd .kmh{z-index:3;position:absolute;left:0;right:0;top:max(56px,7lvh);display:flex;align-items:center;justify-content:space-between;padding:0 24px;animation:kmin .7s var(--ease) .05s backwards}
+#kmd .kmn{font:800 26px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+#kmd .kms{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 12px;border-radius:17px;background:var(--surf);color:var(--fg);font:600 13px/1 Inter,system-ui,sans-serif;box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.25)}
+#kmd .kms i{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:background .4s var(--ease)}
+#kmd .kms[data-s=ok] i{background:#3ccf7a;animation:kmdot 2s ease-in-out infinite}
+#kmd .kmc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px 9lvh;text-align:center}
+#kmd .kmw{position:relative;width:var(--kd);height:var(--kd);display:grid;place-items:center;animation:kmbr 4.2s ease-in-out infinite,kmpop .9s var(--sp) .15s backwards}
+#kmd .kmp{position:absolute;inset:0;border-radius:50%;border:2px solid var(--fg);opacity:0;pointer-events:none;animation:kmpl 3.8s var(--ease) infinite}
+#kmd .kmp.b{animation-delay:1.9s}
+#kmd .kmr{position:absolute;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);overflow:visible;opacity:0;pointer-events:none;transition:opacity .35s var(--ease);transform-origin:50% 50%}
+#kmd .kmr circle{fill:none;stroke-linecap:round}
+#kmd .kmr .t{stroke:color-mix(in srgb,var(--fg) 9%,transparent);stroke-width:4}
+#kmd .kmr .g{stroke:var(--fg);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:100px 100px;transition:stroke-dashoffset .5s var(--ease)}
+#kmd .kmb{position:relative;width:100%;height:100%;display:grid;place-items:center;border:0;border-radius:50%;background:var(--fg);color:var(--bg);cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 34px 60px -22px rgba(17,17,17,.6),0 8px 18px rgba(17,17,17,.16),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .55s var(--sp),box-shadow .4s var(--ease),background .45s var(--ease),color .45s var(--ease)}
+:where(html[data-theme=dark]) #kmd .kmb{box-shadow:0 34px 60px -22px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+#kmd .kmb:active{transform:scale(.9);box-shadow:0 14px 28px -14px rgba(17,17,17,.55);transition-duration:.15s}
+#kmd .kmb svg{grid-area:1/1;width:70px;height:70px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--sp),opacity .3s var(--ease)}
+#kmd .kck{opacity:0;transform:scale(.4) rotate(-20deg)}
+#kmd .kck path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease)}
+#kmd.busy .kmb{pointer-events:none}
+#kmd.busy .kpl{transform:scale(.7);opacity:.35}
+#kmd.busy .kmp{animation:none;opacity:0}
+#kmd.busy .kmr{opacity:1;animation:kmsp 1.15s linear infinite}
+#kmd.ok .kmb{background:var(--c);color:#111}
+#kmd.ok .kpl{opacity:0;transform:rotate(90deg) scale(.3)}
+#kmd.ok .kck{opacity:1;transform:none}
+#kmd.ok .kck path{stroke-dashoffset:0;transition-delay:.12s}
+#kmd.ok .kmp{animation:kmbu .9s var(--ease) 1;border-color:var(--c);border-width:3px}
+#kmd .kmt1{margin-top:46px;font:800 32px/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.015em;animation:kmin .7s var(--ease) .3s backwards}
+#kmd .kmt2{margin-top:10px;max-width:260px;color:var(--dim);font:500 16px/1.4 Inter,system-ui,sans-serif;animation:kmin .7s var(--ease) .4s backwards}
+#kmd .kmt1.kmsw,#kmd .kmt2.kmsw{animation:kmsw .45s var(--ease)}
+#kmd .kmf2{position:absolute;left:24px;right:24px;bottom:max(44px,5lvh);display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 26px;border-radius:28px;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 14px 34px -16px rgba(17,17,17,.28);animation:kmin .7s var(--ease) .5s backwards}
+#kmd .kml{color:var(--dim);font:600 15px/1 Inter,system-ui,sans-serif}
+#kmd .kmv{font:800 34px/1 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#kmd .kmv.bump{animation:kmbump .6s var(--sp)}
+#kmd .kmhr{display:flex;align-items:center;gap:10px}
+#kmd .kmgb,#kmd .kmbk{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--surf);color:var(--fg);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.25);transition:transform .5s var(--sp);-webkit-tap-highlight-color:transparent}
+#kmd .kmgb:active,#kmd .kmbk:active{transform:scale(.9);transition-duration:.12s}
+#kmd .kmgb svg,#kmd .kmbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--sp)}
+#kmd.pg .kmgb svg{transform:rotate(90deg)}
+#kmd .kmpg{position:absolute;inset:0;z-index:4;background:var(--bg);transform:translateY(100%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+#kmd.pg .kmpg{transform:none;visibility:visible;transition-delay:0s}
+#kmd .kmbk{position:absolute;left:24px;top:max(56px,7lvh)}
+#kmd .kmpb{position:absolute;left:0;right:0;top:calc(max(56px,7lvh) + 76px);padding:0 24px}
+#kmd .kmpb h2{font:800 38px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em}
+#kmd .kmpb p{margin:10px 0 24px;color:var(--dim);font:500 16px/1.4 Inter,system-ui,sans-serif}
+#kmd .kmpb .bgp{margin-top:0}
+#kmd .kmpb .bgt{opacity:0;transform:translateY(18px)}
+#kmd.pg .kmpb .bgt{opacity:1;transform:none;transition:opacity .5s var(--ease) .25s,transform .6s var(--sp) .25s,box-shadow .3s var(--ease),background .3s}
+#kmd.pg .kmpb .bgt+.bgt{transition-delay:.33s,.33s,0s,0s}
+#kmd.pg .kmpb .bgt:active{transform:scale(.97);transition-delay:0s}
+#kmd .kmto{position:absolute;left:50%;top:max(56px,7lvh);z-index:3;display:flex;align-items:center;height:42px;max-width:calc(100% - 48px);padding:0 20px;border-radius:21px;background:var(--fg);color:var(--bg);font:600 15px/1 Inter,system-ui,sans-serif;white-space:nowrap;transform:translate(-50%,-90px);opacity:0;pointer-events:none;transition:transform .5s var(--ease),opacity .3s var(--ease)}
+#kmd .kmto.on{transform:translate(-50%,0);opacity:1}
+@keyframes kmin{from{opacity:0;transform:translateY(16px)}}
+@keyframes kmfd{from{opacity:0}}
+@keyframes kmpop{from{opacity:0;transform:scale(.6)}}
+@keyframes kmbr{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes kmgl{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes kmpl{0%{transform:scale(1);opacity:.18}100%{transform:scale(1.85);opacity:0}}
+@keyframes kmbu{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+@keyframes kmsp{to{transform:rotate(360deg)}}
+@keyframes kmsw{from{opacity:0;transform:translateY(10px)}}
+@keyframes kmbump{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+@keyframes kmdot{0%,100%{box-shadow:0 0 0 0 rgba(60,207,122,.5)}50%{box-shadow:0 0 0 5px rgba(60,207,122,0)}}
+@media (prefers-reduced-motion:reduce){#kmd *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+@media (max-height:640px){#kmd{--kd:148px}#kmd .kmt1{margin-top:32px;font-size:27px}#kmd .kmf2{height:60px}}
 </style>
 <script>/* Yazı tipleri açılışta yüklensin: Yıl görünümüne girince yazılar yer değiştirmesin */
 try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo 2\"")});["400","500","600"].forEach(function(w){document.fonts.load(w+" 16px Inter")});}catch(e){}
 </script>
 </head>
 <body>
+<div id="kmd" role="main" aria-label="Yakala">
+  <i class="kmg"></i>
+  <header class="kmh">
+    <span class="kmn">Pace</span>
+    <span class="kmhr"><span class="kms" id="kms" data-s="off"><i></i><b id="kmss">Eşitleme kapalı</b></span>
+    <button class="kmgb" id="kmgb" type="button" aria-label="Görünüm ayarları"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button></span>
+  </header>
+  <div class="kmc">
+    <div class="kmw" id="kmw">
+      <i class="kmp"></i><i class="kmp b"></i>
+      <svg class="kmr" viewBox="0 0 200 200" aria-hidden="true"><circle class="t" cx="100" cy="100" r="94"/><circle class="g" id="kmpg" cx="100" cy="100" r="94" pathLength="1"/></svg>
+      <button class="kmb" id="kmb" type="button" aria-label="Soru ekle">
+        <svg class="kpl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <svg class="kck" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.8l4.6 4.7L19 7.5"/></svg>
+      </button>
+    </div>
+    <h1 class="kmt1" id="kmt1">Soru ekle</h1>
+    <p class="kmt2" id="kmt2">Dokun; kamerayla çek ya da galeriden seç.</p>
+  </div>
+  <div class="kmf2"><span class="kml">Bugün eklenen</span><b class="kmv" id="kmv">0</b></div>
+  <section class="kmpg" id="kmpg2" aria-label="Görünüm" aria-hidden="true">
+    <button class="kmbk" id="kmbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="kmpb">
+      <h2>Görünüm</h2>
+      <p>Arkaplanı seç. Koyu tema saf siyah kullanır, gece gözünü yormaz.</p>
+      <div class="bgp" id="kmbgp" role="radiogroup" aria-label="Arkaplan"><button type="button" class="bgt" data-t="light" role="radio" aria-checked="false"><span class="bgv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="bgl"><span>Açık<small>Sıcak krem arkaplan</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button><button type="button" class="bgt" data-t="dark" role="radio" aria-checked="false"><span class="bgv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="bgl"><span>Koyu<small>Saf siyah arkaplan</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button></div>
+    </div>
+  </section>
+  <div class="kmto" id="kmto" role="status" aria-live="polite"></div>
+  <input type="file" id="kmf" accept="image/*" multiple hidden>
+</div>
+<script>
+/* Yakala: telefon algılanınca (dar ekran ya da küçük dokunmatik cihaz) tablet arayüzü gizlenir. */
+(function(){var H=document.documentElement,mq=window.matchMedia("(max-width:767px)");
+function ph(){var s=Math.min(screen.width||9999,screen.height||9999),c=false;try{c=matchMedia("(pointer:coarse)").matches}catch(e){}return mq.matches||(s<600&&c)}
+function up(){H.classList.toggle("kmd",ph())}up();
+window.addEventListener("resize",up);window.addEventListener("orientationchange",up)})();
+</script>
 <div class="app">
   <nav class="dock" id="dock">
     <i class="ind"></i>
@@ -8426,6 +8537,75 @@ document.addEventListener("visibilitychange",function(){if(document.hidden&&R)ru
 window.addEventListener("pagehide",function(){if(R)runSave()});
 window.ddTz={open:hubOpen,fromSel:fromSel};
 $("#qtz").onclick=function(){hubOpen()};
+})();
+</script>
+<script>
+/* Yakala (Kumanda) modu: telefonda soruyu hızlıca çek / galeriden seç, tablet ile aynı veritabanına ("dd-q") yaz.
+   Sınav/ders/cevap bilgisi tablette sonradan girilir. Kayıtlar sy:0 (eşitlenmedi) işaretiyle saklanır; bulut eşitleme eklenince buradan okunur. */
+(function(){
+var $=function(i){return document.getElementById(i)};
+var root=$("kmd");if(!root)return;
+var btn=$("kmb"),inp=$("kmf"),t1=$("kmt1"),t2=$("kmt2"),cnt=$("kmv"),pg=$("kmpg"),to=$("kmto"),chip=$("kms"),chipT=$("kmss");
+var IDLE1="Soru ekle",IDLE2="Dokun; kamerayla çek ya da galeriden seç.",MAX=1800,TMAX=640,toT=0,rsT=0,DB=null,busy=false;
+function say(a,b){[[t1,a],[t2,b]].forEach(function(p){if(p[0].textContent===p[1])return;p[0].textContent=p[1];p[0].classList.remove("kmsw");void p[0].offsetWidth;p[0].classList.add("kmsw")})}
+function toast(m){to.textContent=m;to.classList.add("on");clearTimeout(toT);toT=setTimeout(function(){to.classList.remove("on")},2600)}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function day(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function getN(){try{var j=JSON.parse(localStorage.getItem("dd-kmd"));if(j&&j.d===day())return+j.n||0}catch(e){}return 0}
+function setN(n){try{localStorage.setItem("dd-kmd",JSON.stringify({d:day(),n:n}))}catch(e){}}
+function showN(bump){cnt.textContent=getN();if(bump){cnt.classList.remove("bump");void cnt.offsetWidth;cnt.classList.add("bump")}}
+function openDB(){return DB?Promise.resolve(DB):new Promise(function(res,rej){var r;try{r=indexedDB.open("dd-q",1)}catch(e){rej(e);return}
+  r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains("q"))r.result.createObjectStore("q",{keyPath:"id"})};
+  r.onsuccess=function(){DB=r.result;DB.onversionchange=function(){DB.close();DB=null};res(DB)};r.onerror=function(){rej(r.error)}})}
+function put(it){return openDB().then(function(db){return new Promise(function(res,rej){var t=db.transaction("q","readwrite");t.objectStore("q").put(it);t.oncomplete=function(){res()};t.onerror=t.onabort=function(){rej(t.error)}})})}
+function all(){return openDB().then(function(db){return new Promise(function(res,rej){var t=db.transaction("q","readonly"),r=t.objectStore("q").getAll();t.oncomplete=function(){res(r.result||[])};t.onerror=function(){rej(t.error)}})})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){URL.revokeObjectURL(u);res(im)};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
+function jpg(im,max,q){var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+  var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);
+  return new Promise(function(res,rej){c.toBlob(function(b){c.width=c.height=0;b?res(b):rej(new Error("blob"))},"image/jpeg",q)})}
+function prog(v){pg.style.strokeDashoffset=String(1-Math.max(.1,Math.min(1,v)))}
+function run(list){
+  var files=[].slice.call(list).filter(function(f){return /^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)});
+  if(!files.length||busy)return;
+  busy=true;clearTimeout(rsT);root.classList.remove("ok");root.classList.add("busy");prog(0);
+  var n=files.length,done=0,fail=0,t0=Date.now(),chain=Promise.resolve();
+  say("Hazırlanıyor…",n>1?"1 / "+n:"Biraz bekle");
+  files.forEach(function(f,i){chain=chain.then(function(){
+    if(n>1)say("Hazırlanıyor…",(i+1)+" / "+n);
+    return load(f).then(function(im){return Promise.all([jpg(im,MAX,.88),jpg(im,TMAX,.8)])}).then(function(r){
+      return put({id:uid(),ts:t0+i,blob:r[0],thumb:r[1],g:"",ders:"",c:"#e9e6e0",type:"",ans:"",book:"",page:"",note:"",src:"kumanda",sy:0});
+    }).then(function(){done++;setN(getN()+1);showN(true);vib(12)},function(){fail++}).then(function(){prog((i+1)/n)});
+  })});
+  chain.then(function(){
+    root.classList.remove("busy");
+    if(done){root.classList.add("ok");vib([18,40,18]);say(done===1?"Soru eklendi":done+" soru eklendi","Sıradaki için tekrar dokun.");
+      if(fail)toast(fail+" fotoğraf açılamadı");
+      rsT=setTimeout(function(){root.classList.remove("ok");say(IDLE1,IDLE2)},2200)}
+    else{say(IDLE1,IDLE2);toast("Fotoğraf eklenemedi")}
+    busy=false;
+  });
+}
+btn.onclick=function(){if(!busy)inp.click()};
+inp.onchange=function(){var f=inp.files;run(f);setTimeout(function(){inp.value=""},0)};
+
+/* Görünüm sayfası: tabletteki arkaplan (tema) seçicisiyle aynı seçenekler */
+var pgEl=$("kmpg2"),bgs=[].slice.call(document.querySelectorAll("#kmbgp .bgt"));
+function paintT(c){c=c||(window.DDTheme?DDTheme.get():"light");bgs.forEach(function(b){var on=b.dataset.t===c;b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false")})}
+function pgSet(on){root.classList.toggle("pg",on);pgEl.setAttribute("aria-hidden",on?"false":"true");if(on)paintT()}
+$("kmgb").onclick=function(){pgSet(!root.classList.contains("pg"))};
+$("kmbk").onclick=function(){pgSet(false)};
+bgs.forEach(function(b){b.onclick=function(){if(window.DDTheme)DDTheme.set(b.dataset.t);paintT(b.dataset.t);vib(10)}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&root.classList.contains("pg"))pgSet(false)});
+paintT();
+showN(false);
+/* Bulut eşitleme (Supabase vb.) için kancalar: bekleyen kayıtları oku, gönderilenleri işaretle, durumu göster. */
+window.DDKumanda={
+  pending:function(){return all().then(function(a){return a.filter(function(x){return x.src==="kumanda"&&x.sy===0})})},
+  markSynced:function(ids){return all().then(function(a){var s={};ids.forEach(function(i){s[i]=1});return Promise.all(a.filter(function(x){return s[x.id]}).map(function(x){x.sy=1;return put(x)}))})},
+  status:function(s,t){chip.dataset.s=s==="ok"?"ok":"off";chipT.textContent=t||(s==="ok"?"Tablete bağlı":"Eşitleme kapalı")}
+};
 })();
 </script>
 </body>
