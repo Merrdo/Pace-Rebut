@@ -3149,6 +3149,8 @@ html.phone .mc .row .btn{flex:1 1 calc(50% - 10px);min-height:48px;justify-conte
 @media (orientation:landscape) and (max-height:520px){
 html.phone{--top:10px;--shade:0px;--tab-h:52px;--tab-pb:0px;--tap:44px}
 html.phone #ph::before{display:none}
+html.phone:has(#v-timer.on){--tab-h:0px}
+html.phone:has(#v-timer.on) #phn{display:none}
 html.phone #phn button{gap:2px;font-size:10px}
 html.phone #phn svg{width:22px;height:22px}
 html.phone #phn button.on svg{transform:translateY(-1px) scale(1.08)}
@@ -3160,11 +3162,11 @@ html.phone .fsb{top:var(--top);right:28px}
 html.phone .mn{top:var(--top);right:84px}
 
 /* Kabuk: üst 10px, altta gezinme çubuğu kadar boşluk */
-html.phone .tw{padding:var(--top) 0 var(--tab-h)}
+html.phone .tw{padding:var(--top) 0 calc(var(--tab-h) + 12px)}
 html.phone .app.fs .tw{padding:var(--top) 0 12px}
 html.phone .tswt .swt-nav{height:46px;gap:24px}
 html.phone .tswt .swt-nav button{font-size:1rem}
-html.phone .tswt .swt-page{padding:56px 116px 8px 28px}  /* sağ 116px: kontrol sütunu için yer */
+html.phone .tswt .swt-page{padding:56px 28px 8px}  /* simetrik: saat sayfanın tam ortasında; kontroller sağda üstte durur */
 html.phone .app.fs .tswt .swt-page{padding-top:0}
 
 /* Saat: yüksekliğe göre sınırlı, taşmaz */
@@ -3183,7 +3185,7 @@ html.phone .cb svg{width:24px;height:24px}
 html.phone .cb.main svg{width:30px;height:30px}
 
 /* Geri sayım hazır süreleri: tek satır (−5 · 15 · 25 · 40 · 60 · 90 · +5) */
-html.phone .pre{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:min(560px,calc(100vw - 172px))}
+html.phone .pre{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:min(560px,calc(100vw - 232px))}
 html.phone .chip,html.phone .chip[data-a],html.phone .chip[data-a="-5"],html.phone .chip[data-a="5"]{grid-column:auto;order:0;height:38px;font-size:14px}
 
 /* Araçlar paneli: sağ altta küçük kart */
