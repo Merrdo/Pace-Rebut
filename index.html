@@ -3354,80 +3354,6 @@ html.phone .qg{grid-template-columns:repeat(4,minmax(0,1fr))}
 
 
 
-<style id="phone-km-css">
-/* ───────── Çekim Modu (yalnızca telefon) ─────────
-   Telefonu "soru kamerası" yapar: tek büyük Ekle düğmesi. Soru listesi yok, alt çubuk yok.
-   Açıkken html.phone.km olur; normal uygulama (#ph, .app) gizlenir. Tablette hiçbir etkisi yoktur. */
-#km{display:none}
-html.phone.km #km{display:flex}
-html.phone.km .app,html.phone.km #ph{display:none!important}
-html.phone #km{position:fixed;left:0;top:0;width:100%;height:var(--app-h);z-index:60;flex-direction:column;align-items:stretch;justify-content:space-between;background:var(--bg);color:var(--fg);padding:calc(var(--top) + 4px) 20px 34px;overflow:hidden;animation:km-in .6s var(--ease) both;--km:min(58vw,212px)}
-@keyframes km-in{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
-html.phone .km-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-html.phone .km-tag{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 13px;border-radius:999px;background:var(--surf);font-size:16px;font-weight:700;letter-spacing:-.1px}
-html.phone .km-tag svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-html.phone .km-x{width:44px;height:44px;border-radius:50%;background:var(--surf);display:grid;place-items:center;transition:transform .45s var(--sp),background .3s}
-html.phone .km-x:active{transform:scale(.9)}
-html.phone .km-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;color:var(--dim)}
-/* Orta: dev Ekle düğmesi */
-html.phone .km-mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
-html.phone .km-add{position:relative;width:var(--km);height:var(--km);border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;transition:transform .5s var(--sp);-webkit-tap-highlight-color:transparent}
-html.phone .km-add:active{transform:scale(.94)}
-html.phone .km-add>svg{grid-area:1/1;width:34%;height:34%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s,transform .5s var(--sp)}
-html.phone .km-pl{stroke-width:2.1}
-html.phone .km-r1,html.phone .km-r2{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--fg);opacity:0;pointer-events:none;animation:km-r 3.6s var(--ease) infinite}
-html.phone .km-r2{animation-delay:1.8s}
-@keyframes km-r{0%{transform:scale(1);opacity:.3}100%{transform:scale(1.55);opacity:0}}
-/* Gönderme / bitti durumları */
-html.phone .km-ring{position:absolute!important;inset:10px;width:calc(100% - 20px)!important;height:calc(100% - 20px)!important;opacity:0;transform:rotate(-90deg);stroke-width:3;stroke:var(--bg)}
-html.phone .km-ring circle{fill:none;stroke-linecap:round;stroke-dasharray:70 226}
-html.phone .km-ok{width:30%!important;height:30%!important;stroke-width:2.6;opacity:0;transform:scale(.6);stroke-dasharray:24;stroke-dashoffset:24}
-html.phone .km-add.sd .km-pl{opacity:0;transform:scale(.6)}
-html.phone .km-add.sd .km-ring{opacity:1;animation:km-sp 1s linear infinite}
-@keyframes km-sp{to{transform:rotate(270deg)}}
-html.phone .km-add.ok .km-pl{opacity:0;transform:scale(.6)}
-html.phone .km-add.ok .km-ok{opacity:1;transform:none;stroke-dashoffset:0;transition:opacity .2s,transform .5s var(--sp),stroke-dashoffset .5s var(--ease) .08s}
-html.phone .km-add.sd .km-r1,html.phone .km-add.sd .km-r2{animation-play-state:paused}
-html.phone .km-t{display:block;margin-top:34px;font-size:28px;font-weight:800;letter-spacing:-.6px;line-height:1.1;text-align:center}
-html.phone .km-s{display:block;margin-top:6px;font-size:14.5px;font-weight:600;color:var(--dim);text-align:center;line-height:1.35;min-height:20px}
-html.phone .km-t.err,html.phone .km-s.err{color:#e5736f}
-/* Alt: bugünkü sayaç + son eklenenler */
-html.phone .km-bot{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 16px;border-radius:26px;background:var(--surf)}
-html.phone .km-cnt{display:flex;align-items:center;gap:10px;flex:none}
-html.phone .km-cnt b{font:600 40px/1 Inter,"SF Pro Display",system-ui,sans-serif;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
-html.phone .km-cnt span{font-size:12.5px;font-weight:700;line-height:1.2;color:var(--dim)}
-html.phone .km-th{display:flex;flex-direction:row-reverse;gap:6px;min-width:0;overflow:hidden}
-html.phone .km-th i{display:block;flex:none;width:44px;height:44px;border-radius:13px;background:var(--surf2) center/cover no-repeat;animation:km-pop .55s var(--sp) both}
-@keyframes km-pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
-/* Çıkış onayı (alttan panel) */
-html.phone .km-cf{position:fixed;left:0;top:0;width:100%;height:var(--app-h);z-index:2;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
-html.phone .km-cf.on{opacity:1;visibility:visible;transition-delay:0s}
-html.phone .km-cp{position:absolute;left:12px;right:12px;bottom:26px;padding:22px 18px 18px;border-radius:28px;background:var(--surf);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.6);transform:translateY(calc(100% + 40px));transition:transform .5s var(--ease)}
-html.phone .km-cf.on .km-cp{transform:none}
-html.phone .km-cp h2{font-size:21px;font-weight:800;letter-spacing:-.3px}
-html.phone .km-cp p{margin-top:4px;font-size:14px;line-height:1.4;color:var(--dim)}
-html.phone .km-cb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-html.phone .km-cb button{height:52px;border-radius:17px;font-size:16px;font-weight:700;background:var(--surf2);transition:transform .4s var(--sp)}
-html.phone .km-cb button:active{transform:scale(.95)}
-html.phone .km-cb button.pr{background:var(--fg);color:var(--bg)}
-/* Ayarlar kartı */
-html.phone .kmc{display:flex;align-items:center;gap:14px;cursor:pointer}
-html.phone .kmc>div{flex:1;min-width:0}
-html.phone .km-ico{flex:none;width:46px;height:46px;border-radius:15px;background:var(--surf2);display:grid;place-items:center}
-html.phone .km-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* Yatay: düğme solda, sayaç sağda */
-@media (orientation:landscape) and (max-height:520px){
-html.phone #km{display:none;padding:var(--top) 24px 14px;--km:min(52vh,150px)}
-html.phone.km #km{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px}
-html.phone .km-top{grid-column:1/-1}
-html.phone .km-mid{grid-column:1;grid-row:2}
-html.phone .km-t{margin-top:14px;font-size:22px}
-html.phone .km-s{margin-top:2px;font-size:13px}
-html.phone .km-bot{grid-column:2;grid-row:2;align-self:center;flex-direction:column;align-items:flex-start;padding:16px}
-html.phone .km-th{flex-direction:row-reverse;justify-content:flex-end}
-}
-@media (prefers-reduced-motion:reduce){html.phone .km-r1,html.phone .km-r2{animation:none}}
-</style>
 </head>
 <body>
 <div id="ph">
@@ -3453,75 +3379,6 @@ nav.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)
   var o=document.querySelector('#dock .db[data-v="'+b.dataset.v+'"]');if(o)o.click()});
 var d=document.getElementById("dkd"),p=document.getElementById("pdkd");
 p.textContent=d&&d.textContent?d.textContent:String(new Date().getDate())})();
-</script>
-<div id="km" aria-label="Çekim Modu">
-  <div class="km-top">
-    <span class="km-tag"><svg viewBox="0 0 24 24"><path d="M4 9V6.5A2.5 2.5 0 016.5 4H9M15 4h2.5A2.5 2.5 0 0120 6.5V9M20 15v2.5a2.5 2.5 0 01-2.5 2.5H15M9 20H6.5A2.5 2.5 0 014 17.5V15"/><circle cx="12" cy="12" r="2.6"/></svg>Çekim Modu</span>
-    <button class="km-x" id="km-x" type="button" aria-label="Çekim Modundan çık"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
-  </div>
-  <div class="km-mid">
-    <button class="km-add" id="km-add" type="button" aria-label="Soru ekle"><i class="km-r1"></i><i class="km-r2"></i>
-      <svg class="km-pl" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-      <svg class="km-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/></svg>
-      <svg class="km-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-    </button>
-    <b class="km-t" id="km-t">Soru ekle</b>
-    <small class="km-s" id="km-s">Kamera ya da galeriden seç</small>
-  </div>
-  <div class="km-bot"><div class="km-cnt"><b id="km-n">0</b><span>soru<br>bugün eklendi</span></div><div class="km-th" id="km-th"></div></div>
-  <input type="file" id="km-f" accept="image/*" multiple hidden>
-  <div class="km-cf" id="km-cf"><div class="km-cp" role="dialog" aria-label="Çekim Modundan çık"><h2>Çekim Modundan çıkılsın mı?</h2><p>Uygulama normal telefon görünümüne döner.</p><div class="km-cb"><button type="button" id="km-no">Vazgeç</button><button type="button" class="pr" id="km-yes">Çık</button></div></div></div>
-</div>
-<script>
-/* Çekim Modu: telefon yalnızca soru ekler. Seçenek "dd-km" anahtarında saklanır (telefon yeniden açılınca mod sürer).
-   Tek <input type=file> kullanılır (capture yok): telefon kendisi "Fotoğraf çek / Galeri" seçeneğini sorar.
-   GÖNDERME: window.ddKumanda.send(files) → Promise. Şimdilik sahte (0,9 sn bekler); Supabase bağlanınca burası doldurulacak. */
-(function(){
-var R=document.documentElement;if(!R.classList.contains("phone"))return;
-var KEY="dd-km",NK="dd-km-n",$=function(i){return document.getElementById(i)};
-function isOn(){try{return localStorage.getItem(KEY)==="1"}catch(e){return false}}
-function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
-function getN(){try{var o=JSON.parse(localStorage.getItem(NK)||"null");return o&&o.d===today()?o.n:0}catch(e){return 0}}
-function setN(n){try{localStorage.setItem(NK,JSON.stringify({d:today(),n:n}))}catch(e){}}
-function tg(){[].forEach.call(document.querySelectorAll('[data-km="tg"]'),function(b){b.classList.toggle("on",isOn())})}
-function set(v){try{localStorage.setItem(KEY,v?"1":"0")}catch(e){}R.classList.toggle("km",v);tg();if(v){$("km-n").textContent=getN();idle()}}
-if(isOn())R.classList.add("km");
-$("km-n").textContent=getN();
-var API=window.ddKumanda=window.ddKumanda||{};
-API.send=API.send||function(files){return new Promise(function(r){setTimeout(r,900)})};
-var add=$("km-add"),tt=$("km-t"),ss=$("km-s"),th=$("km-th"),inp=$("km-f"),busy=false,idleT=0,urls=[];
-function idle(){clearTimeout(idleT);add.classList.remove("sd","ok");tt.classList.remove("err");ss.classList.remove("err");tt.textContent="Soru ekle";ss.textContent="Kamera ya da galeriden seç";busy=false}
-function thumbs(files){
-  files.forEach(function(f){var u;try{u=URL.createObjectURL(f)}catch(e){return}urls.unshift(u);var i=document.createElement("i");i.style.backgroundImage='url("'+u+'")';th.insertBefore(i,th.firstChild)});
-  while(th.children.length>5){th.removeChild(th.lastChild)}
-  while(urls.length>5){try{URL.revokeObjectURL(urls.pop())}catch(e){}}
-}
-add.onclick=function(){if(!busy)inp.click()};
-inp.onchange=function(){
-  var fs=[].slice.call(inp.files).filter(function(f){return /^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)});
-  setTimeout(function(){inp.value=""},0);if(!fs.length)return;
-  var n=fs.length;busy=true;clearTimeout(idleT);add.classList.remove("ok");add.classList.add("sd");
-  tt.classList.remove("err");ss.classList.remove("err");tt.textContent=n===1?"Gönderiliyor…":n+" soru gönderiliyor…";ss.textContent="Tablete düşecek";
-  Promise.resolve(API.send(fs)).then(function(){
-    thumbs(fs);var c=getN()+n;setN(c);$("km-n").textContent=c;
-    add.classList.remove("sd");add.classList.add("ok");tt.textContent=n===1?"Eklendi":n+" soru eklendi";ss.textContent="Tablette görünecek";
-    try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
-    idleT=setTimeout(idle,1800);
-  },function(){
-    add.classList.remove("sd");tt.textContent="Gönderilemedi";ss.textContent="Bağlantını kontrol edip tekrar dene";tt.classList.add("err");ss.classList.add("err");busy=false;
-    idleT=setTimeout(idle,3200);
-  });
-};
-/* Çıkış: yanlışlıkla basılmasın diye onaylı */
-var cf=$("km-cf");
-$("km-x").onclick=function(){cf.classList.add("on")};
-$("km-no").onclick=function(){cf.classList.remove("on")};
-cf.addEventListener("click",function(e){if(e.target===cf)cf.classList.remove("on")});
-$("km-yes").onclick=function(){cf.classList.remove("on");set(false)};
-/* Ayarlar kartı (ayarlar yeniden çizildiği için olay yönlendirme kullanılır) */
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".kmc"))set(true)});
-document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("kmc")){e.preventDefault();set(true)}});
-})();
 </script>
 <div class="app">
   <nav class="dock" id="dock">
@@ -4068,7 +3925,6 @@ function buildSettings(){
     '<div class="sp-foot" id="spf"></div></aside>'+
   '<div class="sp-main" id="spm"><div class="sp-in">'+
     '<section class="sp-sec" id="sp-gen"><div class="grp">Genel</div><div class="sp-g">'+
-      (PH?'<div class="card kmc" role="button" tabindex="0" aria-label="Çekim Modu"><span class="km-ico"><svg viewBox="0 0 24 24"><path d="M4 9V6.5A2.5 2.5 0 016.5 4H9M15 4h2.5A2.5 2.5 0 0120 6.5V9M20 15v2.5a2.5 2.5 0 01-2.5 2.5H15M9 20H6.5A2.5 2.5 0 014 17.5V15"/><circle cx="12" cy="12" r="2.6"/></svg></span><div><h2>Çekim Modu</h2><p>Telefonu soru çekmek için kullan. Çektiklerin tablete düşer.</p></div><button type="button" class="tg" data-km="tg" tabindex="-1" aria-hidden="true"><i></i></button></div>':'')+
       '<div class="card lc"><div><h2>Dersler</h2><p>TYT ve AYT derslerini sırala, renklerini değiştir, yeni ders ekle.</p><div class="dots">'+vis().map(function(s){return'<i style="--c:'+s.c+'"></i>'}).join("")+'</div></div><button class="btn pr" id="ld">Düzenle</button></div>'+
       '<div class="card lc kbc"><button class="kbo" id="kbo"><div><h2>Klavye kısa yolları</h2><p>Sayfa geçişi, süre, konular ve takvim için kısa yolları gör ve özelleştir.</p></div><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="tg'+(KB.on?" on":"")+'" data-kb="tg" aria-label="Klavye kısa yolları"><i></i></button></div>'+
       '<div class="card lc wide"><div><h2>Soruda basılı tutma</h2><p>Bir soruya basılı tutunca ne olsun? İkisini deneyip birini seç.</p></div><div class="lpm" id="lpm"><button type="button" data-m="pop">Bastığım yerde panel</button><button type="button" data-m="bar">Seçim + alt çubuk</button></div></div>'+
