@@ -45,7 +45,7 @@
       try{localStorage.setItem("dd-theme",t)}catch(e){}
       var go=function(){paint(t==="dark")},rm=false;
       try{rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-      if(document.startViewTransition&&!rm){try{document.startViewTransition(go);return}catch(e){}}
+      if(document.startViewTransition&&!rm&&!h.classList.contains("phone")){try{document.startViewTransition(go);return}catch(e){}}
       go();
     }
   };
@@ -9777,5 +9777,36 @@ html.phone .tm-sheet::before{display:none}
 @media (prefers-reduced-motion:reduce){html.phone .tm-sheet,html.phone .mc.dmp{transition-duration:.01s}}
 </style>
 
+<style id="phone-perf">
+/* ═════════ TELEFON: AKICILIK (yalnızca html.phone) ═════════
+   Hareketler aynı kalır; GPU'yu en çok yoran dört şey hafifletildi:
+   1) backdrop-filter (bulanıklık) kapatıldı, yerine biraz daha koyu perde kondu
+   2) Ayarlar'daki mask-image (kaydırmada tüm alanı ayrı katmana çiziyordu) yerine düz gradyan perde
+   3) Sayfa geçişinde tüm sayfayı ölçekleme (scale) yerine yalnızca opaklık; yumuşaklığı kartların yukarı süzülmesi verir
+   4) Büyük bulanık gölgeler küçültüldü, tema değişiminde tam ekran görüntü geçişi kapatıldı */
+html.phone *,html.phone *::before,html.phone *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.phone .mod,html.phone .tzd,html.phone .qz,html.phone .dp-bd{background:rgba(0,0,0,.5)}
+html.phone[data-theme=dark] .mod,html.phone[data-theme=dark] .tzd,html.phone[data-theme=dark] .qz,html.phone[data-theme=dark] .dp-bd{background:rgba(0,0,0,.72)}
+html.phone .fl,html.phone .wkm,html.phone .qvm{background:var(--glass3,var(--surf))}
+
+/* Ayarlar: mask yerine üstte yumuşak geçiş */
+html.phone .sp-main{-webkit-mask-image:none;mask-image:none}
+html.phone .sp-rail::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+
+/* Sayfa geçişi: yalnızca opaklık (ölçek yazıyı her karede yeniden çizdiriyordu) */
+html.phone .view,html.phone .view.on{transform:none}
+html.phone .view{transition:opacity .28s var(--ease),visibility 0s .28s}
+html.phone .view.on{transition-delay:0s}
+/* Panel/sayfa açılışları: ölçek yok, yalnızca yukarı kayma */
+html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc){transform:translateY(30px)}
+html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc).on{transform:none}
+html.phone .mc{transform:translateY(26px);box-shadow:0 14px 36px rgba(0,0,0,.2)}
+html.phone .mod.on .mc{transform:none}
+html.phone .shw{transform:translateY(24px)}
+html.phone .sheet.on .shw{transform:none}
+/* Kartların giriş hareketi biraz kısa */
+html.phone .view.on .card{animation-duration:.5s}
+html.phone .view.on .tw>*{animation-duration:.55s}
+</style>
 </body>
 </html>
