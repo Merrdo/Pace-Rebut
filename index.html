@@ -2946,7 +2946,14 @@ button.md-r:active{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
 <script>/* Yazı tipleri açılışta yüklensin: Yıl görünümüne girince yazılar yer değiştirmesin */
 try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo 2\"")});["400","500","600"].forEach(function(w){document.fonts.load(w+" 16px Inter")});}catch(e){}
 </script>
-<!-- ═════ TELEFON KATMANI (cihaz telefonsa otomatik açılır; tablet görünümüne dokunmaz) ═════ -->
+<!-- ═════ TELEFON KATMANI (cihaz telefonsa otomatik açılır; tablet görünümüne dokunmaz) ═════
+     ╔══════════════════════════════════════════════════════════════════════════╗
+     ║ TEMEL KURAL: Telefon görünümünde SAFE AREA KESİNLİKLE KULLANILMAZ.       ║
+     ║ env(safe-area-inset-*) hiçbir yerde yazılmaz; sayfalar ekranın her       ║
+     ║ kenarına kadar uzanır (tam ekran). Durum çubuğunun altında kalmamak      ║
+     ║ için konulan üst boşluk (--top) sabit bir değerdir, cihazdan okunmaz;    ║
+     ║ tam ekran sayfalarda tek yerden kaldırılabilir.                          ║
+     ╚══════════════════════════════════════════════════════════════════════════╝ -->
 <script>
 /* Cihaz telefonsa <html class="phone"> eklenir. Ölçüt: ekranın kısa kenarı < 600 CSS px
    (döndürünce değişmez). Test için: ?phone=1 / ?tablet=1  (localStorage'da hatırlanır) */
@@ -2993,14 +3000,17 @@ html.phone body>#ph{display:block!important}
 #phn svg text{fill:currentColor;stroke:none;font:800 7.4px Inter,system-ui,sans-serif}
 
 /* ───────── Konular (telefon) ───────── */
-html.phone{--top:calc(env(safe-area-inset-top,0px) + 8px)}
+/* TEMEL KURAL: safe area kullanılmaz (env(safe-area-inset-*) yasak).
+   --top: durum çubuğunun altında kalmak için SABİT üst boşluk (cihazdan okunmaz). Tam ekran sayfada 0 yapılır.
+   --shade: durum çubuğu saatini içerikten ayıran kısa gölge yüksekliği. */
+html.phone{--top:52px;--shade:44px}
 #ph{--fg:#f4f4f2;--dim:#9c9a95;--surf:#121212;--surf2:#202020;color:var(--fg);font-family:"Baloo 2",ui-rounded,"Avenir Next",system-ui,sans-serif}
-#ph::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--top) + 18px);background:linear-gradient(#000 55%,rgba(0,0,0,0));z-index:4;pointer-events:none}
+#ph::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--shade);background:linear-gradient(#000 45%,rgba(0,0,0,0));z-index:4;pointer-events:none}
 #phn{z-index:6}
 .phv{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(10px) scale(.985);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .4s}
 .phv.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .pk-list,.pk-sub{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.pk-list{padding:calc(var(--top) + 12px) 16px calc(var(--tab-h) + 28px);transition:transform .55s var(--ease),opacity .55s var(--ease)}
+.pk-list{padding:calc(var(--top) + 8px) 16px calc(var(--tab-h) + 28px);transition:transform .55s var(--ease),opacity .55s var(--ease)}
 .pk-sub{display:flex;flex-direction:column;overflow:hidden;background:#000;transform:translateX(100%);visibility:hidden;touch-action:pan-y;transition:transform .55s var(--ease),visibility 0s .55s}
 .pk-open .pk-sub{transform:none;visibility:visible;transition-delay:0s}
 .pk-open .pk-list{transform:translateX(-22%);opacity:.35}
@@ -3029,7 +3039,7 @@ html.phone{--top:calc(env(safe-area-inset-top,0px) + 8px)}
 .pk-s:active .pk-pb{background:#2c2c2c}
 .pk-pb i{display:block;height:100%;border-radius:5px;background:var(--c);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .7s var(--ease)}
 
-.pk-h{flex:none;padding:calc(var(--top) + 6px) 16px 14px}
+.pk-h{flex:none;padding:calc(var(--top) + 4px) 16px 14px}
 .pk-hr{display:flex;align-items:center;gap:12px}
 .pk-bk{flex:none;width:46px;height:46px;border-radius:50%;background:var(--surf2);display:grid;place-items:center;color:var(--fg);transition:transform .4s var(--sp)}
 .pk-bk:active{transform:scale(.88)}
