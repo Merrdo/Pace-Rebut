@@ -2965,6 +2965,7 @@ try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo
   var ph=f?f==="phone":short<600;
   if(ph){
     r.classList.add("phone");
+    r.setAttribute("data-theme","dark");  /* telefon görünümü her zaman koyu (saf siyah); kayıtlı tema tercihi değişmez */
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#000000");
     var s=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(s)s.setAttribute("content","black-translucent");
     function fit(){var v=window.visualViewport,h=Math.max(innerHeight,v?v.height:0,screen.height||0,screen.availHeight||0);
@@ -2981,9 +2982,14 @@ html.phone{--app-h:max(100vh,100lvh,100dvh);--pad:16px;--tab-h:96px;--tab-pb:30p
   color-scheme:dark;--bg:#000}
 html.phone,html.phone body{background:#000!important;height:var(--app-h)!important;overflow:hidden!important}
 /* Şimdilik tablet arayüzünün tamamı gizli: saf siyah temel. Sayfaları tek tek buradan açacağız. */
-html.phone body>*{display:none!important}
-html.phone body>#ph{display:block!important}
-#ph{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:#000;overflow:hidden;z-index:1}
+/* Tablet arayüzünden yalnızca telefona uyarlanan parçalar kullanılır; geri kalanı gizli kalır */
+html.phone .app:before{display:none!important}  /* "tablet için tasarlandı" uyarısı telefonda kapalı */
+html.phone .dock{display:none!important}
+html.phone main>.view:not(#v-timer){display:none!important}
+html.phone .app{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:#000;z-index:0;overflow:hidden}
+html.phone main{height:var(--app-h)}
+#ph{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:transparent;overflow:hidden;z-index:1;pointer-events:none}
+#ph>*{pointer-events:auto}
 /* Alt gezinme çubuğu: yalnızca ikon, ekranın en altına yapışık */
 #phn{position:absolute;left:0;right:0;bottom:0;height:var(--tab-h);display:flex;background:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
 #phn button{flex:1;min-width:var(--tap);height:100%;padding:0 0 var(--tab-pb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 11px/1 Inter,system-ui,sans-serif;color:#9c9a95;transition:color .25s var(--ease),transform .35s var(--sp)}
@@ -3064,6 +3070,38 @@ html.phone{--top:52px;--shade:44px}
 @keyframes pk-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes pk-pop{0%{transform:scale(.95)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.phv,.pk-list,.pk-sub,.pk-t,.pk-pb i,.pk-bar i{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+/* ───────── Süre (telefon) ─────────
+   Tablet sayfasının mantığı aynen kullanılır; yalnızca yerleşim telefona uyarlanır:
+   üstte araçlar, ortada saat, başparmak bölgesinde (altta) kontrol düğmeleri. */
+html.phone .tw{padding:calc(var(--top) + 60px) 0 calc(var(--tab-h) + 22px);justify-content:flex-start}
+html.phone #v-timer .tw{height:100%;justify-content:flex-start}
+html.phone .app.fs .tw{padding-bottom:40px}
+html.phone .tswt{flex:1;min-height:0}
+html.phone .tswt .swt-track{height:100%}
+html.phone .tswt .swt-page{padding:56px 16px 0;justify-content:center}
+html.phone .app.fs .tswt .swt-page{padding-top:0}
+html.phone .tswt .swt-nav{gap:30px}
+html.phone .tswt .swt-nav button{font-size:1.08rem;white-space:nowrap}
+html.phone .tctl{margin-top:0;gap:22px}
+html.phone .stb{top:var(--top);left:16px}
+html.phone .mn{top:var(--top);right:72px;z-index:8}
+html.phone .fsb{top:var(--top);right:16px}
+html.phone .pre{max-width:none;width:100%;gap:10px}
+html.phone .chip{display:grid;place-items:center;min-height:46px;padding:0;flex:0 0 calc((100% - 20px)/3);order:1}
+html.phone .chip[data-a]{flex:0 0 calc((100% - 10px)/2);order:2}
+/* Tam ekran (odak) modunda alt gezinme çubuğu aşağı kayıp gizlenir */
+#phn{transition:transform .6s var(--ease)}
+#ph.fs #phn,html.phone:has(.sheet.on,.mod.on,.qv.on,.qc.on) #phn{transform:translateY(105%);pointer-events:none}
+/* Tablet sayfa ve pencerelerinin telefon uyarlaması (safe area yok, tam ekran) */
+html.phone .sheet{right:0;padding:calc(var(--top) + 56px) 16px 40px;z-index:20}
+html.phone #stsheet .shw{padding-top:0}
+html.phone .sh-h h1{font-size:38px;letter-spacing:-.8px}
+html.phone .fl-l,html.phone .fl-r{top:calc(var(--top) - 6px);right:auto}
+html.phone .fl-r{right:16px}html.phone .fl-l{left:16px}
+html.phone .mod{z-index:25;padding:16px}
+html.phone .mc .row{display:flex;flex-wrap:wrap;gap:10px}
+html.phone .mc .row .btn{flex:1 1 calc(50% - 10px);min-height:48px;justify-content:center}
 </style>
 </head>
 <body>
@@ -3081,6 +3119,8 @@ html.phone{--top:52px;--shade:44px}
 /* Telefon gezinme çubuğu: aktif sekmeyi işaretler, tablet arayüzündeki sekme düğmesini de tetikler */
 (function(){var R=document.documentElement;if(!R.classList.contains("phone"))return;
 var nav=document.getElementById("phn"),bs=nav.querySelectorAll("button");
+document.addEventListener("DOMContentLoaded",function(){var ap=document.querySelector(".app"),ph=document.getElementById("ph");
+  if(ap&&window.MutationObserver)new MutationObserver(function(){ph.classList.toggle("fs",ap.classList.contains("fs"))}).observe(ap,{attributes:true,attributeFilter:["class"]})});
 nav.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   var was=nav.querySelector("button.on")===b;
   bs.forEach(function(x){x.classList.toggle("on",x===b)});
