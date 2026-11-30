@@ -4893,6 +4893,16 @@ function glist(){
   return out||'<p class="em">Bu yıl için kayıt yok.</p>';
 }
 function updL(){$("#gyv").textContent=cl.y;$$("[data-lt]").forEach(function(b){b.classList.toggle("on",b.dataset.lt===cl.t)});var g=$("#gl");g.className="gl "+cl.t;g.innerHTML=glist()}
+/* Takvim vurgu rengi (dd-cal-ac): "base" = Temel */
+var ACP=[["base","#4f9dff","Temel"],["green","#2fbf71","Yeşil"],["purple","#9b6cff","Mor"],["pink","#ff6fb5","Pembe"],["orange","#ff9f43","Turuncu"],["red","#ff5a5f","Kırmızı"],["yellow","#ffd23f","Sarı"]];
+function ACcur(){var v="base";try{v=localStorage.getItem("dd-cal-ac")||"base"}catch(e){}return ACP.some(function(c){return c[0]===v})?v:"base"}
+function ACapply(){var c1=document.getElementById("c1");if(!c1)return;var k=ACcur();if(k==="base"){c1.style.removeProperty("--nl");c1.style.removeProperty("--nlt");return}
+  var h=ACP.filter(function(c){return c[0]===k})[0][1],r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),b=parseInt(h.substr(5,2),16);
+  c1.style.setProperty("--nl",h);c1.style.setProperty("--nlt",(r*299+g*587+b*114)/1000>170?"#111":"#fff")}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ac]");if(!b)return;
+  try{localStorage.setItem("dd-cal-ac",b.dataset.ac)}catch(x){}
+  document.querySelectorAll("#acs .ac").forEach(function(a){a.classList.toggle("on",a===b)});ACapply()});
+document.addEventListener("DOMContentLoaded",ACapply);ACapply();
 function paintS(){
   var SI={
     r:['#2fbf71','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],
@@ -4902,11 +4912,12 @@ function paintS(){
   };
   function card(k){var x=SI[k[0]];return'<div class="card"><div class="ic" style="--c:'+x[0]+'"><svg viewBox="0 0 24 24">'+x[1]+'</svg></div><div class="cs-t"><h2>'+k[1]+'</h2><p>'+k[2]+'</p></div><button class="tg'+(CS.set[k[0]]?" on":"")+'" '+(({r:"#2fbf71",w:"#9b6cff"})[k[0]]?'style="--tgc:'+({r:"#2fbf71",w:"#9b6cff"})[k[0]]+'" ':"")+'data-g="'+k[0]+'" aria-label="'+k[1]+'"><i></i></button></div>'}
   $("#cset").innerHTML='<div class="cs">'+
-    '<aside class="cs-rail"><div class="cs-badge"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5h7"/></svg></div><h1>Takvim ayarları</h1><p>Özel günler, To Do ve otomatik kilit.</p><nav class="sp-nav" aria-label="Bölümler"><button type="button" data-cs="0" class="on"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Özel günler</button><button type="button" data-cs="1"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Davranış</button><button type="button" data-cs="2"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Gün listesi</button></nav><div class="cs-sum" id="cssum"></div><button class="cs-done" data-x="1" type="button"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bitti</button></aside>'+
+    '<aside class="cs-rail"><div class="cs-badge"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5h7"/></svg></div><h1>Takvim ayarları</h1><p>Özel günler, To Do ve otomatik kilit.</p><nav class="sp-nav" aria-label="Bölümler"><button type="button" data-cs="0" class="on"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Özel günler</button><button type="button" data-cs="1"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Davranış</button><button type="button" data-cs="2"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Gün listesi</button><button type=\"button\" data-cs=\"3\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Renk</button></nav><div class="cs-sum" id="cssum"></div><button class="cs-done" data-x="1" type="button"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bitti</button></aside>'+
     '<div class="cs-main"><div class="cs-in">'+
       '<section class="cs-sec"><div class="cs-grp">Özel günler</div><div class="cs-g">'+KS.map(card).join("")+'</div></section>'+
       '<section class="cs-sec"><div class="cs-grp">Davranış</div><div class="cs-g">'+KX.map(card).join("")+'</div></section>'+
       '<section class="cs-sec"><div class="cs-grp">Gün listesi</div><div class="card cs-list"><div class="cs-lh"><div><h2>Hangi gün hangi tarihe denk geliyor</h2><p>Yıl ve liste türünü seçerek özel günleri incele.</p></div><div class="gy"><button class="kb" data-ly="-1" aria-label="Önceki yıl"><svg viewBox="0 0 24 24">'+IC.p+'</svg></button><b id="gyv">'+cl.y+'</b><button class="kb" data-ly="1" aria-label="Sonraki yıl"><svg viewBox="0 0 24 24">'+IC.n+'</svg></button><button class="chip'+(cl.t==="r"?" on":"")+'" data-lt="r">Türkiye</button><button class="chip'+(cl.t==="w"?" on":"")+'" data-lt="w">Uluslararası</button></div></div><div class="gl '+cl.t+'" id="gl">'+glist()+'</div></div></section>'+
+    '<section class="cs-sec"><div class="cs-grp">Renk</div><div class="card cs-clr"><div class="cs-t"><h2>Vurgu rengi</h2><p>Görünüm anahtarı ve şimdi çizgisi bu rengi kullanır. Temel, uygulamanın varsayılan mavisidir.</p></div><div class="acs" id="acs">'+ACP.map(function(c){return'<button type="button" class="ac'+(ACcur()===c[0]?' on':'')+'" data-ac="'+c[0]+'" style="--k:'+c[1]+'" aria-label="'+c[2]+'"><i></i><span>'+c[2]+'</span></button>'}).join("")+'</div></div></section>'+
     '</div></div></div>';
   var mn=$("#cset .cs-main"),secs=$$("#cset .cs-sec"),nv=$$("#cset [data-cs]"),cur=0,tk=0;
   mn.scrollTop=0;csSum();
@@ -9394,6 +9405,15 @@ html.phone #v-cal .c1b.an{animation:pcSw .45s var(--ease) both}
 @keyframes pcSw{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:none}}
 html.phone #v-cal .c1h{animation:pcIn .45s var(--ease) both}
 @media (prefers-reduced-motion:reduce){html.phone #v-cal *{animation:none!important}}
+
+html.phone #v-cal .c1sw button.on,#v-cal .c1sw button.on{color:var(--nlt,#fff)}
+#v-cal .cs-clr{display:block;padding:18px}
+#v-cal .acs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+#v-cal .ac{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 8px;border-radius:18px;background:var(--surf2);font-size:12px;font-weight:700;color:var(--dim);transition:transform .45s var(--sp),background .3s}
+#v-cal .ac:active{transform:scale(.94)}
+#v-cal .ac i{width:34px;height:34px;border-radius:50%;background:var(--k);box-shadow:0 0 0 0 var(--k);transition:box-shadow .35s var(--ease),transform .5s var(--sp)}
+#v-cal .ac.on{color:var(--fg);background:color-mix(in srgb,var(--k) 18%,var(--surf2))}
+#v-cal .ac.on i{transform:scale(1.08);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--k)}
 </style>
 </body>
 </html>
