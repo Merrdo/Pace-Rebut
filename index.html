@@ -7697,7 +7697,20 @@ function qvAnsShow(on){
   $("#qvat").textContent=on?"Cevap":"Cevabı gör";$("#qvaa").textContent=on?qvAnsV:"";
   a.setAttribute("aria-label",on?"Cevabı gizle":"Cevabı göster");
 }
-function qvSetImg(it){var im=$("#qvi");if(im._u)URL.revokeObjectURL(im._u);im._u=URL.createObjectURL(it.blob||it.thumb);im.src=im._u;qvCur=it.id}
+function qvRevoke(im){if(im._u){URL.revokeObjectURL(im._u);im._u=null}if(im._f){URL.revokeObjectURL(im._f);im._f=null}}
+/* Hızlı açılış: önce küçük (640px) görsel anında gösterilir, tam çözünürlük arka planda çözülünce yerine geçer */
+function qvSetImg(it){
+  var im=$("#qvi");qvRevoke(im);qvCur=it.id;
+  if(!it.thumb||!it.blob){im._u=URL.createObjectURL(it.blob||it.thumb);im.src=im._u;return}
+  var id=it.id,fu=URL.createObjectURL(it.blob),pre=new Image();
+  im._u=URL.createObjectURL(it.thumb);im.src=im._u;im._f=fu;
+  pre.src=fu;
+  var up=function(){
+    if(qvCur!==id||im._f!==fu)return;
+    var tu=im._u;im.src=fu;im._u=null;if(tu)URL.revokeObjectURL(tu);
+  };
+  (pre.decode?pre.decode():Promise.resolve()).then(up,up);
+}
 /* Üst bilgi: branş (TYT/AYT) + ders + sıra */
 function qvInfo(it,d){
   var i=qvL.indexOf(it.id),n=qvL.length;
@@ -7765,7 +7778,7 @@ function qvClose(){
   var v=$("#qv");if(!v.classList.contains("on"))return;
   v.classList.remove("on");
   if(qvHook){var hk=qvHook;qvHook=null;try{hk()}catch(e){}}
-  setTimeout(function(){var im=$("#qvi");if(!v.classList.contains("on")){qvReset();if(im._u){URL.revokeObjectURL(im._u);im._u=null;im.removeAttribute("src")}}},300);
+  setTimeout(function(){var im=$("#qvi");if(!v.classList.contains("on")){qvReset();qvRevoke(im);im.removeAttribute("src")}},300);
 }
 $("#qvx").onclick=qvClose;
 function qvDelete(){
@@ -9461,7 +9474,7 @@ html.phone .qzfoot{padding:2px 4px 0;font-size:13px}
 /* Tam sayfalar: aşağıdan yumuşakça yükselir, kapanırken hafifçe çöker */
 html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc){transform:translateY(30px) scale(.985);transition:opacity .38s var(--ease),transform .65s var(--ease),visibility 0s .38s}
 html.phone :is(.tz,.tzp,.tzs,.tzr,.tzpv,.tzm,.qc).on{transform:none;transition-delay:0s}
-html.phone .qv{transition:opacity .35s var(--ease),visibility 0s .35s}
+html.phone .qv{transition:opacity .18s var(--ease),visibility 0s .18s}
 html.phone .qz{transition:opacity .4s var(--ease),visibility 0s .4s}
 html.phone .qzc{transition:transform .65s var(--ease)}
 /* Giriş animasyonları içeriği saklamasın: tam saydamlık yerine yarı saydamdan başlar, hareket aynı kalır */
