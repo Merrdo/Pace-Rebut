@@ -3984,6 +3984,24 @@ buildSubs();buildSettings();showSub(false);
     bk:'<path d="M15 5l-7 7 7 7"/>',
     chv:'<path d="M9 5l7 7-7 7"/>'
   };
+  /* Tema önizlemesi: satır içi SVG (CSS değişkeni/iç içe kutu yok; Safari dahil her yerde aynı çizilir) */
+  var PVC={light:{b:"#f4f2ee",s:"#ffffff",f:"#111111",d:"#8a8782",l:"rgba(17,17,17,.12)"},dark:{b:"#000000",s:"#1b1b1b",f:"#f4f4f2",d:"#8f8d88",l:"rgba(255,255,255,.16)"}};
+  function tmPv(t){
+    var c=PVC[t]||PVC.dark;
+    return'<svg class="tmv" width="100%" height="156" aria-hidden="true" focusable="false">'+
+      '<rect width="100%" height="156" fill="'+c.b+'"/>'+
+      '<rect x="16" y="14" width="30%" height="9" rx="4.5" fill="'+c.f+'"/>'+
+      '<rect x="16" y="30" width="20%" height="6" rx="3" fill="'+c.d+'"/>'+
+      '<rect x="4%" y="52" width="44%" height="46" rx="13" fill="'+c.s+'"/>'+
+      '<rect x="52%" y="52" width="44%" height="46" rx="13" fill="'+c.s+'"/>'+
+      '<rect x="4%" y="106" width="92%" height="18" rx="9" fill="'+c.s+'"/>'+
+      '<rect y="132" width="100%" height="24" fill="'+c.s+'"/><rect y="132" width="100%" height="1" fill="'+c.l+'"/>'+
+      '<rect x="12%" y="140" width="12%" height="8" rx="4" fill="'+c.f+'"/>'+
+      '<rect x="38%" y="140" width="11%" height="8" rx="4" fill="'+c.d+'" opacity=".55"/>'+
+      '<rect x="55%" y="140" width="11%" height="8" rx="4" fill="'+c.d+'" opacity=".55"/>'+
+      '<rect x="72%" y="140" width="11%" height="8" rx="4" fill="'+c.d+'" opacity=".55"/>'+
+      '<rect x="1" y="1" width="99%" height="154" rx="17" fill="none" stroke="'+c.l+'" stroke-width="2"/></svg>';
+  }
   function panel(id,k,ic,title,desc,body){
     return'<div class="mod dm-mod" id="'+id+'"><div class="mc dmp" tabindex="-1" role="dialog" aria-modal="true" aria-label="'+title+'"><i class="dmp-gr"></i><button type="button" class="dmp-x" data-dm="x" aria-label="Kapat">'+sv(IC.x)+'</button>'+
       '<div class="dmp-h"><span class="dm-ic" style="--k:var('+k+')">'+sv(ic)+'</span><h2>'+title+'</h2><p>'+desc+'</p></div>'+body+'</div></div>';
@@ -4001,7 +4019,7 @@ buildSubs();buildSettings();showSub(false);
   if(PH){
     var TH=window.DDTHEMES||[];
     h+='<div class="sheet tm-sheet" id="tmsheet"><div class="tm-top"><button type="button" class="tm-bk" data-tm="x" aria-label="Geri">'+sv(IC.bk)+'</button><h1>Temalar</h1></div><p class="tm-lead">Uygulamanın görünümünü seç. Seçim hemen uygulanır ve bu cihazda hatırlanır.</p><div class="tm-list" id="tml" role="radiogroup" aria-label="Tema">'+
-      TH.map(function(r){return'<button type="button" class="tmc" data-t="'+r[0]+'" role="radio" aria-checked="false"><span class="tmv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="tml"><span><b>'+r[1]+'</b><small>'+r[2]+'</small></span><span class="tmk">'+sv(IC.ck)+'</span></span></button>'}).join("")+'</div></div>';
+      TH.map(function(r){return'<button type="button" class="tmc" data-t="'+r[0]+'" role="radio" aria-checked="false">'+tmPv(r[0])+'<span class="tml"><span><b>'+r[1]+'</b><small>'+r[2]+'</small></span><span class="tmk">'+sv(IC.ck)+'</span></span></button>'}).join("")+'</div></div>';
   }
   document.body.insertAdjacentHTML("beforeend",h);
 
@@ -9737,7 +9755,7 @@ html.phone .tm-sheet::before{display:none}
 .tmc[data-t=dark]{--tb:#000;--ts:#1b1b1b;--tf:#f4f4f2;--td:#8f8d88;--tl:rgba(255,255,255,.14)}
 .tmc:active{transform:scale(.98)}
 .tmc.on{box-shadow:inset 0 0 0 2.5px var(--fg)}
-.tmv{position:relative;display:block;height:156px;overflow:hidden;border-radius:18px;background:var(--tb);box-shadow:inset 0 0 0 1px var(--tl)}
+.tmv{display:block;width:100%;height:156px;flex:none;border-radius:18px;overflow:hidden}
 .tmv i{position:absolute;display:block}
 .tmv .tx{left:16px;top:16px;width:30%;height:9px;border-radius:5px;background:var(--tf)}
 .tmv .tx2{left:16px;top:32px;width:20%;height:6px;border-radius:3px;background:var(--td)}
