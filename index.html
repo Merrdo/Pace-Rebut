@@ -3370,6 +3370,7 @@ html.kmd #qvk{display:none!important}
 .qvsrc{display:grid;place-items:center;width:32px;height:32px;color:#fff}
 .qvsrc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #kmd .kmqpop{z-index:40}
+#kmd .kmto{z-index:50}
 #kmd .kmqbar{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:40}
 #kmd .kmqp,#kmd .kmqp *{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}
 #kmd .kmqc{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
@@ -9352,14 +9353,18 @@ var cT=0;function later(){cancelAnimationFrame(cT);cT=requestAnimationFrame(func
 new MutationObserver(later).observe(gr,{childList:true});
 new MutationObserver(later).observe(root,{attributes:true,attributeFilter:["class"]});
 window.addEventListener("resize",later);
-var sRaf=0;
-sc.addEventListener("scroll",function(){
-  if(!ok||drag||sRaf)return;
-  sRaf=requestAnimationFrame(function(){sRaf=0;
-    put(MXV?Math.min(1,sc.scrollTop/MXV):0);
-    if(!sb.classList.contains("act"))sb.classList.add("act");clearTimeout(idle);idle=setTimeout(function(){sb.classList.remove("act")},1100);
-  });
-},{passive:true});
+/* Elle kaydırırken tutamaç, scroll olayını beklemeden her karede scrollTop'u okuyarak içerikle aynı karede hareket eder (olay + rAF gecikmesi takılma yaratıyordu) */
+var sRaf=0,lastTop=-1,still=0;
+function follow(){
+  var y=sc.scrollTop;
+  if(!drag&&ok){
+    if(y!==lastTop){lastTop=y;still=0;put(MXV?Math.min(1,y/MXV):0);if(!sb.classList.contains("act"))sb.classList.add("act");clearTimeout(idle);idle=setTimeout(function(){sb.classList.remove("act")},1100)}
+    else still++;
+  }
+  if(drag||still<8)sRaf=requestAnimationFrame(follow);else sRaf=0;
+}
+sc.addEventListener("scroll",function(){still=0;if(!sRaf)sRaf=requestAnimationFrame(follow)},{passive:true});
+sc.addEventListener("touchstart",function(){still=0;if(!sRaf)sRaf=requestAnimationFrame(follow)},{passive:true});
 var cur=0,lastT=0;
 /* Süreye bağlı (kare hızından bağımsız) yumuşatma: içerik, parmağı sabit bir zaman sabitiyle takip eder; bırakınca da durmadan süzülerek yerine oturur */
 function loop(t){
