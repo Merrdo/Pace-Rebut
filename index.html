@@ -3277,6 +3277,13 @@ html.kmd.sure #thp.on{transform:none;visibility:visible;transition-delay:0s}
 #kmd .bgp .bgt .bgl small,#thp .bgp .bgt .bgl small{margin-top:3px;font-size:13.5px}
 #kmd .bgp .bgt .bgk,#thp .bgp .bgt .bgk{width:30px;height:30px}
 #kmd .bgp .bgt .bgk svg,#thp .bgp .bgt .bgk svg{width:17px;height:17px}
+/* Yakala'da açılan aşamalı soru ekleme sayfaları: dar ekranda adımlar kendi satırında */
+#kmd .qct{grid-template-columns:1fr 1fr;row-gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 8px}
+#kmd .qct .qcc{grid-column:1/-1;grid-row:2}
+#kmd .qct .fl:first-child{grid-column:1;grid-row:1}
+#kmd .qct .fl:last-child{grid-column:2;grid-row:1}
+#kmd .qcs{margin-left:16px;margin-right:16px}
+#kmd .qcb,#kmd .qnv{padding-left:16px;padding-right:16px}
 @media (prefers-reduced-motion:reduce){#thp{transition-duration:.01s!important;transition-delay:0s!important}}
 @media (orientation:landscape) and (max-height:520px){#kmd .bgp .bgt .bgv,#thp .bgp .bgt .bgv{height:120px}#thp .thbk,#thp .thbf{top:18px}#thp .thsc{padding-top:92px}}
 </style>
@@ -7176,9 +7183,10 @@ function closeWz(){pvSet(false);$("#qc").classList.remove("on");C=null;Wz=null}
   window.addEventListener("resize",function(){if(C){cLayout();cPaint()}});
 })();
 
-function add(files){
+function add(files,opts){
+  opts=opts||{};
   files=[].slice.call(files).filter(function(f){return /^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)});
-  if(!files.length)return;
+  if(!files.length)return Promise.resolve(0);
   var done=0,t0=Date.now(),chain=Promise.resolve(),stop=false;
   files.forEach(function(f,i){
     chain=chain.then(function(){
@@ -7187,12 +7195,15 @@ function add(files){
         if(r===null){stop=true;return}
         if(r==="skip")return;
         var c=lcol({g:r.g,ders:r.ders});
-        return tx("readwrite",function(st){st.put({id:uid(),ts:t0+i,blob:r.blob,thumb:r.thumb,g:r.g,ders:r.ders,c:c,type:r.type,ans:r.ans,book:r.book,page:r.page,note:r.note})}).then(function(){done++},function(){toast("Kaydedilemedi")});
+        var rec={id:uid(),ts:t0+i,blob:r.blob,thumb:r.thumb,g:r.g,ders:r.ders,c:c,type:r.type,ans:r.ans,book:r.book,page:r.page,note:r.note};
+        if(opts.extra)for(var k in opts.extra)rec[k]=opts.extra[k];
+        return tx("readwrite",function(st){st.put(rec)}).then(function(){done++;if(opts.onSave){try{opts.onSave(r)}catch(e){}}},function(){toast("Kaydedilemedi")});
       });
     });
   });
-  chain.then(function(){closeWz();return loadAll()}).then(function(){render();if(done)toast(done===1?"Soru eklendi":done+" soru eklendi")});
+  return chain.then(function(){closeWz();return loadAll()}).then(function(){render();if(done&&!opts.quiet)toast(done===1?"Soru eklendi":done+" soru eklendi");return done});
 }
+window.ddQAdd=add;
 
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 var OKH='<span class="qok" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.8l5 5L19.5 7"/></svg></span>';
@@ -8922,6 +8933,23 @@ function thumb(b){
   setTimeout(end,2200);
 }
 function run(list){
+  var files=[].slice.call(list).filter(function(f){return /^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)});
+  if(!files.length||busy)return;
+  if(!window.ddQAdd)return runLegacy(list);
+  /* Tabletteki aşamalı ekleme sayfaları (Kırp > Ders > Cevap > Detay) Yakala'nın üstünde açılır; kayıt ayarlarıyla birlikte yapılır. */
+  busy=true;clearTimeout(rsT);root.classList.remove("ok");
+  var qc=$("qc"),home=qc.parentNode,nx=qc.nextSibling,tbs=[];
+  root.appendChild(qc);
+  function back(){setTimeout(function(){if(qc.parentNode===root&&home)home.insertBefore(qc,nx&&nx.parentNode===home?nx:null)},900)}
+  window.ddQAdd(files,{quiet:true,extra:{src:"kumanda",sy:0},onSave:function(r){tbs.push(r.thumb)}}).then(function(done){
+    back();busy=false;
+    if(!done){say(IDLE1,IDLE2);return}
+    tbs.forEach(function(b,k){setTimeout(function(){setN(getN()+1);showN(true);thumb(b)},500+k*320)});
+    root.classList.add("ok");vib([18,40,18]);say(done===1?"Eklendi":done+" soru eklendi","Sıradaki için tekrar dokun");
+    rsT=setTimeout(function(){root.classList.remove("ok");say(IDLE1,IDLE2)},3200+tbs.length*320);
+  },function(){back();busy=false;say(IDLE1,IDLE2);toast("Soru eklenemedi")});
+}
+function runLegacy(list){
   var files=[].slice.call(list).filter(function(f){return /^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)});
   if(!files.length||busy)return;
   busy=true;clearTimeout(rsT);root.classList.remove("ok");root.classList.add("busy");
