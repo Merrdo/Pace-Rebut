@@ -3475,9 +3475,8 @@ html.kmd.sure .mn.on .mnw{transition-delay:0s}
 #kmd .kmqfb:active .kmqfi{transform:scale(.88);transition-duration:.12s}
 #kmd .kmqft{position:absolute;left:18px;top:0;height:44px;display:flex;align-items:center;gap:8px;font:800 18px/1 "Baloo 2",system-ui,sans-serif;white-space:nowrap;opacity:0;transform:translateX(8px);transition:opacity .2s var(--ease),transform .3s var(--ease)}
 #kmd .kmqfm.on .kmqft{opacity:1;transform:none;transition:opacity .45s var(--ease) .18s,transform .6s var(--sp) .18s}
-#kmd .kmqfbd{position:absolute;right:4px;top:4px;min-width:16px;height:16px;padding:0 4px;display:grid;place-items:center;border-radius:8px;background:var(--fg);color:var(--bg);font:700 10px/1 Inter,system-ui,sans-serif;font-style:normal;pointer-events:none;transition:opacity .25s var(--ease),transform .5s var(--sp)}
-#kmd .kmqfbd[hidden]{display:none}
-#kmd .kmqfm.on .kmqfbd{opacity:0;transform:scale(.4)}
+#kmd .kmqfbd{position:relative;flex:none;width:100%;height:0;margin:0;padding:0;display:grid;place-items:center;overflow:hidden;background:var(--fg);color:var(--bg);font:800 12px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.2px;font-variant-numeric:tabular-nums;opacity:0;pointer-events:none;-webkit-tap-highlight-color:transparent;transition:height .5s var(--sp),opacity .25s var(--ease)}
+#kmd .kmqfm.act:not(.on) .kmqfbd{height:22px;opacity:1;pointer-events:auto}
 #kmd .kmqfc{position:absolute;right:50px;top:7px;height:30px;margin:0;padding:0 13px;border:0;border-radius:15px;background:var(--surf2);color:var(--fg);font:700 13px/1 Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transform:scale(.9);-webkit-tap-highlight-color:transparent;transition:opacity .25s var(--ease),transform .4s var(--sp)}
 #kmd .kmqfm.on.has .kmqfc{opacity:1;pointer-events:auto;transform:none;transition:opacity .45s var(--ease) .24s,transform .6s var(--sp) .24s}
 #kmd .kmqfm.on.has .kmqfc:active{transform:scale(.94);transition-duration:.12s;transition-delay:0s}
@@ -3506,12 +3505,6 @@ html[data-theme=dark] .qi::after,html[data-theme=dark] #kmd .kmqc::after{box-sha
 html[data-theme=dark] .qi .qck,html[data-theme=dark] #kmd .kmqc .qck{background:rgba(22,22,22,.72);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html[data-theme=dark] .qi.sel .qck,html[data-theme=dark] #kmd .kmqc.sel .qck{background:#2c2c2c;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9)}
 html[data-theme=dark] .qi .qck svg,html[data-theme=dark] #kmd .kmqc .qck svg{stroke:#fff}
-
-/* ===== Filtre sayacı: küçük, vurgu renkli ve düğme rengiyle ayrışan rozet ===== */
-#kmd .kmqfm .kmqfbd{right:3px;top:3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--c,#ff90e8);color:#111;font:800 11px/1 Inter,system-ui,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--surf);transform-origin:100% 0}
-html[data-theme=dark] #kmd .kmqfm .kmqfbd{box-shadow:0 0 0 2px #161616}
-#kmd .kmqfm.act:not(.on){box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.25)}
-html[data-theme=dark] #kmd .kmqfm.act:not(.on){box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 22px -10px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
@@ -3563,9 +3556,10 @@ html[data-theme=dark] #kmd .kmqfm.act:not(.on){box-shadow:0 0 0 1px rgba(255,255
     </div>
     <div class="kmqfm" id="kmqfm">
       <div class="kmqfh">
-        <button class="kmqfb" id="kmqfb" type="button" aria-label="Ders filtresi" aria-expanded="false" aria-controls="kmqfp"><span class="kmqft">Dersler<i class="tzpfn" id="kmqfn" hidden></i></span><span class="kmqfi"><svg class="i-o" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><i class="kmqfbd" id="kmqfbd" hidden></i></button>
+        <button class="kmqfb" id="kmqfb" type="button" aria-label="Ders filtresi" aria-expanded="false" aria-controls="kmqfp"><span class="kmqft">Dersler<i class="tzpfn" id="kmqfn" hidden></i></span><span class="kmqfi"><svg class="i-o" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
         <button class="kmqfc" id="kmqfc" type="button">Temizle</button>
       </div>
+      <i class="kmqfbd" id="kmqfbd" aria-hidden="true"></i>
       <div class="kmqfw"><div class="tzfl"><div class="tzpfs one" id="kmqfp"></div></div></div>
     </div>
   </div>
@@ -9373,11 +9367,12 @@ function qfBuild(){
   Object.keys(QS.fg).forEach(function(g){if(!Object.keys(ds).some(function(k){return ds[k].g===g}))delete QS.fg[g]});
   qfUi();
 }
+qfd.addEventListener("click",function(){qfbt.click()});
 function qfUi(){
   [].forEach.call(qfp.querySelectorAll(".tzfg"),function(b){b.classList.toggle("on",!!QS.fg[b.dataset.g])});
   [].forEach.call(qfp.querySelectorAll("[data-d]"),function(b){var k=b.dataset.d,g=QK[k]?QK[k].g:"";b.classList.toggle("on",!!QS.fd[k]);b.classList.toggle("cov",!!QS.fg[g])});
   var n=Object.keys(QS.fg).length+Object.keys(QS.fd).length;
-  qfn.hidden=!n;qfd.hidden=!n;if(n){qfn.textContent=n;qfd.textContent=n}
+  qfn.hidden=!n;if(n){qfn.textContent=n;qfd.textContent=n}
   qfm.classList.toggle("act",n>0);qfm.classList.toggle("has",n>0);
 }
 qfp.addEventListener("click",function(e){
