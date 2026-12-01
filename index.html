@@ -975,7 +975,7 @@ textarea.qfi{height:140px;resize:none}
 /* Sorular: galeri */
 .qi{position:relative;display:block;width:100%;aspect-ratio:4/3;margin:0;padding:0;border-radius:18px;overflow:hidden;background:var(--surf2);box-shadow:0 6px 16px -8px rgba(17,17,17,.14);transition:transform .4s var(--sp)}
 .qi:active{transform:scale(.97)}
-.qi img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.qi img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none;-webkit-user-drag:none}
 .qi .qdc,.qi small{position:absolute;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font:700 12px/1 Inter,system-ui,sans-serif}
 .qi .qdc{left:8px;top:8px;background:var(--c);color:#111}
 .qi small{left:8px;bottom:8px;background:#111;color:#fff;font-weight:600}
@@ -1214,6 +1214,18 @@ textarea.qfi{height:140px;resize:none}
 .qcs:active{cursor:grabbing}
 .qcs canvas{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;will-change:transform;pointer-events:none}
 .qdm{position:absolute;background:rgba(17,17,17,.62);pointer-events:none}
+/* Kırpma çerçevesi tutamaçları: kenarlardan/köşelerden sürükleyerek çerçeveyi uzat/kısalt/genişlet (uzun sorular için) */
+.qhg{position:absolute;z-index:3;width:44px;height:44px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qhg:after{content:"";position:absolute;left:50%;top:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.45);transition:transform .25s var(--sp)}
+.qhg.e.t:after,.qhg.e.b:after{width:38px;height:6px;margin:-3px 0 0 -19px;border-radius:3px}
+.qhg.e.l:after,.qhg.e.r:after{width:6px;height:38px;margin:-19px 0 0 -3px;border-radius:3px}
+.qhg.c:after{width:20px;height:20px;background:none;box-shadow:none;border:0 solid #fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.qhg.c.tl:after{margin:-10px 0 0 -10px;border-width:5px 0 0 5px;border-top-left-radius:8px}
+.qhg.c.tr:after{margin:-10px 0 0 -10px;border-width:5px 5px 0 0;border-top-right-radius:8px}
+.qhg.c.bl:after{margin:-10px 0 0 -10px;border-width:0 0 5px 5px;border-bottom-left-radius:8px}
+.qhg.c.br:after{margin:-10px 0 0 -10px;border-width:0 5px 5px 0;border-bottom-right-radius:8px}
+.qhg.on:after{transform:scale(1.25)}
+.qcs.rs{cursor:grabbing}
 .qcf{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:6px;pointer-events:none}
 .qcb{flex:none;display:flex;align-items:center;gap:14px;padding:14px 20px 6px}
 .qcb input[type=range]{flex:1;min-width:80px;height:44px;margin:0;padding:0;border:0;max-width:none;background:none;-webkit-appearance:none;appearance:none}
@@ -1236,7 +1248,7 @@ textarea.qfi{height:140px;resize:none}
 /* Ekleme sihirbazı: soru önizlemesi */
 .qpv{flex:none;display:none;align-items:center;gap:14px;width:calc(100% - 40px);max-width:600px;margin:2px auto 6px;padding:10px;border-radius:22px;background:var(--surf);box-shadow:0 6px 16px -10px rgba(17,17,17,.22)}
 .qpv.on{display:flex;animation:up .45s var(--ease)}
-.qpv img{flex:none;display:block;width:104px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--surf2);cursor:zoom-in}
+.qpv img{flex:none;display:block;width:104px;aspect-ratio:4/3;object-fit:contain;border-radius:14px;background:var(--surf2);cursor:zoom-in}
 .qpv .qpt{min-width:0;flex:1}
 .qpv b{display:flex;align-items:center;gap:8px;font:800 16px/1.2 Inter,system-ui,sans-serif}
 .qpv b:before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--c,#bdb8af)}
@@ -1245,7 +1257,7 @@ textarea.qfi{height:140px;resize:none}
 .qpsc.on{opacity:.5;visibility:visible;transition-delay:0s}
 .qpsh{position:absolute;z-index:6;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 24px));max-height:90%;overflow:auto;padding:0 18px 20px;border-radius:32px;background:#fff;color:#111;transform:translate(-50%,56px) scale(.97);opacity:0;visibility:hidden;transition:transform .5s var(--sp),opacity .25s ease,visibility 0s .5s;overscroll-behavior:contain}
 .qpsh.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition-delay:0s}
-.qpsh img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;background:var(--surf2)}
+.qpsh img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:20px;background:var(--surf2)}
 /* Çözüldü */
 
 
@@ -1467,7 +1479,7 @@ textarea.qfi{height:140px;resize:none}
 
 .tzpi{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border-radius:16px;overflow:hidden;background:var(--surf2);box-shadow:inset 0 0 0 0 var(--fg);transition:transform .35s var(--sp)}
 .tzpi[hidden]{display:none}
-.tzpi img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tzpi img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none}
 .tzpi .dc{position:absolute;left:6px;top:6px;height:22px;padding:0 9px;display:inline-flex;align-items:center;border-radius:11px;background:var(--c);color:#111;font:700 11px Inter,system-ui,sans-serif}
 .tzpi .cx{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:inset 0 0 0 2px #111;display:grid;place-items:center}
 .tzpi .cx svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
@@ -1532,7 +1544,7 @@ textarea.qfi{height:140px;resize:none}
 .tzit{display:flex;gap:14px;padding:12px;margin-bottom:8px;border-radius:18px;background:var(--surf);box-shadow:inset 4px 0 0 var(--sc,#cfcbc4)}
 .tzit.st-c{--sc:#2fbf71}.tzit.st-w{--sc:#ff5a4d}.tzit.st-u{--sc:#ffb46e}
 .tzth{flex:none;width:130px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--surf2);padding:0}
-.tzth img{display:block;width:100%;height:100%;object-fit:cover}
+.tzth img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .tzib{flex:1;min-width:0}
 .tzin2{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .tzin2 b{font-size:17px;font-weight:700}
@@ -2153,7 +2165,7 @@ html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important;scr
 .rsq.st-c{--sc:#2fbf71}.rsq.st-w{--sc:#ff5a4d}.rsq.st-u{--sc:#ffb46e}
 .rsq-th{display:block;align-self:start;width:100%;aspect-ratio:4/3;padding:0;border-radius:16px;overflow:hidden;background:var(--surf2);transition:transform .4s var(--sp)}
 button.rsq-th:active{transform:scale(.96)}
-.rsq-th img{display:block;width:100%;height:100%;object-fit:cover}
+.rsq-th img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .rsq-b{display:flex;flex-direction:column;min-width:0}
 .rsq-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .rsq-t{min-width:0}
@@ -3297,7 +3309,7 @@ html.kmd.sure #thp.on{transform:none;visibility:visible;transition-delay:0s}
 #kmd .kmqt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #kmd .kmqc{position:relative;display:block;padding:0;border:0;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--surf2);box-shadow:0 6px 16px -8px rgba(17,17,17,.14);-webkit-tap-highlight-color:transparent;transition:transform .4s var(--sp)}
 #kmd .kmqc:active{transform:scale(.98);transition-duration:.12s}
-#kmd .kmqc img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+#kmd .kmqc img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0}
 #kmd .kmqk{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;background:var(--c,#e9e6e0);color:#111;font:700 12px/1 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #kmd .kmqe{display:flex;flex-direction:column;align-items:center;gap:8px;padding:64px 24px;text-align:center}
 #kmd .kmqe b{font:800 22px/1.1 "Baloo 2",system-ui,sans-serif}
@@ -3673,7 +3685,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
     <div class="qpv" id="qpv"><img id="qpvi" alt="Soru önizlemesi"><div class="qpt"><b id="qpvd"></b><span class="qpa" id="qpva"></span></div></div>
     <div class="qcp" id="qcp">
       <div class="qpn on">
-        <div class="qcs" id="qcst"><canvas id="qcv"></canvas><i class="qdm"></i><i class="qdm"></i><i class="qdm"></i><i class="qdm"></i><div class="qcf" id="qcf"></div></div>
+        <div class="qcs" id="qcst"><canvas id="qcv"></canvas><i class="qdm"></i><i class="qdm"></i><i class="qdm"></i><i class="qdm"></i><div class="qcf" id="qcf"></div><i class="qhg e t" data-h="t"></i><i class="qhg e b" data-h="b"></i><i class="qhg e l" data-h="l"></i><i class="qhg e r" data-h="r"></i><i class="qhg c tl" data-h="tl"></i><i class="qhg c tr" data-h="tr"></i><i class="qhg c bl" data-h="bl"></i><i class="qhg c br" data-h="br"></i></div>
         <div class="qcb">
           <button class="fl" id="qcr" type="button" aria-label="Döndür"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg>Döndür</button>
           <input type="range" id="qcz" min="1" max="4" step="0.01" value="1" aria-label="Yakınlaştır">
@@ -7228,15 +7240,37 @@ function loadSrc(file){return new Promise(function(res,rej){
   im.onerror=function(){URL.revokeObjectURL(u);rej(new Error("img"))};
   im.src=u;
 })}
+/* Çerçeve artık sabit 4:3 değil: kullanıcı tutamaçlarla boyutunu/oranını değiştirir (C.fx = genişlik oranı, C.ar = yükseklik/genişlik).
+   Çıktı genişliği hep OW; yükseklik çerçeve oranına göre değişir (en çok 1:3 .. 3:1). Böylece uzun soru küçültülmeden, yazı boyutu korunarak kaydedilir. */
+var FMIN=96,FAR=3;
 function cLayout(){
-  var st=$("#qcst"),W=st.clientWidth,H=st.clientHeight,pad=24,r=OW/OH;
-  var fw=Math.min(W-pad*2,(H-pad*2)*r),fh=fw/r;
-  C.W=W;C.H=H;C.fw=fw;C.fh=fh;
+  var st=$("#qcst"),W=st.clientWidth,H=st.clientHeight,pad=24,mw=Math.max(FMIN,W-pad*2),mh=Math.max(FMIN,H-pad*2);
+  if(!C.ar){C.ar=OH/OW;C.fx=Math.min(1,mh/C.ar/mw)}
+  var fw=Math.min(mw,C.fx*mw),fh=fw*C.ar;
+  if(fh>mh){fh=mh;fw=fh/C.ar}
+  C.W=W;C.H=H;C.mw=mw;C.mh=mh;C.fw=fw;C.fh=fh;
   var f=$("#qcf");f.style.width=fw+"px";f.style.height=fh+"px";
   var dm=document.querySelectorAll(".qdm"),L=(W-fw)/2,T=(H-fh)/2;
   function bx(e,l,t,w,h){e.style.cssText="left:"+l+"px;top:"+t+"px;width:"+w+"px;height:"+h+"px"}
   bx(dm[0],0,0,W,T);bx(dm[1],0,T+fh,W,H-T-fh);bx(dm[2],0,T,L,fh);bx(dm[3],L+fw,T,W-L-fw,fh);
+  /* tutamaçlar */
+  var hg={t:[L+fw/2,T],b:[L+fw/2,T+fh],l:[L,T+fh/2],r:[L+fw,T+fh/2],tl:[L,T],tr:[L+fw,T],bl:[L,T+fh],br:[L+fw,T+fh]};
+  document.querySelectorAll(".qhg").forEach(function(e){
+    var k=e.dataset.h,p=hg[k],w=44,h=44;
+    if(k==="t"||k==="b")w=Math.max(44,fw-56);else if(k==="l"||k==="r")h=Math.max(44,fh-56);
+    e.style.width=w+"px";e.style.height=h+"px";e.style.left=(p[0]-w/2)+"px";e.style.top=(p[1]-h/2)+"px";
+  });
   C.min=Math.max(fw/C.src.width,fh/C.src.height);
+}
+/* Çerçeveyi yeniden boyutla; ekrandaki görsel ölçeği (yazı boyutu) mümkün olduğunca aynı kalır. */
+function cFrame(nw,nh,mode){
+  nw=Math.min(C.mw,Math.max(FMIN,nw));nh=Math.min(C.mh,Math.max(FMIN,nh));
+  if(nh>FAR*nw){if(mode==="w")nw=nh/FAR;else nh=FAR*nw}
+  else if(nw>FAR*nh){if(mode==="h")nh=nw/FAR;else nw=FAR*nh}
+  nw=Math.min(C.mw,Math.max(FMIN,nw));nh=Math.min(C.mh,Math.max(FMIN,nh));
+  var so=C.min*C.z;
+  C.fx=nw/C.mw;C.ar=nh/nw;
+  cLayout();C.z=Math.min(4,Math.max(1,so/C.min));cPaint();
 }
 function cClamp(){
   var s=C.min*C.z,hx=C.fw/(2*s),hy=C.fh/(2*s);
@@ -7260,13 +7294,15 @@ function cRotate(){
 }
 function cOut(){
   var s=C.min*C.z,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
-  var o=cvOf(OW,OH),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,OW,OH);
-  var t=cvOf(TW,TH),y=t.getContext("2d");y.imageSmoothingQuality="high";y.drawImage(o,0,0,TW,TH);
+  var oh=Math.round(OW*C.fh/C.fw),th=Math.round(TW*C.fh/C.fw);
+  var o=cvOf(OW,oh),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,OW,oh);
+  var t=cvOf(TW,th),y=t.getContext("2d");y.imageSmoothingQuality="high";y.drawImage(o,0,0,TW,th);
   return Promise.all([new Promise(function(r){o.toBlob(r,"image/jpeg",.88)}),new Promise(function(r){t.toBlob(r,"image/jpeg",.8)})]);
 }
 function cPrev(){
   var s=C.min*C.z,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
-  var o=cvOf(960,720),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,960,720);
+  var ph=Math.round(960*C.fh/C.fw);
+  var o=cvOf(960,ph),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,960,ph);
   var u=o.toDataURL("image/jpeg",.85);$("#qpvi").src=u;$("#qpsi").src=u;
 }
 /* Aşamalar: 0 Kırp, 1 Sınav+Ders, 2 Cevap, 3 Detay (isteğe bağlı) */
@@ -7430,6 +7466,23 @@ function closeWz(){pvSet(false);$("#qc").classList.remove("on");C=null;Wz=null}
   st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
   st.addEventListener("wheel",function(e){if(!C)return;e.preventDefault();C.z=Math.min(4,Math.max(1,C.z*Math.exp(-e.deltaY*.0025)));cPaint()},{passive:false});
   $("#qcz").addEventListener("input",function(){if(C){C.z=+this.value;cPaint()}});
+  /* Çerçeve tutamaçları: çerçeve ortada sabit olduğu için kenar kadar sürüklenince boyut iki katı değişir */
+  var hg=null;
+  document.querySelectorAll(".qhg").forEach(function(e){
+    var k=e.dataset.h;
+    e.addEventListener("pointerdown",function(ev){
+      if(!C)return;ev.stopPropagation();ev.preventDefault();e.setPointerCapture(ev.pointerId);
+      hg={id:ev.pointerId,x:ev.clientX,y:ev.clientY,w:C.fw,h:C.fh,sx:/r/.test(k)?1:/l/.test(k)?-1:0,sy:/b/.test(k)?1:/t/.test(k)?-1:0};
+      e.classList.add("on");st.classList.add("rs");
+    });
+    e.addEventListener("pointermove",function(ev){
+      if(!C||!hg||hg.id!==ev.pointerId)return;ev.stopPropagation();
+      var dx=ev.clientX-hg.x,dy=ev.clientY-hg.y;
+      cFrame(hg.w+2*dx*hg.sx,hg.h+2*dy*hg.sy,hg.sx&&!hg.sy?"w":"h");
+    });
+    function end(ev){if(hg&&hg.id===ev.pointerId){hg=null;e.classList.remove("on");st.classList.remove("rs")}}
+    e.addEventListener("pointerup",end);e.addEventListener("pointercancel",end);
+  });
   $("#qcr").onclick=function(){if(C)cRotate()};
   $("#qpv").onclick=function(){if(Wz&&Wz.step>0)pvSet(true)};
   $("#qpv").style.cursor="pointer";
