@@ -3417,6 +3417,7 @@ html.kmd.sure .mn.on .mnw{transition-delay:0s}
 #kmd .kmqp{scrollbar-width:none}
 #kmd .kmqp::-webkit-scrollbar{display:none}
 #kmd .kmqp .kmpi{display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--kqt) + 44px + 30px) max(10px,env(safe-area-inset-right)) calc(max(env(safe-area-inset-bottom,0px),14px) + 98px) max(10px,env(safe-area-inset-left))}
+#kmd .kmqp.qfl .kmpi{justify-content:flex-start}
 #kmd .kmqp .kmpi:has(.kmqe){justify-content:center}
 #kmd .kmqt{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 @media (orientation:landscape) and (max-height:520px){#kmd .kmqt{grid-template-columns:repeat(6,minmax(0,1fr))}}
@@ -9241,6 +9242,7 @@ var uMap={},clearT=0,qpOpening=false;
 function qRevoke(){Object.keys(uMap).forEach(function(k){try{URL.revokeObjectURL(uMap[k])}catch(e){}});uMap={};qurls=[]}
 var EASE_FLIP="cubic-bezier(.22,.8,.3,1)";
 function qRender(items,opt){
+  qpg.classList.toggle("qfl",qFiltering());
   /* Yeniden dizilişte kartlar eski yerinden yenisine yumuşakça süzülür (FLIP); yeni gelenler büyüyerek belirir */
   var old={},oldH={},had=false;
   [].forEach.call(qgr.querySelectorAll(".kmqc"),function(c){var r=c.getBoundingClientRect();old[c.dataset.id]=[r.left,r.top];had=true});
