@@ -1213,6 +1213,19 @@ textarea.qfi{height:140px;resize:none}
 .qcs:active{cursor:grabbing}
 .qcs canvas{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;will-change:transform;pointer-events:none}
 .qdm{position:absolute;background:rgba(17,17,17,.62);pointer-events:none}
+/* Kadraj biçimi seçici + beyaz zemin (uzaklaştırınca kalan boşluk beyaz kaydedilir) */
+.qcw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;pointer-events:none}
+.qfr{flex:none;display:flex;align-items:center;gap:8px;padding:4px 20px 8px;overflow-x:auto}
+.qfr button{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:19px;background:#fff;color:#111;font:700 14px/1 Inter,system-ui,sans-serif;box-shadow:0 2px 10px rgba(17,17,17,.08);transition:transform .4s var(--sp),background .25s,color .25s}
+.qfr button:active{transform:scale(.95)}
+.qfr button i{display:block;width:var(--w);height:var(--h);border:2px solid currentColor;border-radius:3px}
+.qfr button.on{background:#111;color:#fff}
+.qfr button.fit{margin-left:auto}
+.qfr button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* Dikey/uzun sorularda küçük resimde sorunun başı görünsün */
+.qi img,.tzpi img,.tzth img,.rsq-th img,.qpv img{object-position:50% 0}
+.qpsh img{aspect-ratio:auto;height:auto;max-height:62vh;object-fit:contain}
+
 .qcf{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:6px;pointer-events:none}
 .qcb{flex:none;display:flex;align-items:center;gap:14px;padding:14px 20px 6px}
 .qcb input[type=range]{flex:1;min-width:80px;height:44px;margin:0;padding:0;border:0;max-width:none;background:none;-webkit-appearance:none;appearance:none}
@@ -3677,6 +3690,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
           <button class="fl" id="qcr" type="button" aria-label="Döndür"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg>Döndür</button>
           <input type="range" id="qcz" min="1" max="4" step="0.01" value="1" aria-label="Yakınlaştır">
         </div>
+        <div class="qfr" role="group" aria-label="Kadraj biçimi"><button type="button" data-f="h" aria-pressed="true"><i style="--w:18px;--h:13px"></i>Yatay</button><button type="button" data-f="v" aria-pressed="false"><i style="--w:13px;--h:18px"></i>Dikey</button><button type="button" data-f="u" aria-pressed="false"><i style="--w:10px;--h:20px"></i>Uzun</button><button type="button" id="qfit" class="fit"><svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Sığdır</button></div>
       </div>
       <div class="qpn"><div class="qpb">
         <h2 class="qh2">Sınav ve ders</h2><p>Bu soru hangi sınava ve derse ait?</p>
@@ -7214,7 +7228,8 @@ function render(){
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 /* Kırpma: her soru fotoğrafı sabit boyutta (OW x OH) kaydedilir. Oran/boyut değişecekse sadece bu sabitleri değiştir.
    Kırpılan alan ne kadar küçük olursa olsun çıktı hep aynı boyuta ölçeklenir. */
-var OW=1600,OH=1200,TW=640,TH=480,SRC_MAX=3200;
+/* Kadraj biçimleri: kısa/geniş sorular Yatay, uzun sorular Dikey ya da Uzun ile kaydedilir. Çıktı boyutu biçime göre değişir. */
+var FR={h:{w:1600,h:1200,n:"Yatay"},v:{w:1200,h:1600,n:"Dikey"},u:{w:1000,h:2000,n:"Uzun"}},TL=640,PL=960,SRC_MAX=3200;
 var C=null,PT={},pinch=null;
 function cvOf(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c}
 function loadSrc(file){return new Promise(function(res,rej){
@@ -7228,44 +7243,63 @@ function loadSrc(file){return new Promise(function(res,rej){
   im.src=u;
 })}
 function cLayout(){
-  var st=$("#qcst"),W=st.clientWidth,H=st.clientHeight,pad=24,r=OW/OH;
+  var st=$("#qcst"),W=st.clientWidth,H=st.clientHeight,pad=24,fr=FR[C.fr||"h"],r=fr.w/fr.h;
   var fw=Math.min(W-pad*2,(H-pad*2)*r),fh=fw/r;
   C.W=W;C.H=H;C.fw=fw;C.fh=fh;
   var f=$("#qcf");f.style.width=fw+"px";f.style.height=fh+"px";
+  var wh=$("#qcw");if(!wh){wh=document.createElement("i");wh.id="qcw";wh.className="qcw";st.insertBefore(wh,$("#qcv"))}
+  wh.style.cssText="width:"+fw+"px;height:"+fh+"px";
   var dm=document.querySelectorAll(".qdm"),L=(W-fw)/2,T=(H-fh)/2;
   function bx(e,l,t,w,h){e.style.cssText="left:"+l+"px;top:"+t+"px;width:"+w+"px;height:"+h+"px"}
   bx(dm[0],0,0,W,T);bx(dm[1],0,T+fh,W,H-T-fh);bx(dm[2],0,T,L,fh);bx(dm[3],L+fw,T,W-L-fw,fh);
-  C.min=Math.max(fw/C.src.width,fh/C.src.height);
+  var kc=Math.max(fw/C.src.width,fh/C.src.height),kf=Math.min(fw/C.src.width,fh/C.src.height);
+  C.min=kc;C.zmin=Math.max(.2,Math.min(1,kf/kc));
+  if(C.z==null||C.z<C.zmin)C.z=C.zmin;
+  var z=$("#qcz");z.min=C.zmin;
+  document.querySelectorAll(".qfr button").forEach(function(b){var on=b.dataset.f===(C.fr||"h");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
 }
 function cClamp(){
   var s=C.min*C.z,hx=C.fw/(2*s),hy=C.fh/(2*s);
-  C.cx=Math.min(C.src.width-hx,Math.max(hx,C.cx));
-  C.cy=Math.min(C.src.height-hy,Math.max(hy,C.cy));
+  /* Görsel kadrajdan küçükse (uzaklaştırılmışsa) o eksende ortalanır, kenarlar beyaz kalır */
+  C.cx=C.src.width<=hx*2?C.src.width/2:Math.min(C.src.width-hx,Math.max(hx,C.cx));
+  C.cy=C.src.height<=hy*2?C.src.height/2:Math.min(C.src.height-hy,Math.max(hy,C.cy));
 }
 function cPaint(){
   cClamp();
   var s=C.min*C.z,cv=$("#qcv");
   cv.style.transform="translate("+(C.W/2-C.cx*s)+"px,"+(C.H/2-C.cy*s)+"px) scale("+s+")";
-  var z=$("#qcz");z.value=C.z;z.style.setProperty("--f",((C.z-1)/3).toFixed(4));
+  var z=$("#qcz");z.value=C.z;z.style.setProperty("--f",((C.z-C.zmin)/(4-C.zmin)).toFixed(4));
 }
-function cShow(src){
+/* Orana göre ilk kadraj: dikey fotoğraf Dikey/Uzun, yatay fotoğraf Yatay açılır */
+function cAuto(src){var r=src.width/src.height;return r<.62?"u":r<.9?"v":"h"}
+function cShow(src,keep){
   C.src=src;var cv=$("#qcv");cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0);
-  cLayout();C.z=1;C.cx=src.width/2;C.cy=src.height/2;cPaint();
+  if(!keep||!C.fr)C.fr=cAuto(src);
+  C.z=null;cLayout();C.z=1;C.cx=src.width/2;C.cy=src.height/2;cPaint();
 }
+/* Kadrajı değiştir: görünen merkez korunur, yakınlaştırma sıfırlanır */
+function cFrame(k){if(!C||!FR[k]||C.fr===k)return;C.fr=k;C.z=null;cLayout();C.z=1;cPaint()}
+/* Tüm görseli kadraja sığdır (kenarlar beyaz) */
+function cFit(){C.z=C.zmin;C.cx=C.src.width/2;C.cy=C.src.height/2;cPaint()}
 function cRotate(){
   var o=C.src,n=cvOf(o.height,o.width),x=n.getContext("2d");
   x.translate(n.width,0);x.rotate(Math.PI/2);x.drawImage(o,0,0);
-  cShow(n);
+  cShow(n,true);
+}
+function cDraw(W,H){
+  var s=C.min*C.z,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
+  var o=cvOf(W,H),x=o.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.imageSmoothingQuality="high";
+  var ax=Math.max(0,sx),ay=Math.max(0,sy),bx=Math.min(C.src.width,sx+sw),by=Math.min(C.src.height,sy+sh);
+  if(bx>ax&&by>ay){var k=W/sw;x.drawImage(C.src,ax,ay,bx-ax,by-ay,(ax-sx)*k,(ay-sy)*k,(bx-ax)*k,(by-ay)*k)}
+  return o;
 }
 function cOut(){
-  var s=C.min*C.z,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
-  var o=cvOf(OW,OH),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,OW,OH);
-  var t=cvOf(TW,TH),y=t.getContext("2d");y.imageSmoothingQuality="high";y.drawImage(o,0,0,TW,TH);
+  var fr=FR[C.fr||"h"],o=cDraw(fr.w,fr.h),k=TL/Math.max(fr.w,fr.h),tw=Math.round(fr.w*k),th=Math.round(fr.h*k);
+  var t=cvOf(tw,th),y=t.getContext("2d");y.imageSmoothingQuality="high";y.drawImage(o,0,0,tw,th);
   return Promise.all([new Promise(function(r){o.toBlob(r,"image/jpeg",.88)}),new Promise(function(r){t.toBlob(r,"image/jpeg",.8)})]);
 }
 function cPrev(){
-  var s=C.min*C.z,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
-  var o=cvOf(960,720),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,960,720);
+  var fr=FR[C.fr||"h"],k=PL/Math.max(fr.w,fr.h),o=cDraw(Math.round(fr.w*k),Math.round(fr.h*k));
   var u=o.toDataURL("image/jpeg",.85);$("#qpvi").src=u;$("#qpsi").src=u;
 }
 /* Aşamalar: 0 Kırp, 1 Sınav+Ders, 2 Cevap, 3 Detay (isteğe bağlı) */
@@ -7422,14 +7456,16 @@ function closeWz(){pvSet(false);$("#qc").classList.remove("on");C=null;Wz=null}
     else if(ids.length===2){
       var a=PT[ids[0]],b=PT[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);
       if(!pinch)pinch={d:d,z:C.z};
-      else if(pinch.d>0){C.z=Math.min(4,Math.max(1,pinch.z*d/pinch.d));cPaint()}
+      else if(pinch.d>0){C.z=Math.min(4,Math.max(C.zmin,pinch.z*d/pinch.d));cPaint()}
     }
   });
   function up(e){delete PT[e.pointerId];pinch=null}
   st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
-  st.addEventListener("wheel",function(e){if(!C)return;e.preventDefault();C.z=Math.min(4,Math.max(1,C.z*Math.exp(-e.deltaY*.0025)));cPaint()},{passive:false});
+  st.addEventListener("wheel",function(e){if(!C)return;e.preventDefault();C.z=Math.min(4,Math.max(C.zmin,C.z*Math.exp(-e.deltaY*.0025)));cPaint()},{passive:false});
   $("#qcz").addEventListener("input",function(){if(C){C.z=+this.value;cPaint()}});
   $("#qcr").onclick=function(){if(C)cRotate()};
+  $("#qfit").onclick=function(){if(C)cFit()};
+  document.querySelectorAll(".qfr button").forEach(function(b){b.onclick=function(){cFrame(b.dataset.f)}});
   $("#qpv").onclick=function(){if(Wz&&Wz.step>0)pvSet(true)};
   $("#qpv").style.cursor="pointer";
   $("#qpsc").onclick=$("#qpgr").onclick=function(){pvSet(false)};
