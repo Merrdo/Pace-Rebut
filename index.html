@@ -3076,12 +3076,7 @@ html.kmd.sure.surex .app{animation:kmsout .32s var(--ease) forwards;pointer-even
 html.kmd.sure main{height:var(--app-h)}
 @keyframes kmsin{from{opacity:0;transform:translateY(22px)}}
 @keyframes kmsout{to{opacity:0;transform:translateY(22px)}}
-.kmsbk{display:none}
-html.kmd.sure .kmsbk{position:absolute;z-index:3;top:var(--top);left:16px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--surf);color:var(--fg);-webkit-tap-highlight-color:transparent;transition:transform .5s var(--sp),opacity .35s var(--ease),visibility 0s}
-html.kmd.sure .kmsbk:active{transform:scale(.9);transition-duration:.12s}
-html.kmd.sure .kmsbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-html.kmd.sure .app.fs .kmsbk{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.6);transition:transform .5s var(--sp),opacity .35s var(--ease),visibility 0s .35s}
-html.kmd.sure .stb{left:70px}
+
 @media (prefers-reduced-motion:reduce){html.kmd.sure .app,html.kmd.sure.surex .app{animation-duration:.01s}}
 html.kmd.sure .tw{padding:calc(var(--top) + 60px) 0 calc(var(--tab-h) + 48px);justify-content:flex-start}
 html.kmd.sure #v-timer .tw{height:100%;justify-content:flex-start}
@@ -3093,7 +3088,7 @@ html.kmd.sure .app.fs .tswt .swt-page{padding-top:0}
 html.kmd.sure .tswt .swt-nav{gap:30px}
 html.kmd.sure .tswt .swt-nav button{font-size:1.08rem;white-space:nowrap}
 html.kmd.sure .tctl{margin-top:0;gap:22px}
-html.kmd.sure .stb{top:var(--top);left:70px}
+html.kmd.sure .stb{top:var(--top);left:16px}
 html.kmd.sure .mn{top:var(--top);right:72px;z-index:8}
 html.kmd.sure .fsb{top:var(--top);right:16px}
 /* Geri sayım süreleri: 5 hazır süre tek satırda, −5 / +5 altında küçük çiftte (toplam ~90 px) */
@@ -3184,8 +3179,7 @@ html.kmd.sure .tctl.pmx .cb.sk{width:52px;height:52px;margin-top:0;margin-left:0
 html.kmd.sure{--top:10px;--shade:0px;--tab-h:0px;--tab-pb:0px;--tap:44px}
 
 /* Üst araçlar */
-html.kmd.sure .stb{top:var(--top);left:84px}
-html.kmd.sure .kmsbk{top:var(--top);left:28px}
+html.kmd.sure .stb{top:var(--top);left:28px}
 html.kmd.sure .fsb{top:var(--top);right:28px}
 html.kmd.sure .mn{top:var(--top);right:84px}
 
@@ -3238,6 +3232,9 @@ html.kmd.sure .mc .row .btn{flex:1 1 0}
 @media (orientation:landscape) and (max-height:520px) and (max-width:720px){
 html.kmd.sure .stb{font-size:0;gap:0;padding:0 12px}
 }
+.mxb{display:none}
+html.kmd.sure .mxb{display:flex}
+html.kmd.sure .pp{background:transparent!important}
 </style>
 </head>
 <body>
@@ -3301,7 +3298,6 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       <div class="topics" id="topics"></div>
     </section>
     <section class="view" id="v-timer">
-      <button class="kmsbk" id="kmsbk" type="button" aria-label="Yakala'ya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="pp" id="pp" data-ph="0"><i id="ppf"></i></div>
       <button class="fsb" id="fsb" aria-label="Tam ekran"><svg class="i-e" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-c" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
       <button class="stb" id="stb" aria-label="İstatistikler"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>İstatistikler</button>
@@ -3310,6 +3306,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
         <div class="mnw"><div class="mnl" id="mnl">
           <button class="mni" id="snb" style="--k:0" aria-label="Sesler" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 010 6M18.2 6.5a8 8 0 010 11"/></svg><span>Sesler</span></button>
           <button class="mni pgb" id="pgb" style="--k:1" aria-label="Pomodoro ayarları" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Ayarlar</span></button>
+          <button class="mni mxb" id="mxb" style="--k:2" aria-label="Çıkış"><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 16l-4-4 4-4M6 12h10" transform="translate(0 0)"/></svg><span>Çıkış</span></button>
         </div></div>
       </div>
       <div class="tw">
@@ -8882,7 +8879,7 @@ window.DDKumanda={
 <script>
 /* Yakala > Hub > Süre: tabletteki Süre sayfası telefonda tam ekran açılır (alt gezinme çubuğu yok), geri düğmesi Yakala'ya döner. */
 (function(){
-var H=document.documentElement,root=document.getElementById("kmd"),b=document.getElementById("kmhs"),bk=document.getElementById("kmsbk");
+var H=document.documentElement,root=document.getElementById("kmd"),b=document.getElementById("kmhs"),bk=document.getElementById("mxb");
 if(!root||!b||!bk)return;
 var busy=0;
 function tick(){try{window.dispatchEvent(new Event("resize"))}catch(e){}}
@@ -8902,7 +8899,7 @@ function close(){
   H.classList.add("surex");
   setTimeout(function(){H.classList.remove("sure","surex");busy=0},330);
 }
-b.onclick=open;bk.onclick=close;
+b.onclick=open;bk.onclick=function(){var mn=document.getElementById("mn"),mb=document.getElementById("mnb");if(mn)mn.classList.remove("on");if(mb)mb.setAttribute("aria-expanded","false");close()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&H.classList.contains("sure")&&!document.querySelector(".sheet.on,.mod.on,.mn.on"))close()});
 })();
 </script>
