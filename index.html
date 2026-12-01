@@ -3071,11 +3071,11 @@ html.kmd.sure{--app-h:max(100vh,100lvh,100dvh);--top:52px;--tab-h:0px;--tap:48px
 html.kmd.sure,html.kmd.sure body{overflow:hidden}
 html.kmd.sure .dock{display:none!important}
 html.kmd.sure main>.view:not(#v-timer){display:none!important}
-html.kmd.sure .app{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:var(--bg);z-index:210;overflow:hidden;animation:kmsin .36s var(--ease) backwards}
-html.kmd.sure.surex .app{animation:kmsout .32s var(--ease) forwards;pointer-events:none}
+html.kmd.sure .app{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:var(--bg);z-index:210;overflow:hidden;animation:kmsin .62s cubic-bezier(.32,.72,0,1) backwards}
+html.kmd.sure.surex .app{animation:kmsout .52s cubic-bezier(.32,.72,0,1) forwards;pointer-events:none}
 html.kmd.sure main{height:var(--app-h)}
-@keyframes kmsin{from{opacity:.55;transform:translateY(22px)}}
-@keyframes kmsout{to{opacity:0;transform:translateY(22px)}}
+@keyframes kmsin{from{transform:translateY(100%)}}
+@keyframes kmsout{to{transform:translateY(100%)}}
 
 @media (prefers-reduced-motion:reduce){html.kmd.sure .app,html.kmd.sure.surex .app{animation-duration:.01s}}
 html.kmd.sure .tw{padding:calc(var(--top) + 60px) 0 calc(var(--tab-h) + 48px);justify-content:flex-start}
@@ -3254,7 +3254,7 @@ html.kmd.sure .mn.on .mnb,html.kmd.sure .mn.on .mnw{cursor:auto}
 
 /* Temalar sayfası (Süre içinden açılır) */
 #thp{display:none}
-html.kmd.sure #thp{display:block;position:fixed;inset:0;z-index:230;background:var(--bg);color:var(--fg);transform:translateY(100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+html.kmd.sure #thp{display:block;position:fixed;inset:0;z-index:230;background:var(--bg);color:var(--fg);transform:translateY(100%);visibility:hidden;transition:transform .62s cubic-bezier(.32,.72,0,1),visibility 0s .62s;will-change:transform}
 html.kmd.sure #thp.on{transform:none;visibility:visible;transition-delay:0s}
 #thp .thbk{position:absolute;left:24px;top:max(56px,7lvh);z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--surf);color:var(--fg);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.3);transition:transform .5s var(--sp);-webkit-tap-highlight-color:transparent}
 #thp .thbk:active{transform:scale(.9);transition-duration:.12s}
@@ -3371,10 +3371,15 @@ html.kmd #qvk{display:none!important}
 .qvsrc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #kmd .kmqpop{z-index:40}
 #kmd .kmto{z-index:50}
-#kmd .kmqp{transition:transform .62s cubic-bezier(.32,.72,0,1),visibility 0s .62s;will-change:transform}
-#kmd.qp .kmqp{transition-delay:0s}
+#kmd .kmqp,#kmd .kmpg{transition:transform .62s cubic-bezier(.32,.72,0,1),visibility 0s .62s;will-change:transform}
+#kmd.qp .kmqp,#kmd.pg .kmpg{transition-delay:0s}
 #kmd .kmc,#kmd .kmf2{transition:transform .62s cubic-bezier(.32,.72,0,1),opacity .45s ease}
-#kmd.qp .kmc,#kmd.qp .kmf2{transform:scale(.97);opacity:.5}
+#kmd.qp .kmc,#kmd.qp .kmf2,#kmd.pg .kmc,#kmd.pg .kmf2{transform:scale(.97);opacity:.5}
+/* Süre > Araçlar: karartma panelin arkasında ayrı bir katman (eskiden panelin üstüne biniyor ve onu da kararttığı için tüm ekran grileşiyordu) */
+html.kmd.sure .mn::before{display:none}
+#mnscr{display:none}
+html.kmd.sure #mnscr{display:block;position:fixed;left:0;top:0;width:100%;height:var(--app-h);z-index:7;background:rgba(0,0,0,.28);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s var(--ease),visibility 0s .4s}
+html.kmd.sure #mnscr.on{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
 #kmd .kmqbar{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:40}
 #kmd .kmqp,#kmd .kmqp *{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}
 #kmd .kmqc{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
@@ -9332,7 +9337,7 @@ function close(){
   if(busy||!H.classList.contains("sure"))return;busy=1;
   var ap=document.querySelector(".app");if(ap)ap.classList.remove("fs");
   H.classList.add("surex");
-  setTimeout(function(){H.classList.remove("sure","surex");busy=0},330);
+  setTimeout(function(){H.classList.remove("sure","surex");busy=0},540);
 }
 b.onclick=open;bk.onclick=function(){var mn=document.getElementById("mn"),mb=document.getElementById("mnb");if(mn)mn.classList.remove("on");if(mb)mb.setAttribute("aria-expanded","false");close()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&H.classList.contains("sure")&&!document.querySelector(".sheet.on,.mod.on,.mn.on"))close()});
@@ -9344,6 +9349,10 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&H.classList
 var H=document.documentElement,mn=document.getElementById("mn"),mb=document.getElementById("mnb");
 function mnOff(){if(!mn)return;mn.classList.remove("on");if(mb)mb.setAttribute("aria-expanded","false")}
 if(mn)mn.addEventListener("click",function(e){if(e.target===mn&&mn.classList.contains("on")){e.stopPropagation();mnOff()}});
+if(mn&&mn.parentNode){var sc2=document.createElement("div");sc2.id="mnscr";mn.parentNode.insertBefore(sc2,mn);
+  var sync=function(){sc2.classList.toggle("on",mn.classList.contains("on"))};
+  new MutationObserver(sync).observe(mn,{attributes:true,attributeFilter:["class"]});
+  sc2.addEventListener("click",function(e){e.stopPropagation();mnOff()});sc2.addEventListener("pointerdown",function(e){e.stopPropagation()})}
 var pg=document.getElementById("thp"),btn=document.getElementById("thb"),bk=document.getElementById("thbk"),sc=document.getElementById("thsc"),fb=document.getElementById("thbf");
 if(!pg||!btn||!bk||!sc||!fb)return;
 var cards=[].slice.call(pg.querySelectorAll(".bgt"));
