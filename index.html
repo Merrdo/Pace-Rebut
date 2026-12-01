@@ -1215,12 +1215,7 @@ textarea.qfi{height:140px;resize:none}
 .qcs canvas{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;will-change:transform;pointer-events:none}
 .qdm{position:absolute;background:rgba(17,17,17,.62);pointer-events:none}
 .qcf{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:6px;pointer-events:none}
-.qar{flex:none;display:flex;justify-content:center;gap:8px;padding:12px 20px 0}
-.qar button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;background:#fff;color:#111;box-shadow:0 2px 10px rgba(17,17,17,.08);font:700 14px/1 Inter,system-ui,sans-serif;transition:background .25s,color .25s,transform .35s var(--sp)}
-.qar button i{display:block;box-sizing:border-box;border:2px solid currentColor;border-radius:3px}
-.qar button:active{transform:scale(.95)}
-.qar button.on{background:#111;color:#fff}
-.qcb{flex:none;display:flex;align-items:center;gap:14px;padding:8px 20px 6px}
+.qcb{flex:none;display:flex;align-items:center;gap:14px;padding:14px 20px 6px}
 .qcb input[type=range]{flex:1;min-width:80px;height:44px;margin:0;padding:0;border:0;max-width:none;background:none;-webkit-appearance:none;appearance:none}
 .qcb input[type=range]{--f:0}
 .qcb input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#111 calc(13px + (100% - 26px)*var(--f)),#d9d5cd calc(13px + (100% - 26px)*var(--f)))}
@@ -1241,7 +1236,7 @@ textarea.qfi{height:140px;resize:none}
 /* Ekleme sihirbazı: soru önizlemesi */
 .qpv{flex:none;display:none;align-items:center;gap:14px;width:calc(100% - 40px);max-width:600px;margin:2px auto 6px;padding:10px;border-radius:22px;background:var(--surf);box-shadow:0 6px 16px -10px rgba(17,17,17,.22)}
 .qpv.on{display:flex;animation:up .45s var(--ease)}
-.qpv img{flex:none;display:block;width:104px;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:14px;background:var(--surf2);cursor:zoom-in}
+.qpv img{flex:none;display:block;width:104px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--surf2);cursor:zoom-in}
 .qpv .qpt{min-width:0;flex:1}
 .qpv b{display:flex;align-items:center;gap:8px;font:800 16px/1.2 Inter,system-ui,sans-serif}
 .qpv b:before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--c,#bdb8af)}
@@ -1250,7 +1245,7 @@ textarea.qfi{height:140px;resize:none}
 .qpsc.on{opacity:.5;visibility:visible;transition-delay:0s}
 .qpsh{position:absolute;z-index:6;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 24px));max-height:90%;overflow:auto;padding:0 18px 20px;border-radius:32px;background:#fff;color:#111;transform:translate(-50%,56px) scale(.97);opacity:0;visibility:hidden;transition:transform .5s var(--sp),opacity .25s ease,visibility 0s .5s;overscroll-behavior:contain}
 .qpsh.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition-delay:0s}
-.qpsh img{display:block;width:100%;max-height:58vh;aspect-ratio:4/3;object-fit:contain;border-radius:20px;background:var(--surf2)}
+.qpsh img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;background:var(--surf2)}
 /* Çözüldü */
 
 
@@ -3679,11 +3674,6 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
     <div class="qcp" id="qcp">
       <div class="qpn on">
         <div class="qcs" id="qcst"><canvas id="qcv"></canvas><i class="qdm"></i><i class="qdm"></i><i class="qdm"></i><i class="qdm"></i><div class="qcf" id="qcf"></div></div>
-        <div class="qar" id="qar" role="group" aria-label="Kırpma oranı">
-          <button type="button" data-i="0" aria-label="Yatay"><i style="width:20px;height:15px"></i>Yatay</button>
-          <button type="button" data-i="1" aria-label="Dikey"><i style="width:15px;height:20px"></i>Dikey</button>
-          <button type="button" data-i="2" aria-label="Uzun"><i style="width:11px;height:22px"></i>Uzun</button>
-        </div>
         <div class="qcb">
           <button class="fl" id="qcr" type="button" aria-label="Döndür"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg>Döndür</button>
           <input type="range" id="qcz" min="1" max="4" step="0.01" value="1" aria-label="Yakınlaştır">
@@ -7225,13 +7215,7 @@ function render(){
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 /* Kırpma: her soru fotoğrafı sabit boyutta (OW x OH) kaydedilir. Oran/boyut değişecekse sadece bu sabitleri değiştir.
    Kırpılan alan ne kadar küçük olursa olsun çıktı hep aynı boyuta ölçeklenir. */
-var AR=[[1600,1200],[1200,1600],[1000,2000]],OW=1600,OH=1200,TW=640,TH=480,SRC_MAX=3200;
-/* Çerçeve oranı sorunun şekline göre seçilir: Yatay 4:3, Dikey 3:4, Uzun 1:2 (çıktı boyutu orana göre değişir) */
-function cAuto(src){var a=src.width/src.height,b=0,bd=9;AR.forEach(function(r,i){var d=Math.abs(Math.log(a/(r[0]/r[1])));if(d<bd){bd=d;b=i}});return b}
-function cRatio(i){
-  C.ar=i;OW=AR[i][0];OH=AR[i][1];
-  Array.prototype.forEach.call(document.querySelectorAll("#qar button"),function(b){b.classList.toggle("on",+b.dataset.i===i)});
-}
+var OW=1600,OH=1200,TW=640,TH=480,SRC_MAX=3200;
 var C=null,PT={},pinch=null;
 function cvOf(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c}
 function loadSrc(file){return new Promise(function(res,rej){
@@ -7267,7 +7251,7 @@ function cPaint(){
 }
 function cShow(src){
   C.src=src;var cv=$("#qcv");cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0);
-  cRatio(cAuto(src));cLayout();C.z=1;C.cx=src.width/2;C.cy=src.height/2;cPaint();
+  cLayout();C.z=1;C.cx=src.width/2;C.cy=src.height/2;cPaint();
 }
 function cRotate(){
   var o=C.src,n=cvOf(o.height,o.width),x=n.getContext("2d");
@@ -7277,12 +7261,12 @@ function cRotate(){
 function cOut(){
   var s=C.min*C.z,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
   var o=cvOf(OW,OH),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,OW,OH);
-  var t=cvOf(TW,TH),y=t.getContext("2d");y.imageSmoothingQuality="high";y.drawImage(o,0,0,OW,Math.min(OH,OW*TH/TW),0,0,TW,TH);
+  var t=cvOf(TW,TH),y=t.getContext("2d");y.imageSmoothingQuality="high";y.drawImage(o,0,0,TW,TH);
   return Promise.all([new Promise(function(r){o.toBlob(r,"image/jpeg",.88)}),new Promise(function(r){t.toBlob(r,"image/jpeg",.8)})]);
 }
 function cPrev(){
   var s=C.min*C.z,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
-  var pw=Math.round(OW*.6),ph=Math.round(OH*.6),o=cvOf(pw,ph),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,pw,ph);$("#qpsi").style.aspectRatio=OW+"/"+OH;
+  var o=cvOf(960,720),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,960,720);
   var u=o.toDataURL("image/jpeg",.85);$("#qpvi").src=u;$("#qpsi").src=u;
 }
 /* Aşamalar: 0 Kırp, 1 Sınav+Ders, 2 Cevap, 3 Detay (isteğe bağlı) */
@@ -7447,7 +7431,6 @@ function closeWz(){pvSet(false);$("#qc").classList.remove("on");C=null;Wz=null}
   st.addEventListener("wheel",function(e){if(!C)return;e.preventDefault();C.z=Math.min(4,Math.max(1,C.z*Math.exp(-e.deltaY*.0025)));cPaint()},{passive:false});
   $("#qcz").addEventListener("input",function(){if(C){C.z=+this.value;cPaint()}});
   $("#qcr").onclick=function(){if(C)cRotate()};
-  $("#qar").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!C||+b.dataset.i===C.ar)return;cRatio(+b.dataset.i);cLayout();C.z=1;cPaint()});
   $("#qpv").onclick=function(){if(Wz&&Wz.step>0)pvSet(true)};
   $("#qpv").style.cursor="pointer";
   $("#qpsc").onclick=$("#qpgr").onclick=function(){pvSet(false)};
