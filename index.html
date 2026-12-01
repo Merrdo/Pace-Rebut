@@ -8888,20 +8888,38 @@ function thumb(b){
   while(tiles.length>6){var o=tiles.shift();(function(o){try{o.animate([{opacity:1},{opacity:0,transform:o.style.transform+" scale(.7)"}],{duration:350,easing:"ease-in"})}catch(e){}o.style.opacity="0";setTimeout(function(){try{URL.revokeObjectURL(o._u)}catch(e){}o.remove()},350)})(o)}
   if(RM||!i.animate)return;
   i.classList.add("hd");
-  var shown=false;function land(){if(shown)return;shown=true;i.classList.remove("hd")}
-  /* Sade geçiş: foto düğmenin üstünden çıkar, düz bir yolla küçülerek istifteki yerine oturar (sallanma, sekme, dönme yok) */
+  var shown=false;
+  function land(){if(shown)return;shown=true;i.classList.remove("hd");vib(8);
+    try{i.animate([{transform:tf+" scale(1.08)"},{transform:tf+" scale(.985)",offset:.55},{transform:tf}],{duration:420,easing:"cubic-bezier(.22,.8,.3,1)"})}catch(e){}}
+  /* AirDrop hissi: foto düğmenin üstünde büyük belirir, gerçek yay (spring) fiziğiyle ağırlıklı biçimde yerine süzülür;
+     hafif yukarı bir ilk hızla başlar, küçülürken gölgesi azalır, inince istif yumuşakça "oturur". */
   var br=btn.getBoundingClientRect(),tr=i.getBoundingClientRect(),
       sx=br.left+br.width/2-23,sy=br.top+br.height/2-23,ex=tr.left+tr.width/2-23,ey=tr.top+tr.height/2-23,
-      D=650,fx=document.createElement("div"),f=document.createElement("i");
-  fx.className="kmflx";f.className="kmfly";f.style.backgroundImage=bg;
+      fx=document.createElement("div"),f=document.createElement("i"),
+      w=2*Math.PI/.52,kx=w*w,cx=2*.84*w,ws=2*Math.PI/.6,ks=ws*ws,cs=2*.7*ws,
+      x=sx,y=sy,vx=0,vy=-320,sc=1.9,vs=0,D0=Math.hypot(ex-sx,ey-sy)||1,t0=0,last=0,fin=false;
+  fx.className="kmflx";f.className="kmfly";f.style.backgroundImage=bg;fx.style.opacity="0";
+  fx.style.transform="translate3d("+sx+"px,"+sy+"px,0) scale(1.9)";
   fx.appendChild(f);root.appendChild(fx);
-  var ax=fx.animate([
-    {transform:"translate("+sx+"px,"+sy+"px) scale(2.2)",opacity:0},
-    {transform:"translate("+sx+"px,"+sy+"px) scale(2.2)",opacity:1,offset:.16},
-    {transform:"translate("+ex+"px,"+ey+"px) scale(1) rotate("+R+"deg)",opacity:1}
-  ],{duration:D,easing:"cubic-bezier(.45,0,.2,1)",fill:"forwards"});
-  function done(){fx.remove();land()}
-  ax.onfinish=done;ax.oncancel=done;setTimeout(done,D+300);
+  function end(){if(fin)return;fin=true;fx.remove();land()}
+  function step(now){
+    if(fin)return;
+    if(!t0){t0=last=now}
+    var dt=Math.min(.034,(now-last)/1000),h=dt/3,n;last=now;
+    for(n=0;n<3;n++){
+      vx+=(-kx*(x-ex)-cx*vx)*h;x+=vx*h;
+      vy+=(-kx*(y-ey)-cx*vy)*h;y+=vy*h;
+      vs+=(-ks*(sc-1)-cs*vs)*h;sc+=vs*h;
+    }
+    var p=Math.max(0,Math.min(1,1-Math.hypot(x-ex,y-ey)/D0)),el=Math.max(0,Math.min(1,(sc-1)/.9));
+    fx.style.transform="translate3d("+x.toFixed(2)+"px,"+y.toFixed(2)+"px,0) rotate("+(R*p).toFixed(2)+"deg) scale("+sc.toFixed(4)+")";
+    fx.style.opacity=String(Math.min(1,(now-t0)/120));
+    f.style.boxShadow="0 0 0 2px var(--surf),0 "+(6+el*22).toFixed(1)+"px "+(14+el*18).toFixed(1)+"px -"+(6+el*2).toFixed(1)+"px rgba(17,17,17,"+(.4-el*.06).toFixed(2)+")";
+    if(now-t0>1500||(Math.hypot(x-ex,y-ey)<.35&&Math.hypot(vx,vy)<10&&Math.abs(sc-1)<.006&&Math.abs(vs)<.08))end();
+    else requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  setTimeout(end,2200);
 }
 function run(list){
   var files=[].slice.call(list).filter(function(f){return /^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)});
