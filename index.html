@@ -3239,6 +3239,62 @@ html.kmd.sure .stb{font-size:0;gap:0;padding:0 12px}
 html.kmd.sure .mxb{display:flex}
 html.kmd.sure .pp{background:transparent!important}
 </style>
+<style id="kmd-tema-css">
+/* ===== Telefon: Araçlar menüsü düzeltmeleri + Temalar sayfası ===== */
+/* Çıkış: göz yormayan, yumuşak kırmızı */
+html.kmd.sure .mxb{color:#bf4a50}
+html.kmd.sure .mxb:active{background:rgba(191,74,80,.12)}
+html[data-theme=dark].kmd.sure .mxb{color:#e48a8e}
+html[data-theme=dark].kmd.sure .mxb:active{background:rgba(228,138,142,.14)}
+@media (hover:hover){html.kmd.sure .mxb:hover{background:rgba(191,74,80,.1)}}
+/* Menüdeki Temalar satırı yalnızca telefondaki Süre sayfasında görünür */
+.mni.thb{display:none}
+html.kmd.sure .mni.thb{display:flex}
+/* Boşluğa dokununca kapanan Hub (Araçlar): iOS'ta da tıklanabilir sayılsın */
+html.kmd.sure .mn.on{cursor:pointer}
+html.kmd.sure .mn.on .mnb,html.kmd.sure .mn.on .mnw{cursor:auto}
+
+/* Temalar sayfası (Süre içinden açılır) */
+#thp{display:none}
+html.kmd.sure #thp{display:block;position:fixed;inset:0;z-index:230;background:var(--bg);color:var(--fg);transform:translateY(100%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+html.kmd.sure #thp.on{transform:none;visibility:visible;transition-delay:0s}
+html.kmd.sure #thp::before{content:"";position:absolute;left:0;top:0;width:100%;height:calc(var(--top) + 60px);background:linear-gradient(var(--bg) 62%,transparent);z-index:2;pointer-events:none}
+#thp .thbk{position:absolute;left:16px;top:var(--top);z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--surf);color:var(--fg);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.3);transition:transform .5s var(--sp);-webkit-tap-highlight-color:transparent}
+#thp .thbk:active{transform:scale(.9);transition-duration:.12s}
+#thp .thbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#thp .thsc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(var(--top) + 62px) 18px 56px}
+#thp .thin{max-width:560px;margin:0 auto}
+#thp h2{font:800 38px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em}
+#thp .thin>p{margin:10px 0 22px;color:var(--dim);font:500 16px/1.4 Inter,system-ui,sans-serif}
+#thp .bgt{opacity:0;transform:translateY(22px)}
+#thp.on .bgt{opacity:1;transform:none;transition:opacity .5s var(--ease) .3s,transform .65s var(--sp) .3s,box-shadow .3s var(--ease),background .3s}
+#thp.on .bgt+.bgt{transition-delay:.4s,.4s,0s,0s}
+#thp.on .bgt:active{transform:scale(.975);transition-delay:0s}
+
+/* Tema kartları: alt alta, geniş, içinde çizim (Yakala > Hub > Temalar ve Süre > Araçlar > Temalar) */
+#kmd .bgp,#thp .bgp{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:0}
+#kmd .bgp .bgt,#thp .bgp .bgt{gap:14px;padding:10px 10px 16px;border-radius:30px;-webkit-tap-highlight-color:transparent}
+#kmd .bgp .bgt.on,#thp .bgp .bgt.on{box-shadow:inset 0 0 0 3px var(--fg)}
+#kmd .bgp .bgt .bgv,#thp .bgp .bgt .bgv{height:clamp(128px,23lvh,200px);border-radius:22px}
+#kmd .bgp .bgt .bgv svg,#thp .bgp .bgt .bgv svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+#kmd .bgp .bgt .bgl,#thp .bgp .bgt .bgl{padding:0 8px 0 10px;font-size:20px;line-height:1.15}
+#kmd .bgp .bgt .bgl small,#thp .bgp .bgt .bgl small{margin-top:3px;font-size:13.5px}
+#kmd .bgp .bgt .bgk,#thp .bgp .bgt .bgk{width:30px;height:30px}
+#kmd .bgp .bgt .bgk svg,#thp .bgp .bgt .bgk svg{width:17px;height:17px}
+#kmd .kmpb{bottom:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:48px}
+/* Çizim animasyonları */
+.bgv .a-r{transform-box:fill-box;transform-origin:center;animation:bgaR 48s linear infinite}
+.bgv .a-c{animation:bgaC 15s ease-in-out infinite alternate}
+.bgv .a-c.b{animation-duration:21s;animation-delay:-7s}
+.bgv .a-s{animation:bgaS 3.4s ease-in-out infinite}
+.bgv .a-sh{opacity:0;animation:bgaSh 8s ease-in infinite 2s}
+@keyframes bgaR{to{transform:rotate(360deg)}}
+@keyframes bgaC{to{transform:translateX(30px)}}
+@keyframes bgaS{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes bgaSh{0%,68%{opacity:0;transform:translate(0,0)}72%{opacity:1}100%{opacity:0;transform:translate(-110px,56px)}}
+@media (prefers-reduced-motion:reduce){.bgv .a-r,.bgv .a-c,.bgv .a-s,.bgv .a-sh{animation:none}#thp,#thp .bgt{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (orientation:landscape) and (max-height:520px){#kmd .bgp .bgt .bgv,#thp .bgp .bgt .bgv{height:120px}#thp h2{font-size:30px}}
+</style>
 </head>
 <body>
 <div id="kmd" role="main" aria-label="Yakala">
@@ -3267,12 +3323,12 @@ html.kmd.sure .pp{background:transparent!important}
     <button class="kmalt" id="kmalt" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-4.5-4.5-8.5 8.5"/></svg>Galeriden / dosyadan ekle</button>
   </div>
   <div class="kmf2"><div class="kmcn"><b class="kmv" id="kmv">0</b><span class="kml">soru<br>bugün eklendi</span></div><div class="kmth" id="kmth"></div></div>
-  <section class="kmpg" id="kmpg2" aria-label="Görünüm" aria-hidden="true">
+  <section class="kmpg" id="kmpg2" aria-label="Temalar" aria-hidden="true">
     <button class="kmbk" id="kmbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="kmpb">
-      <h2>Görünüm</h2>
-      <p>Arkaplanı seç. Koyu tema saf siyah kullanır, gece gözünü yormaz.</p>
-      <div class="bgp" id="kmbgp" role="radiogroup" aria-label="Arkaplan"><button type="button" class="bgt" data-t="light" role="radio" aria-checked="false"><span class="bgv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="bgl"><span>Açık<small>Sıcak krem arkaplan</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button><button type="button" class="bgt" data-t="dark" role="radio" aria-checked="false"><span class="bgv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="bgl"><span>Koyu<small>Saf siyah arkaplan</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button></div>
+      <h2>Temalar</h2>
+      <p>Uygulamanın görünümünü seç. Koyu tema saf siyah kullanır, gece gözünü yormaz.</p>
+      <div class="bgp" id="kmbgp" role="radiogroup" aria-label="Arkaplan"></div>
     </div>
   </section>
   <div class="kmto" id="kmto" role="status" aria-live="polite"></div>
@@ -3309,7 +3365,8 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
         <div class="mnw"><div class="mnl" id="mnl">
           <button class="mni" id="snb" style="--k:0" aria-label="Sesler" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 010 6M18.2 6.5a8 8 0 010 11"/></svg><span>Sesler</span></button>
           <button class="mni pgb" id="pgb" style="--k:1" aria-label="Pomodoro ayarları" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Ayarlar</span></button>
-          <button class="mni mxb" id="mxb" style="--k:2" aria-label="Çıkış"><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 16l-4-4 4-4M6 12h10" transform="translate(0 0)"/></svg><span>Çıkış</span></button>
+          <button class="mni thb" id="thb" style="--k:2" aria-label="Temalar" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 100 17.6c1.3 0 2-.9 2-1.9 0-1.3-1-1.6-1-2.7 0-1 .8-1.7 1.9-1.7H17a3.8 3.8 0 003.8-3.8C20.8 6.6 16.8 3.2 12 3.2z"/><circle cx="7.6" cy="11.2" r="1.1"/><circle cx="10.4" cy="7.4" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/></svg><span>Temalar</span></button>
+          <button class="mni mxb" id="mxb" style="--k:3" aria-label="Çıkış"><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 16l-4-4 4-4M6 12h10" transform="translate(0 0)"/></svg><span>Çıkış</span></button>
         </div></div>
       </div>
       <div class="tw">
@@ -8769,6 +8826,60 @@ window.ddTz={open:hubOpen,fromSel:fromSel};
 $("#qtz").onclick=function(){hubOpen()};
 })();
 </script>
+<section id="thp" role="dialog" aria-modal="true" aria-label="Temalar" aria-hidden="true">
+  <button class="thbk" id="thbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="thsc"><div class="thin">
+    <h2>Temalar</h2>
+    <p>Uygulamanın görünümünü seç. Koyu tema saf siyah kullanır, gece gözünü yormaz.</p>
+    <div class="bgp" id="thbgp" role="radiogroup" aria-label="Tema"></div>
+  </div></div>
+</section>
+<script>
+/* Tema kartları: alt alta, geniş; her birinin içinde temayı anlatan küçük bir çizim var (iki sayfada da aynı kartlar). */
+(function(){
+var n=0;
+function stars(list){return list.map(function(s,i){return '<circle class="'+(i%3?'':'a-s')+'" cx="'+s[0]+'" cy="'+s[1]+'" r="'+s[2]+'" fill="#f4f4f2" opacity="'+(s[3]||.8)+'"'+(i%3?'':' style="animation-delay:-'+(i*.37).toFixed(2)+'s"')+'/>'}).join("")}
+function sp(x,y,s){return '<path class="a-s" style="animation-delay:-1.1s" d="M'+x+' '+(y-s)+'Q'+x+' '+y+' '+(x+s)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+s)+'Q'+x+' '+y+' '+(x-s)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-s)+'Z" fill="#f4f4f2"/>'}
+function art(t){var k=++n,i,rays="";
+  if(t==="dark"){
+    return '<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'+
+      '<linearGradient id="nk'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".68" stop-color="#04060b"/><stop offset="1" stop-color="#0a0e18"/></linearGradient>'+
+      '<radialGradient id="ng'+k+'"><stop offset="0" stop-color="#f4f4f2" stop-opacity=".2"/><stop offset="1" stop-color="#f4f4f2" stop-opacity="0"/></radialGradient>'+
+      '<mask id="nm'+k+'"><rect width="400" height="190" fill="#fff"/><circle cx="308" cy="58" r="25" fill="#000"/></mask></defs>'+
+      '<rect width="400" height="190" fill="url(#nk'+k+')"/>'+
+      '<circle cx="292" cy="68" r="82" fill="url(#ng'+k+')"/>'+
+      stars([[40,28,1.6],[88,62,1.2],[132,22,1.4],[176,50,1.1],[222,26,1.6],[252,96,1.1,.6],[352,30,1.3],[374,80,1.1,.6],[62,98,1.1,.6],[152,88,1.3],[22,68,1.1,.6],[334,112,1,.5],[204,72,1,.6],[106,116,1,.5]])+
+      sp(118,44,5)+sp(340,70,4)+
+      '<circle cx="292" cy="68" r="27" fill="#f4f4f2" mask="url(#nm'+k+')"/>'+
+      '<g class="a-sh"><line x1="236" y1="18" x2="218" y2="27" stroke="#f4f4f2" stroke-width="1.8" stroke-linecap="round"/></g>'+
+      '<path d="M0 142C70 122 140 124 210 140S330 146 400 126V190H0Z" fill="#0c0f16"/>'+
+      '<path d="M0 158C70 138 140 142 210 156S330 162 400 142V190H0Z" fill="#141822"/>'+
+      '<g fill="#0a0c12"><rect x="74" y="140" width="24" height="15"/><path d="M71 141l15-11 15 11z"/></g><rect x="82" y="144" width="5" height="6" rx="1" fill="#ffc46b"/>'+
+      '<path d="M0 176C80 162 160 168 240 174S350 174 400 164V190H0Z" fill="#1c212c"/>'+
+      '<g fill="#0a0c12"><path d="M318 160l8-22 8 22z"/><path d="M334 162l6-17 6 17z"/></g></svg>';
+  }
+  for(i=0;i<8;i++)rays+='<line x1="296" y1="18" x2="296" y2="27" transform="rotate('+(i*45)+' 296 70)"/>';
+  return '<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'+
+    '<linearGradient id="sk'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcebd1"/><stop offset=".62" stop-color="#f8e4cb"/><stop offset="1" stop-color="#f4f2ee"/></linearGradient>'+
+    '<radialGradient id="sg'+k+'"><stop offset="0" stop-color="#ffb866" stop-opacity=".55"/><stop offset="1" stop-color="#ffb866" stop-opacity="0"/></radialGradient></defs>'+
+    '<rect width="400" height="190" fill="url(#sk'+k+')"/>'+
+    '<circle cx="296" cy="70" r="88" fill="url(#sg'+k+')"/>'+
+    '<g class="a-r"><g stroke="#f2a24f" stroke-width="3.6" stroke-linecap="round">'+rays+'</g></g>'+
+    '<circle cx="296" cy="70" r="30" fill="#f6a94f"/><circle cx="287" cy="61" r="14" fill="#fff" opacity=".28"/>'+
+    '<g class="a-c"><g fill="#fff" opacity=".95"><rect x="48" y="54" width="76" height="20" rx="10"/><circle cx="76" cy="54" r="13"/><circle cx="98" cy="51" r="16"/></g></g>'+
+    '<g class="a-c b"><g fill="#fff" opacity=".8"><rect x="162" y="98" width="54" height="14" rx="7"/><circle cx="182" cy="98" r="9"/><circle cx="197" cy="95" r="11"/></g></g>'+
+    '<path d="M206 38q5-6 10 0q5-6 10 0M232 52q4-5 8 0q4-5 8 0" fill="none" stroke="#b79d76" stroke-width="2" stroke-linecap="round"/>'+
+    '<path d="M0 140C60 114 120 110 180 128S300 142 400 114V190H0Z" fill="#e2e6cd"/>'+
+    '<path d="M0 158C70 136 140 140 210 154S330 162 400 142V190H0Z" fill="#cddbb2"/>'+
+    '<g fill="#a9bf8b"><path d="M70 150l9-24 9 24z"/><path d="M90 153l7-19 7 19z"/></g>'+
+    '<path d="M0 176C80 160 160 168 240 174S350 174 400 164V190H0Z" fill="#b6ca98"/>'+
+    '<g fill="#98b27a"><path d="M330 166l8-22 8 22z"/></g><rect x="336" y="164" width="4" height="8" fill="#8b7a5c"/></svg>';
+}
+function card(t){var d=t==="dark";
+  return '<button type="button" class="bgt" data-t="'+t+'" role="radio" aria-checked="false"><span class="bgv">'+art(t)+'</span><span class="bgl"><span>'+(d?"Koyu":"Açık")+'<small>'+(d?"Saf siyah, gece gözünü yormaz":"Sıcak krem, gün ışığında rahat")+'</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button>'}
+["kmbgp","thbgp"].forEach(function(id){var e=document.getElementById(id);if(e)e.innerHTML=card("light")+card("dark")});
+})();
+</script>
 <script>
 /* Yakala (Kumanda) modu: telefonda soruyu hızlıca çek / galeriden seç, tablet ile aynı veritabanına ("dd-q") yaz.
    Sınav/ders/cevap bilgisi tablette sonradan girilir. Kayıtlar sy:0 (eşitlenmedi) işaretiyle saklanır; bulut eşitleme eklenince buradan okunur. */
@@ -8904,6 +9015,25 @@ function close(){
 }
 b.onclick=open;bk.onclick=function(){var mn=document.getElementById("mn"),mb=document.getElementById("mnb");if(mn)mn.classList.remove("on");if(mb)mb.setAttribute("aria-expanded","false");close()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&H.classList.contains("sure")&&!document.querySelector(".sheet.on,.mod.on,.mn.on"))close()});
+})();
+</script>
+<script>
+/* Telefon > Süre > Araçlar (Hub): boşluğa dokununca kapanır; Temalar sayfası açılır/kapanır. */
+(function(){
+var H=document.documentElement,mn=document.getElementById("mn"),mb=document.getElementById("mnb");
+function mnOff(){if(!mn)return;mn.classList.remove("on");if(mb)mb.setAttribute("aria-expanded","false")}
+if(mn)mn.addEventListener("click",function(e){if(e.target===mn&&mn.classList.contains("on")){e.stopPropagation();mnOff()}});
+var pg=document.getElementById("thp"),btn=document.getElementById("thb"),bk=document.getElementById("thbk");
+if(!pg||!btn||!bk)return;
+var cards=[].slice.call(pg.querySelectorAll(".bgt"));
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function paint(c){c=c||(window.DDTheme?DDTheme.get():"light");cards.forEach(function(b){var on=b.dataset.t===c;b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false")})}
+function open(){mnOff();paint();setTimeout(function(){pg.classList.add("on");pg.setAttribute("aria-hidden","false")},120)}
+function close(){pg.classList.remove("on");pg.setAttribute("aria-hidden","true")}
+btn.addEventListener("click",open);
+bk.onclick=close;
+cards.forEach(function(b){b.onclick=function(){if(window.DDTheme)DDTheme.set(b.dataset.t);paint(b.dataset.t);vib(10)}});
+window.addEventListener("keydown",function(e){if(e.key==="Escape"&&pg.classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();close()}},true);
 })();
 </script>
 <script>
