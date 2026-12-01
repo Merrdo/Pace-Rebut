@@ -2964,8 +2964,6 @@ html.kmd #kmd{display:block}
 #kmd .kms[data-s=ok] i{background:#3ccf7a;animation:kmdot 2s ease-in-out infinite}
 #kmd .kmc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px 9lvh;text-align:center}
 #kmd .kmw{position:relative;width:var(--kd);height:var(--kd);display:grid;place-items:center;animation:kmpop 1.2s var(--sp) .15s backwards}
-#kmd .kmp{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--fg);opacity:0;pointer-events:none;animation:kmpl 4.2s var(--ease) infinite}
-#kmd .kmp.b{animation-delay:2.1s}
 #kmd .kmb{position:relative;width:100%;height:100%;display:grid;place-items:center;border:0;border-radius:50%;background:var(--fg);color:var(--bg);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .7s var(--sp),background .6s var(--ease),color .6s var(--ease)}
 #kmd .kmb:active{transform:scale(.94);transition-duration:.15s}
 #kmd .kmb svg{grid-area:1/1;width:34%;height:34%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .8s var(--sp),opacity .45s var(--ease)}
@@ -2976,11 +2974,9 @@ html.kmd #kmd{display:block}
 #kmd .kmsp circle{fill:none;stroke-linecap:round;stroke-dasharray:70 226}
 #kmd.busy .kpl{transform:scale(.6);opacity:0}
 #kmd.busy .kmsp{opacity:1;animation:kmsp 1.1s linear infinite}
-#kmd.busy .kmp{animation:none;opacity:0}
 #kmd.ok .kpl{opacity:0;transform:rotate(90deg) scale(.3)}
 #kmd.ok .kck{opacity:1;transform:none}
 #kmd.ok .kck path{stroke-dashoffset:0;transition-delay:.2s}
-#kmd.ok .kmp{animation-play-state:paused}
 #kmd .kmt1{margin-top:50px;font:800 32px/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.015em;animation:kmin .95s var(--ease) .3s backwards}
 #kmd .kmt2{margin-top:10px;max-width:260px;color:var(--dim);font:500 16px/1.4 Inter,system-ui,sans-serif;animation:kmin .95s var(--ease) .4s backwards}
 #kmd .kmt1.kmsw,#kmd .kmt2.kmsw{animation:kmsw .7s var(--ease)}
@@ -3023,17 +3019,17 @@ html.kmd #kmd{display:block}
 #kmd .kmhi:active{background:var(--surf2);transform:scale(.98)}
 #kmd .kmhi svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #kmd .kmhi b{font:700 18px/1 "Baloo 2",system-ui,sans-serif}
-#kmd .kmpg{position:absolute;inset:0;z-index:4;background:var(--bg);transform:translateY(100%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+#kmd .kmpg{position:absolute;inset:0;z-index:4;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateY(100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
 #kmd.pg .kmpg{transform:none;visibility:visible;transition-delay:0s}
 #kmd .kmbk{position:absolute;left:24px;top:max(56px,7lvh)}
-#kmd .kmpb{position:absolute;left:0;right:0;top:calc(max(56px,7lvh) + 76px);padding:0 24px}
+#kmd .kmpi{position:relative;min-height:100%;padding:calc(max(56px,7lvh) + 76px) 24px 56px}
 #kmd .kmpb h2{font:800 38px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em}
 #kmd .kmpb p{margin:10px 0 24px;color:var(--dim);font:500 16px/1.4 Inter,system-ui,sans-serif}
 #kmd .kmpb .bgp{margin-top:0}
-#kmd .kmpb .bgt{opacity:0;transform:translateY(18px)}
-#kmd.pg .kmpb .bgt{opacity:1;transform:none;transition:opacity .5s var(--ease) .25s,transform .6s var(--sp) .25s,box-shadow .3s var(--ease),background .3s}
-#kmd.pg .kmpb .bgt+.bgt{transition-delay:.33s,.33s,0s,0s}
-#kmd.pg .kmpb .bgt:active{transform:scale(.97);transition-delay:0s}
+#kmd .kmpb .bgt:active{transform:scale(.97)}
+#kmd .kmbf{position:fixed;z-index:6;opacity:0;pointer-events:none;transform:scale(.85);transition:opacity .25s var(--ease),transform .35s var(--ease)}
+#kmd .kmbf.on{opacity:1;pointer-events:auto;transform:none;transition:opacity 1.1s var(--ease) .1s,transform 1.1s var(--ease) .1s}
+#kmd .kmbf.on:active{transform:scale(.9);transition-duration:.12s;transition-delay:0s}
 #kmd .kmto{position:absolute;left:50%;top:max(56px,7lvh);z-index:3;display:flex;align-items:center;height:42px;max-width:calc(100% - 48px);padding:0 20px;border-radius:21px;background:var(--fg);color:var(--bg);font:600 15px/1 Inter,system-ui,sans-serif;white-space:nowrap;transform:translate(-50%,-90px);opacity:0;pointer-events:none;transition:transform .5s var(--ease),opacity .3s var(--ease)}
 #kmd .kmto.on{transform:translate(-50%,0);opacity:1}
 @keyframes kmin{from{opacity:0;transform:translateY(16px)}}
@@ -3053,7 +3049,7 @@ html.kmd #kmd{display:block}
 @media (orientation:landscape) and (max-height:520px){
 #kmd{--kd:min(44lvh,150px)}
 #kmd .kmh,#kmd .kmhub,#kmd .kmto,#kmd .kmbk{top:18px}
-#kmd .kmpb{top:92px}
+#kmd .kmpi{padding-top:92px}
 #kmd .kmc{left:0;right:50%;top:60px;padding:0 24px 14px}
 #kmd .kmt1{margin-top:26px;font-size:24px}
 #kmd .kmt2{margin-top:4px;font-size:14px}
@@ -3074,10 +3070,10 @@ html.kmd.sure{--app-h:max(100vh,100lvh,100dvh);--top:52px;--tab-h:0px;--tap:48px
 html.kmd.sure,html.kmd.sure body{overflow:hidden}
 html.kmd.sure .dock{display:none!important}
 html.kmd.sure main>.view:not(#v-timer){display:none!important}
-html.kmd.sure .app{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:var(--bg);z-index:210;overflow:hidden;animation:kmsin .5s var(--ease) backwards}
+html.kmd.sure .app{position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:var(--bg);z-index:210;overflow:hidden;animation:kmsin .36s var(--ease) backwards}
 html.kmd.sure.surex .app{animation:kmsout .32s var(--ease) forwards;pointer-events:none}
 html.kmd.sure main{height:var(--app-h)}
-@keyframes kmsin{from{opacity:0;transform:translateY(22px)}}
+@keyframes kmsin{from{opacity:.55;transform:translateY(22px)}}
 @keyframes kmsout{to{opacity:0;transform:translateY(22px)}}
 
 @media (prefers-reduced-motion:reduce){html.kmd.sure .app,html.kmd.sure.surex .app{animation-duration:.01s}}
@@ -3256,13 +3252,15 @@ html.kmd.sure .mn.on .mnb,html.kmd.sure .mn.on .mnw{cursor:auto}
 
 /* Temalar sayfası (Süre içinden açılır) */
 #thp{display:none}
-html.kmd.sure #thp{display:block;position:fixed;inset:0;z-index:230;background:var(--bg);color:var(--fg);transform:translateY(100%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+html.kmd.sure #thp{display:block;position:fixed;inset:0;z-index:230;background:var(--bg);color:var(--fg);transform:translateY(100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
 html.kmd.sure #thp.on{transform:none;visibility:visible;transition-delay:0s}
-html.kmd.sure #thp::before{content:"";position:absolute;left:0;top:0;width:100%;height:calc(var(--top) + 60px);background:linear-gradient(var(--bg) 62%,transparent);z-index:2;pointer-events:none}
 #thp .thbk{position:absolute;left:16px;top:var(--top);z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--surf);color:var(--fg);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.3);transition:transform .5s var(--sp);-webkit-tap-highlight-color:transparent}
 #thp .thbk:active{transform:scale(.9);transition-duration:.12s}
 #thp .thbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#thp .thsc{position:absolute;inset:0;overflow-y:auto;padding:calc(var(--top) + 66px) 18px 56px}
+#thp .thsc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(var(--top) + 66px) 18px 56px}
+#thp .thbf{position:fixed;z-index:5;opacity:0;pointer-events:none;transform:scale(.85);transition:opacity .25s var(--ease),transform .35s var(--ease)}
+#thp .thbf.on{opacity:1;pointer-events:auto;transform:none;transition:opacity 1.1s var(--ease) .1s,transform 1.1s var(--ease) .1s}
+#thp .thbf.on:active{transform:scale(.9);transition-duration:.12s;transition-delay:0s}
 #thp .thin{max-width:560px;margin:0 auto}
 #thp .thhd{position:absolute;left:70px;top:calc(var(--top) - 5px);z-index:3;pointer-events:none}
 #thp .thhd small{display:block;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;color:var(--dim)}
@@ -3280,7 +3278,6 @@ html.kmd.sure #thp::before{content:"";position:absolute;left:0;top:0;width:100%;
 #kmd .bgp .bgt .bgl small,#thp .bgp .bgt .bgl small{margin-top:3px;font-size:13.5px}
 #kmd .bgp .bgt .bgk,#thp .bgp .bgt .bgk{width:30px;height:30px}
 #kmd .bgp .bgt .bgk svg,#thp .bgp .bgt .bgk svg{width:17px;height:17px}
-#kmd .kmpb{bottom:0;overflow-y:auto;padding-bottom:48px}
 @media (prefers-reduced-motion:reduce){#thp{transition-duration:.01s!important;transition-delay:0s!important}}
 @media (orientation:landscape) and (max-height:520px){#kmd .bgp .bgt .bgv,#thp .bgp .bgt .bgv{height:120px}#thp h2{font-size:24px}}
 </style>
@@ -3300,7 +3297,6 @@ html.kmd.sure #thp::before{content:"";position:absolute;left:0;top:0;width:100%;
   </div>
   <div class="kmc">
     <div class="kmw" id="kmw">
-      <i class="kmp"></i><i class="kmp b"></i>
       <button class="kmb" id="kmb" type="button" aria-label="Kamerayı aç">
         <svg class="kpl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg>
         <svg class="kmsp" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/></svg>
@@ -3313,12 +3309,15 @@ html.kmd.sure #thp::before{content:"";position:absolute;left:0;top:0;width:100%;
   </div>
   <div class="kmf2"><div class="kmcn"><b class="kmv" id="kmv">0</b><span class="kml">soru<br>bugün eklendi</span></div><div class="kmth" id="kmth"></div></div>
   <section class="kmpg" id="kmpg2" aria-label="Temalar" aria-hidden="true">
-    <button class="kmbk" id="kmbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="kmpb">
-      <h2>Temalar</h2>
-      <p>Uygulamanın görünümünü seç. Koyu tema saf siyah kullanır, gece gözünü yormaz.</p>
-      <div class="bgp" id="kmbgp" role="radiogroup" aria-label="Arkaplan"></div>
+    <div class="kmpi">
+      <button class="kmbk" id="kmbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="kmpb">
+        <h2>Temalar</h2>
+        <p>Uygulamanın görünümünü seç. Koyu tema saf siyah kullanır, gece gözünü yormaz.</p>
+        <div class="bgp" id="kmbgp" role="radiogroup" aria-label="Arkaplan"></div>
+      </div>
     </div>
+    <button class="kmbk kmbf" id="kmbf" type="button" aria-label="Geri" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   </section>
   <div class="kmto" id="kmto" role="status" aria-live="polite"></div>
   <input type="file" id="kmf" accept="image/*" multiple hidden>
@@ -8816,40 +8815,30 @@ $("#qtz").onclick=function(){hubOpen()};
 })();
 </script>
 <section id="thp" role="dialog" aria-modal="true" aria-label="Temalar" aria-hidden="true">
-  <button class="thbk" id="thbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="thhd"><small>PACE</small><h2>Temalar</h2></div>
-  <div class="thsc"><div class="thin">
+  <div class="thsc" id="thsc">
+    <button class="thbk" id="thbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="thhd"><small>PACE</small><h2>Temalar</h2></div>
+    <div class="thin">
     <p>Uygulamanın görünümünü seç. Koyu tema saf siyah kullanır, gece gözünü yormaz.</p>
     <div class="bgp" id="thbgp" role="radiogroup" aria-label="Tema"></div>
   </div></div>
+  <button class="thbk thbf" id="thbf" type="button" aria-label="Geri" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 </section>
 <script>
 /* Tema kartları: alt alta, geniş; her birinin içinde temayı anlatan bir çizim var (iki sayfada da aynı kartlar).
    Çizim, kartın arka plan resmi olarak verilir (iOS Safari'de en güvenilir yol). */
 (function(){
 function art(t){var d=t==="dark",
-  bg=d?"#000":"#f4f2ee",fg=d?"#f4f4f2":"#111",dim=d?"#9c9a95":"#8a8782",sf=d?"#171717":"#ffffff",
-  ln=d?"rgba(255,255,255,.16)":"rgba(17,17,17,.12)",gl=d?"rgba(244,244,242,.10)":"rgba(17,17,17,.07)",
+  bg=d?"#000":"#f4f2ee",fg=d?"#f4f4f2":"#111",dim=d?"#9c9a95":"#8a8782",
   ph=d?["#2b2b2b","#1f2b25","#2e2520"]:["#e2dacb","#cddbbf","#efd3bb"],
   ff='font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif"',
   th=function(x,y,r,c,k){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><rect x="-17" y="-17" width="34" height="34" rx="10" fill="'+c+'" stroke="'+bg+'" stroke-width="3"/><rect x="-9" y="-6" width="18" height="3.4" rx="1.7" fill="'+fg+'" opacity=".38"/><rect x="-9" y="1" width="'+k+'" height="3.4" rx="1.7" fill="'+fg+'" opacity=".22"/></g>'};
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" preserveAspectRatio="xMidYMid meet"><defs>'+
-    '<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+fg+'" stop-opacity=".14"/><stop offset="1" stop-color="'+fg+'" stop-opacity="0"/></radialGradient></defs>'+
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" preserveAspectRatio="xMidYMid meet">'+
     '<rect width="340" height="190" fill="'+bg+'"/>'+
-    '<circle cx="246" cy="88" r="92" fill="url(#g)"/>'+
-    '<circle cx="246" cy="88" r="62" fill="none" stroke="'+gl+'" stroke-width="1.5"/>'+
-    '<circle cx="246" cy="88" r="48" fill="none" stroke="'+ln+'" stroke-width="1.5"/>'+
     '<circle cx="246" cy="88" r="35" fill="'+fg+'"/>'+
     '<g transform="translate(232.5 74.5) scale(1.125)" fill="none" stroke="'+bg+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.2" r="3.4"/></g>'+
-    '<circle cx="33" cy="40" r="9" fill="none" stroke="'+ln+'" stroke-width="3.6"/>'+
-    '<circle cx="33" cy="40" r="9" fill="none" stroke="'+fg+'" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="34 60" transform="rotate(-90 33 40)"/>'+
-    '<text x="52" y="51" '+ff+' font-size="33" font-weight="800" letter-spacing="-1.3" fill="'+fg+'">Pace</text>'+
+    '<text x="24" y="51" '+ff+' font-size="33" font-weight="800" letter-spacing="-1.3" fill="'+fg+'">Pace</text>'+
     '<text x="24" y="74" '+ff+' font-size="10.5" font-weight="500" fill="'+dim+'">Soruyu çek, tablete gelsin.</text>'+
-    '<rect x="24" y="142" width="112" height="26" rx="13" fill="'+sf+'" stroke="'+ln+'" stroke-width="1"/>'+
-    '<circle cx="38" cy="155" r="3.4" fill="#3ccf7a"/>'+
-    '<text x="48" y="159" '+ff+' font-size="10.5" font-weight="600" fill="'+fg+'">Tablete bağlı</text>'+
-    '<circle cx="312" cy="30" r="15" fill="'+sf+'" stroke="'+ln+'" stroke-width="1"/>'+
-    '<g fill="none" stroke="'+fg+'" stroke-width="1.7"><rect x="305" y="23" width="5.4" height="5.4" rx="1.6"/><rect x="313.6" y="23" width="5.4" height="5.4" rx="1.6"/><rect x="305" y="31.6" width="5.4" height="5.4" rx="1.6"/><rect x="313.6" y="31.6" width="5.4" height="5.4" rx="1.6"/></g>'+
     th(262,158,-13,ph[0],10)+th(286,162,5,ph[1],14)+th(309,157,-5,ph[2],8)+
     '</svg>';
 }
@@ -8953,11 +8942,14 @@ alt.onclick=function(){if(!busy)inp.click()};
 /* Görünüm sayfası: tabletteki arkaplan (tema) seçicisiyle aynı seçenekler */
 var pgEl=$("kmpg2"),bgs=[].slice.call(document.querySelectorAll("#kmbgp .bgt"));
 function paintT(c){c=c||(window.DDTheme?DDTheme.get():"light");bgs.forEach(function(b){var on=b.dataset.t===c;b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false")})}
-function pgSet(on){root.classList.toggle("pg",on);pgEl.setAttribute("aria-hidden",on?"false":"true");if(on)paintT()}
+var fbk=$("kmbf");
+function pgSet(on){root.classList.toggle("pg",on);pgEl.setAttribute("aria-hidden",on?"false":"true");fbk.classList.remove("on");if(on){pgEl.scrollTop=0;paintT()}}
+pgEl.addEventListener("scroll",function(){fbk.classList.toggle("on",root.classList.contains("pg")&&pgEl.scrollTop>200)},{passive:true});
+fbk.onclick=function(){pgSet(false)};
 function hubSet(on){root.classList.toggle("hub",on);$("kmgb").setAttribute("aria-expanded",on?"true":"false");if(on)paintT()}
 $("kmgb").onclick=function(){hubSet(!root.classList.contains("hub"))};
 $("kmscr").onclick=function(){hubSet(false)};
-$("kmhi").onclick=function(){hubSet(false);setTimeout(function(){pgSet(true)},180)};
+$("kmhi").onclick=function(){hubSet(false);pgSet(true)};
 $("kmbk").onclick=function(){pgSet(false)};
 bgs.forEach(function(b){b.onclick=function(){if(window.DDTheme)DDTheme.set(b.dataset.t);paintT(b.dataset.t);vib(10)}});
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(root.classList.contains("hub"))hubSet(false);else if(root.classList.contains("pg"))pgSet(false)});
@@ -8986,7 +8978,7 @@ function open(){
     H.classList.add("sure");
     if(d)d.click();
     requestAnimationFrame(function(){tick();setTimeout(tick,120);busy=0});
-  },180);
+  },0);
 }
 function close(){
   if(busy||!H.classList.contains("sure"))return;busy=1;
@@ -9004,13 +8996,15 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&H.classList
 var H=document.documentElement,mn=document.getElementById("mn"),mb=document.getElementById("mnb");
 function mnOff(){if(!mn)return;mn.classList.remove("on");if(mb)mb.setAttribute("aria-expanded","false")}
 if(mn)mn.addEventListener("click",function(e){if(e.target===mn&&mn.classList.contains("on")){e.stopPropagation();mnOff()}});
-var pg=document.getElementById("thp"),btn=document.getElementById("thb"),bk=document.getElementById("thbk");
-if(!pg||!btn||!bk)return;
+var pg=document.getElementById("thp"),btn=document.getElementById("thb"),bk=document.getElementById("thbk"),sc=document.getElementById("thsc"),fb=document.getElementById("thbf");
+if(!pg||!btn||!bk||!sc||!fb)return;
 var cards=[].slice.call(pg.querySelectorAll(".bgt"));
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function paint(c){c=c||(window.DDTheme?DDTheme.get():"light");cards.forEach(function(b){var on=b.dataset.t===c;b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false")})}
-function open(){mnOff();paint();setTimeout(function(){pg.classList.add("on");pg.setAttribute("aria-hidden","false")},120)}
-function close(){pg.classList.remove("on");pg.setAttribute("aria-hidden","true")}
+function open(){mnOff();paint();sc.scrollTop=0;fb.classList.remove("on");pg.classList.add("on");pg.setAttribute("aria-hidden","false")}
+function close(){fb.classList.remove("on");pg.classList.remove("on");pg.setAttribute("aria-hidden","true")}
+sc.addEventListener("scroll",function(){fb.classList.toggle("on",pg.classList.contains("on")&&sc.scrollTop>200)},{passive:true});
+fb.onclick=function(){close()};
 btn.addEventListener("click",open);
 bk.onclick=close;
 cards.forEach(function(b){b.onclick=function(){if(window.DDTheme)DDTheme.set(b.dataset.t);paint(b.dataset.t);vib(10)}});
