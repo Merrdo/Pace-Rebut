@@ -3262,22 +3262,27 @@ html.kmd.sure #thp::before{content:"";position:absolute;left:0;top:0;width:100%;
 #thp .thbk{position:absolute;left:16px;top:var(--top);z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--surf);color:var(--fg);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.3);transition:transform .5s var(--sp);-webkit-tap-highlight-color:transparent}
 #thp .thbk:active{transform:scale(.9);transition-duration:.12s}
 #thp .thbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#thp .thsc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(var(--top) + 62px) 18px 56px}
+#thp .thsc{position:absolute;inset:0;overflow-y:auto;padding:calc(var(--top) + 66px) 18px 56px}
 #thp .thin{max-width:560px;margin:0 auto}
-#thp h2{font:800 38px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em}
-#thp .thin>p{margin:10px 0 22px;color:var(--dim);font:500 16px/1.4 Inter,system-ui,sans-serif}
+#thp .thhd{position:absolute;left:70px;top:calc(var(--top) - 5px);z-index:3;pointer-events:none}
+#thp .thhd small{display:block;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;color:var(--dim)}
+#thp h2{margin-top:4px;font:800 28px/1.1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+#thp .thin>p{margin:0 4px 20px;color:var(--dim);font:500 16px/1.4 Inter,system-ui,sans-serif}
 /* Tema kartları: alt alta, geniş, içinde çizim (Yakala > Hub > Temalar ve Süre > Araçlar > Temalar) */
 #kmd .bgp,#thp .bgp{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:0}
 #kmd .bgp .bgt,#thp .bgp .bgt{gap:14px;padding:10px 10px 16px;border-radius:30px;-webkit-tap-highlight-color:transparent}
 #kmd .bgp .bgt.on,#thp .bgp .bgt.on{box-shadow:inset 0 0 0 3px var(--fg)}
-#kmd .bgp .bgt .bgv,#thp .bgp .bgt .bgv{height:clamp(128px,23lvh,200px);border-radius:22px;overflow:visible;background-color:var(--b);background-size:cover;background-position:center;background-repeat:no-repeat}
+#kmd .bgp .bgt .bgv,#thp .bgp .bgt .bgv{height:190px;border-radius:22px;overflow:hidden;background:#f4f2ee}
+#kmd .bgp .bgt[data-t=dark] .bgv,#thp .bgp .bgt[data-t=dark] .bgv{background:#000}
+#kmd .bgp .bgt .bgv img,#thp .bgp .bgt .bgv img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#kmd .bgp .bgt,#thp .bgp .bgt{cursor:pointer;outline:none}
 #kmd .bgp .bgt .bgl,#thp .bgp .bgt .bgl{padding:0 8px 0 10px;font-size:20px;line-height:1.15}
 #kmd .bgp .bgt .bgl small,#thp .bgp .bgt .bgl small{margin-top:3px;font-size:13.5px}
 #kmd .bgp .bgt .bgk,#thp .bgp .bgt .bgk{width:30px;height:30px}
 #kmd .bgp .bgt .bgk svg,#thp .bgp .bgt .bgk svg{width:17px;height:17px}
-#kmd .kmpb{bottom:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:48px}
+#kmd .kmpb{bottom:0;overflow-y:auto;padding-bottom:48px}
 @media (prefers-reduced-motion:reduce){#thp{transition-duration:.01s!important;transition-delay:0s!important}}
-@media (orientation:landscape) and (max-height:520px){#kmd .bgp .bgt .bgv,#thp .bgp .bgt .bgv{height:120px}#thp h2{font-size:30px}}
+@media (orientation:landscape) and (max-height:520px){#kmd .bgp .bgt .bgv,#thp .bgp .bgt .bgv{height:120px}#thp h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -8812,8 +8817,8 @@ $("#qtz").onclick=function(){hubOpen()};
 </script>
 <section id="thp" role="dialog" aria-modal="true" aria-label="Temalar" aria-hidden="true">
   <button class="thbk" id="thbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="thhd"><small>PACE</small><h2>Temalar</h2></div>
   <div class="thsc"><div class="thin">
-    <h2>Temalar</h2>
     <p>Uygulamanın görünümünü seç. Koyu tema saf siyah kullanır, gece gözünü yormaz.</p>
     <div class="bgp" id="thbgp" role="radiogroup" aria-label="Tema"></div>
   </div></div>
@@ -8822,47 +8827,38 @@ $("#qtz").onclick=function(){hubOpen()};
 /* Tema kartları: alt alta, geniş; her birinin içinde temayı anlatan bir çizim var (iki sayfada da aynı kartlar).
    Çizim, kartın arka plan resmi olarak verilir (iOS Safari'de en güvenilir yol). */
 (function(){
-function stars(list){return list.map(function(s){return '<circle cx="'+s[0]+'" cy="'+s[1]+'" r="'+s[2]+'" fill="#f4f4f2" opacity="'+(s[3]||.85)+'"/>'}).join("")}
-function sp(x,y,s){return '<path d="M'+x+' '+(y-s)+'Q'+x+' '+y+' '+(x+s)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+s)+'Q'+x+' '+y+' '+(x-s)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-s)+'Z" fill="#f4f4f2"/>'}
-function art(t){var i,rays="",H='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">';
-  if(t==="dark"){
-    return H+'<defs>'+
-      '<linearGradient id="nk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".68" stop-color="#04060b"/><stop offset="1" stop-color="#0a0e18"/></linearGradient>'+
-      '<radialGradient id="ng"><stop offset="0" stop-color="#f4f4f2" stop-opacity=".2"/><stop offset="1" stop-color="#f4f4f2" stop-opacity="0"/></radialGradient></defs>'+
-      '<rect width="400" height="190" fill="url(#nk)"/>'+
-      '<circle cx="292" cy="68" r="82" fill="url(#ng)"/>'+
-      stars([[40,28,1.6],[88,62,1.2],[132,22,1.4],[176,50,1.1],[222,26,1.6],[252,96,1.1,.6],[352,30,1.3],[374,80,1.1,.6],[62,98,1.1,.6],[152,88,1.3],[22,68,1.1,.6],[334,112,1,.5],[204,72,1,.6],[106,116,1,.5]])+
-      sp(118,44,5)+sp(340,70,4)+
-      '<path d="M289.57 41.11A27 27 0 1 0 315.11 81.97A25 25 0 0 1 289.57 41.11Z" fill="#f4f4f2"/>'+
-      '<line x1="236" y1="18" x2="218" y2="27" stroke="#f4f4f2" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>'+
-      '<path d="M0 142C70 122 140 124 210 140S330 146 400 126V190H0Z" fill="#0c0f16"/>'+
-      '<path d="M0 158C70 138 140 142 210 156S330 162 400 142V190H0Z" fill="#141822"/>'+
-      '<g fill="#0a0c12"><rect x="74" y="140" width="24" height="15"/><path d="M71 141l15-11 15 11z"/></g><rect x="82" y="144" width="5" height="6" rx="1" fill="#ffc46b"/>'+
-      '<path d="M0 176C80 162 160 168 240 174S350 174 400 164V190H0Z" fill="#1c212c"/>'+
-      '<g fill="#0a0c12"><path d="M318 160l8-22 8 22z"/><path d="M334 162l6-17 6 17z"/></g></svg>';
-  }
-  for(i=0;i<8;i++)rays+='<line x1="296" y1="18" x2="296" y2="27" transform="rotate('+(i*45)+' 296 70)"/>';
-  return H+'<defs>'+
-    '<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcebd1"/><stop offset=".62" stop-color="#f8e4cb"/><stop offset="1" stop-color="#f4f2ee"/></linearGradient>'+
-    '<radialGradient id="sg"><stop offset="0" stop-color="#ffb866" stop-opacity=".55"/><stop offset="1" stop-color="#ffb866" stop-opacity="0"/></radialGradient></defs>'+
-    '<rect width="400" height="190" fill="url(#sk)"/>'+
-    '<circle cx="296" cy="70" r="88" fill="url(#sg)"/>'+
-    '<g stroke="#f2a24f" stroke-width="3.6" stroke-linecap="round">'+rays+'</g>'+
-    '<circle cx="296" cy="70" r="30" fill="#f6a94f"/><circle cx="287" cy="61" r="14" fill="#fff" opacity=".28"/>'+
-    '<g fill="#fff" opacity=".95"><rect x="48" y="54" width="76" height="20" rx="10"/><circle cx="76" cy="54" r="13"/><circle cx="98" cy="51" r="16"/></g>'+
-    '<g fill="#fff" opacity=".8"><rect x="162" y="98" width="54" height="14" rx="7"/><circle cx="182" cy="98" r="9"/><circle cx="197" cy="95" r="11"/></g>'+
-    '<path d="M206 38q5-6 10 0q5-6 10 0M232 52q4-5 8 0q4-5 8 0" fill="none" stroke="#b79d76" stroke-width="2" stroke-linecap="round"/>'+
-    '<path d="M0 140C60 114 120 110 180 128S300 142 400 114V190H0Z" fill="#e2e6cd"/>'+
-    '<path d="M0 158C70 136 140 140 210 154S330 162 400 142V190H0Z" fill="#cddbb2"/>'+
-    '<g fill="#a9bf8b"><path d="M70 150l9-24 9 24z"/><path d="M90 153l7-19 7 19z"/></g>'+
-    '<path d="M0 176C80 160 160 168 240 174S350 174 400 164V190H0Z" fill="#b6ca98"/>'+
-    '<g fill="#98b27a"><path d="M330 166l8-22 8 22z"/></g><rect x="336" y="164" width="4" height="8" fill="#8b7a5c"/></svg>';
+function art(t){var d=t==="dark",
+  bg=d?"#000":"#f4f2ee",fg=d?"#f4f4f2":"#111",dim=d?"#9c9a95":"#8a8782",sf=d?"#171717":"#ffffff",
+  ln=d?"rgba(255,255,255,.16)":"rgba(17,17,17,.12)",gl=d?"rgba(244,244,242,.10)":"rgba(17,17,17,.07)",
+  ph=d?["#2b2b2b","#1f2b25","#2e2520"]:["#e2dacb","#cddbbf","#efd3bb"],
+  ff='font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif"',
+  th=function(x,y,r,c,k){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><rect x="-17" y="-17" width="34" height="34" rx="10" fill="'+c+'" stroke="'+bg+'" stroke-width="3"/><rect x="-9" y="-6" width="18" height="3.4" rx="1.7" fill="'+fg+'" opacity=".38"/><rect x="-9" y="1" width="'+k+'" height="3.4" rx="1.7" fill="'+fg+'" opacity=".22"/></g>'};
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" preserveAspectRatio="xMidYMid meet"><defs>'+
+    '<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+fg+'" stop-opacity=".14"/><stop offset="1" stop-color="'+fg+'" stop-opacity="0"/></radialGradient></defs>'+
+    '<rect width="340" height="190" fill="'+bg+'"/>'+
+    '<circle cx="246" cy="88" r="92" fill="url(#g)"/>'+
+    '<circle cx="246" cy="88" r="62" fill="none" stroke="'+gl+'" stroke-width="1.5"/>'+
+    '<circle cx="246" cy="88" r="48" fill="none" stroke="'+ln+'" stroke-width="1.5"/>'+
+    '<circle cx="246" cy="88" r="35" fill="'+fg+'"/>'+
+    '<g transform="translate(232.5 74.5) scale(1.125)" fill="none" stroke="'+bg+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.2" r="3.4"/></g>'+
+    '<circle cx="33" cy="40" r="9" fill="none" stroke="'+ln+'" stroke-width="3.6"/>'+
+    '<circle cx="33" cy="40" r="9" fill="none" stroke="'+fg+'" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="34 60" transform="rotate(-90 33 40)"/>'+
+    '<text x="52" y="51" '+ff+' font-size="33" font-weight="800" letter-spacing="-1.3" fill="'+fg+'">Pace</text>'+
+    '<text x="24" y="74" '+ff+' font-size="10.5" font-weight="500" fill="'+dim+'">Soruyu çek, tablete gelsin.</text>'+
+    '<rect x="24" y="142" width="112" height="26" rx="13" fill="'+sf+'" stroke="'+ln+'" stroke-width="1"/>'+
+    '<circle cx="38" cy="155" r="3.4" fill="#3ccf7a"/>'+
+    '<text x="48" y="159" '+ff+' font-size="10.5" font-weight="600" fill="'+fg+'">Tablete bağlı</text>'+
+    '<circle cx="312" cy="30" r="15" fill="'+sf+'" stroke="'+ln+'" stroke-width="1"/>'+
+    '<g fill="none" stroke="'+fg+'" stroke-width="1.7"><rect x="305" y="23" width="5.4" height="5.4" rx="1.6"/><rect x="313.6" y="23" width="5.4" height="5.4" rx="1.6"/><rect x="305" y="31.6" width="5.4" height="5.4" rx="1.6"/><rect x="313.6" y="31.6" width="5.4" height="5.4" rx="1.6"/></g>'+
+    th(262,158,-13,ph[0],10)+th(286,162,5,ph[1],14)+th(309,157,-5,ph[2],8)+
+    '</svg>';
 }
-function uri(t){return 'url("data:image/svg+xml,'+encodeURIComponent(art(t)).replace(/'/g,"%27").replace(/\(/g,"%28").replace(/\)/g,"%29")+'")'}
+function uri(t){return "data:image/svg+xml,"+encodeURIComponent(art(t))}
 function card(t){var d=t==="dark";
-  return '<button type="button" class="bgt" data-t="'+t+'" role="radio" aria-checked="false"><span class="bgv"></span><span class="bgl"><span>'+(d?"Koyu":"Açık")+'<small>'+(d?"Saf siyah, gece gözünü yormaz":"Sıcak krem, gün ışığında rahat")+'</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button>'}
+  return '<div class="bgt" data-t="'+t+'" role="radio" tabindex="0" aria-checked="false"><span class="bgv"><img alt="" decoding="sync"></span><span class="bgl"><span>'+(d?"Koyu":"Açık")+'<small>'+(d?"Saf siyah, gece gözünü yormaz":"Sıcak krem, gün ışığında rahat")+'</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></div>'}
 ["kmbgp","thbgp"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.innerHTML=card("light")+card("dark");
-  [].forEach.call(e.querySelectorAll(".bgt"),function(b){b.querySelector(".bgv").style.backgroundImage=uri(b.dataset.t)})});
+  [].forEach.call(e.querySelectorAll(".bgt"),function(b){b.querySelector("img").src=uri(b.dataset.t);
+    b.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();b.click()}})})});
 })();
 </script>
 <script>
