@@ -8903,5 +8903,21 @@ b.onclick=open;bk.onclick=function(){var mn=document.getElementById("mn"),mb=doc
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&H.classList.contains("sure")&&!document.querySelector(".sheet.on,.mod.on,.mn.on"))close()});
 })();
 </script>
+<script>
+/* Telefon: uygulama arka plana alınırken iOS'un üstte gösterdiği "Geri al" kutusunu önlemeye çalışır:
+   odaklı alanı bırakır, seçimi temizler ve metin alanlarının geri alma geçmişini sıfırlar. */
+(function(){
+var H=document.documentElement;
+function calm(){
+  if(!H.classList.contains("kmd"))return;
+  try{var a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()}catch(e){}
+  try{var g=window.getSelection&&window.getSelection();if(g&&g.removeAllRanges)g.removeAllRanges()}catch(e){}
+  try{[].forEach.call(document.querySelectorAll("input:not([type=file]):not([type=checkbox]):not([type=radio]),textarea"),function(i){var v=i.value;i.value="";i.value=v})}catch(e){}
+}
+document.addEventListener("visibilitychange",function(){if(document.hidden)calm()});
+window.addEventListener("pagehide",calm);
+window.addEventListener("blur",calm);
+})();
+</script>
 </body>
 </html>
