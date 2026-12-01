@@ -3305,14 +3305,7 @@ html.kmd.sure #thp.on{transform:none;visibility:visible;transition-delay:0s}
 /* --- Telefon: galeri düzeltmeleri, kaydırma çubuğu, tam ekran yakınlaştırma --- */
 #kmd .kmth{isolation:isolate}
 #kmd .kmf2{z-index:1}
-#kmd .kmsb{position:absolute;z-index:6;right:0;top:calc(max(56px,7lvh) + 72px);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);width:32px;opacity:0;visibility:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:opacity .35s var(--ease),visibility 0s .35s}
-#kmd .kmsb.ok{visibility:visible;opacity:.6;transition-delay:0s}
-#kmd .kmsb.act,#kmd .kmsb.drg{opacity:1}
-#kmd .kmsb i{position:absolute;right:5px;top:0;width:5px;height:56px;border-radius:3px;background:var(--fg);will-change:transform;transition:width .25s var(--ease),right .25s var(--ease)}
-#kmd .kmsb.drg i{width:9px;right:3px}
-#kmd .kmsb b{position:absolute;right:26px;top:50%;height:38px;margin-top:-19px;padding:0 16px;display:flex;align-items:center;border-radius:19px;background:var(--fg);color:var(--bg);font:700 14px/1 Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(10px) scale(.96);transition:opacity .2s var(--ease),transform .3s var(--ease);box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
-#kmd .kmsb.drg b{opacity:1;transform:none}
-@media (orientation:landscape) and (max-height:520px){#kmd .kmsb{top:76px}#kmd .kmqt{grid-template-columns:repeat(4,minmax(0,1fr))}#kmd .kmqp .kmpi{padding-top:18px}#kmd .kmqf{top:18px}}
+@media (orientation:landscape) and (max-height:520px){#kmd .kmqt{grid-template-columns:repeat(4,minmax(0,1fr))}#kmd .kmqp .kmpi{padding-top:18px}#kmd .kmqf{top:18px}}
 @media (prefers-reduced-motion:reduce){#thp{transition-duration:.01s!important;transition-delay:0s!important}}
 @media (orientation:landscape) and (max-height:520px){#kmd .bgp .bgt .bgv,#thp .bgp .bgt .bgv{height:120px}#thp .thbk,#thp .thbf{top:18px}#thp .thsc{padding-top:92px}}
 
@@ -3463,7 +3456,6 @@ html.kmd.sure .mn.on .mnw{transition-delay:0s}
     </div>
     <button class="kmbk kmbf kmqf" id="kmqf" type="button" aria-label="Geri" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   </section>
-  <div class="kmsb" id="kmsb" aria-hidden="true"><i><b></b></i></div>
   <div class="kmqv" id="kmqv" role="dialog" aria-modal="true" aria-label="Soru" aria-hidden="true">
     <div class="kmqs" id="kmqs"><img id="kmqim" alt="Soru" draggable="false"></div>
     <div class="kmqm" id="kmqm"><div><b id="kmqmn"></b><small id="kmqms"></small></div></div>
@@ -9408,7 +9400,7 @@ window.addEventListener("blur",calm);
 <script>
 /* Sorular galerisi: akıcı kaydırma çubuğu (sürükle, tarih balonu) + tam ekran görüntüleyicide yakınlaştırma */
 (function(){
-var root=document.getElementById("kmd"),sc=document.getElementById("kmqp"),gr=document.getElementById("kmqg"),sb=document.getElementById("kmsb");
+var root=document.getElementById("kmd"),sc=document.getElementById("kmqp"),gr=document.getElementById("kmqg"),sb=document.createElement("div");sb.innerHTML="<i><b></b></i>";
 if(!root||!sc||!gr||!sb)return;
 var lT=0,lTg=0,vel=0,th=sb.querySelector("i"),bl=sb.querySelector("b"),hs=[],drag=false,tgt=0,raf=0,idle=0,off=0,lastL="",ok=false;
 function mx(){return MXV}
@@ -9419,7 +9411,7 @@ function put(r){tpos=r;th.style.transform="translate3d(0,"+(r*tr()).toFixed(1)+"
 function cache(){
   var b=sc.getBoundingClientRect().top-sc.scrollTop;
   hs=[].map.call(gr.querySelectorAll(".kmqd"),function(h){return{t:h.getBoundingClientRect().top-b,s:h.textContent}});
-  meas();ok=root.classList.contains("qp")&&mx()>sc.clientHeight*.35;
+  meas();ok=false;
   sb.classList.toggle("ok",ok);sb.setAttribute("aria-hidden",ok?"false":"true");
   if(!drag)put(mx()?sc.scrollTop/mx():0);
 }
