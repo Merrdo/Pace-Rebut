@@ -7432,7 +7432,7 @@ $("#v-questions").addEventListener("scroll",function(){if(popOn)popClose()});
     var q=e.target.closest(".qi");if(!q||e.button>0||selOn)return;
     sx=e.clientX;sy=e.clientY;tg=q;q.classList.add("pr");
     t=setTimeout(function(){
-      t=0;if(!tg)return;var id=tg.dataset.id,card=tg;tg=null;selSup=1;
+      t=0;if(!tg)return;var id=tg.dataset.id,card=tg;tg=null;selSup=1;b._lp=card;
       try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
       var m="pop";try{m=localStorage.getItem("dd-lpmode")||"pop"}catch(e){}
       if(m==="pop"){popOpen(card,sx,sy);return}
@@ -7440,10 +7440,11 @@ $("#v-questions").addEventListener("scroll",function(){if(popOn)popClose()});
     },LP);
   });
   b.addEventListener("pointermove",function(e){if(t&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))cancel()});
-  ["pointerup","pointercancel","pointerleave"].forEach(function(n){b.addEventListener(n,function(){if(n==="pointerup"&&selSup===1)selSup=Date.now();cancel()})});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(n){b.addEventListener(n,cancel)});
+  ["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,function(){if(selSup===1)selSup=Date.now()},true)});
   b.addEventListener("scroll",cancel,true);
   /* uzun basışın bırakılırken tetikleyeceği tıklamayı yut */
-  b.addEventListener("click",function(e){if(selSup>1&&Date.now()-selSup<400){e.stopPropagation();e.preventDefault()}},true);
+  b.addEventListener("click",function(e){if(selSup>1&&Date.now()-selSup<400&&e.target.closest(".qi")===b._lp){e.stopPropagation();e.preventDefault()}},true);
   b.addEventListener("contextmenu",function(e){if(e.target.closest(".qi"))e.preventDefault()});
 })();
 $("#qbx").onclick=function(){selMode(false)};
@@ -9191,23 +9192,24 @@ qpg.addEventListener("scroll",function(){if(popOn)popClose()},{passive:true});
   function unpr(){[].forEach.call(qgr.querySelectorAll(".kmqc.pr:not(.pk)"),function(c){c.classList.remove("pr")})}
   function cancel(){clearTimeout(t);t=0;tg=null;unpr()}
   qgr.addEventListener("dblclick",function(e){e.preventDefault()});
-  qgr.addEventListener("touchend",function(e){var n=Date.now();if(n-(qgr._lt||0)<350&&e.cancelable)e.preventDefault();qgr._lt=n},{passive:false});
   qgr.addEventListener("selectstart",function(e){e.preventDefault()});
   qgr.addEventListener("pointerdown",function(e){
     var q=e.target.closest(".kmqc");if(!q||e.button>0||selOn)return;
     sx=e.clientX;sy=e.clientY;tg=q;q.classList.add("pr");
     t=setTimeout(function(){
-      t=0;if(!tg)return;var card=tg;tg=null;selSup=1;
+      t=0;if(!tg)return;var card=tg;tg=null;selSup=1;qgr._lp=card;
       try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
       popOpen(card,sx,sy);
     },LP);
   });
   qgr.addEventListener("pointermove",function(e){if(t&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))cancel()});
-  ["pointerup","pointercancel","pointerleave"].forEach(function(n){qgr.addEventListener(n,function(){if(n==="pointerup"&&selSup===1)selSup=Date.now();cancel()})});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(n){qgr.addEventListener(n,cancel)});
+  /* uzun basış parmak panelin üstünde bırakılsa bile bayrak sıfırlanır (aksi halde sonraki dokunuş yutuluyordu) */
+  ["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,function(){if(selSup===1)selSup=Date.now()},true)});
   qpg.addEventListener("scroll",cancel,{passive:true});
   qgr.addEventListener("click",function(e){
     var c=e.target.closest(".kmqc");if(!c)return;
-    if(selSup>1&&Date.now()-selSup<400){e.stopPropagation();e.preventDefault();return}
+    if(selSup>1&&c===qgr._lp&&Date.now()-selSup<400){e.stopPropagation();e.preventDefault();return}
     if(selOn){if(SEL[c.dataset.id])delete SEL[c.dataset.id];else SEL[c.dataset.id]=1;if(!selIds().length){selMode(false);return}selUi();return}
     qvOpen(+c.dataset.i);
   },true);
@@ -9341,7 +9343,7 @@ function mx(){return MXV}
 function meas(){MXV=Math.max(0,sc.scrollHeight-sc.clientHeight);TRK=Math.max(1,sb.clientHeight-th.offsetHeight)}
 var TRK=1,MXV=0;function tr(){return TRK}
 function lab(v){var l="";for(var i=0;i<hs.length;i++){if(hs[i].t<=v+150)l=hs[i].s;else break}return l||(hs[0]&&hs[0].s)||""}
-function put(r){th.style.transform="translate3d(0,"+(r*tr()).toFixed(1)+"px,0)"}
+function put(r){tpos=r;th.style.transform="translate3d(0,"+(r*tr()).toFixed(1)+"px,0)"}
 function cache(){
   var b=sc.getBoundingClientRect().top-sc.scrollTop;
   hs=[].map.call(gr.querySelectorAll(".kmqd"),function(h){return{t:h.getBoundingClientRect().top-b,s:h.textContent}});
@@ -9354,14 +9356,17 @@ new MutationObserver(later).observe(gr,{childList:true});
 new MutationObserver(later).observe(root,{attributes:true,attributeFilter:["class"]});
 window.addEventListener("resize",later);
 /* Elle kaydırırken tutamaç, scroll olayını beklemeden her karede scrollTop'u okuyarak içerikle aynı karede hareket eder (olay + rAF gecikmesi takılma yaratıyordu) */
-var sRaf=0,lastTop=-1,still=0;
-function follow(){
-  var y=sc.scrollTop;
-  if(!drag&&ok){
-    if(y!==lastTop){lastTop=y;still=0;put(MXV?Math.min(1,y/MXV):0);if(!sb.classList.contains("act"))sb.classList.add("act");clearTimeout(idle);idle=setTimeout(function(){sb.classList.remove("act")},1100)}
-    else still++;
-  }
-  if(drag||still<8)sRaf=requestAnimationFrame(follow);else sRaf=0;
+var sRaf=0,still=0,tpos=0,fT=0;
+/* iOS momentum kaydırmada scrollTop örnekleri düzensiz geliyor (bazı karelerde aynı, sonra büyük sıçrama). Tutamacı hedefe süreye bağlı yumuşatarak götürüyoruz: örnekleme titremesi görünmez, hareket sürekli akar. */
+function follow(t){
+  var dt=fT?Math.min(40,t-fT):16;fT=t;
+  if(drag||!ok){tpos=MXV?Math.min(1,sc.scrollTop/MXV):0;sRaf=drag?requestAnimationFrame(follow):0;if(!drag)fT=0;return}
+  var tg2=MXV?Math.max(0,Math.min(1,sc.scrollTop/MXV)):0,d=tg2-tpos;
+  if(Math.abs(d)*TRK>.15){
+    tpos+=d*(1-Math.exp(-dt/55));th.style.transform="translate3d(0,"+(tpos*TRK).toFixed(2)+"px,0)";still=0;
+    if(!sb.classList.contains("act"))sb.classList.add("act");clearTimeout(idle);idle=setTimeout(function(){sb.classList.remove("act")},1100);
+  }else still++;
+  if(still<10)sRaf=requestAnimationFrame(follow);else{sRaf=0;fT=0}
 }
 sc.addEventListener("scroll",function(){still=0;if(!sRaf)sRaf=requestAnimationFrame(follow)},{passive:true});
 sc.addEventListener("touchstart",function(){still=0;if(!sRaf)sRaf=requestAnimationFrame(follow)},{passive:true});
