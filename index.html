@@ -3102,6 +3102,9 @@ html.kmd.sure .mn.on{width:204px;border-radius:28px;box-shadow:0 1px 0 rgba(17,1
 :where(html[data-theme=dark]).kmd.sure .mn.on{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 28px 60px -18px rgba(0,0,0,.9)}
 html.kmd.sure .mn::before{content:"";position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:rgba(0,0,0,.28);opacity:0;visibility:hidden;z-index:-1;transition:opacity .4s var(--ease),visibility 0s .4s}
 html.kmd.sure .mn.on::before{opacity:1;visibility:visible;transition-delay:0s}
+.mnh{display:none}
+html.kmd.sure .mnh{position:absolute;left:20px;top:0;height:46px;display:flex;align-items:center;font:800 19px/1 "Baloo 2",system-ui,sans-serif;color:var(--fg);pointer-events:none;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .3s}
+html.kmd.sure .mn.on .mnh{opacity:1;transform:none;transition:opacity .4s var(--ease) .18s,transform .5s var(--ease) .18s}
 html.kmd.sure .mnw{position:static;display:grid;width:204px;overflow:visible;border-radius:0;background:none;box-shadow:none;padding:0;transform:none;visibility:hidden;transition:grid-template-rows .6s var(--ease),visibility 0s .6s}
 html.kmd.sure .mn.on .mnw{transform:none;visibility:visible;transition-delay:0s}
 html.kmd.sure .mnl{overflow:hidden}
@@ -3346,6 +3349,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       <button class="stb" id="stb" aria-label="İstatistikler"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>İstatistikler</button>
       <div class="mn" id="mn">
         <button class="mnb" id="mnb" aria-label="Araçlar" aria-haspopup="true" aria-expanded="false" aria-controls="mnl"><svg class="i-o" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><svg class="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <span class="mnh" aria-hidden="true">Hub</span>
         <div class="mnw"><div class="mnl" id="mnl">
           <button class="mni" id="snb" style="--k:0" aria-label="Sesler" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 010 6M18.2 6.5a8 8 0 010 11"/></svg><span>Sesler</span></button>
           <button class="mni pgb" id="pgb" style="--k:1" aria-label="Pomodoro ayarları" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Ayarlar</span></button>
@@ -8884,31 +8888,20 @@ function thumb(b){
   while(tiles.length>6){var o=tiles.shift();(function(o){try{o.animate([{opacity:1},{opacity:0,transform:o.style.transform+" scale(.7)"}],{duration:350,easing:"ease-in"})}catch(e){}o.style.opacity="0";setTimeout(function(){try{URL.revokeObjectURL(o._u)}catch(e){}o.remove()},350)})(o)}
   if(RM||!i.animate)return;
   i.classList.add("hd");
-  var shown=false;function land(){if(shown)return;shown=true;i.classList.remove("hd");try{i.animate([{transform:tf+" scale(1.16)"},{transform:tf+" scale(.97)",offset:.55},{transform:tf+" scale(1)"}],{duration:520,easing:"cubic-bezier(.3,.7,.3,1)"})}catch(e){}}
+  var shown=false;function land(){if(shown)return;shown=true;i.classList.remove("hd")}
+  /* Sade geçiş: foto düğmenin üstünden çıkar, düz bir yolla küçülerek istifteki yerine oturar (sallanma, sekme, dönme yok) */
   var br=btn.getBoundingClientRect(),tr=i.getBoundingClientRect(),
       sx=br.left+br.width/2-23,sy=br.top+br.height/2-23,ex=tr.left+tr.width/2-23,ey=tr.top+tr.height/2-23,
-      D=1350,lift=rnd(18,34),sw=rnd(6,12)*(Math.random()<.5?-1:1),
-      fx=document.createElement("div"),fy=document.createElement("div"),f=document.createElement("i");
-  fx.className="kmflx";fy.className="kmfly0";f.className="kmfly";f.style.backgroundImage=bg;
-  fy.appendChild(f);fx.appendChild(fy);root.appendChild(fx);
-  /* x: yumuşak ivmelenip yavaşlar; y: önce hafif yükselir, sonra yer çekimiyle düşer, inince az sekip oturur; foto: büyükten küçülür, sallanarak döner */
-  var ax=fx.animate([{transform:"translateX("+sx+"px)"},{transform:"translateX("+ex+"px)"}],{duration:D,easing:"cubic-bezier(.35,.05,.25,1)",fill:"forwards"});
-  fy.animate([
-    {transform:"translateY("+sy+"px)",easing:"cubic-bezier(.2,.7,.4,1)",offset:0},
-    {transform:"translateY("+(sy-lift)+"px)",easing:"cubic-bezier(.55,0,.85,.45)",offset:.22},
-    {transform:"translateY("+(ey+5)+"px)",easing:"cubic-bezier(.3,.6,.4,1)",offset:.88},
-    {transform:"translateY("+ey+"px)",offset:1}
-  ],{duration:D,fill:"forwards"});
-  f.animate([
-    {transform:"scale(3)rotate(0deg)",opacity:0,offset:0},
-    {transform:"scale(2.7)rotate("+(-sw)+"deg)",opacity:1,offset:.1},
-    {transform:"scale(1.6)rotate("+sw+"deg)",offset:.45},
-    {transform:"scale(1.08)rotate("+(R*.8)+"deg)",offset:.85},
-    {transform:"scale(1)rotate("+R+"deg)",offset:1}
-  ],{duration:D,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});
-  try{btn.animate([{transform:"scale(1)"},{transform:"scale(.93)"},{transform:"scale(1)"}],{duration:600,easing:"cubic-bezier(.34,1.56,.64,1)"})}catch(e){}
+      D=650,fx=document.createElement("div"),f=document.createElement("i");
+  fx.className="kmflx";f.className="kmfly";f.style.backgroundImage=bg;
+  fx.appendChild(f);root.appendChild(fx);
+  var ax=fx.animate([
+    {transform:"translate("+sx+"px,"+sy+"px) scale(2.2)",opacity:0},
+    {transform:"translate("+sx+"px,"+sy+"px) scale(2.2)",opacity:1,offset:.16},
+    {transform:"translate("+ex+"px,"+ey+"px) scale(1) rotate("+R+"deg)",opacity:1}
+  ],{duration:D,easing:"cubic-bezier(.45,0,.2,1)",fill:"forwards"});
   function done(){fx.remove();land()}
-  ax.onfinish=done;ax.oncancel=done;setTimeout(done,D+400);
+  ax.onfinish=done;ax.oncancel=done;setTimeout(done,D+300);
 }
 function run(list){
   var files=[].slice.call(list).filter(function(f){return /^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)});
