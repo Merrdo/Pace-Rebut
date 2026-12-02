@@ -1099,6 +1099,13 @@ textarea.qfi{height:140px;resize:none}
 /* Sorular: arama + Kaynaklarım */
 .qsr{display:flex;gap:10px;margin:-4px 0 22px}
 .qsr[hidden]{display:none}
+/* Sorular sayfası ders filtresi: paket ekleme ekranındaki genişleyen panelin (tzfm) aynısı, bu satırın ölçülerine uyarlandı */
+.qsr{position:relative;z-index:8}
+.qsr .tzfs.qfs{width:150px;height:48px}
+.qsr .tzfm{width:150px;border-radius:24px}
+.qsr .tzfm.on{width:var(--w1,520px);border-radius:24px}
+.qsr .tzfb{height:48px;padding:0 18px 0 16px;gap:10px;font-size:16px}
+.qsr .tzfm.act:not(.on){box-shadow:0 6px 16px -8px rgba(17,17,17,.14),inset 0 0 0 2px var(--fg)}
 .qsb{position:relative;flex:1;min-width:0}
 .qsb>svg{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--dim);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .qfi.qsi{height:48px;padding:0 48px 0 46px;border-radius:999px;box-shadow:0 6px 16px -8px rgba(17,17,17,.14),inset 0 0 0 2px transparent}
@@ -3672,6 +3679,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       </div>
       <div class="qsr" id="qsr" hidden>
         <div class="qsb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="qfi qsi" id="qsi" type="text" placeholder="Kaynak veya ders ara…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Soru ara" maxlength="80"><button class="qsx" id="qsx" type="button" aria-label="Aramayı temizle" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+        <div class="tzfs qfs" id="qfs"><div class="tzfm" id="qfm"><button class="tzfb" id="qfb" type="button" aria-expanded="false" aria-controls="qfp"><span class="tzfi"><svg class="i-o" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><svg class="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Dersler</span><i class="tzpfn" id="qfn" hidden></i></button><div class="tzfw"><div class="tzfl"><div class="tzpfs" id="qfp"></div></div></div></div></div>
         <button class="qb" id="qsort" type="button"><svg viewBox="0 0 24 24"><path d="M8 5v14M4.5 15.5L8 19l3.5-3.5M16 19V5M12.5 8.5L16 5l3.5 3.5"/></svg><span></span></button>
         <button class="qb" id="qun2" type="button" aria-pressed="false" aria-label="Yalnızca çözülmeyenleri göster"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></svg><span>Çözülmeyenler</span></button>
         <button class="qb" id="qsrc" type="button" aria-label="Kaynaklarım"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg><span>Kaynaklarım</span></button>
@@ -3701,7 +3709,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
         <div class="qcs" id="qcst"><canvas id="qcv"></canvas><i class="qdm"></i><i class="qdm"></i><i class="qdm"></i><i class="qdm"></i><div class="qcf" id="qcf"></div><i class="qhg qhe" data-h="t"></i><i class="qhg qhe" data-h="b"></i><i class="qhg qhe" data-h="l"></i><i class="qhg qhe" data-h="r"></i><i class="qhg qhc" data-h="tl"></i><i class="qhg qhc" data-h="tr"></i><i class="qhg qhc" data-h="bl"></i><i class="qhg qhc" data-h="br"></i></div>
         <div class="qcb">
           <button class="fl" id="qcr" type="button" aria-label="Döndür"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg>Döndür</button>
-          <input type="range" id="qcz" min="1" max="4" step="0.01" value="1" aria-label="Yakınlaştır">
+          <input type="range" id="qcz" min="0" max="1" step="0.001" value="0" aria-label="Yakınlaştır">
         </div>
       </div>
       <div class="qpn"><div class="qpb">
@@ -7130,6 +7138,7 @@ var QT=[],UNS=false;try{UNS=localStorage.getItem("dd-quns")==="1"}catch(e){}
 function norm(t){return String(t==null?"":t).toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim()}
 function match(it){
   if(UNS&&it.solved)return false;
+  if(qfOn()&&!QFG[it.g||""]&&!QFD[(it.g||"")+"|"+(it.ders||"")])return false;
   if(!QT.length)return true;
   var h=it._h||(it._h=" "+norm([it.g,it.ders,it.g+" "+it.ders,it.book,it.page?"sayfa "+it.page:"",it.note].join(" ")).replace(/[^a-z0-9]+/g," "));
   for(var k=0;k<QT.length;k++)if(h.indexOf(" "+QT[k])<0)return false;
@@ -7171,12 +7180,59 @@ function applyFilter(){
   var g=$("#qbody .qg");
   if(g){var k=g.children,fl=[];for(var i=0;i<k.length&&i<ITEMS.length;i++){var m=match(ITEMS[i]);fl.push(m);if(m)n++}
     softGrid(g,function(){for(var j=0;j<fl.length;j++)if(k[j].hidden===fl[j])k[j].hidden=!fl[j]})}
-  var e=$("#qnr");if(e){e.hidden=!(ITEMS.length&&(QT.length||UNS)&&!n);
+  var e=$("#qnr");if(e){e.hidden=!(ITEMS.length&&(QT.length||UNS||qfOn())&&!n);
     var nb=e.querySelector("b"),ns=e.querySelector("span");
-    if(UNS&&!QT.length){nb.textContent="Çözülmeyen soru kalmadı";ns.textContent="Hepsini çözdün. Filtreyi kapatarak tüm soruları görebilirsin."}
+    if(UNS&&!QT.length&&!qfOn()){nb.textContent="Çözülmeyen soru kalmadı";ns.textContent="Hepsini çözdün. Filtreyi kapatarak tüm soruları görebilirsin."}
     else{nb.textContent="Eşleşen soru yok";ns.textContent="Başka bir kaynak veya ders adı dene."}}
   if(selOn&&typeof selUi==="function")selUi();
-  $("#qcnt").textContent=ITEMS.length?(QT.length||UNS?n+" / "+ITEMS.length:ITEMS.length):"";
+  $("#qcnt").textContent=ITEMS.length?(QT.length||UNS||qfOn()?n+" / "+ITEMS.length:ITEMS.length):"";
+}
+/* Ders filtresi (paket ekleme ekranıyla aynı mantık): QFG = seçili grup (TYT/AYT), QFD = tek tek seçili dersler.
+   Bir grubun tüm dersleri tek tek seçilirse grup seçimine, grup seçiliyken bir ders çıkarılırsa kalan derslere dönüşür. */
+var QFG={},QFD={},QFK={},QFTICK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function qfOn(){return Object.keys(QFG).length+Object.keys(QFD).length>0}
+function qesc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function qfBuild(){
+  var ds={},LS=[];try{LS=window.ddLessons?window.ddLessons():[]}catch(e){}
+  ITEMS.forEach(function(it){var k=(it.g||"")+"|"+(it.ders||"");if(!ds[k]){var r=LS.filter(function(l){return l.g===it.g&&l.n===it.ders})[0];ds[k]={g:it.g||"",lab:it.ders||"Ders seçilmemiş",n:0,c:it.ders?lcol(it):"#cfcbc4",ct:r&&r.ct||""}}ds[k].n++});
+  Object.keys(QFD).forEach(function(k){if(!ds[k])delete QFD[k]});
+  Object.keys(QFG).forEach(function(g){if(!Object.keys(ds).some(function(k){return ds[k].g===g}))delete QFG[g]});
+  QFK=ds;
+  var gs=["TYT","AYT"],kk=0,isO=function(k){return ds[k].g!=="TYT"&&ds[k].g!=="AYT"};
+  if(Object.keys(ds).some(isO))gs.push("");
+  $("#qfp").innerHTML=gs.map(function(g){
+    var ks=Object.keys(ds).filter(function(k){return g?ds[k].g===g:isO(k)}).sort(function(x,y){return ds[x].lab.localeCompare(ds[y].lab,"tr")});
+    var tot=ks.reduce(function(a,k){return a+ds[k].n},0);
+    return'<section class="tzfc"><button type="button" class="tzfg" data-g="'+qesc(g)+'" style="--k:'+Math.min(kk++,14)+'"'+(tot?"":" disabled")+'><b>'+(g||"Diğer")+'</b><small>'+(tot?tot+" soru":"Soru yok")+'</small><span class="ck">'+QFTICK+'</span></button>'+ks.map(function(k){return'<button type="button" class="tzfd" data-d="'+qesc(k)+'" style="--c:'+ds[k].c+(ds[k].ct?";--ct:"+ds[k].ct:"")+';--k:'+Math.min(kk++,14)+'"><i></i><span>'+qesc(ds[k].lab)+'</span><em>'+ds[k].n+'</em></button>'}).join("")+'</section>';
+  }).join("");
+  qfUi();
+}
+function qfUi(){
+  [].forEach.call($("#qfp").querySelectorAll(".tzfg"),function(b){b.classList.toggle("on",!!QFG[b.dataset.g])});
+  [].forEach.call($("#qfp").querySelectorAll("[data-d]"),function(b){var k=b.dataset.d,g=QFK[k]?QFK[k].g:"";b.classList.toggle("on",!!QFD[k]);b.classList.toggle("cov",!!QFG[g])});
+  var n=Object.keys(QFG).length+Object.keys(QFD).length,bn=$("#qfn");
+  bn.hidden=!n;if(n)bn.textContent=n;
+  $("#qfm").classList.toggle("act",n>0);
+}
+function qfToggle(on){
+  var m=$("#qfm"),sl=$("#qfs");if(on===undefined)on=!m.classList.contains("on");
+  if(on){var w=Math.max(220,Math.min(560,Math.round(sl.getBoundingClientRect().right-12)));m.style.setProperty("--w1",w+"px");$("#qfp").classList.toggle("one",w<420)}
+  m.classList.toggle("on",!!on);$("#qfb").setAttribute("aria-expanded",on?"true":"false");
+}
+function qfClick(e){
+  var cb=e.target.closest(".tzfg"),db=e.target.closest("[data-d]");
+  if(cb){
+    var g=cb.dataset.g;
+    if(QFG[g])delete QFG[g];
+    else{QFG[g]=1;Object.keys(QFD).forEach(function(k){if(QFK[k].g===g)delete QFD[k]})}
+  }else if(db){
+    var k=db.dataset.d,g2=QFK[k].g;
+    if(QFG[g2]){delete QFG[g2];Object.keys(QFK).forEach(function(x){if(QFK[x].g===g2&&x!==k)QFD[x]=1})}
+    else{if(QFD[k])delete QFD[k];else QFD[k]=1;
+      var all=Object.keys(QFK).filter(function(x){return QFK[x].g===g2});
+      if(all.length>1&&all.every(function(x){return QFD[x]})){all.forEach(function(x){delete QFD[x]});QFG[g2]=1}}
+  }else return;
+  qfUi();applyFilter();
 }
 /* Kaynaklarım */
 var qkOn=false;
@@ -7210,7 +7266,7 @@ function qkFill(){
 function qk(on){qkOn=!!on;if(qkOn)qkFill();$("#qk").classList.toggle("on",qkOn)}
 
 function render(){
-  selPrune();
+  selPrune();qfBuild();
   URLS.forEach(function(u){URL.revokeObjectURL(u)});URLS=[];
   var b=$("#qbody"),n=ITEMS.length;
   $("#qcnt").textContent=n?n:"";
@@ -7304,7 +7360,14 @@ function cLayout(){
     e.style.width=w+"px";e.style.height=h+"px";e.style.left=(p[0]-w/2)+"px";e.style.top=(p[1]-h/2)+"px";
   });
   C.min=Math.max(fw/C.src.width,fh/C.src.height);
+  /* Yakınlaştırma çerçeveden bağımsız: C.s = görselin gerçek ölçeği (ekran px / kaynak px). Çerçeve küçülüp büyüyünce C.s değişmez;
+     alt sınır yalnızca çerçevenin görselle dolu kalması (C.min), çubuk aralığı sabit: tüm görsel sığar (sfit) .. smax. */
+  var S0=Math.max(mw/C.src.width,mh/C.src.height);
+  C.sfit=Math.min(mw/C.src.width,mh/C.src.height);
+  C.smax=Math.max(S0*5,C.sfit*3,C.min*1.5);
+  if(C.s!=null)C.s=Math.min(C.smax,Math.max(C.min,C.s));
 }
+function cSet(v){C.s=Math.min(C.smax,Math.max(C.min,v))}
 /* Tutamaç sürükleme: yalnız sürüklenen kenar/köşe hareket eder; görsel ekranda yerinde (aynı ölçekte) kalır. */
 function cDrag(k,s0,dx,dy){
   var pad=C.pad,x1=pad+C.mw,y1=pad+C.mh,hl=/l/.test(k),hr=/r/.test(k),ht=/t/.test(k),hb=/b/.test(k),
@@ -7316,27 +7379,30 @@ function cDrag(k,s0,dx,dy){
   var w=r-l,h=b-t;
   if(h>FAR*w){if(ht||hb){if(hb)b=t+FAR*w;else t=b-FAR*w}else{if(hr)r=l+h/FAR;else l=r-h/FAR}}
   else if(w>FAR*h){if(hl||hr){if(hr)r=l+FAR*h;else l=r-FAR*h}else{if(hb)b=t+w/FAR;else t=b-w/FAR}}
-  var so=C.min*C.z,ox=C.fcx,oy=C.fcy;
+  var so=C.s,ox=C.fcx,oy=C.fcy;
   C.nx=(l-pad)/C.mw;C.ny=(t-pad)/C.mh;C.nw=(r-l)/C.mw;C.nh=(b-t)/C.mh;
   LASTF={nx:C.nx,ny:C.ny,nw:C.nw,nh:C.nh};
   cLayout();
   C.cx+=(C.fcx-ox)/so;C.cy+=(C.fcy-oy)/so;
-  C.z=Math.min(4,Math.max(1,so/C.min));cPaint();
+  cPaint();
 }
+/* Çubuk konumu (0..1) <-> görsel ölçeği: logaritmik, aralık sfit..smax sabit */
+function cT(){var a=Math.log(C.smax/C.sfit);return a>0?Math.min(1,Math.max(0,Math.log(C.s/C.sfit)/a)):0}
+function cFromT(t){return C.sfit*Math.pow(C.smax/C.sfit,t)}
 function cClamp(){
-  var s=C.min*C.z,hx=C.fw/(2*s),hy=C.fh/(2*s);
+  var s=C.s,hx=C.fw/(2*s),hy=C.fh/(2*s);
   C.cx=Math.min(C.src.width-hx,Math.max(hx,C.cx));
   C.cy=Math.min(C.src.height-hy,Math.max(hy,C.cy));
 }
 function cPaint(){
   cClamp();
-  var s=C.min*C.z,cv=$("#qcv");
+  var s=C.s,cv=$("#qcv");
   cv.style.transform="translate("+(C.fcx-C.cx*s)+"px,"+(C.fcy-C.cy*s)+"px) scale("+s+")";
-  var z=$("#qcz");z.value=C.z;z.style.setProperty("--f",((C.z-1)/3).toFixed(4));
+  var z=$("#qcz"),t=cT();z.value=t;z.style.setProperty("--f",t.toFixed(4));
 }
 function cShow(src){
   C.src=src;var cv=$("#qcv");cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0);
-  cLayout();C.z=1;C.cx=src.width/2;C.cy=src.height/2;cPaint();
+  C.s=null;cLayout();C.s=C.min;C.cx=src.width/2;C.cy=src.height/2;cPaint();
 }
 function cRotate(){
   var o=C.src,n=cvOf(o.height,o.width),x=n.getContext("2d");
@@ -7344,14 +7410,14 @@ function cRotate(){
   cShow(n);
 }
 function cOut(){
-  var s=C.min*C.z,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
+  var s=C.s,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
   var oh=Math.round(OW*C.fh/C.fw),th=Math.round(TW*C.fh/C.fw);
   var o=cvOf(OW,oh),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,OW,oh);
   var t=cvOf(TW,th),y=t.getContext("2d");y.imageSmoothingQuality="high";y.drawImage(o,0,0,TW,th);
   return Promise.all([new Promise(function(r){o.toBlob(r,"image/jpeg",.88)}),new Promise(function(r){t.toBlob(r,"image/jpeg",.8)})]);
 }
 function cPrev(){
-  var s=C.min*C.z,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
+  var s=C.s,sx=C.cx-C.fw/(2*s),sy=C.cy-C.fh/(2*s),sw=C.fw/s,sh=C.fh/s;
   var ph=Math.round(960*C.fh/C.fw);
   var o=cvOf(960,ph),x=o.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(C.src,sx,sy,sw,sh,0,0,960,ph);
   var u=o.toDataURL("image/jpeg",.85);$("#qpvi").src=u;$("#qpsi").src=u;
@@ -7507,17 +7573,17 @@ function closeWz(){pvSet(false);$("#qc").classList.remove("on");C=null;Wz=null}
     if(!C||!PT[e.pointerId])return;
     var ids=Object.keys(PT),p=PT[e.pointerId],dx=e.clientX-p.x,dy=e.clientY-p.y;
     p.x=e.clientX;p.y=e.clientY;
-    if(ids.length===1){var s=C.min*C.z;C.cx-=dx/s;C.cy-=dy/s;cPaint()}
+    if(ids.length===1){var s=C.s;C.cx-=dx/s;C.cy-=dy/s;cPaint()}
     else if(ids.length===2){
       var a=PT[ids[0]],b=PT[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(!pinch)pinch={d:d,z:C.z};
-      else if(pinch.d>0){C.z=Math.min(4,Math.max(1,pinch.z*d/pinch.d));cPaint()}
+      if(!pinch)pinch={d:d,s:C.s};
+      else if(pinch.d>0){cSet(pinch.s*d/pinch.d);cPaint()}
     }
   });
   function up(e){delete PT[e.pointerId];pinch=null}
   st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
-  st.addEventListener("wheel",function(e){if(!C)return;e.preventDefault();C.z=Math.min(4,Math.max(1,C.z*Math.exp(-e.deltaY*.0025)));cPaint()},{passive:false});
-  $("#qcz").addEventListener("input",function(){if(C){C.z=+this.value;cPaint()}});
+  st.addEventListener("wheel",function(e){if(!C)return;e.preventDefault();cSet(C.s*Math.exp(-e.deltaY*.0025));cPaint()},{passive:false});
+  $("#qcz").addEventListener("input",function(){if(C){cSet(cFromT(+this.value));cPaint()}});
   /* Çerçeve tutamaçları: çerçeve ortada sabit olduğu için kenar kadar sürüklenince boyut iki katı değişir */
   var hg=null;
   document.querySelectorAll(".qhg").forEach(function(e){
@@ -7595,6 +7661,10 @@ $("#qsi").addEventListener("input",applyFilter);
 $("#qsi").addEventListener("keydown",function(e){if(e.key==="Enter")this.blur();else if(e.key==="Escape"&&this.value){this.value="";applyFilter();e.stopPropagation()}});
 $("#qsx").addEventListener("pointerdown",function(e){e.preventDefault()});
 $("#qsx").onclick=function(){var q=$("#qsi");q.value="";applyFilter();q.focus()};
+$("#qfb").onclick=function(){qfToggle()};
+$("#qfp").onclick=qfClick;
+/* Panelin dışına dokununca ders filtresi kapansın */
+document.addEventListener("pointerdown",function(e){var w=$("#qfm");if(!w||!w.classList.contains("on"))return;if(e.target.closest("#qfm"))return;qfToggle(false)},true);
 /* Seçim modu: basılı tut -> kart seçilir, alt çubuk açılır; sonra dokunarak seçime ekle/çıkar */
 var SEL={},selOn=false,selSup=0,selDelT=0;
 function selList(){return ITEMS.filter(function(it){return SEL[it.id]&&match(it)})}
