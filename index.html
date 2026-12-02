@@ -945,6 +945,7 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 /* Galeri düzeni: kartlar en kısa sütuna yerleşir (boşluk kalmaz); sıra soldan sağa korunur */
 .qg.mas{position:relative}
 .qg.mas>.qi{position:absolute;left:0;top:0;margin:0}
+.qg.mas>.qi img{object-fit:contain;background:#fff}
 @media (max-width:760px){.qg{grid-template-columns:repeat(2,1fr)}#v-questions{padding:28px 20px var(--dock-space)}}
 .qe{display:grid;place-items:center;text-align:center;gap:6px;padding:70px 24px;border-radius:26px;border:2px dashed var(--surf2);color:var(--dim);width:100%;transition:background .3s,transform .5s var(--sp)}
 .qe:active{transform:scale(.99);background:var(--surf)}
@@ -7204,16 +7205,18 @@ function masRun(g){
   if(!g||!g.isConnected)return;
   var cs=getComputedStyle(g),cols=cs.gridTemplateColumns.split(" ").map(parseFloat).filter(function(x){return x>0});
   if(!cols.length||!g.clientWidth)return;
-  var n=cols.length,cw=cols[0],gx=parseFloat(cs.columnGap)||14,gy=parseFloat(cs.rowGap)||gx,hs=[],i;
+  var n=cols.length,cw=cols[0],gx=parseFloat(cs.columnGap)||14,gy=parseFloat(cs.rowGap)||gx,u=cw*.75,hs=[],i;
   for(i=0;i<n;i++)hs.push(0);
   g.classList.add("mas");
   var k=g.children;
   for(i=0;i<k.length;i++){
     var c=k[i];if(c.hidden||c.classList.contains("qgh"))continue;
     var m=0;for(var j=1;j<n;j++)if(hs[j]<hs[m]-.5)m=j;
-    c.style.width=cw+"px";
+    /* Sadece iki yükseklik: normal (4:3) ve dik (iki katı). Böylece düzen sakin kalır, uzun sorular da ekranı kaplamaz. */
+    var ar=parseFloat(c.style.getPropertyValue("--ar"))||4/3,h=ar<.95?Math.round(2*u+gy):Math.round(u);
+    c.style.width=cw+"px";c.style.aspectRatio="auto";c.style.height=h+"px";
     c.style.left=m*(cw+gx)+"px";c.style.top=hs[m]+"px";
-    hs[m]+=c.offsetHeight+gy;
+    hs[m]+=h+gy;
   }
   g.style.height=Math.max.apply(null,hs.map(function(h){return Math.max(0,h-gy)}))+"px";
 }
