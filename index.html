@@ -1225,7 +1225,8 @@ textarea.qfi{height:140px;resize:none}
 .qcf .e{opacity:.95}.qcf .et,.qcf .eb{left:50%;width:30px;height:4px;margin-left:-15px}.qcf .el,.qcf .er{top:50%;width:4px;height:30px;margin-top:-15px}
 .qcf .et{top:-3px}.qcf .eb{bottom:-3px}.qcf .el{left:-3px}.qcf .er{right:-3px}
 .qcb{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 20px 6px}
-.qdl{position:relative;height:60px;touch-action:none;cursor:ew-resize;-webkit-user-select:none;user-select:none;overflow:hidden;color:var(--fg,#111);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.qdl{position:relative;height:0;opacity:0;pointer-events:none;margin-bottom:-10px;transition:height .32s var(--ease,ease),opacity .25s ease,margin .32s var(--ease,ease);touch-action:none;cursor:ew-resize;-webkit-user-select:none;user-select:none;overflow:hidden;color:var(--fg,#111);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.qdl.on{height:60px;opacity:1;pointer-events:auto;margin-bottom:0}
 .qdl b{position:absolute;left:0;right:0;top:0;text-align:center;font:800 15px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;opacity:.55;transition:opacity .2s}
 .qdl.z b{opacity:1}
 .qds{position:absolute;left:50%;top:28px;width:1120px;height:28px;margin-left:-560px;will-change:transform;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 8px) left bottom/100% 12px no-repeat;opacity:.5}
@@ -1233,6 +1234,11 @@ textarea.qfi{height:140px;resize:none}
 .qdl u{position:absolute;left:50%;top:24px;width:3px;height:36px;margin-left:-1.5px;border-radius:2px;background:currentColor;opacity:.9}
 .qcr2{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .qcr2 .fl:disabled{opacity:.35;pointer-events:none}
+.qcl{display:flex;gap:10px}
+.qc .fl.ic{position:relative;width:44px;padding:0}
+.qc .fl.ic.on{background:#111;color:#fff}
+.qc .fl.ic.d::after{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:#e8573d}
+html[data-theme=dark] .qc .fl.ic.on{background:var(--fg);color:var(--bg)}
 .qcb input[type=range]{flex:1;min-width:80px;height:44px;margin:0;padding:0;border:0;max-width:none;background:none;-webkit-appearance:none;appearance:none}
 .qcb input[type=range]{--f:0}
 .qcb input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#111 calc(13px + (100% - 26px)*var(--f)),#d9d5cd calc(13px + (100% - 26px)*var(--f)))}
@@ -3694,7 +3700,10 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
         <div class="qcb">
           <div class="qdl" id="qdl" role="slider" aria-label="Açı düzeltme" aria-valuemin="-45" aria-valuemax="45"><b id="qdn">0°</b><div class="qds" id="qds"></div><u></u></div>
           <div class="qcr2">
-            <button class="fl" id="qcr" type="button" aria-label="Döndür"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg>Döndür</button>
+            <div class="qcl">
+              <button class="fl ic" id="qcr" type="button" aria-label="Döndür" title="90° döndür"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg></button>
+              <button class="fl ic" id="qcs3" type="button" aria-label="Eğriliği düzelt" aria-pressed="false" title="Eğriliği düzelt"><svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5" transform="rotate(14 12 12)"/><path d="M3 21h4M17 21h4"/></svg></button>
+            </div>
             <button class="fl" id="qcz" type="button" disabled>Sıfırla</button>
           </div>
         </div>
@@ -7303,10 +7312,12 @@ function cFit(anim){
   C.anim=requestAnimationFrame(step);
 }
 function cLayout(){if(!C||!C.src||!C.R)return;cStage();if(!C.W||!C.H)return;cFit(false)}
+function dialOpen(on){$("#qdl").classList.toggle("on",!!on);$("#qcs3").classList.toggle("on",!!on);$("#qcs3").setAttribute("aria-pressed",on?"true":"false");if(C&&C.src)cDial()}
 function cDial(){
   var a=C?C.ang*180/Math.PI:0,r=Math.round(a);
   $("#qds").style.transform="translateX("+(-a*8)+"px)";
   $("#qdn").textContent=(r>0?"+":"")+r+"°";$("#qdl").classList.toggle("z",r===0);
+  $("#qcs3").classList.toggle("d",r!==0&&!$("#qdl").classList.contains("on"));
 }
 function cPaint(){
   var R=C.R,f=$("#qcf"),W=C.W,H=C.H,iw=C.src.width,ih=C.src.height;
@@ -7325,7 +7336,7 @@ function cFull(){
   C.ang=0;C.vs=1;C.ox=C.W/2;C.oy=C.H/2;C.R={l:C.ox-iw/2,t:C.oy-ih/2,r:C.ox+iw/2,b:C.oy+ih/2};
 }
 function cShow(src){
-  C.src0=src;C.src=src;C.rot=0;C.drag=null;C.anim=0;
+  C.src0=src;C.src=src;C.rot=0;C.drag=null;C.anim=0;dialOpen(false);
   cDraw(src);cStage();cFull();cFit(false);
 }
 /* 90° döndür: resim ve çerçeve sahnenin ortası etrafında saat yönünde döner */
@@ -7601,6 +7612,7 @@ function closeWz(){pvSet(false);$("#qc").classList.remove("on");C=null;Wz=null}
   })();
   $("#qcz").onclick=function(){cReset()};
   $("#qcr").onclick=function(){if(C)cRotate()};
+  $("#qcs3").onclick=function(){dialOpen(!$("#qdl").classList.contains("on"))};
   $("#qpv").onclick=function(){if(Wz&&Wz.step>0)pvSet(true)};
   $("#qpv").style.cursor="pointer";
   $("#qpsc").onclick=$("#qpgr").onclick=function(){pvSet(false)};
