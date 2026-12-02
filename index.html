@@ -7,6 +7,20 @@
 <meta name="theme-color" content="#f4f2ee">
 <meta name="color-scheme" content="light dark">
 <script>
+/* SUPABASE BAĞLANTISI — yalnızca bu iki değeri doldur (Project Settings > API):
+   url: Project URL (https://xxxx.supabase.co)   key: publishable / anon key
+   Boş bırakılırsa giriş ekranı ve bulut eşitleme kapalı kalır, uygulama eskisi gibi çalışır. */
+window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1zcW94eWt1dHR1Z211anZ6dnprIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxOTU1NjUsImV4cCI6MjExMTc3MTU2NX0.eDlqTRycBDVdVSbGtVYVF1lGJiLOwrjCXkl9vyysHk8"};
+(function(){
+  var c=window.PACE_SB,h=document.documentElement;
+  if(!/^https?:\/\//.test(c.url)||!c.key)return;
+  h.classList.add("pc-cfg");
+  var ok=false;
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.+-auth-token$/.test(k)){var j=JSON.parse(localStorage.getItem(k));if(j&&j.refresh_token){ok=true;break}}}}catch(e){}
+  if(!ok)h.classList.add("pc-lock");
+})();
+</script>
+<script>
 /* Tema: "light" (krem) ya da "dark" (saf siyah). Tercih "dd-theme" anahtarında saklanır, yedeğe dahildir. */
 (function(){
   var h=document.documentElement;
@@ -3535,8 +3549,195 @@ html[data-theme=dark] .qi .qck,html[data-theme=dark] #kmd .kmqc .qck{background:
 html[data-theme=dark] .qi.sel .qck,html[data-theme=dark] #kmd .kmqc.sel .qck{background:#2c2c2c;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9)}
 html[data-theme=dark] .qi .qck svg,html[data-theme=dark] #kmd .kmqc .qck svg{stroke:#fff}
 </style>
+<style id="pcauth-css">
+/* ===== Giriş ekranı ===== */
+#pcauth{display:none;position:fixed;inset:0;z-index:5000;background:var(--bg);color:var(--fg);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;--pcg:#c6f36b;--pcp:#ff90e8;--pcb:#6ec6ff;--pcr:#d12f35;font-family:"Baloo 2",ui-rounded,"Avenir Next",system-ui,sans-serif}
+html.pc-lock #pcauth,#pcauth.out{display:block}
+html.pc-lock body>*:not(#pcauth){visibility:hidden!important}
+html.kmd:not(.sure).pc-lock body>#pcauth[id],html.kmd:not(.sure) body>#pcauth[id].out{display:block!important}
+#pcauth.out{pointer-events:none;animation:pcout .7s var(--ease) forwards}
+#pcauth.out .pcc{animation:pccout .55s var(--ease) forwards}
+@keyframes pcout{0%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(10px)}}
+@keyframes pccout{to{transform:translateY(-14px) scale(.96);opacity:0}}
+
+/* arka plan: yavaş süzülen renk lekeleri */
+#pcauth .pcbg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#pcauth .pcbg i{position:absolute;border-radius:50%;filter:blur(64px);opacity:.55;will-change:transform}
+#pcauth .pcbg i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-16vmax;background:var(--pcg);animation:pcd1 19s ease-in-out infinite alternate}
+#pcauth .pcbg i:nth-child(2){width:40vmax;height:40vmax;right:-14vmax;top:8vh;background:var(--pcp);opacity:.42;animation:pcd2 23s ease-in-out infinite alternate}
+#pcauth .pcbg i:nth-child(3){width:44vmax;height:44vmax;left:10vw;bottom:-24vmax;background:var(--pcb);opacity:.46;animation:pcd3 21s ease-in-out infinite alternate}
+html[data-theme=dark] #pcauth .pcbg i{opacity:.26}
+html[data-theme=dark] #pcauth .pcbg i:nth-child(2){opacity:.2}
+html[data-theme=dark] #pcauth .pcbg i:nth-child(3){opacity:.22}
+@keyframes pcd1{to{transform:translate(9vmax,7vmax) scale(1.12)}}
+@keyframes pcd2{to{transform:translate(-8vmax,10vmax) scale(.92)}}
+@keyframes pcd3{to{transform:translate(8vmax,-7vmax) scale(1.1)}}
+#pcauth .pcgr{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle at 1px 1px,rgba(120,116,108,.22) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 0,transparent 72%);mask-image:radial-gradient(ellipse at 50% 38%,#000 0,transparent 72%)}
+
+.pcw{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.pca{animation:pcin .9s var(--ease) backwards;animation-delay:calc(var(--d,0)*90ms + 80ms)}
+@keyframes pcin{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+
+/* hero: telefondan tablete akan soru */
+.pcs{position:relative;width:min(320px,86vw);height:146px;flex:none}
+.pcs>*{position:absolute}
+.pcph{left:6px;bottom:2px;width:62px;height:112px;border-radius:17px;background:var(--surf);box-shadow:0 0 0 2.5px var(--fg),0 16px 30px -14px rgba(0,0,0,.35);transform:rotate(-6deg);animation:pcfl 5s ease-in-out infinite}
+.pcph:before{content:"";position:absolute;left:50%;top:6px;width:16px;height:4px;margin-left:-8px;border-radius:3px;background:var(--fg);opacity:.85}
+.pcph b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2.5px solid var(--fg);background:radial-gradient(circle at 35% 30%,var(--pcb),transparent 62%)}
+.pcph b:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--pcb);opacity:0;animation:pcsh 3.6s ease-out infinite}
+.pcph u{position:absolute;inset:0;border-radius:15px;background:#fff;opacity:0;animation:pcfx 3.6s ease-out infinite}
+.pctb{right:0;top:0;width:176px;height:122px;border-radius:20px;background:var(--surf);box-shadow:0 0 0 2.5px var(--fg),0 22px 36px -16px rgba(0,0,0,.4);transform:rotate(3deg);animation:pcfl 5.6s ease-in-out -1.4s infinite}
+.pctb .g{position:absolute;inset:14px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:8px}
+.pctb .g i{border-radius:10px;background:var(--surf2);position:relative;overflow:hidden}
+.pctb .g i:before{content:"";position:absolute;left:18%;right:18%;top:26%;height:3px;border-radius:2px;background:var(--fg);opacity:.2;box-shadow:0 7px 0 var(--fg),0 14px 0 -0px var(--fg);}
+.pctb .g i:nth-child(1){background:color-mix(in srgb,var(--pcp) 55%,var(--surf2))}
+.pctb .g i:nth-child(2){background:color-mix(in srgb,var(--pcg) 60%,var(--surf2))}
+.pctb .g i:nth-child(3){background:color-mix(in srgb,var(--pcb) 55%,var(--surf2))}
+.pctb .g i:nth-child(4){background:color-mix(in srgb,var(--pcg) 50%,var(--surf2))}
+.pctb .g i:nth-child(5){background:color-mix(in srgb,var(--pcp) 45%,var(--surf2))}
+.pctb .g i:nth-child(6){background:color-mix(in srgb,var(--pcb) 70%,#fff);animation:pcpop 3.6s var(--sp) infinite;transform-origin:50% 50%}
+.pctb .g i:nth-child(6):after{content:"";position:absolute;right:5px;top:5px;width:14px;height:14px;border-radius:50%;background:#2fbf71 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.8l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/10px no-repeat}
+.pcln{left:76px;top:60px;width:96px;height:3px;border-radius:2px;opacity:.6;transform:rotate(-17deg);transform-origin:0 50%;background:repeating-linear-gradient(90deg,var(--dim) 0 7px,transparent 7px 14px);background-size:14px 3px;animation:pcdash .8s linear infinite}
+.pcfy{left:70px;top:70px;width:22px;height:22px;border-radius:7px;background:var(--pcb);box-shadow:0 0 0 2px var(--fg),0 8px 14px -6px rgba(0,0,0,.4);opacity:0;animation:pcfly 3.6s cubic-bezier(.5,0,.3,1) infinite}
+.pcfy:before{content:"";position:absolute;left:5px;right:5px;top:6px;height:2px;border-radius:2px;background:var(--fg);box-shadow:0 5px 0 var(--fg),0 10px 0 -1px var(--fg);opacity:.55}
+@keyframes pcfl{50%{translate:0 -5px}}
+@keyframes pcdash{to{background-position:14px 0}}
+@keyframes pcsh{0%,8%{opacity:0;transform:scale(.7)}12%{opacity:.9}32%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes pcfx{0%,6%{opacity:0}9%{opacity:.85}24%,100%{opacity:0}}
+@keyframes pcfly{0%,12%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1;transform:translate(0,0) scale(1)}58%{opacity:1;transform:translate(104px,-30px) scale(1.05) rotate(8deg)}66%,100%{opacity:0;transform:translate(112px,-32px) scale(.5) rotate(10deg)}}
+@keyframes pcpop{0%,58%{transform:scale(0);opacity:0}70%{transform:scale(1.14);opacity:1}78%,92%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
+
+/* başlık */
+.pch{text-align:center;max-width:340px}
+.pch .pcl{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.pch .pcl i{width:9px;height:9px;border-radius:50%;background:var(--pcg);box-shadow:0 0 0 3px color-mix(in srgb,var(--pcg) 35%,transparent);animation:pcbt 2.4s ease-in-out infinite}
+@keyframes pcbt{50%{transform:scale(1.25)}}
+.pch h1{margin-top:8px;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.5px}
+.pch p{margin-top:10px;font:500 15px/1.45 Inter,system-ui,sans-serif;color:var(--dim)}
+
+/* kart */
+.pcc{width:min(100%,400px);padding:22px;border-radius:30px;background:color-mix(in srgb,var(--surf) 88%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 30px 60px -28px rgba(30,24,10,.35),0 0 0 1px rgba(120,112,96,.12)}
+html[data-theme=dark] .pcc{box-shadow:0 0 0 1px rgba(255,255,255,.09),0 30px 60px -28px rgba(0,0,0,.8)}
+.pcc.shake{animation:pcsk .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes pcsk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.pcf{display:flex;flex-direction:column;gap:12px}
+.pcfd{position:relative;display:block}
+.pcfd>svg.pci{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s,transform .5s var(--sp);pointer-events:none}
+.pcfd input{display:block;width:100%;height:58px;padding:22px 48px 6px 48px;border:0;border-radius:18px;background:var(--surf2);color:var(--fg);font:500 16px/1 Inter,system-ui,sans-serif;-webkit-user-select:text;user-select:text;outline:0;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .3s var(--ease),background .3s;-webkit-appearance:none;appearance:none;border-radius:18px}
+.pcfd span{position:absolute;left:48px;top:50%;margin-top:-9px;font:500 16px/18px Inter,system-ui,sans-serif;color:var(--dim);pointer-events:none;transform-origin:0 50%;transition:transform .35s var(--ease),color .3s}
+.pcfd input:focus+span,.pcfd input:not(:placeholder-shown)+span{transform:translateY(-12px) scale(.74)}
+.pcfd input:focus{box-shadow:inset 0 0 0 2px var(--fg)}
+.pcfd:focus-within>svg.pci{stroke:var(--fg);transform:scale(1.08)}
+.pcf.bad .pcfd input{box-shadow:inset 0 0 0 2px var(--pcr)}
+.pcf.bad .pcfd>svg.pci{stroke:var(--pcr)}
+.pcfd input:-webkit-autofill{-webkit-text-fill-color:var(--fg);transition:background-color 9999s}
+.pcey{position:absolute;right:6px;top:50%;width:46px;height:46px;margin-top:-23px;display:grid;place-items:center;border-radius:50%;color:var(--dim);transition:color .3s,transform .4s var(--sp)}
+.pcey:active{transform:scale(.88)}
+.pcey svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1;transition:opacity .25s,transform .4s var(--ease)}
+.pcey .off{opacity:0;transform:scale(.6) rotate(-20deg)}
+.pcey[aria-pressed=true]{color:var(--fg)}
+.pcey[aria-pressed=true] .on{opacity:0;transform:scale(.6) rotate(20deg)}
+.pcey[aria-pressed=true] .off{opacity:1;transform:none}
+
+.pcx{display:grid;grid-template-rows:0fr;opacity:0;margin-top:-12px;transition:grid-template-rows .5s var(--ease),opacity .35s var(--ease),margin .5s var(--ease)}
+.pcx>div{min-height:0;overflow:hidden;padding:0 0 0}
+.pcc.up .pcx{grid-template-rows:1fr;opacity:1;margin-top:0}
+.pcsw{display:block;width:100%;margin-top:14px;padding:10px 6px;border-radius:14px;font:500 14px/1.2 Inter,system-ui,sans-serif;color:var(--dim);text-align:center;transition:transform .4s var(--sp),color .3s}
+.pcsw b{font-weight:700;color:var(--fg);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.pcsw:active{transform:scale(.97)}
+.pch h1,.pch p{transition:opacity .25s var(--ease),transform .35s var(--ease)}
+.pch.sw h1,.pch.sw p{opacity:0;transform:translateY(6px)}
+.pcm.info{color:var(--dim)}
+.pcm{min-height:0;max-height:0;overflow:hidden;opacity:0;font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--pcr);display:flex;gap:8px;align-items:flex-start;transition:max-height .45s var(--ease),opacity .3s,margin .45s var(--ease);margin:-4px 2px -4px}
+.pcm.on{max-height:90px;opacity:1;margin:0 2px}
+.pcm svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.pcb{position:relative;display:grid;place-items:center;height:58px;margin-top:4px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:18px;font-weight:800;overflow:hidden;transition:transform .5s var(--sp),box-shadow .4s var(--ease),background .4s;box-shadow:0 14px 26px -14px rgba(0,0,0,.55)}
+.pcb:active{transform:scale(.97)}
+.pcb:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);animation:pcsw 4.2s ease-in-out 1.4s infinite}
+html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 30%,rgba(0,0,0,.14) 50%,transparent 70%)}
+@keyframes pcsw{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.pcb>*{grid-area:1/1;transition:opacity .3s var(--ease),transform .45s var(--ease)}
+.pcb .lb{display:inline-flex;align-items:center;gap:8px}
+.pcb .lb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--sp)}
+.pcb:hover .lb svg{transform:translateX(3px)}
+.pcb .sp,.pcb .ck{opacity:0;transform:scale(.5)}
+.pcb .sp{width:26px;height:26px;animation:pcspin .8s linear infinite}
+.pcb .sp circle{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:46 100}
+.pcb .ck{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pcb .ck path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s .12s var(--ease)}
+.pcb.load{pointer-events:none}
+.pcb.load .lb{opacity:0;transform:translateY(-14px)}
+.pcb.load .sp{opacity:1;transform:none}
+.pcb.done{pointer-events:none;background:#2fbf71;color:#fff;box-shadow:0 14px 30px -12px rgba(47,191,113,.7)}
+.pcb.done .lb,.pcb.done .sp{opacity:0;transform:scale(.5)}
+.pcb.done .ck{opacity:1;transform:none}
+.pcb.done .ck path{stroke-dashoffset:0}
+@keyframes pcspin{to{rotate:360deg}}
+
+.pcft{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px;font:500 13px/1.3 Inter,system-ui,sans-serif;color:var(--dim);text-align:center}
+.pcft span{max-width:300px}.pcft svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-height:640px){.pcs{display:none}.pcw{gap:16px}.pch h1{font-size:36px}}
+@media (min-width:700px){.pch h1{font-size:52px}.pcc{padding:26px}.pcs{transform:scale(1.15);margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){
+  #pcauth *,#pcauth *:before,#pcauth *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #pcauth .pcbg i{animation:none!important}
+  #pcauth .pcfy,#pcauth .pcph b:after,#pcauth .pcph u{display:none}
+}
+</style>
 </head>
 <body>
+<div id="pcauth" role="dialog" aria-modal="true" aria-labelledby="pch1">
+  <div class="pcbg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="pcgr" aria-hidden="true"></div>
+  <div class="pcw">
+    <div class="pcs pca" style="--d:0" aria-hidden="true">
+      <div class="pctb"><div class="g"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="pcln"></div>
+      <div class="pcph"><b></b><u></u></div>
+      <div class="pcfy"></div>
+    </div>
+    <div class="pch pca" style="--d:1">
+      <span class="pcl"><i></i>Pace</span>
+      <h1 id="pch1">Tekrar hoş geldin</h1>
+      <p id="pcsub">Telefonda çektiğin sorular, tabletinde anında karşında.</p>
+    </div>
+    <div class="pcc pca" id="pcc" style="--d:2">
+      <form class="pcf" id="pcf" novalidate>
+        <label class="pcfd">
+          <svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="M4 8l8 5.5L20 8"/></svg>
+          <input id="pce" type="email" name="email" autocomplete="username email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder=" " required>
+          <span>E-posta</span>
+        </label>
+        <label class="pcfd">
+          <svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <input id="pcp" type="password" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder=" " required>
+          <span>Şifre</span>
+          <button class="pcey" id="pceye" type="button" aria-label="Şifreyi göster" aria-pressed="false">
+            <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.7A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 01-3.1 3.9M6.6 7.3A16 16 0 002.5 12S6 18.5 12 18.5a9.3 9.3 0 004.3-1.1M9.9 9.9a3 3 0 004.2 4.2"/></svg>
+          </button>
+        </label>
+        <div class="pcx" id="pcx"><div>
+          <label class="pcfd">
+            <svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M9.5 15.5l1.8 1.8 3.4-3.6"/></svg>
+            <input id="pcp2" type="password" name="password2" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder=" " tabindex="-1">
+            <span>Şifre (tekrar)</span>
+          </label>
+        </div></div>
+        <div class="pcm" id="pcm" role="alert" aria-live="assertive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg><span id="pcmt"></span></div>
+        <button class="pcb" id="pcb" type="submit">
+          <span class="lb"><b id="pcbl">Giriş yap</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <svg class="sp" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="20"/></svg>
+          <svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.8l4.6 4.7L19 7.5"/></svg>
+        </button>
+      </form>
+      <button class="pcsw" id="pcsw" type="button"><span id="pcswt">Hesabın yok mu?</span> <b id="pcswb">Hesap oluştur</b></button>
+    </div>
+    <div class="pcft pca" style="--d:3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg><span>Oturum bu cihazda açık kalır, tekrar girmen gerekmez.</span></div>
+  </div>
+</div>
 <div id="kmd" role="main" aria-label="Yakala">
   <header class="kmh">
     <span class="kmn">Pace</span>
@@ -8172,6 +8373,8 @@ window.ddQ={items:function(){return ITEMS},lcol:lcol,toast:toast,open:qvOpenList
   render();
   return tx("readwrite",function(st){ch.forEach(function(it){st.put(it)})}).then(function(){return ch.length},function(){toast("Kaydedilemedi");return 0});
 }};
+/* Bulut eşitleme: dışarıdan gelen değişiklikler sonrası listeyi yeniler */
+window.ddQRefresh=function(){return DB?loadAll().then(render):Promise.resolve()};
 open().then(function(d){DB=d;return loadAll()}).then(render,function(){
   $("#qbody").innerHTML='<div class="qe"><b>Depolama açılamadı</b><span>Tarayıcı bu cihazda fotoğraf saklamaya izin vermiyor (özel gezinti açık olabilir).</span></div>';
   $("#qadd").disabled=$("#qcam").disabled=true;
@@ -9831,7 +10034,8 @@ document.addEventListener("visibilitychange",function(){
 window.DDKumanda={
   pending:function(){return all().then(function(a){return a.filter(function(x){return x.src==="kumanda"&&x.sy===0})})},
   markSynced:function(ids){return all().then(function(a){var s={};ids.forEach(function(i){s[i]=1});return Promise.all(a.filter(function(x){return s[x.id]}).map(function(x){x.sy=1;return put(x)}))})},
-  status:function(s,t){chip.dataset.s=s==="ok"?"ok":"off";chipT.textContent=t||(s==="ok"?"Tablete bağlı":"Eşitleme kapalı")}
+  status:function(s,t){chip.dataset.s=s==="ok"?"ok":"off";chipT.textContent=t||(s==="ok"?"Tablete bağlı":"Eşitleme kapalı")},
+  refresh:function(){restoreStack();if(root.classList.contains("qp"))all().then(function(a){a=a.filter(function(x){return x&&x.thumb});a.sort(function(x,y){return(x.ts||0)-(y.ts||0)});qSet(a,{keep:qpg.scrollHeight-qpg.scrollTop})},function(){})}
 };
 })();
 </script>
@@ -10107,6 +10311,403 @@ st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);st.a
 /* Yan çevirme: yakınlaştırmayı sıfırla (adres çubuğu kaynaklı küçük boyut değişimlerinde dokunma) */
 window.addEventListener("resize",function(){if(!qv.classList.contains("on"))return;var l=innerWidth>innerHeight;if(l!==land){land=l;reset0();back()}});
 document.addEventListener("keydown",function(e){if(!qv.classList.contains("on"))return;if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
+})();
+</script>
+<script id="pcsync">
+/* Pace · Bulut eşitleme (Supabase)
+   Yerel veritabanı ("dd-q" > "q") ana kayıt olarak kalır; bu katman değişiklikleri buluta yollar, buluttakileri indirir.
+   - Ekleme, düzenleme, yapıldı/yapılmadı, silme: her kayıtta "ua" (son değişiklik zamanı) tutulur, çakışmada yeni olan kazanır.
+   - Silme: "deleted_at" ile işaretlenir, diğer cihazlar silinmeyi görüp kendi kopyasını siler.
+   - Fotoğraflar özel Storage kovasında, <kullanıcı>/<soru>.jpg ve <soru>_t.jpg olarak durur.
+   - Anlık haber: Realtime. Yedek olarak sekme açılınca, internet gelince ve 45 sn'de bir kontrol eder. */
+(function(){
+"use strict";
+var C=window.PACE_SB||{},CFG=/^https?:\/\//.test(C.url||"")&&!!C.key;
+if(!CFG||!window.indexedDB)return;
+
+var BUCKET="questions",TABLE="questions",SDK_VER="2.45.4",
+    LIBS=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@"+SDK_VER+"/dist/umd/supabase.js","https://unpkg.com/@supabase/supabase-js@"+SDK_VER+"/dist/umd/supabase.js"],
+    KC="dd-sbcur",KU="pq-uid",KT="pq-del",KP="pq-up";
+var H=document.documentElement;
+function $(s){return document.querySelector(s)}
+function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lset(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function jget(k,d){try{var j=JSON.parse(localStorage.getItem(k));return j==null?d:j}catch(e){return d}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+var sb=null,USER=null,CH=null,RT=false,TOMB=jget(KT,{}),UP=jget(KP,{});
+function saveT(){jset(KT,TOMB)}
+function saveU(){jset(KP,UP)}
+
+/* ---------- Yerel değişiklikleri yakala (IndexedDB "dd-q" > "q") ---------- */
+var SYNCW=0,_put=IDBObjectStore.prototype.put,_del=IDBObjectStore.prototype.delete;
+function isQ(st){try{return st.name==="q"&&st.transaction.db.name==="dd-q"}catch(e){return false}}
+IDBObjectStore.prototype.put=function(v){
+  if(!SYNCW&&isQ(this)&&v&&typeof v==="object"&&v.id!=null){
+    v.ua=Date.now();v.sy=0;
+    var t=TOMB[v.id];
+    if(t){if(t.p){delete UP[v.id];saveU()}delete TOMB[v.id];saveT()}   /* silinen soru geri alındı */
+    poke();
+  }
+  return _put.apply(this,arguments);
+};
+IDBObjectStore.prototype.delete=function(k){
+  if(!SYNCW&&isQ(this)&&typeof k==="string"){TOMB[k]={ua:Date.now(),p:0};saveT();poke()}
+  return _del.apply(this,arguments);
+};
+
+/* ---------- Kendi IndexedDB bağlantımız ---------- */
+var dbp=null;
+function odb(){
+  return dbp||(dbp=new Promise(function(res,rej){
+    var r=indexedDB.open("dd-q",1);
+    r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains("q"))r.result.createObjectStore("q",{keyPath:"id"})};
+    r.onsuccess=function(){var d=r.result;d.onversionchange=function(){d.close();dbp=null};res(d)};
+    r.onerror=function(){dbp=null;rej(r.error)};
+  }));
+}
+function idbGet(id){return odb().then(function(db){return new Promise(function(res,rej){var r=db.transaction("q","readonly").objectStore("q").get(id);r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})})}
+function idbWrite(fn){return odb().then(function(db){return new Promise(function(res,rej){
+  var t=db.transaction("q","readwrite");SYNCW++;try{fn(t.objectStore("q"))}finally{SYNCW--}
+  t.oncomplete=function(){res()};t.onerror=t.onabort=function(){rej(t.error)};
+})})}
+function dirtyList(){return odb().then(function(db){return new Promise(function(res,rej){
+  var out=[],t=db.transaction("q","readonly"),c=t.objectStore("q").openCursor();
+  c.onsuccess=function(){var u=c.result;if(u){var v=u.value;if(v&&v.sy!==1&&(v.thumb||v.blob))out.push(v);u.continue()}};
+  t.oncomplete=function(){res(out)};t.onerror=function(){rej(t.error)};
+})})}
+function markClean(r){return odb().then(function(db){return new Promise(function(res,rej){
+  var t=db.transaction("q","readwrite"),s=t.objectStore("q"),g=s.get(r.id);
+  g.onsuccess=function(){var c=g.result;if(c&&c.sy!==1&&(c.ua||0)===(r.ua||0)){c.sy=1;SYNCW++;try{s.put(c)}finally{SYNCW--}}};
+  t.oncomplete=function(){res()};t.onerror=t.onabort=function(){rej(t.error)};
+})})}
+
+/* ---------- Durum göstergesi ---------- */
+var STATE="off",STXT="";
+function pendingCount(){
+  var n=0;for(var k in TOMB)if(!TOMB[k].p)n++;
+  return dirtyList().then(function(a){return n+a.length},function(){return n});
+}
+function setState(s,t){
+  STATE=s;STXT=t||"";
+  try{window.DDKumanda&&DDKumanda.status(s==="ok"?"ok":"off",s==="ok"?"Bulutla eşit":s==="sync"?"Eşitleniyor…":s==="err"?"Bağlantı sorunu":s==="offline"?"Çevrimdışı":"Giriş gerekli")}catch(e){}
+  var p=document.getElementById("pcaccp");if(p)p.textContent=accText();
+}
+function refreshState(){
+  if(!USER)return setState("off");
+  if(navigator.onLine===false){pendingCount().then(function(n){setState("offline",n?n+" değişiklik bekliyor":"")});return}
+  if(pushing||pulling)return setState("sync");
+  pendingCount().then(function(n){
+    if(failing)setState("err",n?n+" değişiklik bekliyor":"");
+    else setState(n?"sync":"ok",n?n+" değişiklik bekliyor":"");
+  });
+}
+function accText(){
+  var who=USER&&USER.email?USER.email:"";
+  var st=STATE==="ok"?"Bulutla eşit":STATE==="sync"?"Eşitleniyor…":STATE==="offline"?"Çevrimdışı":STATE==="err"?"Bağlantı sorunu, tekrar denenecek":"Giriş gerekli";
+  return(who?who+" · ":"")+st+(STXT?" ("+STXT+")":"");
+}
+
+/* ---------- Gönderme ---------- */
+var SKIP={id:1,ts:1,blob:1,thumb:1,sy:1,ua:1,solved:1,solvedTs:1};
+var pushing=false,again=false,pushP=null,pt=0,failing=false;
+function poke(d){clearTimeout(pt);pt=setTimeout(push,d==null?900:d)}
+function base(id){return USER.id+"/"+id}
+async function pushRec(r){
+  var b=base(r.id),bk=sb.storage.from(BUCKET);
+  if(!UP[r.id]){
+    var a;
+    if(r.blob){a=await bk.upload(b+".jpg",r.blob,{contentType:"image/jpeg",upsert:true});if(a.error)throw a.error}
+    if(r.thumb){a=await bk.upload(b+"_t.jpg",r.thumb,{contentType:"image/jpeg",upsert:true});if(a.error)throw a.error}
+    UP[r.id]=1;saveU();
+  }
+  if(TOMB[r.id])return;                       /* yüklenirken silindi */
+  var d={};Object.keys(r).forEach(function(k){if(!SKIP[k]&&k.charAt(0)!=="_")d[k]=r[k]});
+  var row={user_id:USER.id,id:r.id,ts:r.ts||0,data:d,solved:!!r.solved,solved_ts:r.solvedTs||null,ua:r.ua||r.ts||1,deleted_at:null};
+  var u=await sb.from(TABLE).upsert(row,{onConflict:"user_id,id"});
+  if(u.error)throw u.error;
+  await markClean(r);
+}
+async function doPush(){
+  var ids=Object.keys(TOMB).filter(function(k){return!TOMB[k].p}),i;
+  for(i=0;i<ids.length;i++){
+    var id=ids[i],t=TOMB[id];if(!t)continue;
+    var r=await sb.from(TABLE).update({deleted_at:new Date().toISOString(),ua:t.ua}).eq("id",id);
+    if(r.error)throw r.error;
+    try{await sb.storage.from(BUCKET).remove([base(id)+".jpg",base(id)+"_t.jpg"])}catch(e){}
+    if(TOMB[id]){TOMB[id].p=Date.now()}delete UP[id];saveT();saveU();
+  }
+  var now=Date.now();Object.keys(TOMB).forEach(function(k){if(TOMB[k].p&&now-TOMB[k].p>864e5)delete TOMB[k]});saveT();
+  var list=await dirtyList();
+  for(i=0;i<list.length;i++)await pushRec(list[i]);
+}
+function push(){
+  if(!sb||!USER)return Promise.resolve();
+  if(pushing){again=true;return pushP}
+  if(navigator.onLine===false){refreshState();return Promise.resolve()}
+  pushing=true;setState("sync");
+  pushP=doPush().then(function(){failing=false},function(e){failing=true;if(window.console)console.warn("Pace eşitleme (gönder):",e);poke(15000)})
+    .then(function(){pushing=false;if(again){again=false;poke(200)}else refreshState()});
+  return pushP;
+}
+
+/* ---------- Alma ---------- */
+function dl(path){return sb.storage.from(BUCKET).download(path).then(function(r){if(r.error)throw r.error;return r.data})}
+function missing(e){return e&&/not.?found|does not exist/i.test((e.message||"")+" "+(e.error||""))}
+async function applyRow(row){
+  var ua=Number(row.ua)||0,loc=await idbGet(row.id);
+  if(row.deleted_at){
+    if(!loc){delete UP[row.id];return false}
+    if(loc.sy!==1&&(loc.ua||0)>ua)return false;   /* yerelde daha yeni değişiklik var, o geri yüklenecek */
+    await idbWrite(function(s){s.delete(row.id)});
+    delete TOMB[row.id];delete UP[row.id];saveT();saveU();return true;
+  }
+  if(loc&&(loc.ua||0)>=ua)return false;
+  var rec={},d=row.data||{};
+  Object.keys(d).forEach(function(k){rec[k]=d[k]});
+  rec.id=row.id;rec.ts=Number(row.ts)||(loc&&loc.ts)||Date.now();rec.ua=ua;rec.sy=1;
+  rec.solved=!!row.solved;if(row.solved&&row.solved_ts)rec.solvedTs=Number(row.solved_ts);
+  if(loc){rec.blob=loc.blob;rec.thumb=loc.thumb}
+  else{
+    var p=base(row.id),b,t;
+    try{var x=await Promise.all([dl(p+".jpg"),dl(p+"_t.jpg").catch(function(){return null})]);b=x[0];t=x[1]}
+    catch(e){if(missing(e)){if(window.console)console.warn("Pace: fotoğraf bulunamadı",row.id);return false}throw e}
+    rec.blob=b;rec.thumb=t||b;
+  }
+  UP[row.id]=1;saveU();
+  await idbWrite(function(s){s.put(rec)});
+  return true;
+}
+var applyQ=Promise.resolve();
+function handleRows(rows){
+  var job=applyQ.then(async function(){
+    var changed=false,failed=false,max=null;
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i];
+      try{if(await applyRow(r))changed=true}catch(e){failed=true;if(window.console)console.warn("Pace eşitleme (al):",e)}
+      if(r.updated_at&&(!max||r.updated_at>max))max=r.updated_at;
+    }
+    if(changed)refreshUI();
+    return{changed:changed,failed:failed,max:max};
+  });
+  applyQ=job.catch(function(){});
+  return job;
+}
+var rt=0;
+function refreshUI(){
+  clearTimeout(rt);
+  rt=setTimeout(function(){
+    try{window.ddQRefresh&&window.ddQRefresh()}catch(e){}
+    try{window.DDKumanda&&window.DDKumanda.refresh&&window.DDKumanda.refresh()}catch(e){}
+  },120);
+}
+var pulling=false,pullAgain=false;
+async function pull(){
+  if(!sb||!USER)return;
+  if(pulling){pullAgain=true;return}
+  if(navigator.onLine===false){refreshState();return}
+  pulling=true;setState("sync");
+  try{
+    var cur=lget(KC)||"1970-01-01T00:00:00Z",ms=Date.parse(cur.replace(/(\.\d{3})\d+/,"$1"));
+    if(!isFinite(ms))ms=0;
+    var since=new Date(Math.max(0,ms-60000)).toISOString(),all=[],from=0,N=500;
+    for(;;){
+      var r=await sb.from(TABLE).select("*").gt("updated_at",since).order("updated_at",{ascending:true}).order("id",{ascending:true}).range(from,from+N-1);
+      if(r.error)throw r.error;
+      all=all.concat(r.data||[]);
+      if(!r.data||r.data.length<N)break;
+      from+=N;
+    }
+    var res=await handleRows(all);
+    if(res.failed)throw new Error("bazı sorular indirilemedi");
+    if(res.max&&res.max>cur)lset(KC,res.max);
+    failing=false;
+  }catch(e){failing=true;if(window.console)console.warn("Pace eşitleme (al):",e);setTimeout(pull,15000)}
+  pulling=false;
+  if(pullAgain){pullAgain=false;pull()}else refreshState();
+}
+
+/* ---------- Anlık haber (Realtime) ---------- */
+function unsub(){if(CH&&sb){try{sb.removeChannel(CH)}catch(e){}}CH=null;RT=false}
+function subscribe(){
+  unsub();
+  CH=sb.channel("pace-q-"+USER.id)
+    .on("postgres_changes",{event:"*",schema:"public",table:TABLE,filter:"user_id=eq."+USER.id},function(p){
+      var row=p&&p.new;if(row&&row.id)handleRows([row]).then(function(){refreshState()});
+    })
+    .subscribe(function(s){RT=(s==="SUBSCRIBED");if(RT)pull()});
+}
+
+/* ---------- Oturuma bağlı başlatma / durdurma ---------- */
+var timer=0;
+function wipeLocal(){
+  return idbWrite(function(s){s.clear()}).then(function(){TOMB={};UP={};saveT();saveU();lset(KC,null);refreshUI()});
+}
+function startSync(u){
+  if(USER&&USER.id===u.id){USER=u;return}
+  USER=u;
+  var prev=lget(KU),p=Promise.resolve();
+  if(prev&&prev!==u.id)p=wipeLocal().catch(function(){});   /* başka hesap: önceki hesabın soruları silinir */
+  lset(KU,u.id);
+  p.then(function(){
+    if(!USER||USER.id!==u.id)return;
+    subscribe();
+    return pull().then(push);
+  });
+  clearInterval(timer);
+  timer=setInterval(function(){
+    if(document.hidden)return;
+    if(!sb)libReady().catch(function(){});
+    else{pull();push()}
+  },45000);
+  refreshState();
+}
+function stopSync(){USER=null;clearInterval(timer);clearTimeout(pt);unsub();setState("off")}
+
+["online","focus"].forEach(function(n){window.addEventListener(n,function(){if(!sb){libReady().catch(function(){})}else{pull();push()}refreshState()})});
+window.addEventListener("offline",refreshState);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&USER){pull();push()}});
+
+/* ---------- Supabase kütüphanesi ---------- */
+var libP=null;
+function loadScript(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.async=true;s.onload=res;s.onerror=function(){s.remove();rej(new Error("yüklenemedi"))};document.head.appendChild(s)})}
+function loadLib(){
+  if(window.supabase&&window.supabase.createClient)return Promise.resolve();
+  var i=0;
+  function next(){return loadScript(LIBS[i]).catch(function(e){if(++i<LIBS.length)return next();throw e})}
+  return next();
+}
+function libReady(){
+  if(sb)return Promise.resolve(sb);
+  if(!libP){
+    libP=loadLib().then(function(){
+      sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+      sb.auth.onAuthStateChange(function(ev,s){
+        setTimeout(function(){
+          if(s&&s.user){hideLogin();startSync(s.user)}
+          else if(ev==="SIGNED_OUT"||ev==="INITIAL_SESSION"){stopSync();showLogin()}
+        },0);
+      });
+      return sb;
+    });
+    libP.catch(function(){libP=null});
+  }
+  return libP;
+}
+
+/* ---------- Giriş ekranı ---------- */
+var ov=$("#pcauth"),form=$("#pcf"),em=$("#pce"),pw=$("#pcp"),pw2=$("#pcp2"),msg=$("#pcm"),mt=$("#pcmt"),btn=$("#pcb"),eye=$("#pceye"),card=$("#pcc"),MODE="in";
+function setMsg(t,info){
+  if(!t){msg.classList.remove("on");form.classList.remove("bad");return}
+  mt.textContent=t;msg.classList.toggle("info",!!info);msg.classList.add("on");
+  if(info){form.classList.remove("bad");return}
+  form.classList.add("bad");
+  card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+}
+function setMode(m){
+  if(m===MODE)return;MODE=m;var up=m==="up",hd=$(".pch");
+  setMsg("");
+  if(hd)hd.classList.add("sw");
+  setTimeout(function(){
+    $("#pch1").textContent=up?"Hesabını oluştur":"Tekrar hoş geldin";
+    $("#pcsub").textContent=up?"Bir kez oluştur, telefonda ve tabletinde aynı hesapla gir.":"Telefonda çektiğin sorular, tabletinde anında karşında.";
+    if(hd)hd.classList.remove("sw");
+  },200);
+  card.classList.toggle("up",up);
+  $("#pcbl").textContent=up?"Hesap oluştur":"Giriş yap";
+  $("#pcswt").textContent=up?"Zaten hesabın var mı?":"Hesabın yok mu?";
+  $("#pcswb").textContent=up?"Giriş yap":"Hesap oluştur";
+  pw.autocomplete=up?"new-password":"current-password";
+  pw2.tabIndex=up?0:-1;pw2.required=up;pw2.value="";
+}
+function trErr(e){
+  var m=String((e&&e.message)||e||"").toLowerCase(),s=e&&e.status;
+  if(/already registered|already been registered/.test(m))return"Bu e-posta zaten kayıtlı. Giriş yapmayı dene.";
+  if(/database error saving|tek kullanicilidir|signups? not allowed|signup.*disabled/.test(m))return"Bu uygulamada hesap zaten oluşturulmuş. Giriş yap.";
+  if(/password should|weak password|at least/.test(m))return"Şifre çok kısa veya zayıf. En az 8 karakter kullan.";
+  if(/invalid.*email|unable to validate email|email address.*invalid/.test(m))return"Geçerli bir e-posta adresi yaz.";
+  if(/invalid login|invalid credentials/.test(m))return"E-posta veya şifre hatalı.";
+  if(/not confirmed/.test(m))return"Bu e-posta henüz onaylanmamış. Supabase panelinden kullanıcıyı onayla.";
+  if(s===429||/rate limit|too many/.test(m))return"Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.";
+  if(/failed to fetch|network|load failed|yüklenemedi|timeout/.test(m)||!navigator.onLine)return"Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.";
+  return"Giriş yapılamadı. Bilgilerini kontrol edip tekrar dene.";
+}
+function showLogin(){
+  if(!ov)return;
+  ov.classList.remove("out");H.classList.add("pc-lock");
+  btn.classList.remove("load","done");pw.value="";pw2.value="";pw.type="password";eye.setAttribute("aria-pressed","false");setMsg("");
+}
+function hideLogin(){
+  if(!H.classList.contains("pc-lock"))return;
+  btn.classList.remove("load");btn.classList.add("done");
+  setTimeout(function(){
+    ov.classList.add("out");H.classList.remove("pc-lock");
+    setTimeout(function(){ov.classList.remove("out");btn.classList.remove("done");em.value="";pw.value=""},760);
+  },620);
+}
+if(form){
+  form.addEventListener("input",function(){if(msg.classList.contains("on"))setMsg("")});
+  $("#pcsw").addEventListener("click",function(){if(btn.classList.contains("load")||btn.classList.contains("done"))return;setMode(MODE==="in"?"up":"in")});
+  eye.addEventListener("click",function(){var on=pw.type==="password";pw.type=on?"text":"password";eye.setAttribute("aria-pressed",on?"true":"false");eye.setAttribute("aria-label",on?"Şifreyi gizle":"Şifreyi göster")});
+  form.addEventListener("submit",async function(e){
+    e.preventDefault();
+    if(btn.classList.contains("load")||btn.classList.contains("done"))return;
+    var email=em.value.trim(),pass=pw.value;
+    if(!email||!pass){setMsg(!email?"E-posta adresini yaz.":"Şifreni yaz.");(!email?em:pw).focus();return}
+    if(MODE==="up"){
+      if(pass.length<8){setMsg("Şifre en az 8 karakter olmalı.");pw.focus();return}
+      if(pass!==pw2.value){setMsg("Şifreler eşleşmiyor.");pw2.focus();return}
+    }
+    setMsg("");btn.classList.add("load");
+    try{
+      await libReady();
+      var r;
+      if(MODE==="up"){
+        r=await sb.auth.signUp({email:email,password:pass});
+        if(r.error)throw r.error;
+        if(r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&!r.data.user.identities.length)throw new Error("already registered");
+        if(!r.data.session){
+          /* e-posta onayı açıksa oturum hemen gelmez: önce girmeyi dene, olmazsa onay iste */
+          var r2=await sb.auth.signInWithPassword({email:email,password:pass});
+          if(r2.error){
+            btn.classList.remove("load");
+            setMode("in");pw.value=pass;
+            setMsg("Hesap oluşturuldu. E-postana gelen onay bağlantısına dokun, sonra giriş yap.",true);
+            return;
+          }
+        }
+      }else{
+        r=await sb.auth.signInWithPassword({email:email,password:pass});
+        if(r.error)throw r.error;
+      }
+      if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+      hideLogin();
+    }catch(x){btn.classList.remove("load");setMsg(trErr(x))}
+  });
+}
+
+/* ---------- Ayarlar > Genel: Hesap kartı ---------- */
+function injectAcc(){
+  var g=document.querySelector("#sp-gen .sp-g");
+  if(!g||document.getElementById("pcacc"))return;
+  var c=document.createElement("div");c.className="card lc wide";c.id="pcacc";
+  c.innerHTML='<div><h2>Hesap ve eşitleme</h2><p id="pcaccp"></p></div><button class="btn" id="pcout" type="button">Çıkış yap</button>';
+  g.insertBefore(c,g.firstChild);
+  $("#pcaccp").textContent=accText();
+  var armT=0,b=$("#pcout");
+  b.onclick=function(){
+    if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Emin misin?";clearTimeout(armT);armT=setTimeout(function(){b.classList.remove("arm");b.textContent="Çıkış yap"},3200);return}
+    clearTimeout(armT);b.disabled=true;b.textContent="Çıkılıyor…";
+    (sb?sb.auth.signOut({scope:"local"}):Promise.resolve()).catch(function(){}).then(function(){b.disabled=false;b.classList.remove("arm");b.textContent="Çıkış yap"});
+  };
+}
+var setEl=document.getElementById("set");
+if(setEl){new MutationObserver(injectAcc).observe(setEl,{childList:true,subtree:true});injectAcc()}
+
+window.PaceCloud={state:function(){return STATE},user:function(){return USER},syncNow:function(){return pull().then(push)}};
+
+/* Başlat: kütüphane arka planda yüklenir; kayıtlı oturum varsa uygulama hemen açık kalır */
+libReady().catch(function(){if(H.classList.contains("pc-lock")){/* giriş denemesinde hata gösterilecek */}else setState("offline")});
 })();
 </script>
 </body>
