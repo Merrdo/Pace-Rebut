@@ -4076,7 +4076,7 @@ var D=[
 
 var S={done:{},date:"2027-06-19",sel:0};
 try{var raw=localStorage.getItem("dd-state");if(raw)Object.assign(S,JSON.parse(raw))}catch(e){}
-function save(){try{localStorage.setItem("dd-state",JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem("dd-state",JSON.stringify(S))}catch(e){}try{window.__ptChange&&window.__ptChange()}catch(e){}}
 /* Klavye kisa yollari: [id, kapsam(g=her yer,t=sure,c=takvim,k=konular), grup, ad, aciklama, varsayilan] */
 var KA=[
 ["fs","g","Genel","Tam ekran","Her sayfada tam ekranı açar veya kapatır, alt çubuğu gizler.","f"],
@@ -4808,7 +4808,7 @@ $("#sset").addEventListener("click",function(e){
 $("#sdf").onclick=function(){SS.c=true;SS.h=true;sApply()};$("#sdn").onclick=sClose;
 $("#pgb").onclick=function(){(TB?MS[TB.index]:MODE)==="sw"?sOpen():pOpen()};
 /* Çalışma takibi: kronometre, geri sayım ve Pomodoro odak süresi güne yazılır */
-var SL=0,SLS=Date.now(),STS={sel:"",wo:0,mo:0,dir:0},STI=0,STK=-1,SDAY=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
+var STH=0,SL=0,SLS=Date.now(),STS={sel:"",wo:0,mo:0,dir:0},STI=0,STK=-1,SDAY=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
 function dk(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
 function wkS(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
 function sg(k){return S.study&&S.study[k]>0?Math.round(S.study[k]):0}
@@ -4817,8 +4817,10 @@ function fh(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+"<sma
 function ft(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" sa "+m+" dk":m+" dk"}
 function fb(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+":"+p2(m):m+"dk"}
 function stFlush(){SLS=Date.now();S.lt=SLS;var o=S.study,k;if(o&&typeof o==="object"){k=dk(new Date());if(o[k])o[k]=Math.round(o[k]*10)/10;save()}}
-function stTrack(){
-  var n=Date.now(),d=SL?n-SL:0,k,o;SL=n;
+function stTrack(u){
+  if(STH&&!u)return;           /* bulutla eşitlenirken (uyandıktan sonra) uzak değişiklik gelene kadar sayma */
+  if(u&&SL&&u<=SL)return;
+  var n=u||Date.now(),d=SL?n-SL:0,k,o;SL=n;
   if(d<=0||d>432e5||!(ST.sw.run||ST.cd.run||(ST.pm.run&&ST.pm.ph===0)))return;
   if(!S.study||typeof S.study!=="object")S.study={};
   o=S.study;k=dk(new Date(n));o[k]=(o[k]||0)+d/1000;
@@ -5240,6 +5242,45 @@ if(window.ResizeObserver)new ResizeObserver(function(){TB.refresh()}).observe($(
 if(ST.cd.run&&el(ST.cd)>=ST.cd.cd)finish(ST.cd,true);
 if(ST.pm.run&&el(ST.pm)>=ST.pm.cd)pfin(ST.pm,true);
 wk();sync();paint();ctlPoke();setInterval(tick,40);
+/* Bulut: süre sayfası eşitleme kancası. Okuma/yazma pcsync betiği tarafından yapılır. */
+window.PaceTimer={
+  hold:function(on){STH=on?1:0;if(!on)tick()},
+  read:function(){
+    var o={sw:pk(ST.sw),cd:pk(ST.cd),pm:pk(ST.pm),cfg:{pc:{f:PS.f,s:PS.s,l:PS.l,r:PS.r},sx:{c:!!SS.c,h:!!SS.h},goal:S.goal>=30&&S.goal<=960?Math.round(S.goal):0},study:S.study&&typeof S.study==="object"?S.study:{}};
+    o.cd.cd=ST.cd.cd;o.pm.ph=ST.pm.ph;o.pm.n=ST.pm.n;
+    ["sw","cd","pm"].forEach(function(m){if(!o[m].run)o[m].t0=0});
+    return o;
+  },
+  busy:function(){return!!(ST.sw.run||ST.cd.run||ST.pm.run)},
+  applyT:function(m,d,upto){
+    var t=ST[m];if(!t)return;
+    stTrack(upto);
+    t.run=!!d.run;t.t0=t.run?Math.min(+d.t0||Date.now(),Date.now()):0;
+    t.acc=d.acc>0&&d.acc<1e10?+d.acc:0;t.done=!!d.done;
+    if(m==="cd"&&d.cd>=6e4)t.cd=Math.min(+d.cd,432e5);
+    if(m==="pm"){if(d.ph>=0&&d.ph<3)t.ph=d.ph|0;if(d.n>=0&&d.n<1e6)t.n=d.n|0;t.cd=PD[t.ph]}
+    SL=Date.now();
+    if(ST.cd.run&&el(ST.cd)>=ST.cd.cd)finish(ST.cd,true);
+    if(ST.pm.run&&el(ST.pm)>=ST.pm.cd)pfin(ST.pm,true);
+    wk();savT();sync();paint();
+  },
+  applyCfg:function(d){
+    if(d.pc)PS=pcl(d.pc);PD=pdur();ST.pm.cd=PD[ST.pm.ph];
+    if(d.sx&&typeof d.sx==="object"){SS.c=d.sx.c!==false;SS.h=d.sx.h!==false}
+    if(d.goal>=30&&d.goal<=960)S.goal=Math.round(d.goal);else delete S.goal;
+    savT();sync();paint();
+  },
+  applyDays:function(m){
+    var tk=dk(new Date()),k,v;
+    if(!S.study||typeof S.study!=="object")S.study={};
+    for(k in m){
+      v=+m[k]||0;
+      if(k===tk){if(ST.sw.run||ST.cd.run||(ST.pm.run&&ST.pm.ph===0))v=Math.max(v,S.study[k]||0);SL=Date.now()}
+      if(v>0)S.study[k]=v;else delete S.study[k];
+    }
+    save();
+  }
+};
 
 
 /* Takvim */
@@ -7302,7 +7343,7 @@ try{setTimeout(function(){var b=window.ddSheetGuard();if(b.length)console.warn("
 window.ddLessons=function(){return vis().map(function(l){return{g:l.g,n:l.n,c:l.c,ct:l.ct}})};
 (function(){
   /* Sürüm değişince eski servis çalışanı ve önbellek temizlenir: güncel dosya her zaman yüklenir */
-  var BUILD="2026-11-29-r4";
+  var BUILD="2026-12-02-timersync";
   if(!("serviceWorker" in navigator)||location.protocol.indexOf("http")!==0)return;
   var last=null;try{last=localStorage.getItem("dd-build")}catch(e){}
   var reg=function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})};
@@ -10538,6 +10579,213 @@ function subscribe(){
     .subscribe(function(s){RT=(s==="SUBSCRIBED");if(RT)pull()});
 }
 
+/* ---------- Süre sayfası eşitleme: kronometre, geri sayım, Pomodoro, ayarlar, çalışma istatistiği ----------
+   Tablo "pace_timer": her satır bir anahtar (sw, cd, pm, cfg, s:YYYY-MM-DD). Çakışmada "ua" (son değişiklik zamanı) yeni olan kazanır.
+   Çalışan sayaçlarda "başlangıç anı" (t0) sunucu saatine çevrilerek saklanır; böylece iki cihazın saati farklı olsa bile aynı süreyi gösterir.
+   Tablo yoksa bu bölüm sessizce kapalı kalır, uygulamanın geri kalanı etkilenmez. */
+var TT="pace_timer",KTU="pq-tua",KTC="pq-tcur",TDAY=/^\d{4}-\d{2}-\d{2}$/;
+var TUA=jget(KTU,{}),TSH={},DIRTY={},OFF=0,TCH=null,TOK=false,TDIS=false,tpt=0,tpushing=false,tagain=false,tpulling=false,tpullAgain=false,tfails=0,hold=0;
+function hk(){return window.PaceTimer||null}
+function nowS(){return Date.now()+OFF}
+function saveTUA(){jset(KTU,TUA)}
+function cj(v){if(v&&typeof v==="object"){if(Array.isArray(v))return"["+v.map(cj).join(",")+"]";return"{"+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+":"+cj(v[k])}).join(",")+"}"}return JSON.stringify(v)}
+function same(a,b){
+  if(!a||!b)return false;var k;
+  for(k in a){if(k==="t0"){if(Math.abs((a.t0||0)-(b.t0||0))>400)return false}else if(cj(a[k])!==cj(b[k]))return false}
+  for(k in b)if(!(k in a))return false;
+  return true;
+}
+function localSecs(){
+  var h=hk();if(!h)return null;
+  var r=h.read(),o={},d,s=r.study||{};
+  ["sw","cd","pm"].forEach(function(k){
+    var x=r[k],y={run:!!x.run,t0:x.run?Math.round(x.t0+OFF):0,acc:Math.round(x.acc||0),done:!!x.done};
+    if(k==="cd")y.cd=x.cd;
+    if(k==="pm"){y.ph=x.ph;y.n=x.n}
+    o[k]=y;
+  });
+  o.cfg=r.cfg;
+  for(d in s)if(TDAY.test(d)&&s[d]>0)o["s:"+d]={v:Math.round(s[d]*10)/10};
+  return o;
+}
+function isStudy(k){return k.charAt(0)==="s"&&k.charAt(1)===":"}
+/* Yerel değişiklikleri bul, zaman damgası ver */
+function detect(){
+  if(!TOK||TDIS)return false;
+  var cur=localSecs();if(!cur)return false;
+  var ch=false,keys={},k,c,t=nowS();
+  Object.keys(cur).forEach(function(x){keys[x]=1});Object.keys(TSH).forEach(function(x){keys[x]=1});
+  for(k in keys){
+    c=cur[k];
+    if(!c){if(isStudy(k)&&TSH[k]&&TSH[k].v>0)c={v:0};else continue}
+    if(TSH[k]&&same(TSH[k],c))continue;
+    TSH[k]=c;TUA[k]=Math.max(t,(TUA[k]||0)+1);DIRTY[k]=1;ch=true;
+  }
+  if(ch)saveTUA();
+  return ch;
+}
+window.__ptChange=function(){if(detect())tpoke()};
+
+/* Sunucu saati farkı */
+async function measureOffset(){
+  var best=null,i,t0,t1,r;
+  for(i=0;i<3;i++){
+    t0=Date.now();
+    try{r=await sb.rpc("pace_now")}catch(e){return}
+    t1=Date.now();
+    if(!r||r.error||r.data==null)return;
+    var rtt=t1-t0,off=Number(r.data)-(t0+rtt/2);
+    if(isFinite(off)&&(!best||rtt<best.rtt))best={rtt:rtt,off:off};
+  }
+  if(best&&best.rtt<3000)OFF=Math.round(best.off);
+}
+
+/* Gelen satırları uygula */
+function applyRows(rows,first){
+  var h=hk();if(!h||!rows.length)return;
+  var cfg=null,tm=[],days={},nd=0,now=Date.now();
+  rows.forEach(function(r){
+    var k=r.key,ua=Number(r.ua)||0,d=r.data;
+    if(!k||!d||typeof d!=="object")return;
+    var loc=TUA[k];
+    if(first&&isStudy(k)&&loc===undefined){
+      var lv=TSH[k]?TSH[k].v:0;               /* ilk eşitleme: gün toplamlarında büyük olan kalır */
+      if(lv>(+d.v||0))return;
+    }else if(ua<=(loc||0))return;
+    TUA[k]=ua;
+    if(k==="cfg")cfg=d;
+    else if(k==="sw"||k==="cd"||k==="pm")tm.push([k,d,ua]);
+    else if(isStudy(k)){days[k.slice(2)]=+d.v||0;nd++;TSH[k]={v:Math.round((+d.v||0)*10)/10}}
+  });
+  if(cfg){TSH.cfg=cfg;h.applyCfg(cfg)}
+  tm.forEach(function(x){
+    var k=x[0],d=x[1],ua=x[2],run=!!d.run,loc=run?(+d.t0||0)-OFF:0,y={run:run,t0:loc,acc:d.acc,done:!!d.done};
+    if(k==="cd")y.cd=d.cd;
+    if(k==="pm"){y.ph=d.ph;y.n=d.n}
+    TSH[k]={run:run,t0:run?(+d.t0||0):0,acc:Math.round(d.acc||0),done:!!d.done};
+    if(k==="cd")TSH[k].cd=d.cd;
+    if(k==="pm"){TSH[k].ph=d.ph;TSH[k].n=d.n}
+    h.applyT(k,y,Math.min(now,ua-OFF));
+  });
+  if(nd)h.applyDays(days);
+  saveTUA();
+  if(cfg||tm.length||nd)detect();             /* uygularken yerel olarak değişen bir şey olduysa (ör. süre bitmiş) gönderilir */
+}
+function handleTRows(rows){
+  if(!TOK||TDIS)return;
+  detect();                                    /* yerelde henüz damgalanmamış değişiklik varsa önce o damgalansın */
+  applyRows(rows,false);
+}
+
+/* Gönderme */
+function tpoke(d){clearTimeout(tpt);tpt=setTimeout(tpush,d==null?150:d)}
+function tfail(e){
+  var m=String((e&&(e.message||e.code))||e||"");
+  if(e&&(e.code==="42P01"||e.code==="PGRST205"||/pace_timer|schema cache|does not exist/i.test(m))){
+    TDIS=true;if(window.console)console.warn("Pace süre eşitleme kapalı: 'pace_timer' tablosu bulunamadı. supabase-timer-sync.sql dosyasını SQL Editor'da çalıştır.",e);return;
+  }
+  tfails++;if(window.console)console.warn("Pace süre eşitleme:",e);
+}
+async function tpush(){
+  if(!sb||!USER||!TOK||TDIS)return;
+  if(tpushing){tagain=true;return}
+  if(navigator.onLine===false)return;
+  var keys=Object.keys(DIRTY);if(!keys.length)return;
+  tpushing=true;
+  try{
+    var snap={},rows=keys.map(function(k){snap[k]=TUA[k];return{user_id:USER.id,key:k,data:TSH[k],ua:TUA[k]}});
+    var r=await sb.from(TT).upsert(rows,{onConflict:"user_id,key"});
+    if(r.error)throw r.error;
+    keys.forEach(function(k){if(TUA[k]===snap[k])delete DIRTY[k]});
+    tfails=0;
+  }catch(e){tfail(e);if(!TDIS)tpoke(Math.min(30000,2000*Math.pow(2,Math.min(tfails,4))))}
+  tpushing=false;
+  if(tagain){tagain=false;tpoke(50)}
+}
+
+/* Alma */
+async function pullT(){
+  if(!sb||!USER||!TOK||TDIS)return;
+  if(tpulling){tpullAgain=true;return}
+  if(navigator.onLine===false)return;
+  tpulling=true;
+  try{
+    var cur=lget(KTC)||"1970-01-01T00:00:00Z",ms=Date.parse(cur.replace(/(\.\d{3})\d+/,"$1"));if(!isFinite(ms))ms=0;
+    var since=new Date(Math.max(0,ms-60000)).toISOString();
+    var r=await sb.from(TT).select("*").gt("updated_at",since).order("updated_at",{ascending:true}).range(0,999);
+    if(r.error)throw r.error;
+    var rows=r.data||[];handleTRows(rows);
+    var max=null;rows.forEach(function(x){if(x.updated_at&&(!max||x.updated_at>max))max=x.updated_at});
+    if(max&&max>cur)lset(KTC,max);
+    tfails=0;
+  }catch(e){tfail(e)}
+  tpulling=false;
+  if(tpullAgain){tpullAgain=false;pullT()}
+}
+/* Uygulama öne gelince: önce uzak değişiklik gelsin, sonra geçen süre istatistiğe yazılsın */
+var holdT=0;
+function resumeT(){
+  var h=hk();if(!h||!TOK||TDIS||!USER)return;
+  h.hold(true);clearTimeout(holdT);
+  var done=function(){clearTimeout(holdT);h.hold(false)};
+  holdT=setTimeout(done,4000);
+  pullT().then(done,done);
+}
+
+/* Anlık haber */
+function tunsub(){if(TCH&&sb){try{sb.removeChannel(TCH)}catch(e){}}TCH=null}
+function tsubscribe(){
+  tunsub();
+  TCH=sb.channel("pace-t-"+USER.id)
+    .on("postgres_changes",{event:"*",schema:"public",table:TT,filter:"user_id=eq."+USER.id},function(p){
+      var row=p&&p.new;if(row&&row.key)handleTRows([row]);
+    })
+    .subscribe(function(s){if(s==="SUBSCRIBED")pullT()});
+}
+
+/* Başlatma: buluttaki her şeyi al, yerelle karşılaştır, yeni olan kazansın */
+async function tinit(uid){
+  var h=hk();if(!h)return;
+  h.hold(true);clearTimeout(holdT);holdT=setTimeout(function(){h.hold(false)},8000);
+  try{
+    await measureOffset();
+    var rows=[],from=0,N=1000,r;
+    for(;;){
+      r=await sb.from(TT).select("*").order("key",{ascending:true}).range(from,from+N-1);
+      if(r.error)throw r.error;
+      rows=rows.concat(r.data||[]);
+      if(!r.data||r.data.length<N)break;
+      from+=N;
+    }
+    if(!USER||USER.id!==uid)return;
+    TSH=localSecs()||{};DIRTY={};
+    var rem={},max=null,k;
+    rows.forEach(function(x){rem[x.key]=x;if(x.updated_at&&(!max||x.updated_at>max))max=x.updated_at});
+    var local=localSecs()||{};
+    TOK=true;                                   /* bundan sonrası normal akış */
+    applyRows(rows,true);
+    for(k in local){
+      var row=rem[k],lu=TUA[k];
+      if(!row){TUA[k]=Math.max(nowS(),lu||0);DIRTY[k]=1;continue}
+      if(lu!==undefined&&lu>(Number(row.ua)||0)&&TSH[k]&&!same(TSH[k],row.data))DIRTY[k]=1;
+      else if(isStudy(k)&&lu===undefined&&TSH[k]&&TSH[k].v>(+row.data.v||0)){TUA[k]=Math.max(nowS(),Number(row.ua)||0);DIRTY[k]=1}
+    }
+    saveTUA();
+    if(max)lset(KTC,max);
+    tfails=0;
+    tsubscribe();
+    tpoke(0);
+  }finally{
+    clearTimeout(holdT);h.hold(false);
+  }
+}
+function tstart(){
+  var uid=USER.id;TDIS=false;TOK=false;
+  if(!hk())return;
+  tinit(uid).catch(function(e){TOK=false;tfail(e);if(!TDIS)setTimeout(function(){if(USER&&USER.id===uid&&!TOK)tstart()},15000)});
+}
+function tstop(){TOK=false;clearTimeout(tpt);tunsub()}
+
 /* ---------- Oturuma bağlı başlatma / durdurma ---------- */
 var timer=0;
 function wipeLocal(){
@@ -10547,26 +10795,26 @@ function startSync(u){
   if(USER&&USER.id===u.id){USER=u;return}
   USER=u;
   var prev=lget(KU),p=Promise.resolve();
-  if(prev&&prev!==u.id)p=wipeLocal().catch(function(){});   /* başka hesap: önceki hesabın soruları silinir */
+  if(prev&&prev!==u.id){p=wipeLocal().catch(function(){});TUA={};saveTUA();lset(KTC,null)}   /* başka hesap: önceki hesabın soruları silinir */
   lset(KU,u.id);
   p.then(function(){
     if(!USER||USER.id!==u.id)return;
-    subscribe();
+    subscribe();tstart();
     return pull().then(push);
   });
   clearInterval(timer);
   timer=setInterval(function(){
     if(document.hidden)return;
     if(!sb)libReady().catch(function(){});
-    else{pull();push()}
+    else{pull();push();pullT();tpoke(0)}
   },45000);
   refreshState();
 }
-function stopSync(){USER=null;clearInterval(timer);clearTimeout(pt);unsub();setState("off")}
+function stopSync(){USER=null;clearInterval(timer);clearTimeout(pt);unsub();tstop();setState("off")}
 
-["online","focus"].forEach(function(n){window.addEventListener(n,function(){if(!sb){libReady().catch(function(){})}else{pull();push()}refreshState()})});
+["online","focus"].forEach(function(n){window.addEventListener(n,function(){if(!sb){libReady().catch(function(){})}else{pull();push();resumeT();tpoke(0)}refreshState()})});
 window.addEventListener("offline",refreshState);
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&USER){pull();push()}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&USER){pull();push();resumeT();tpoke(0)}});
 
 /* ---------- Supabase kütüphanesi ---------- */
 var libP=null;
@@ -10704,7 +10952,7 @@ function injectAcc(){
 var setEl=document.getElementById("set");
 if(setEl){new MutationObserver(injectAcc).observe(setEl,{childList:true,subtree:true});injectAcc()}
 
-window.PaceCloud={state:function(){return STATE},user:function(){return USER},syncNow:function(){return pull().then(push)}};
+window.PaceCloud={state:function(){return STATE},user:function(){return USER},syncNow:function(){return pull().then(push).then(function(){return pullT()})}};
 
 /* Başlat: kütüphane arka planda yüklenir; kayıtlı oturum varsa uygulama hemen açık kalır */
 libReady().catch(function(){if(H.classList.contains("pc-lock")){/* giriş denemesinde hata gösterilecek */}else setState("offline")});
