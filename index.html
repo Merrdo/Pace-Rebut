@@ -3936,6 +3936,106 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 @media (orientation:landscape) and (max-height:520px){#sup .subk{top:18px}#sup .sutop{height:74px}#sup .susc{padding-top:92px}}
 </style>
 
+<style id="dm-css">
+/* ===== Veri yönetimi: tablet listesi + panel, telefon sayfası + alt panel (ortak içerik: .dmx-*) ===== */
+/* Tablet: Ayarlar > Veri yönetimi tek, sade bir liste */
+.dml{max-width:620px;border-radius:22px;background:var(--surf);overflow:hidden}
+.dmr{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px 14px 16px;text-align:left;color:var(--fg);transition:background .25s var(--ease)}
+.dmr+.dmr{border-top:1.5px solid var(--surf2)}
+.dmr:active{background:var(--surf2)}
+.dmi{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#111}
+.dmi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.dmt{flex:1;min-width:0}
+.dmt b{display:block;font-size:17px;font-weight:700;line-height:1.2}
+.dmt small{display:block;margin-top:3px;font:500 13.5px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmr>svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--dim);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dmr.dgr2 .dmt b{color:#d12f35}
+:where(html[data-theme=dark]) .dmr.dgr2 .dmt b{color:#ff7a7f}
+
+/* Tablet: ortada açılan panel */
+.dmo{position:fixed;inset:0;z-index:350;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s .3s}
+.dmo.on{opacity:1;visibility:visible;transition-delay:0s}
+.dmd{position:relative;width:min(500px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:26px 24px 24px;border-radius:30px;background:var(--bg);box-shadow:0 30px 80px -20px rgba(0,0,0,.5);transform:translateY(18px) scale(.97);transition:transform .5s var(--sp)}
+.dmo.on .dmd{transform:none}
+.dmo.over .dmd{box-shadow:0 0 0 3px var(--fg),0 30px 80px -20px rgba(0,0,0,.5)}
+.dmd .dmx-x{position:absolute;right:16px;top:16px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--surf2);color:var(--fg);transition:transform .4s var(--sp)}
+.dmd .dmx-x:active{transform:scale(.9)}
+.dmd .dmx-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.dmd .dmx-h{padding-right:44px}
+
+/* Ortak içerik */
+.dmx{--dr:#d12f35;color:var(--fg)}
+:where(html[data-theme=dark]) .dmx{--dr:#ff7a7f}
+.dmx *{box-sizing:border-box}
+.dmx-h{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.dmx-i{flex:none;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:var(--c);color:#111}
+.dmx-i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.dmx-t{font:800 26px/1.1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+.dmx-p{margin:0 0 18px;font:500 15px/1.5 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmx-lbl{margin:2px 4px 8px;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.dmx-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.dmx-st>div{min-width:0;padding:12px 14px;border-radius:16px;background:var(--surf)}
+.dmx-st b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 18px/1.15 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.dmx-st span{display:block;margin-top:3px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmx-ls{margin-bottom:12px;padding:2px 16px;border-radius:18px;background:var(--surf)}
+.dmx-ls>div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;font:500 15px/1.2 Inter,system-ui,sans-serif}
+.dmx-ls>div+div{border-top:1.5px solid var(--surf2)}
+.dmx-ls span{color:var(--dim)}
+.dmx-ls b{font-weight:700;font-variant-numeric:tabular-nums}
+.dmx-inc{margin:0 4px 16px;font:500 13.5px/1.45 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmx-n{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;padding:13px 14px;border-radius:16px;background:var(--surf)}
+.dmx-n>i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--surf2);color:var(--fg)}
+.dmx-n>i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dmx-n p{margin:0;font:500 14px/1.5 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmx-n p b{font-weight:700;color:var(--fg)}
+.dmx-n.am>i{background:rgba(240,180,41,.2);color:#9a6a00}
+:where(html[data-theme=dark]) .dmx-n.am>i{color:#f0b429}
+.dmx-n.gr>i{background:rgba(60,207,122,.18);color:#1a7f4b}
+:where(html[data-theme=dark]) .dmx-n.gr>i{color:#3be08a}
+.dmx-n.dg{background:rgba(209,47,53,.09);box-shadow:inset 0 0 0 1.5px rgba(209,47,53,.22)}
+.dmx-n.dg>i{background:rgba(209,47,53,.16);color:var(--dr)}
+.dmx-ln{display:inline;padding:0;border:0;background:none;color:var(--fg);font:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+.dmx-ln:active{opacity:.55}
+.dmx-b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border:0;border-radius:16px;background:var(--surf2);color:var(--fg);font:800 17px/1 "Baloo 2",system-ui,sans-serif;transition:transform .4s var(--sp),opacity .25s;-webkit-tap-highlight-color:transparent}
+.dmx-b:active{transform:scale(.97)}
+.dmx-b[disabled]{opacity:.5;pointer-events:none}
+.dmx-b.pr{background:var(--fg);color:var(--bg)}
+.dmx-b.dg{background:rgba(209,47,53,.13);color:var(--dr);box-shadow:inset 0 0 0 2px rgba(209,47,53,.45)}
+.dmx-b+.dmx-b{margin-top:10px}
+.dmx-r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dmx-r .dmx-b+.dmx-b{margin-top:0}
+.dmx-hint{margin:10px 0 0;text-align:center;font:500 13px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmx-m{min-height:20px;margin-top:10px;font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmx-m.ok{color:#1a7f4b}.dmx-m.er{color:var(--dr)}
+:where(html[data-theme=dark]) .dmx-m.ok{color:#3be08a}
+.dmx-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:150px;margin-bottom:4px;padding:22px 18px;border-radius:22px;border:2px dashed color-mix(in srgb,var(--fg) 24%,transparent);background:none;color:var(--fg);text-align:center;transition:background .3s var(--ease),transform .4s var(--sp)}
+.dmx-drop:active{transform:scale(.985);background:var(--surf)}
+.dmx-drop svg{width:30px;height:30px;margin-bottom:4px;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dmx-drop b{font:800 18px/1.2 "Baloo 2",system-ui,sans-serif}
+.dmx-drop small{font:500 13px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmx-pv{margin-bottom:12px;padding:2px 16px 4px;border-radius:18px;background:var(--surf)}
+.dmx-pvh{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1.5px solid var(--surf2)}
+.dmx-pvh svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dmx-pvh div{min-width:0}
+.dmx-pvh b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px/1.25 Inter,system-ui,sans-serif}
+.dmx-pvh small{font:500 13px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+.dmx-pv .dmx-ls{margin:0;padding:0;background:none}
+
+/* Telefon: sayfa özeti ve tehlikeli satır */
+#kmd #kmdm{z-index:5}
+#kmd.dm #kmdm{transform:none;visibility:visible;transition-delay:0s}
+#kmd.dm .kmsb{opacity:0;pointer-events:none}
+#kmd .dmx-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+#kmd .dmx-sum>div{padding:16px 18px;border-radius:22px;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 10px 26px -16px rgba(17,17,17,.22)}
+#kmd .dmx-sum span{display:block;font:500 13px/1.2 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmd .dmx-sum b{display:block;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 20px/1.1 "Baloo 2",system-ui,sans-serif}
+#kmd .kmrow.dmx-dgr{background:color-mix(in srgb,#d12f35 9%,var(--surf));box-shadow:inset 0 0 0 1.5px rgba(209,47,53,.22)}
+#kmd .kmrow.dmx-dgr .kmrt b{color:#d12f35}
+:where(html[data-theme=dark]) #kmd .kmrow.dmx-dgr .kmrt b{color:#ff7a7f}
+#kmd .dmx .dmx-t{font-size:26px}
+@media (prefers-reduced-motion:reduce){.dmo,.dmd{transition-duration:.01ms!important}}
+
+</style>
 </head>
 
 <body>
@@ -4045,6 +4145,7 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
         <button class="kmrow kme" id="kmrls" type="button" style="--i:5"><span class="kmri" style="--c:#c6f36b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg></span><span class="kmrt"><b>Dersler</b><small id="kmrlsn">Sırala, renklendir, yeni ders ekle</small><span class="kmdots" id="kmrlsd"></span></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="kmrow kme" id="kmrsu" type="button" style="--i:6"><span class="kmri" style="--c:#ffb46e"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><span class="kmrt"><b>Süre ayarları</b><small>Sesler, Pomodoro, kronometre</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="kmrow kme" id="kmrgr" type="button" style="--i:7"><span class="kmri" style="--c:#6ec6ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg></span><span class="kmrt"><b>Görünüm</b><small id="kmrgrn">Açık</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="kmrow kme" id="kmrdm" type="button" style="--i:8"><span class="kmri" style="--c:#ff90e8"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg></span><span class="kmrt"><b>Veri yönetimi</b><small>Yedekle, geri yükle, sıfırla</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div></div></div>
   </section>
@@ -4067,6 +4168,26 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
       <div class="kmmm" id="kmfm" role="alert"></div>
       <div class="kmmr"><button type="button" id="kmfc2">İptal</button><button type="button" class="pr" id="kmfok">Ekle</button></div>
     </div></div>
+  </section>
+  <section class="kmpz" id="kmdm" aria-label="Veri yönetimi" aria-hidden="true">
+    <div class="kmtop"></div>
+    <button class="kmbk" id="kmdmb" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="kmsc" id="kmdmsc"><div class="kmpi"><div class="kmpb">
+      <h2 class="kme" style="--i:0">Veri yönetimi</h2>
+      <p class="kme" style="--i:1">Verilerini yedekle, başka bir cihaza taşı ya da sıfırdan başla.</p>
+      <div class="dmx-sum kme" style="--i:2"><div><span>Kullanılan alan</span><b id="kmdmu">—</b></div><div><span>Son yedek</span><b id="kmdml">Yok</b></div></div>
+      <div class="kmlg kme" style="--i:3">Yedek</div>
+      <div class="kmrl">
+        <button class="kmrow kme" type="button" data-dm="ex" style="--i:4"><span class="kmri" style="--c:#c6f36b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></span><span class="kmrt"><b>Dışa aktar</b><small>Tüm verilerini tek dosyaya kaydet</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="kmrow kme" type="button" data-dm="im" style="--i:5"><span class="kmri" style="--c:#6ec6ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/></svg></span><span class="kmrt"><b>İçe aktar</b><small>Yedek dosyasından geri yükle</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="kmlg kme" style="--i:6">Tehlikeli bölge</div>
+      <div class="kmrl">
+        <button class="kmrow dmx-dgr kme" type="button" data-dm="rs" style="--i:7"><span class="kmri" style="--c:#ff8a8a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></span><span class="kmrt"><b>Tüm verileri sıfırla</b><small>Uygulamayı ve bulutu ilk haline döndür</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div></div></div>
+    <div class="kmmod" id="kmdmo"><div class="kmmc dmx" id="kmdmc" role="dialog" aria-label="Veri yönetimi"><div id="kmdmb2"></div></div></div>
+    <input type="file" id="kmdmf" accept=".json,.txt,application/json,text/plain" style="display:none">
   </section>
 <section class="kmqp" id="kmqp" aria-label="Arşiv" aria-hidden="true">
     <div class="kmpi"><div id="kmqg"></div></div>
@@ -4614,11 +4735,15 @@ var BK=(function(){
   function when(t){var d=new Date(t);if(isNaN(d))return"";return d.getDate()+" "+["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"][d.getMonth()]+" "+d.getFullYear()+" "+p0(d.getHours())+":"+p0(d.getMinutes())}
   return{lsAll:lsAll,exportAll:exportAll,fname:fname,download:download,mark:mark,last:last,parse:parse,restore:restore,wipeIdb:wipeIdb,summary:summary,countQ:countQ,size:size,when:when};
 })();
+/* Eşitleme defterleri (hangi kayıt buluta gitti, hangi silme bekliyor, son indirme anı). Sıfırlanınca bunlar da silinmeli;
+   yoksa uygulama yeniden açılınca "son indirme anı" kalmadığı için buluttaki HER ŞEY baştan indirilir.
+   Hesap ve oturum anahtarları (pq-uid, pq-dev, pq-wipe, pq-remember, pq-email, sb-*) bilerek korunur: kullanıcı çıkış yapmış olmaz. */
+var SYNCKEYS=["pq-tua","pq-tcur","pq-up","pq-del"];
 function wipeAll(){
   if(WIPING)return;WIPING=1;
   try{Storage.prototype.setItem=function(){}}catch(e){}
-  try{var ks=[],i;for(i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.forEach(function(k){if(k&&k.indexOf("dd-")===0)localStorage.removeItem(k)})}catch(e){}
-  try{sessionStorage.clear()}catch(e){}
+  try{var ks=[],i;for(i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.forEach(function(k){if(k&&(k.indexOf("dd-")===0||SYNCKEYS.indexOf(k)>-1))localStorage.removeItem(k)})}catch(e){}
+  try{var sk=[],j;for(j=0;j<sessionStorage.length;j++)sk.push(sessionStorage.key(j));sk.forEach(function(k){if(k&&k.indexOf("dd-")===0)sessionStorage.removeItem(k)})}catch(e){}
   var fin=0;function done(){if(fin)return;fin=1;location.reload()}
   BK.wipeIdb().then(done,done);
   setTimeout(done,2500);
@@ -4635,6 +4760,17 @@ function importData(txt){
   if(o.goal>=30&&o.goal<=960)S.goal=Math.round(o.goal);
   S.done=d;if(RE_DATE.test(o.date))S.date=o.date;save();return true;
 }
+/* Veri yönetimi paneli (tablet ve telefon) bu küçük API'yi kullanır.
+   reset(): bulut hesabı bağlıysa ÖNCE buluttaki veriyi siler (olmazsa hiçbir şeye dokunmaz), sonra bu cihazı sıfırlar ve yeniden başlatır. */
+window.DDData={BK:BK,esc:esc,wipeLocal:wipeAll,importLegacy:importData,
+  reset:function(){
+    var c=window.PaceCloud;
+    if(c&&c.wipeRemote){
+      if(!c.user())return Promise.resolve({ok:false,why:"nocloud"});
+      return c.wipeRemote().then(function(r){if(r&&r.ok){wipeAll();return{ok:true}}return r||{ok:false,why:"err"}});
+    }
+    wipeAll();return Promise.resolve({ok:true});
+  }};
 function daysTo(v){var d=Math.ceil((new Date(v+"T10:00:00")-new Date())/864e5);return d>0?d:0}
 function days(){return daysTo(S.date)}
 function fmtD(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m)return"";return(+m[3])+" "+["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"][+m[2]-1]+" "+m[1]}
@@ -4678,8 +4814,7 @@ function buildSettings(){
     gor:'<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>'
   };
   function I(k){return'<svg viewBox="0 0 24 24">'+P[k]+'</svg>'}
-  var DROP='<button class="drop" id="dip" type="button">'+I("ul")+'<b>Yedek dosyasını seç</b><small>ya da buraya sürükleyip bırak</small></button>';
-  var lb=BK.last();
+  function DMR(k,c,ic,t,d,dg){return'<button type="button" class="dmr'+(dg?" dgr2":"")+'" data-dm="'+k+'"><span class="dmi" style="--c:'+c+'">'+I(ic)+'</span><span class="dmt"><b>'+t+'</b><small>'+d+'</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'}
   $("#set").innerHTML='<div class="sp">'+
   '<aside class="sp-rail"><h1>Ayarlar</h1><p>Uygulamayı kendine göre düzenle, verilerini yönet.</p>'+
     '<nav class="sp-nav" id="spn"><button data-s="gen" class="on">'+I("gen")+'Genel</button><button data-s="gor">'+I("gor")+'Görünüm</button><button data-s="dat">'+I("dat")+'Veri yönetimi</button></nav>'+
@@ -4693,10 +4828,10 @@ function buildSettings(){
     '<section class="sp-sec" id="sp-gor"><div class="grp">Görünüm</div><p class="sp-lead">Uygulamanın arkaplanını seç. Koyu tema saf siyah kullanır, OLED ekranlarda pil tasarrufu sağlar ve gece gözünü yormaz.</p><div class="sp-g"><div class="card wide"><h2>Arkaplan</h2><p>Tüm ekranlara anında uygulanır, bu cihazda hatırlanır.</p><div class="bgp" id="bgp" role="radiogroup" aria-label="Arkaplan">'+
       [["light","Açık","Sıcak krem arkaplan"],["dark","Koyu","Saf siyah arkaplan"]].map(function(r){return'<button type="button" class="bgt" data-t="'+r[0]+'" role="radio" aria-checked="false"><span class="bgv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="bgl"><span>'+r[1]+'<small>'+r[2]+'</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button>'}).join("")+
     '</div></div></div></section>'+
-    '<section class="sp-sec" id="sp-dat"><div class="grp">Veri yönetimi</div><p class="sp-lead">Uygulamadaki her şey tek bir yedek dosyasında toplanır: ilerleme, çalışma süreleri, dersler, soru görselleri, testler, takvim, kısa yollar ve ayarlar.</p><div class="sp-g">'+
-      '<div class="card dmc"><div class="dmh"><div class="ic" style="--c:#c6f36b">'+I("dl")+'</div><div><h2>Dışa aktar</h2><p>Tüm verilerini bir dosyaya yedekle.</p></div></div><div class="chips" id="dxc"></div><div class="row"><button class="btn pr" id="dxb">Yedeği indir</button></div><div class="msg" id="dxm">'+(lb?"Son yedek: "+BK.when(lb):"Henüz yedek almadın.")+'</div></div>'+
-      '<div class="card dmc" id="di"><div class="dmh"><div class="ic" style="--c:#6ec6ff">'+I("ul")+'</div><div><h2>İçe aktar</h2><p>Daha önce aldığın yedeği yükle. Mevcut veriler yedektekilerle değiştirilir.</p></div></div><div id="dib">'+DROP+'</div><input type="file" id="dif" accept=".json,.txt,application/json,text/plain" style="display:none"><div class="msg" id="dim"></div></div>'+
-      '<div class="card dmc dgc wide"><div class="dmh"><div class="ic" style="--c:#ff8a8a">'+I("tr")+'</div><div><h2>Tüm verileri sıfırla</h2><p>Konular, çalışma süreleri, istatistikler, dersler, takvim, soru görselleri, testler, kısa yollar ve ayarlar silinir. Uygulama ilk açıldığı hâle döner. Geri alınamaz, önce yedek almanı öneririz.</p></div></div><div class="dgr"><button class="btn dg" id="rs" data-hold>Sıfırla</button><div class="msg" id="rm"></div></div></div>'+
+    '<section class="sp-sec" id="sp-dat"><div class="grp">Veri yönetimi</div><div class="dml">'+
+      DMR("ex","#c6f36b","dl","Dışa aktar","Tüm verilerini tek bir yedek dosyasına kaydet")+
+      DMR("im","#6ec6ff","ul","İçe aktar","Yedek dosyasından verilerini geri yükle")+
+      DMR("rs","#ff8a8a","tr","Tüm verileri sıfırla","Uygulamayı ve bulut hesabını ilk haline döndür",1)+
     '</div></section>'+
   '</div></div></div>';
   var mn=$("#spm");if(keep)mn.scrollTop=keep;
@@ -4726,72 +4861,6 @@ function buildSettings(){
   $$("#spn button").forEach(function(b){b.onclick=function(){mn.scrollTo({top:$("#sp-"+b.dataset.s).offsetTop,behavior:"smooth"})}});
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){var f=$("#spf");if(f&&e&&e.usage)f.textContent="Bu cihazda kullanılan alan: "+BK.size(e.usage)},function(){});
 
-  /* Dışa aktar */
-  BK.countQ().then(function(qn){
-    var c=$("#dxc");if(!c)return;
-    c.innerHTML=BK.summary(BK.lsAll(true),qn).map(function(r){return'<span>'+r[0]+' <b>'+r[1]+'</b></span>'}).join("")+'<span>Ders düzeni ve renkler</span><span>Kısa yollar</span><span>Sesler</span><span>Tüm ayarlar</span>';
-  });
-  $("#dxb").onclick=function(){
-    var b=this,m=$("#dxm");if(b.disabled)return;
-    b.disabled=true;b.textContent="Hazırlanıyor…";m.className="msg";m.textContent="";
-    BK.exportAll().then(function(blob){
-      BK.download(blob,BK.fname());BK.mark();
-      m.className="msg ok";m.textContent="Yedek indirildi ("+BK.size(blob.size)+"). Dosyayı güvenli bir yerde sakla.";
-    },function(){m.className="msg er";m.textContent="Yedek oluşturulamadı."}).then(function(){b.disabled=false;b.textContent="Yedeği indir"});
-  };
-
-  /* İçe aktar */
-  var inp=$("#dif"),card=$("#di");
-  function imMsg(t,c){var m=$("#dim");m.className="msg"+(c?" "+c:"");m.textContent=t}
-  function bindDrop(){$("#dip").onclick=function(){inp.click()}}
-  function imReset(){inp.value="";$("#dib").innerHTML=DROP;bindDrop();imMsg("")}
-  function readText(f){
-    if(f.text)return f.text();
-    return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.readAsText(f)});
-  }
-  function showPv(b,f){
-    var h='<div class="pv"><div class="pvh">'+I("fl")+'<div><b>'+esc(f.name)+'</b><small>'+BK.size(f.size)+(b.created&&BK.when(b.created)?" · "+BK.when(b.created):"")+'</small></div></div>',note;
-    if(b.kind==="full"){
-      var qn=0,d=b.idb["dd-q"];
-      if(d)d.stores.forEach(function(s){if(s&&s.name==="q"&&Array.isArray(s.rows))qn=s.rows.length});
-      BK.summary(b.ls,qn).forEach(function(r){h+='<div class="pvr"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'});
-      note="Mevcut tüm verilerin silinip bu yedekle değiştirilecek. Geri alınamaz.";
-    }else{
-      h+='<div class="pvr"><span>Yedek türü</span><b>Eski biçim</b></div>';
-      note="Bu eski bir yedek. Yalnızca konu ilerlemesi, çalışma süreleri ve hedef yüklenir, diğer verilerin korunur.";
-    }
-    h+='</div><p class="pvn">'+note+'</p><div class="row"><button class="btn pr" id="dic" data-hold style="--hf:#0a76b8">Yedeği yükle</button><button class="btn" id="din">Vazgeç</button></div>';
-    $("#dib").innerHTML=h;imMsg("");
-    $("#din").onclick=imReset;
-    $("#dic").onclick=function(){if(!ddHold.ok(this))return;apply(b)};
-  }
-  function apply(b){
-    var bt=$("#dic"),cn=$("#din");bt.disabled=true;cn.disabled=true;imMsg("Yükleniyor…");
-    function fail(t){imMsg(t,"er");bt.disabled=false;cn.disabled=false}
-    function fin(){imMsg("Yedek yüklendi. Uygulama yeniden başlıyor…","ok");setTimeout(function(){location.reload()},700)}
-    if(b.kind==="legacy"){if(importData(b.txt))fin();else fail("Yedek yüklenemedi.");return}
-    BK.restore(b).then(fin,function(){fail("Yedek yüklenemedi. Mevcut verilerine dokunulmadı.")});
-  }
-  function pick(f){
-    if(!f)return;
-    imMsg("Okunuyor…");
-    readText(f).then(function(t){
-      var b=BK.parse(t);
-      if(!b){imMsg("Bu dosya geçerli bir yedek değil.","er");return}
-      showPv(b,f);
-    },function(){imMsg("Dosya okunamadı.","er")});
-  }
-  bindDrop();
-  inp.onchange=function(){pick(inp.files&&inp.files[0])};
-  card.ondragover=function(e){e.preventDefault();card.classList.add("over")};
-  card.ondragleave=function(e){if(!card.contains(e.relatedTarget))card.classList.remove("over")};
-  card.ondrop=function(e){e.preventDefault();card.classList.remove("over");pick(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])};
-
-  /* Sıfırla */
-  $("#rs").onclick=function(){
-    if(!ddHold.ok(this))return;
-    $("#rm").textContent="Siliniyor…";wipeAll();
-  };
 }
 buildSubs();buildSettings();showSub(false);
 
@@ -10431,7 +10500,7 @@ function pageSet(c,id,on){
 }
 function hubOff(){root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false")}
 function stOpen(){hubOff();paintRows();pageSet("st","kmst",true);vib(8)}
-function stClose(){modal(false);pageSet("ls","kmls",false);pageSet("st","kmst",false)}
+function stClose(){modal(false);try{window.DMPhone&&DMPhone.close()}catch(e){}pageSet("ls","kmls",false);pageSet("st","kmst",false)}
 window.KMSettings={close:stClose};
 $("kmsb").onclick=stOpen;
 $("kmstb").onclick=stClose;
@@ -10829,6 +10898,227 @@ window.addEventListener("resize",function(){if(!qv.classList.contains("on"))retu
 document.addEventListener("keydown",function(e){if(!qv.classList.contains("on"))return;if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
 })();
 </script>
+<script id="dmx">
+/* Veri yönetimi: Dışa aktar / İçe aktar / Tüm verileri sıfırla.
+   Tablet (Ayarlar > Veri yönetimi: ortada panel) ve telefon (Yakala > Ayarlar > Veri yönetimi: alttan açılan panel) aynı içeriği ve aynı mantığı kullanır.
+   Gerçek iş (yedek, geri yükleme, silme) ana betikteki BK / DDData içindedir; bulut tarafı PaceCloud.wipeRemote() içindedir. */
+(function(){
+"use strict";
+var D=window.DDData;if(!D)return;
+var BK=D.BK,esc=D.esc,H=document.documentElement;
+function $(i){return document.getElementById(i)}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+var P={
+  dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
+  ul:'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/>',
+  tr:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
+  fl:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  wr:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+  sh:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-3.5"/>',
+  nf:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>'
+};
+function I(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+P[k]+'</svg>'}
+var AY=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+function p0(n){return(n<10?"0":"")+n}
+function short(t){var d=new Date(t);if(isNaN(d))return"Yok";return d.getDate()+" "+AY[d.getMonth()]+" "+p0(d.getHours())+":"+p0(d.getMinutes())}
+function cloudMail(){var c=window.PaceCloud,u=c&&c.user&&c.user();return u?(u.email||"Hesap"):null}
+
+var X=null;   /* açık panel: {plat,host,box,inp,kind,busy} */
+function q(s){return X.host.querySelector(s)}
+function qa(s){return[].slice.call(X.host.querySelectorAll(s))}
+
+/* ---------- ortak parçalar ---------- */
+function head(ic,c,t,p){return'<div class="dmx-h"><span class="dmx-i" style="--c:'+c+'">'+I(ic)+'</span><div class="dmx-t">'+t+'</div></div><p class="dmx-p">'+p+'</p>'}
+function note(ic,cls,html){return'<div class="dmx-n'+(cls?" "+cls:"")+'"><i>'+I(ic)+'</i><p>'+html+'</p></div>'}
+function closeBtn(t){return X.plat==="ph"?'<button class="dmx-b" type="button" data-x>'+(t||"Kapat")+'</button>':""}
+function msg(el,t,c){el.className="dmx-m"+(c?" "+c:"");el.textContent=t}
+function stats(qn){return BK.summary(BK.lsAll(true),qn)}
+/* "Soru görseli" sayısı IndexedDB'den gelir; gelince ilgili hücreyi/satırı günceller */
+function fillQ(sel,idx,valSel){
+  BK.countQ().then(function(n){
+    if(!X)return;var c=X.host.querySelectorAll(sel)[idx];if(!c)return;
+    var v=c.querySelector(valSel);if(v)v.textContent=n;
+  });
+}
+
+/* ---------- Dışa aktar ---------- */
+function vEx(){
+  var lb=BK.last();
+  return head("dl","#c6f36b","Dışa aktar","Tüm verilerini tek bir yedek dosyasına kaydet. Dosyayı başka bir cihaza taşıyabilir ya da güvenli bir yerde saklayabilirsin.")+
+    '<div class="dmx-lbl">Yedeğe girecekler</div>'+
+    '<div class="dmx-st">'+stats(0).map(function(r){return'<div><b>'+r[1]+'</b><span>'+r[0]+'</span></div>'}).join("")+'<div><b data-lb>'+(lb?short(lb):"Yok")+'</b><span>Son yedek</span></div></div>'+
+    '<p class="dmx-inc">Ayrıca dahil: ders düzeni ve renkler, kısa yollar, sesler ve tüm ayarlar.</p>'+
+    '<button class="dmx-b pr" type="button" data-ex>Yedeği indir</button><div class="dmx-m"></div>'+closeBtn();
+}
+function bEx(){
+  fillQ(".dmx-st>div",3,"b");
+  var b=q("[data-ex]"),m=q(".dmx-m");
+  b.onclick=function(){
+    if(b.disabled)return;
+    b.disabled=true;b.textContent="Hazırlanıyor…";msg(m,"");
+    BK.exportAll().then(function(blob){
+      BK.download(blob,BK.fname());BK.mark();
+      var l=q("[data-lb]");if(l)l.textContent=short(BK.last());
+      msg(m,"Yedek indirildi ("+BK.size(blob.size)+"). Dosyayı güvenli bir yerde sakla.","ok");vib([10,30,10]);
+    },function(){msg(m,"Yedek oluşturulamadı. Tekrar dene.","er")}).then(function(){b.disabled=false;b.textContent="Yedeği indir"});
+  };
+}
+
+/* ---------- İçe aktar ---------- */
+function dropH(){
+  return'<button class="dmx-drop" type="button" data-pick>'+I("ul")+'<b>Yedek dosyasını seç</b><small>'+(X.plat==="tb"?"ya da buraya sürükleyip bırak":"Pace yedeği (.json)")+'</small></button>';
+}
+function vIm(){
+  var c=cloudMail();
+  return head("ul","#6ec6ff","İçe aktar","Daha önce aldığın bir yedeği bu cihaza geri yükle.")+
+    note("wr","am",'Yedeği yüklediğinde <b>şimdiki verilerin yedektekilerle değiştirilir</b> ve bu geri alınamaz. Emin değilsen önce <button type="button" class="dmx-ln" data-go="ex">şimdiki verilerinin yedeğini al</button>.')+
+    (c?note("sh","gr",'Bulut hesabın bağlı: yedekteki sorular buluta da gönderilir. Bulutta olup yedekte olmayan sorular silinmez.'):"")+
+    '<div data-box>'+dropH()+'</div><div class="dmx-m"></div>'+closeBtn("Vazgeç");
+}
+function bIm(){
+  var m=q(".dmx-m");
+  function reset(){X.inp.value="";q("[data-box]").innerHTML=dropH();bindPick();msg(m,"");qa(".dmx-h~.dmx-n,.dmx-h~.dmx-p").forEach(function(n){n.style.display=""});var cb=q(".dmx-b[data-x]");if(cb)cb.style.display=""}
+  function bindPick(){q("[data-pick]").onclick=function(){X.inp.click()}}
+  function readText(f){
+    if(f.text)return f.text();
+    return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.readAsText(f)});
+  }
+  function preview(b,f){
+    var h='<div class="dmx-pv"><div class="dmx-pvh">'+I("fl")+'<div><b>'+esc(f.name)+'</b><small>'+BK.size(f.size)+(b.created&&BK.when(b.created)?" · "+BK.when(b.created):"")+'</small></div></div>',nt;
+    if(b.kind==="full"){
+      var qn=0,d=b.idb["dd-q"];
+      if(d)d.stores.forEach(function(s){if(s&&s.name==="q"&&Array.isArray(s.rows))qn=s.rows.length});
+      h+='</div><div class="dmx-st">'+BK.summary(b.ls,qn).map(function(r){return'<div><b>'+r[1]+'</b><span>'+r[0]+'</span></div>'}).join("")+'</div>';
+      nt=note("wr","dg",'<b>Şimdiki tüm verilerin silinip bu yedekle değiştirilecek.</b> Geri alınamaz.');
+    }else{
+      h+='<div class="dmx-ls"><div><span>Yedek türü</span><b>Eski biçim</b></div></div></div>';
+      nt=note("nf","am",'Bu eski bir yedek. Yalnızca konu ilerlemesi, çalışma süreleri ve hedef yüklenir; diğer verilerin korunur.');
+    }
+    qa(".dmx-h~.dmx-n,.dmx-h~.dmx-p").forEach(function(n){n.style.display="none"});
+    q("[data-box]").innerHTML=h+nt+'<div class="dmx-r"><button class="dmx-b" type="button" data-no>Vazgeç</button><button class="dmx-b pr" type="button" data-hold data-ok style="--hf:#0a76b8"><span>Yedeği yükle</span></button></div><p class="dmx-hint">Yüklemek için düğmeye basılı tut.</p>';
+    msg(m,"");
+    var cb=q(".dmx-b[data-x]");if(cb)cb.style.display="none";
+    q("[data-no]").onclick=reset;
+    q("[data-ok]").onclick=function(){if(!ddHold.ok(this))return;apply(b)};
+  }
+  function apply(b){
+    var ok=q("[data-ok]"),no=q("[data-no]");ok.disabled=true;no.disabled=true;X.busy=true;msg(m,"Yükleniyor…");
+    function fail(t){X.busy=false;msg(m,t,"er");ok.disabled=false;no.disabled=false}
+    function fin(){msg(m,"Yedek yüklendi. Uygulama yeniden başlıyor…","ok");vib([12,30,12]);setTimeout(function(){location.reload()},700)}
+    if(b.kind==="legacy"){if(D.importLegacy(b.txt))fin();else fail("Yedek yüklenemedi.");return}
+    BK.restore(b).then(fin,function(){fail("Yedek yüklenemedi. Mevcut verilerine dokunulmadı.")});
+  }
+  X.pick=function(f){
+    if(!f)return;
+    msg(m,"Okunuyor…");
+    readText(f).then(function(t){
+      var b=BK.parse(t);
+      if(!b){msg(m,"Bu dosya geçerli bir Pace yedeği değil.","er");return}
+      preview(b,f);
+    },function(){msg(m,"Dosya okunamadı.","er")});
+  };
+  X.inp.onchange=function(){var f=X.inp.files&&X.inp.files[0];if(X&&X.pick)X.pick(f)};
+  bindPick();
+}
+
+/* ---------- Tüm verileri sıfırla ---------- */
+function vRs(){
+  var c=cloudMail();
+  return head("tr","#ff8a8a","Tüm verileri sıfırla","Uygulama ilk açıldığı haline döner. Bu işlem geri alınamaz.")+
+    '<div class="dmx-lbl">Silinecekler</div>'+
+    '<div class="dmx-st">'+stats(0).map(function(r){return'<div><b>'+r[1]+'</b><span>'+r[0]+'</span></div>'}).join("")+'<div><b>Ayarlar</b><span>Kısa yollar, sesler</span></div></div>'+
+    (c?note("sh","dg",'<b>Bulut hesabın da temizlenir</b> ('+esc(c)+'). Sorular ve eşitlenen tüm veriler buluttan silinir; aynı hesaptaki diğer cihaz da sıfırlanır. Böylece silinen veriler geri gelmez.'):"")+
+    note("nf","",'Önce <button type="button" class="dmx-ln" data-go="ex">yedek almanı</button> öneririz.')+
+    '<button class="dmx-b dg" type="button" data-hold data-rs><span>Tüm verileri sil</span></button>'+
+    '<p class="dmx-hint">Onaylamak için düğmeye basılı tut.</p><div class="dmx-m"></div>'+closeBtn("Vazgeç");
+}
+var WHY={
+  offline:"İnternet bağlantısı yok. Bulut hesabın da silinmesi gerektiği için sıfırlanamadı; bağlanınca tekrar dene. Hiçbir şey silinmedi.",
+  nocloud:"Bulut bağlantısı henüz kurulamadı. Birkaç saniye sonra tekrar dene. Hiçbir şey silinmedi.",
+  err:"Bulut hesabı temizlenemedi. Bağlantını kontrol edip tekrar dene. Hiçbir şey silinmedi."
+};
+function bRs(){
+  fillQ(".dmx-st>div",3,"b");
+  var b=q("[data-rs]"),m=q(".dmx-m"),cl=!!cloudMail();
+  b.onclick=function(){
+    if(!ddHold.ok(this))return;
+    b.disabled=true;X.busy=true;msg(m,cl?"Bulut temizleniyor…":"Siliniyor…");
+    D.reset().then(function(r){
+      if(r&&r.ok){msg(m,"Silindi. Uygulama yeniden başlıyor…","ok");return}
+      X.busy=false;b.disabled=false;msg(m,WHY[r&&r.why]||WHY.err,"er");vib([30,40,30]);
+    },function(){X.busy=false;b.disabled=false;msg(m,WHY.err,"er")});
+  };
+}
+
+/* ---------- panel kabuğu ---------- */
+var V={ex:[vEx,bEx],im:[vIm,bIm],rs:[vRs,bRs]};
+function show(kind){
+  if(!X)return;X.kind=kind;X.pick=null;
+  X.host.innerHTML=V[kind][0]();
+  V[kind][1]();
+  qa("[data-go]").forEach(function(a){a.onclick=function(){show(a.dataset.go)}});
+  qa("[data-x]").forEach(function(a){a.onclick=function(){if(!X.busy)close()}});
+  var sc=X.host.parentNode;if(sc)sc.scrollTop=0;
+}
+function ensureTb(){
+  if($("dmo"))return;
+  var o=document.createElement("div");o.className="dmo";o.id="dmo";
+  o.innerHTML='<div class="dmd dmx" role="dialog" aria-modal="true" aria-label="Veri yönetimi"><button class="dmx-x" type="button" aria-label="Kapat">'+I("x")+'</button><div id="dmb"></div></div><input type="file" id="dmf" accept=".json,.txt,application/json,text/plain" style="display:none">';
+  document.body.appendChild(o);
+  o.addEventListener("click",function(e){if(e.target===o&&!(X&&X.busy))close()});
+  o.querySelector(".dmx-x").onclick=function(){if(!(X&&X.busy))close()};
+  o.addEventListener("dragover",function(e){if(X&&X.kind==="im"&&!X.busy){e.preventDefault();o.classList.add("over")}});
+  o.addEventListener("dragleave",function(e){if(!o.contains(e.relatedTarget))o.classList.remove("over")});
+  o.addEventListener("drop",function(e){e.preventDefault();o.classList.remove("over");if(X&&X.kind==="im"&&!X.busy&&X.pick&&e.dataTransfer&&e.dataTransfer.files)X.pick(e.dataTransfer.files[0])});
+}
+function open(kind,pl){
+  if(X&&X.busy)return;
+  if(pl==="ph"){
+    X={plat:"ph",host:$("kmdmb2"),box:$("kmdmo"),inp:$("kmdmf")};
+  }else{
+    ensureTb();X={plat:"tb",host:$("dmb"),box:$("dmo"),inp:$("dmf")};
+  }
+  X.inp.value="";
+  show(kind);
+  var bx=X.box;requestAnimationFrame(function(){bx.classList.add("on")});
+  vib(8);
+}
+function close(){
+  if(!X)return;
+  X.box.classList.remove("on");X.inp.value="";
+  var a=document.activeElement;if(a&&a.blur&&X.box.contains(a))a.blur();
+  X=null;
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-dm]");if(!b)return;
+  e.preventDefault();open(b.dataset.dm,b.closest("#kmd")?"ph":"tb");
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&X&&!X.busy){e.stopPropagation();close()}
+},true);
+
+/* ---------- telefon sayfası ---------- */
+(function(){
+  var root=$("kmd"),pg=$("kmdm");if(!root||!pg)return;
+  function fillSum(){
+    var l=$("kmdml"),u=$("kmdmu"),lb=BK.last();
+    if(l)l.textContent=lb?short(lb):"Yok";
+    if(u&&navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){if(e&&e.usage)u.textContent=BK.size(e.usage)},function(){});
+  }
+  function phOpen(){
+    root.classList.add("dm");pg.setAttribute("aria-hidden","false");
+    var sc=$("kmdmsc");if(sc)sc.scrollTop=0;fillSum();vib(8);
+  }
+  function phClose(){close();root.classList.remove("dm");pg.setAttribute("aria-hidden","true")}
+  var r=$("kmrdm");if(r)r.onclick=phOpen;
+  $("kmdmb").onclick=phClose;
+  $("kmdmo").addEventListener("click",function(e){if(e.target===this&&!(X&&X.busy))close()});
+  window.DMPhone={close:phClose};
+})();
+})();
+
+</script>
 <script id="pcsync">
 /* Pace · Bulut eşitleme (Supabase)
    Yerel veritabanı ("dd-q" > "q") ana kayıt olarak kalır; bu katman değişiklikleri buluta yollar, buluttakileri indirir.
@@ -10852,6 +11142,13 @@ function jget(k,d){try{var j=JSON.parse(localStorage.getItem(k));return j==null?
 function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
 var sb=null,USER=null,CH=null,RT=false,TOMB=jget(KT,{}),UP=jget(KP,{});
+/* Sıfırlama sürümü: bir cihaz "Tüm verileri sıfırla" deyince buluta "wipe" satırı yazılır ve sorular silinmiş işaretlenir.
+   Bu damgadan eski her bulut satırı yok sayılır. Damgayı sonradan gören diğer cihaz kendi yerel verisini de sıfırlar;
+   böylece eski veri hiçbir cihazdan buluta geri sızmaz. FROZEN: sıfırlama sırasında eşitleme tamamen durur.
+   GATE: açılışta bulut durumu (sıfırlama damgası dahil) okunana dek bu cihazın bekleyen soruları buluta gönderilmez. */
+var KW="pq-wipe",KD="pq-dev",FROZEN=false,GATE=true,WIPE=+lget(KW)||0,DEV=lget(KD);
+if(!DEV){DEV=Math.random().toString(36).slice(2,10)+Date.now().toString(36);lset(KD,DEV)}
+function openGate(){if(!GATE)return;GATE=false;if(USER&&!FROZEN)poke(0)}
 function saveT(){jset(KT,TOMB)}
 function saveU(){jset(KP,UP)}
 
@@ -10967,7 +11264,7 @@ async function doPush(){
   for(i=0;i<list.length;i++)await pushRec(list[i]);
 }
 function push(){
-  if(!sb||!USER)return Promise.resolve();
+  if(!sb||!USER||FROZEN||GATE)return Promise.resolve();
   if(pushing){again=true;return pushP}
   if(navigator.onLine===false){refreshState();return Promise.resolve()}
   pushing=true;setState("sync");
@@ -11005,6 +11302,7 @@ async function applyRow(row){
 }
 var applyQ=Promise.resolve();
 function handleRows(rows){
+  if(FROZEN)return Promise.resolve({changed:false,failed:false,max:null});
   var job=applyQ.then(async function(){
     var changed=false,failed=false,max=null;
     for(var i=0;i<rows.length;i++){
@@ -11028,7 +11326,7 @@ function refreshUI(){
 }
 var pulling=false,pullAgain=false;
 async function pull(){
-  if(!sb||!USER)return;
+  if(!sb||!USER||FROZEN)return;
   if(pulling){pullAgain=true;return}
   if(navigator.onLine===false){refreshState();return}
   pulling=true;setState("sync");
@@ -11131,9 +11429,29 @@ async function measureOffset(){
   if(best&&best.rtt<3000)OFF=Math.round(best.off);
 }
 
+/* Sıfırlama damgası: "wipe" satırını işler, damgadan eski satırları eler. null dönerse bu cihaz sıfırlanıyordur. */
+function epoch(rows){
+  var wr=null,i;
+  for(i=0;i<rows.length;i++)if(rows[i].key==="wipe"){wr=rows[i];break}
+  if(wr){
+    var ts=Number(wr.ua)||0;
+    if(ts>WIPE){
+      var mine=!!(wr.data&&wr.data.by===DEV),seen=!!lget(KTC);   /* seen: bu cihaz daha önce eşitlenmiş (boş/yeni cihaz silinmez) */
+      WIPE=ts;lset(KW,String(ts));
+      if(!mine&&seen&&!FROZEN){
+        FROZEN=true;clearTimeout(pt);clearTimeout(tpt);tstop();unsub();
+        try{if(window.DDData&&DDData.wipeLocal)DDData.wipeLocal();else location.reload()}catch(e){location.reload()}
+        return null;
+      }
+    }
+  }
+  return rows.filter(function(r){return r.key!=="wipe"&&(Number(r.ua)||0)>WIPE});
+}
+
 /* Gelen satırları uygula */
 function applyRows(rows,first){
   var h=hk();if(!h||!rows.length)return;
+  rows=epoch(rows);if(!rows||!rows.length)return;
   var cfg=null,les=null,tm=[],days={},nd=0,now=Date.now();
   rows.forEach(function(r){
     var k=r.key,ua=Number(r.ua)||0,d=r.data;
@@ -11166,7 +11484,7 @@ function applyRows(rows,first){
   if(cfg||les||tm.length||nd)detect();             /* uygularken yerel olarak değişen bir şey olduysa (ör. süre bitmiş) gönderilir */
 }
 function handleTRows(rows){
-  if(!TOK||TDIS)return;
+  if(!TOK||TDIS||FROZEN)return;
   detect();                                    /* yerelde henüz damgalanmamış değişiklik varsa önce o damgalansın */
   applyRows(rows,false);
 }
@@ -11181,7 +11499,7 @@ function tfail(e){
   tfails++;if(window.console)console.warn("Pace süre eşitleme:",e);
 }
 async function tpush(){
-  if(!sb||!USER||!TOK||TDIS)return;
+  if(!sb||!USER||!TOK||TDIS||FROZEN)return;
   if(tpushing){tagain=true;return}
   if(navigator.onLine===false)return;
   var keys=Object.keys(DIRTY);if(!keys.length)return;
@@ -11199,7 +11517,7 @@ async function tpush(){
 
 /* Alma */
 async function pullT(){
-  if(!sb||!USER||!TOK||TDIS)return;
+  if(!sb||!USER||!TOK||TDIS||FROZEN)return;
   if(tpulling){tpullAgain=true;return}
   if(navigator.onLine===false)return;
   tpulling=true;
@@ -11252,6 +11570,8 @@ async function tinit(uid){
       from+=N;
     }
     if(!USER||USER.id!==uid)return;
+    var max0=null;rows.forEach(function(x){if(x.updated_at&&(!max0||x.updated_at>max0))max0=x.updated_at});
+    rows=epoch(rows);if(!rows)return;           /* başka cihaz sıfırlama yaptıysa: bu cihaz sıfırlanır, eski bulut satırları yok sayılır */
     TSH=localSecs()||{};DIRTY={};
     var rem={},max=null,k;
     rows.forEach(function(x){rem[x.key]=x;if(x.updated_at&&(!max||x.updated_at>max))max=x.updated_at});
@@ -11266,17 +11586,17 @@ async function tinit(uid){
       else if(k==="les"&&lu===undefined&&!isDefLes(TSH.les)&&isDefLes(row.data)){TUA[k]=Math.max(nowS(),Number(row.ua)||0);DIRTY[k]=1}
     }
     saveTUA();
-    if(max)lset(KTC,max);
+    if(max0||max)lset(KTC,max0||max);
     tfails=0;
     tsubscribe();
     tpoke(0);
   }finally{
-    clearTimeout(holdT);h.hold(false);
+    clearTimeout(holdT);h.hold(false);openGate();
   }
 }
 function tstart(){
   var uid=USER.id;TDIS=false;TOK=false;
-  if(!hk())return;
+  if(!hk()){openGate();return}
   tinit(uid).catch(function(e){TOK=false;tfail(e);if(!TDIS)setTimeout(function(){if(USER&&USER.id===uid&&!TOK)tstart()},15000)});
 }
 function tstop(){TOK=false;clearTimeout(tpt);tunsub()}
@@ -11288,7 +11608,7 @@ function wipeLocal(){
 }
 function startSync(u){
   if(USER&&USER.id===u.id){USER=u;return}
-  USER=u;
+  USER=u;GATE=true;setTimeout(openGate,10000);
   var prev=lget(KU),p=Promise.resolve();
   if(prev&&prev!==u.id){p=wipeLocal().catch(function(){});TUA={};saveTUA();lset(KTC,null)}   /* başka hesap: önceki hesabın soruları silinir */
   lset(KU,u.id);
@@ -11465,7 +11785,47 @@ function injectAcc(){
 var setEl=document.getElementById("set");
 if(setEl){new MutationObserver(injectAcc).observe(setEl,{childList:true,subtree:true});injectAcc()}
 
-window.PaceCloud={state:function(){return STATE},user:function(){return USER},syncNow:function(){return pull().then(push).then(function(){return pullT()})}};
+/* ---------- Tüm verileri sıfırla: bulut tarafı ----------
+   Sıra önemli: eşitleme dondurulur → sorular buluttan silinmiş işaretlenir → fotoğraflar silinir → "wipe" damgası yazılır
+   → buluttan hiç canlı soru kalmadığı doğrulanır. Herhangi biri başarısız olursa hiçbir şey sıfırlanmaz, eşitleme devam eder. */
+function isMissingT(e){var m=String((e&&(e.message||e.code))||e||"");return!!(e&&(e.code==="42P01"||e.code==="PGRST205"||/pace_timer|schema cache|does not exist/i.test(m)))}
+async function removeFiles(){
+  var bk=sb.storage.from(BUCKET),paths=[],off=0,i;
+  for(;;){
+    var r=await bk.list(USER.id,{limit:1000,offset:off});
+    if(r.error)throw r.error;
+    var d=r.data||[];d.forEach(function(f){if(f&&f.name)paths.push(USER.id+"/"+f.name)});
+    if(d.length<1000)break;off+=1000;
+  }
+  for(i=0;i<paths.length;i+=100){var x=await bk.remove(paths.slice(i,i+100));if(x.error)throw x.error}
+}
+async function wipeRemote(){
+  if(!sb||!USER)return{ok:false,why:"nocloud"};
+  if(navigator.onLine===false)return{ok:false,why:"offline"};
+  var uid=USER.id;
+  FROZEN=true;clearTimeout(pt);clearTimeout(tpt);unsub();tunsub();
+  try{
+    try{await Promise.race([pushP||Promise.resolve(),new Promise(function(r){setTimeout(r,5000)})])}catch(e){}
+    var ts=Math.max(Date.now()+OFF,WIPE+1),iso=new Date().toISOString();
+    var r=await sb.from(TABLE).update({deleted_at:iso,ua:ts,updated_at:iso}).eq("user_id",uid).is("deleted_at",null);
+    if(r.error)throw r.error;
+    try{await removeFiles()}catch(e){if(window.console)console.warn("Pace sıfırlama (dosyalar):",e)}
+    var w=await sb.from(TT).upsert({user_id:uid,key:"wipe",data:{ts:ts,by:DEV},ua:ts},{onConflict:"user_id,key"});
+    if(w.error&&!isMissingT(w.error))throw w.error;
+    try{await sb.from(TT).delete().eq("user_id",uid).neq("key","wipe")}catch(e){}   /* silme izni yoksa sorun değil: damgadan eski satırlar zaten yok sayılır */
+    var v=await sb.from(TABLE).select("id",{count:"exact",head:true}).eq("user_id",uid).is("deleted_at",null);
+    if(v.error)throw v.error;
+    if(v.count>0)throw new Error("bulutta "+v.count+" soru kaldı");
+    WIPE=ts;lset(KW,String(ts));
+    return{ok:true};
+  }catch(e){
+    FROZEN=false;if(window.console)console.warn("Pace sıfırlama (bulut):",e);
+    try{if(USER&&USER.id===uid){subscribe();if(TOK)tsubscribe();poke(500);tpoke(500)}}catch(x){}
+    return{ok:false,why:navigator.onLine===false?"offline":"err"};
+  }
+}
+
+window.PaceCloud={wipeRemote:wipeRemote,state:function(){return STATE},user:function(){return USER},syncNow:function(){return pull().then(push).then(function(){return pullT()})}};
 
 /* Başlat: kütüphane arka planda yüklenir; kayıtlı oturum varsa uygulama hemen açık kalır */
 libReady().catch(function(){if(H.classList.contains("pc-lock")){/* giriş denemesinde hata gösterilecek */}else setState("offline")});
