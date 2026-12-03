@@ -4107,7 +4107,8 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #kmcal .kcrb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 16px/1.2 Inter,system-ui,sans-serif}
 #kmcal .kcrb b mark{background:color-mix(in srgb,var(--c) 38%,transparent);color:inherit;border-radius:4px;padding:0 1px}
 #kmcal .kcrb small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13.5px/1.2 Inter,system-ui,sans-serif;color:var(--dim)}
-#kmcal .kcrt{flex:none;max-width:42%;font:600 13.5px/1.2 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg);opacity:.75;white-space:nowrap}
+#kmcal .kcrt{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:500 16px/1.2 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg);white-space:nowrap}
+#kmcal .kcrt .e{color:var(--dim)}
 #kmcal .kcs0{margin:70px 20px 0;text-align:center;color:var(--dim);font:500 15px/1.5 Inter,system-ui,sans-serif}
 #kmcal .kcs0 b{display:block;margin-bottom:6px;color:var(--fg);font:800 20px/1.2 "Baloo 2",system-ui,sans-serif}
 #kmcal .kcm{display:flex;justify-content:center;align-items:center;gap:4px;height:6px}
@@ -12267,7 +12268,7 @@ function hl(t,q){
   return i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length))}
 function sCard(x,q){
   var o=x.o,d=pk(x.ds),sub=d.getDate()+" "+MN[d.getMonth()]+" "+d.getFullYear(),
-  tm2=o.ad?"Tüm gün":hm(o.s)+" – "+hm(o.e);
+  tm2=o.ad?"<span>Tüm gün</span>":"<span>"+hm(o.s)+"</span><span class=\"e\">"+hm(o.e)+"</span>";
   if(o.hd)sub+=" · "+(o.hd==="w"?"Uluslararası gün":"Özel gün");
   else if(o.r&&o.r.f)sub+=" · "+(RL[o.r.f]||"Tekrar");
   return'<button type="button" class="kcrs" data-ds="'+x.ds+'" style="--c:'+esc(o.c||CE[0])+'"><i class="kcrp"></i><span class="kcrb"><b>'+hl(o.t||"Adsız etkinlik",q)+'</b><small>'+esc(sub)+'</small></span><span class="kcrt">'+tm2+'</span></button>'}
