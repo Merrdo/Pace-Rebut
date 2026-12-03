@@ -3807,7 +3807,7 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #kmd .kmpz .kmpi{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 56px)}
 #kmd #kmls .kmpi{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 #kmd .kmpz .kme{opacity:0;transform:translateY(16px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
-#kmd.st #kmst .kme,#kmd.ls #kmls .kme{opacity:1;transform:none;transition:opacity .75s var(--ease) calc(var(--i,0)*70ms + 240ms),transform .85s var(--ease) calc(var(--i,0)*70ms + 240ms)}
+#kmd.st #kmst .kme,#kmd.ls #kmls .kme{opacity:1;transform:none;transition:opacity .28s var(--ease) calc(var(--i,0)*24ms + 30ms),transform .38s var(--ease) calc(var(--i,0)*24ms + 30ms)}
 #kmd .kmlg{margin:28px 4px 12px;font:700 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
 #kmd .kmpb>p+.kmlg{margin-top:0}
 
@@ -3954,8 +3954,7 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 <div id="kmd" role="main" aria-label="Yakala">
   <header class="kmh">
     <span class="kmn">Pace</span>
-    <span class="kmhr"><span class="kms" id="kms" data-s="off"><i></i><b id="kmss">Eşitleme kapalı</b></span>
-    <span class="kmgsp"></span></span>
+    <span class="kmhr"><span class="kmgsp"></span></span>
   </header>
   <div class="kmscr" id="kmscr"></div>
   <div class="kmhub" id="kmhub">
@@ -9903,7 +9902,7 @@ function card(t){var d=t==="dark";
 (function(){
 var $=function(i){return document.getElementById(i)};
 var root=$("kmd");if(!root)return;
-var btn=$("kmb"),inp=$("kmf"),cam=$("kmfc"),alt=$("kmalt"),th=$("kmth"),turl=[],t1=$("kmt1"),t2=$("kmt2"),cnt=$("kmv"),to=$("kmto"),chip=$("kms"),chipT=$("kmss");
+var btn=$("kmb"),inp=$("kmf"),cam=$("kmfc"),alt=$("kmalt"),th=$("kmth"),turl=[],t1=$("kmt1"),t2=$("kmt2"),cnt=$("kmv"),to=$("kmto"),chip=$("kms"),chipT=$("kmss");/* etiket kaldırıldı */
 var hold=0,IDLE1="Soru ekle",IDLE2="Dokununca kamera açılır",MAX=1800,TMAX=640,toT=0,rsT=0,DB=null,busy=false;
 function say(a,b){[[t1,a],[t2,b]].forEach(function(p){if(p[0].textContent===p[1])return;p[0].textContent=p[1];p[0].classList.remove("kmsw");void p[0].offsetWidth;p[0].classList.add("kmsw")})}
 function toast(m){to.textContent=m;to.classList.add("on");clearTimeout(toT);toT=setTimeout(function(){to.classList.remove("on")},2600)}
@@ -10358,7 +10357,7 @@ document.addEventListener("visibilitychange",function(){
 window.DDKumanda={
   pending:function(){return all().then(function(a){return a.filter(function(x){return x.src==="kumanda"&&x.sy===0})})},
   markSynced:function(ids){return all().then(function(a){var s={};ids.forEach(function(i){s[i]=1});return Promise.all(a.filter(function(x){return s[x.id]}).map(function(x){x.sy=1;return put(x)}))})},
-  status:function(s,t){chip.dataset.s=s==="ok"?"ok":"off";chipT.textContent=t||(s==="ok"?"Tablete bağlı":"Eşitleme kapalı")},
+  status:function(s,t){if(!chip||!chipT)return;chip.dataset.s=s==="ok"?"ok":"off";chipT.textContent=t||(s==="ok"?"Tablete bağlı":"Eşitleme kapalı")},
   refresh:function(){restoreStack();if(root.classList.contains("qp"))all().then(function(a){a=a.filter(function(x){return x&&x.thumb});a.sort(function(x,y){return(x.ts||0)-(y.ts||0)});qSet(a,{keep:qpg.scrollHeight-qpg.scrollTop})},function(){})}
 };
 })();
