@@ -3113,7 +3113,7 @@ try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo
 /* ===== Yakala > Hub > Süre (telefon) =====
    Süre sayfası tablettekiyle aynı mantığı kullanır; telefon yerleşimi referans dosyadan alındı.
    Alt gezinme çubuğu YOK: sayfaya Hub'daki "Süre" seçeneğinden girilir, sol üstteki geri düğmesiyle Yakala'ya dönülür. */
-html.kmd:not(.sure) body>*:not(#kmd):not(#sup){display:none!important}
+html.kmd:not(.sure) body>*:not(#kmd):not(:where(#sup)){display:none!important}
 html.kmd.sure{--app-h:max(100vh,100lvh,100dvh);--top:52px;--tab-h:0px;--tap:48px}
 html.kmd.sure,html.kmd.sure body{overflow:hidden}
 html.kmd.sure .dock{display:none!important}
@@ -3908,7 +3908,7 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #sup .suin{max-width:620px;margin:0 auto}
 #sup h2{font:800 38px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em}
 #sup .sulead{margin:10px 0 0;color:var(--dim);font:500 16px/1.4 Inter,system-ui,sans-serif}
-#sup .sug{margin:36px 4px 12px;font:700 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+#sup .sug{margin:36px 4px 12px;font:800 15px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
 #sup .sucd{padding:4px 18px;border-radius:26px;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 10px 26px -16px rgba(17,17,17,.22)}
 #sup .sucd .pm-row{padding:15px 0}
 #sup .sucd .pm-row+.pm-row,#sup #snl{border-top:1.5px solid var(--surf2)}
@@ -3917,7 +3917,7 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #sup .sucd .pm-stp output{min-width:62px;font-size:19px}
 /* Ses seviyesi ve ses listesi */
 #sup .sn-vr{padding:14px 0}
-#sup .sn-g{margin:16px 0 2px;font:700 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--dim)}
+#sup .sn-g{margin:16px 0 2px;font:700 14px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;color:var(--fg)}
 #sup .sn-r{padding:10px 0}
 #sup .sn-r+.sn-r{border-top:0}
 #sup #snl{padding-bottom:8px}
@@ -3929,20 +3929,6 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #sup .sufo p{flex:1;color:var(--dim);font:500 13px/1.35 Inter,system-ui,sans-serif}
 #sup .sulk{flex:none;padding:8px 2px;border:0;background:none;color:var(--fg);font:700 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--dim);-webkit-tap-highlight-color:transparent}
 #sup .sulk:active{opacity:.55}
-/* Görünüm: iki küçük kart */
-#sup .sutl{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
-#sup .sutt{display:block;width:100%;padding:8px 8px 12px;border:0;border-radius:20px;background:transparent;color:var(--fg);text-align:left;box-shadow:inset 0 0 0 1.5px var(--surf2);transition:box-shadow .3s var(--ease),transform .45s var(--sp);-webkit-tap-highlight-color:transparent;outline:none}
-#sup .sutt:active{transform:scale(.97);transition-duration:.12s}
-#sup .sutt.on{box-shadow:inset 0 0 0 2.5px var(--fg)}
-#sup .sutt:focus-visible{box-shadow:inset 0 0 0 2.5px var(--dim)}
-#sup .suth{position:relative;display:block;height:78px;border-radius:14px;overflow:hidden}
-#sup .sutt[data-t=light] .suth{background:#f4f2ee;color:#111;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.07)}
-#sup .sutt[data-t=dark] .suth{background:#000;color:#f4f4f2;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
-#sup .suth u{position:absolute;left:50%;top:44%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid currentColor;box-sizing:border-box;text-decoration:none}
-#sup .suth i{position:absolute;left:50%;bottom:10px;width:24px;height:4px;margin-left:-12px;border-radius:2px;background:currentColor;opacity:.25}
-#sup .sutn{display:block;padding:10px 4px 0}
-#sup .sutn b{display:block;font:800 18px/1.1 "Baloo 2",system-ui,sans-serif}
-#sup .sutn small{display:block;margin-top:3px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--dim)}
 /* Açılırken bölümler sırayla süzülür */
 #sup.on .sug,#sup.on .sucd,#sup.on .sufo{animation:suin .7s var(--ease) calc(var(--i,0)*70ms + 160ms) backwards}
 @keyframes suin{from{opacity:0;transform:translateY(14px)}}
@@ -4337,11 +4323,6 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       <div class="pm-row"><div><b>Saat basamağı</b><small>Bir saati geçmeden de 00 olarak göster</small></div><button class="tg" data-sk="h" role="switch" aria-label="Saat basamağı"><i></i></button></div>
     </div>
 
-    <div class="sug" style="--i:3">Görünüm</div>
-    <div class="sucd sutl" id="sutl" role="radiogroup" aria-label="Görünüm" style="--i:3">
-      <button class="sutt" type="button" role="radio" aria-checked="false" data-t="light"><span class="suth"><u></u><i></i></span><span class="sutn"><b>Açık</b><small>Sıcak krem</small></span></button>
-      <button class="sutt" type="button" role="radio" aria-checked="false" data-t="dark"><span class="suth"><u></u><i></i></span><span class="sutn"><b>Koyu</b><small>Saf siyah</small></span></button>
-    </div>
   </div></div>
 </section>
 
@@ -5157,9 +5138,8 @@ function pStep(b){
 function pStop(){clearTimeout(PH1);clearInterval(PH2)}
 function sRender(){$$("#sup [data-sk]").forEach(function(b){var o=!!SS[b.dataset.sk];b.classList.toggle("on",o);b.setAttribute("aria-checked",o)})}
 function sApply(){sRender();savT();paint()}
-function thPaint(){var c=window.DDTheme&&DDTheme.get()==="dark"?"dark":"light";$$("#sup .sutt").forEach(function(b){var o=b.dataset.t===c;b.classList.toggle("on",o);b.setAttribute("aria-checked",o)})}
 function suOpen(){
-  mnSet(false);snR();pRender();sRender();thPaint();
+  mnSet(false);snR();pRender();sRender();
   var g=$("#sup");$("#susc").scrollTop=0;g.classList.add("on");g.setAttribute("aria-hidden","false");
 }
 function suClose(){
@@ -5175,8 +5155,6 @@ $("#sup").addEventListener("click",function(e){
   if(c){var n=pcl(PS);n.r=+c.dataset.pr;pApply(n);try{navigator.vibrate&&navigator.vibrate(3)}catch(x){}return}
   var b=e.target.closest("[data-pk]");if(b){if(e.detail===0)pStep(b);return}
   if(e.target.closest("#pdf")){pApply(pcl(PDF));return}
-  var th=e.target.closest(".sutt");
-  if(th&&window.DDTheme){DDTheme.set(th.dataset.t);thPaint();try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}}
 });
 /* Artı / eksi düğmesine basılı tutunca değer hızla değişir */
 $("#sup").addEventListener("pointerdown",function(e){
@@ -5185,7 +5163,6 @@ $("#sup").addEventListener("pointerdown",function(e){
   if(!pStep(b))return;
   PH1=setTimeout(function(){PH2=setInterval(function(){if(!pStep(b))pStop()},90)},420);
 });
-try{new MutationObserver(thPaint).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
 window.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#sup").classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();suClose()}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#stsheet").classList.contains("on")){e.preventDefault();stClose()}});
 /* Çalışma takibi: kronometre, geri sayım ve Pomodoro odak süresi güne yazılır */
