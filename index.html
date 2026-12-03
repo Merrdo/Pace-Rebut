@@ -16,7 +16,10 @@ window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJI
   if(!/^https?:\/\//.test(c.url)||!c.key)return;
   h.classList.add("pc-cfg");
   var ok=false;
-  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.+-auth-token$/.test(k)){var j=JSON.parse(localStorage.getItem(k));if(j&&j.refresh_token){ok=true;break}}}}catch(e){}
+  [function(){return localStorage},function(){return sessionStorage}].forEach(function(g){
+    if(ok)return;
+    try{var st=g();for(var i=0;i<st.length;i++){var k=st.key(i);if(/^sb-.+-auth-token$/.test(k)){var j=JSON.parse(st.getItem(k));if(j&&j.refresh_token){ok=true;break}}}}catch(e){}
+  });
   if(!ok)h.classList.add("pc-lock");
 })();
 </script>
@@ -3685,6 +3688,102 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
   #pcauth .pcbg i{animation:none!important}
   #pcauth .pcfy,#pcauth .pcph b:after,#pcauth .pcph u{display:none}
 }
+<style id="pcauth-css2">
+/* ===== Giriş ekranı v2: sade, tek renk zemin. Tablet, dikey ve yatay telefon aynı tasarım dili ===== */
+#pcauth .pcbr{display:none}
+/* Beni hatırla (tüm boyutlar) */
+.pcrm{position:relative;display:inline-flex;align-items:center;gap:11px;align-self:flex-start;margin:2px 0 0;padding:6px 4px 6px 2px;cursor:pointer;-webkit-user-select:none;user-select:none;font:500 15px/1.2 Inter,system-ui,sans-serif;color:var(--dim);transition:color .3s var(--ease);-webkit-tap-highlight-color:transparent}
+.pcrm input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.pcrm i{position:relative;flex:none;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1.8px color-mix(in srgb,var(--fg) 26%,transparent);background:transparent;transition:background .35s var(--ease),box-shadow .35s var(--ease),transform .5s var(--sp)}
+.pcrm i svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pcrm i path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s var(--ease)}
+.pcrm input:checked+i{background:var(--fg);box-shadow:inset 0 0 0 1.8px var(--fg)}
+.pcrm input:checked+i path{stroke-dashoffset:0;transition-delay:.08s}
+.pcrm input:checked~span{color:var(--fg)}
+.pcrm:active i{transform:scale(.88)}
+.pcrm input:focus-visible+i{box-shadow:inset 0 0 0 1.8px var(--fg),0 0 0 4px color-mix(in srgb,var(--fg) 16%,transparent)}
+.pcrm:hover{color:var(--fg)}
+#pcauth{scrollbar-width:none}#pcauth::-webkit-scrollbar{display:none}
+
+@media screen{
+  #pcauth{background:var(--bg)}
+  #pcauth .pcbg,#pcauth .pcgr,#pcauth .pcs,#pcauth .pch .pcl,#pcauth .pch p{display:none}
+  #pcauth .pcbr{display:block}
+
+  /* sayfa: kaydırma gerektirmez, içerik ortalanır */
+  #pcauth .pcw{min-height:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:max(32px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(32px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
+
+  /* marka */
+  #pcauth .pcbr{text-align:center;margin-bottom:clamp(36px,6.5vh,64px)}
+  #pcauth .pcwm{display:flex;justify-content:center;font:800 clamp(88px,13vmin,132px)/.86 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.045em;color:var(--fg);padding-bottom:.06em}
+  #pcauth .pcwm span{display:inline-block;animation:pclt 1.15s var(--ease) backwards;animation-delay:calc(var(--i)*75ms + 120ms)}
+  #pcauth .pctg{margin-top:clamp(12px,2vh,18px);font:500 clamp(16px,2.3vmin,19px)/1.4 Inter,system-ui,sans-serif;letter-spacing:.005em;color:var(--dim);animation:pcfd2 1s var(--ease) .62s backwards}
+  @keyframes pclt{from{opacity:0;transform:translateY(.22em);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes pcfd2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* giriş akışı: yumuşak, zıplamasız */
+  #pcauth .pca{animation:pcin2 .95s var(--ease) backwards;animation-delay:calc(var(--d,0)*110ms + 700ms)}
+  #pcauth .pcbr.pca{animation:none}
+  @keyframes pcin2{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+
+  /* başlık */
+  #pcauth .pch{max-width:none;width:min(100%,380px);text-align:left}
+  #pcauth .pch h1{margin:0 0 18px;font:700 26px/1.15 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em}
+
+  /* form: kartsız, doğrudan zeminde */
+  #pcauth .pcc{width:min(100%,380px);padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  html[data-theme=dark] #pcauth .pcc{box-shadow:none}
+  #pcauth .pcf{gap:10px}
+  #pcauth .pcfd>svg.pci{display:none}
+  #pcauth .pcfd input{height:60px;padding:24px 52px 6px 20px;border-radius:16px;background:var(--surf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 10%,transparent);transition:box-shadow .35s var(--ease),background .35s}
+  #pcauth .pcfd input:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 22%,transparent)}
+  #pcauth .pcfd input:focus{box-shadow:inset 0 0 0 1.8px var(--fg)}
+  #pcauth .pcf.bad .pcfd input{box-shadow:inset 0 0 0 1.8px var(--pcr)}
+  #pcauth .pcfd span{left:20px}
+  #pcauth .pcey{right:8px}
+  #pcauth .pcx{margin-top:-10px}
+  #pcauth .pcc.up .pcx{margin-top:0}
+  #pcauth .pcrm{margin-top:4px}
+
+  /* düğme: sade, parıltısız */
+  #pcauth .pcb{height:60px;margin-top:8px;border-radius:16px;font:700 17px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:.005em;box-shadow:none;transition:transform .45s var(--ease),background .4s var(--ease),opacity .3s}
+  #pcauth .pcb:before{display:none}
+  #pcauth .pcb:hover{transform:translateY(-1px)}
+  #pcauth .pcb:active{transform:scale(.985)}
+  #pcauth .pcb.done{box-shadow:none}
+  #pcauth .pcsw{margin-top:10px;font-size:15px}
+  #pcauth .pcc.shake{animation:pcsk2 .55s var(--ease)}
+  @keyframes pcsk2{20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(1.5px)}}
+}
+
+/* tablet yatay: solda marka, sağda form */
+@media (min-width:640px) and (orientation:landscape){
+  #pcauth .pcw{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(72px,11vw,160px);align-content:center;justify-content:center;width:min(100%,1120px);margin:0 auto;padding-left:56px;padding-right:56px}
+  #pcauth .pcbr{grid-column:1;grid-row:1/-1;align-self:center;text-align:left;margin:0}
+  #pcauth .pcwm{justify-content:flex-start;font-size:clamp(110px,19vmin,190px)}
+  #pcauth .pch{grid-column:2;grid-row:2}
+  #pcauth .pcc{grid-column:2;grid-row:3}
+}
+@media (max-height:620px) and (orientation:portrait){
+  #pcauth .pcbr{margin-bottom:22px}#pcauth .pcwm{font-size:72px}#pcauth .pctg{display:none}
+}
+/* yatay telefon: kısa ekran, sıkışık ama kaydırmasız */
+@media (orientation:landscape) and (max-height:520px){
+  #pcauth .pcw{grid-template-columns:minmax(0,1fr) minmax(260px,320px);column-gap:clamp(28px,6vw,64px);padding-top:max(14px,env(safe-area-inset-top,0px));padding-bottom:max(14px,env(safe-area-inset-bottom,0px));padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+  #pcauth .pcwm{font-size:clamp(64px,22vh,104px)}
+  #pcauth .pctg{margin-top:8px;font-size:15px}
+  #pcauth .pch h1{margin-bottom:10px;font-size:21px}
+  #pcauth .pcf{gap:8px}
+  #pcauth .pcfd input{height:50px;padding-top:21px;border-radius:14px}
+  #pcauth .pcfd span{font-size:15px}
+  #pcauth .pcrm{margin-top:0;padding-top:2px;padding-bottom:2px}
+  #pcauth .pcb{height:50px;margin-top:4px;border-radius:14px}
+  #pcauth .pcsw{margin-top:4px;padding:6px}
+  #pcauth .pcx{margin-top:-8px}
+}
+@media (prefers-reduced-motion:reduce){
+  #pcauth .pcwm span,#pcauth .pctg,#pcauth .pca{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -3697,6 +3796,10 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
       <div class="pcln"></div>
       <div class="pcph"><b></b><u></u></div>
       <div class="pcfy"></div>
+    </div>
+    <div class="pcbr" aria-hidden="false">
+      <div class="pcwm" role="img" aria-label="Pace"><span style="--i:0" aria-hidden="true">P</span><span style="--i:1" aria-hidden="true">a</span><span style="--i:2" aria-hidden="true">c</span><span style="--i:3" aria-hidden="true">e</span></div>
+      <p class="pctg">Soruyu çek, tablete gelsin.</p>
     </div>
     <div class="pch pca" style="--d:1">
       <span class="pcl"><i></i>Pace</span>
@@ -3727,6 +3830,7 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
           </label>
         </div></div>
         <div class="pcm" id="pcm" role="alert" aria-live="assertive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg><span id="pcmt"></span></div>
+        <label class="pcrm" for="pcrm"><input type="checkbox" id="pcrm" checked><i><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 12.8l4 4 8-8.6"/></svg></i><span>Beni hatırla</span></label>
         <button class="pcb" id="pcb" type="submit">
           <span class="lb"><b id="pcbl">Giriş yap</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <svg class="sp" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="20"/></svg>
@@ -3735,7 +3839,6 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
       </form>
       <button class="pcsw" id="pcsw" type="button"><span id="pcswt">Hesabın yok mu?</span> <b id="pcswb">Hesap oluştur</b></button>
     </div>
-    <div class="pcft pca" style="--d:3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg><span>Oturum bu cihazda açık kalır, tekrar girmen gerekmez.</span></div>
   </div>
 </div>
 <div id="kmd" role="main" aria-label="Yakala">
@@ -10816,6 +10919,13 @@ function stopSync(){USER=null;clearInterval(timer);clearTimeout(pt);unsub();tsto
 window.addEventListener("offline",refreshState);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&USER){pull();push();resumeT();tpoke(0)}});
 
+/* ---------- Beni hatırla: işaretliyse oturum kalıcı (localStorage), değilse yalnızca bu açılış (sessionStorage) ---------- */
+var AUTHST={
+  getItem:function(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(e){return null}},
+  setItem:function(k,v){try{if(lget("pq-remember")!=="0"){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}}catch(e){}},
+  removeItem:function(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}
+};
+
 /* ---------- Supabase kütüphanesi ---------- */
 var libP=null;
 function loadScript(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.async=true;s.onload=res;s.onerror=function(){s.remove();rej(new Error("yüklenemedi"))};document.head.appendChild(s)})}
@@ -10829,7 +10939,7 @@ function libReady(){
   if(sb)return Promise.resolve(sb);
   if(!libP){
     libP=loadLib().then(function(){
-      sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+      sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:AUTHST}});
       sb.auth.onAuthStateChange(function(ev,s){
         setTimeout(function(){
           if(s&&s.user){hideLogin();startSync(s.user)}
@@ -10844,7 +10954,8 @@ function libReady(){
 }
 
 /* ---------- Giriş ekranı ---------- */
-var ov=$("#pcauth"),form=$("#pcf"),em=$("#pce"),pw=$("#pcp"),pw2=$("#pcp2"),msg=$("#pcm"),mt=$("#pcmt"),btn=$("#pcb"),eye=$("#pceye"),card=$("#pcc"),MODE="in";
+var ov=$("#pcauth"),form=$("#pcf"),em=$("#pce"),pw=$("#pcp"),pw2=$("#pcp2"),msg=$("#pcm"),mt=$("#pcmt"),btn=$("#pcb"),eye=$("#pceye"),card=$("#pcc"),rmb=$("#pcrm"),MODE="in";
+if(rmb){rmb.checked=lget("pq-remember")!=="0";var pe=lget("pq-email");if(pe&&rmb.checked&&em&&!em.value)em.value=pe}
 function setMsg(t,info){
   if(!t){msg.classList.remove("on");form.classList.remove("bad");return}
   mt.textContent=t;msg.classList.toggle("info",!!info);msg.classList.add("on");
@@ -10890,7 +11001,7 @@ function hideLogin(){
   btn.classList.remove("load");btn.classList.add("done");
   setTimeout(function(){
     ov.classList.add("out");H.classList.remove("pc-lock");
-    setTimeout(function(){ov.classList.remove("out");btn.classList.remove("done");em.value="";pw.value=""},760);
+    setTimeout(function(){ov.classList.remove("out");btn.classList.remove("done");em.value=(rmb&&rmb.checked&&lget("pq-email"))||"";pw.value=""},760);
   },620);
 }
 if(form){
@@ -10907,6 +11018,8 @@ if(form){
       if(pass!==pw2.value){setMsg("Şifreler eşleşmiyor.");pw2.focus();return}
     }
     setMsg("");btn.classList.add("load");
+    lset("pq-remember",rmb&&!rmb.checked?"0":"1");
+    if(rmb&&rmb.checked)lset("pq-email",email);else lset("pq-email",null);
     try{
       await libReady();
       var r;
