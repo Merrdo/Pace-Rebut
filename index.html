@@ -4046,15 +4046,11 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #kmcal input,#kmcal textarea{-webkit-user-select:text;user-select:text;font-family:Inter,system-ui,sans-serif;color:var(--fg);border:0;outline:0;background:none}
 #kmcal button{-webkit-tap-highlight-color:transparent}
 #kmcal svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#kmcal .kctop{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:var(--tp) 24px 14px;background:linear-gradient(var(--bg) 76%,transparent);pointer-events:none}
+#kmcal .kctop{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:var(--tp) 24px 14px;background:linear-gradient(var(--bg) 76%,transparent);pointer-events:none}
 #kmcal .kctop>*{pointer-events:auto}
 #kmcal .kcb{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.25);transition:transform .5s var(--sp)}
 #kmcal .kcb:active{transform:scale(.9);transition-duration:.12s}
 #kmcal .kcb svg{width:22px;height:22px}
-#kmcal .kcsg{position:relative;flex:1;min-width:0;display:flex;height:44px;padding:4px;border-radius:22px;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.25);--i:0}
-#kmcal .kcsg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:18px;background:var(--fg);transform:translateX(calc(var(--i)*100%));transition:transform .55s var(--ease)}
-#kmcal .kcsg button{position:relative;flex:1;min-width:0;border-radius:18px;font:700 15px/1 "Baloo 2",system-ui,sans-serif;color:var(--fg);transition:color .3s var(--ease)}
-#kmcal .kcsg button.on{color:var(--bg)}
 #kmcal .kcsc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(var(--tp) + 64px) 24px calc(env(safe-area-inset-bottom,0px) + 56px)}
 #kmcal .kcin.l{animation:kcl .42s var(--ease)}#kmcal .kcin.r{animation:kcr .42s var(--ease)}
 @keyframes kcl{from{opacity:0;transform:translateX(34px)}}@keyframes kcr{from{opacity:0;transform:translateX(-34px)}}
@@ -4242,7 +4238,6 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
   <section class="kmpz" id="kmcal" aria-label="Takvim" aria-hidden="true">
     <div class="kctop">
       <button class="kcb" id="kcbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="kcsg" id="kcsg" role="tablist" aria-label="Takvim görünümü"><i></i><button type="button" role="tab" data-v="m" class="on">Ay</button><button type="button" role="tab" data-v="w">Hafta</button><button type="button" role="tab" data-v="d">Gün</button></div>
       <button class="kcb" id="kcad" type="button" aria-label="Etkinlik ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     </div>
     <div class="kcsc" id="kcsc"><div class="kcin" id="kcin"></div></div>
@@ -12092,19 +12087,14 @@ function dayHTML(ds,R,full,week){
     '<div class="kcth"><b>Not</b></div><div class="kcnb"><textarea id="kcnt" maxlength="2000" rows="3" placeholder="Bu güne not yaz…" aria-label="Not">'+esc(v.n||"")+'</textarea></div>'}
   return h}
 function render(dir){
-  load();var R=rec(),s=pk(S.sel),h=titleHTML();
-  if(S.v==="m")h+=monthHTML(R,s.getMonth())+dayHTML(S.sel,R,true);
-  else if(S.v==="d")h+=stripHTML(R)+dayHTML(S.sel,R,true);
-  else{h+=stripHTML(R);var st=addD(s,-wi(s));for(var i=0;i<7;i++){var ds=dk(addD(st,i));h+='<section class="kcws'+(ds===TODAY()?" t":"")+'" id="kcs-'+ds+'">'+dayHTML(ds,R,false,true)+'</section>'}}
+  load();S.v="m";var R=rec(),s=pk(S.sel);
+  var h=titleHTML()+monthHTML(R,s.getMonth());
   var c=$("kcin");c.className="kcin";c.innerHTML=h;
-  if(dir){void c.offsetWidth;c.classList.add(dir>0?"l":"r")}
-  var sg=$("kcsg");sg.style.setProperty("--i",["m","w","d"].indexOf(S.v));
-  [].forEach.call(sg.querySelectorAll("button"),function(b){var on=b.dataset.v===S.v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)})}
+  if(dir){void c.offsetWidth;c.classList.add(dir>0?"l":"r")}}
 function shift(n){
   var s=pk(S.sel),d;
   if(n===0)d=new Date();
-  else if(S.v==="m"){var m=s.getMonth()+n;d=new Date(s.getFullYear(),m,Math.min(s.getDate(),new Date(s.getFullYear(),m+1,0).getDate()))}
-  else d=addD(s,n*(S.v==="w"?7:1));
+  else{var m=s.getMonth()+n;d=new Date(s.getFullYear(),m,Math.min(s.getDate(),new Date(s.getFullYear(),m+1,0).getDate()))}
   S.sel=dk(d);render(n);vib(6)}
 /* ---- etkinlik sayfası ---- */
 var E=null,sh=$("kcsh"),pn=sh.querySelector(".kcpn");
@@ -12182,7 +12172,6 @@ sc.addEventListener("input",function(e){
 var tx=0,ty=0,tt=0,sw=false;
 sc.addEventListener("touchstart",function(e){if(e.touches.length!==1||e.target.closest("input,textarea")){sw=false;return}var t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=e.timeStamp;sw=true},{passive:true});
 sc.addEventListener("touchend",function(e){if(!sw)return;sw=false;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.6&&e.timeStamp-tt<700)shift(dx<0?1:-1)},{passive:true});
-$("kcsg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.dataset.v===S.v)return;S.v=b.dataset.v;render();sc.scrollTop=0;vib(5)});
 $("kcad").onclick=function(){openSheet(null,null,S.sel)};
 /* aç / kapat */
 function hubOff(){root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false")}
