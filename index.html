@@ -4100,16 +4100,14 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #kmcal .kcsg2{display:flex;align-items:center;justify-content:space-between;margin:20px 4px 10px;font:800 20px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
 #kmcal .kcsg2:first-child{margin-top:6px}
 #kmcal .kcsg2 em{font:600 13px/1 Inter,system-ui,sans-serif;font-style:normal;color:var(--dim)}
-#kmcal .kcrs{width:100%;display:flex;align-items:center;gap:14px;margin-bottom:10px;padding:12px 16px 12px 12px;text-align:left;border-radius:22px;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -14px rgba(17,17,17,.3);transition:transform .45s var(--sp)}
-#kmcal .kcrs:active{transform:scale(.975);transition-duration:.1s}
-#kmcal .kcrd{flex:none;width:58px;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:16px;background:color-mix(in srgb,var(--c) 22%,var(--surf));color:var(--fg)}
-#kmcal .kcrd small{font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;opacity:.7}
-#kmcal .kcrd b{font:800 24px/1 "Baloo 2",system-ui,sans-serif}
+#kmcal .kcrs{width:100%;display:flex;align-items:center;gap:14px;padding:13px 4px;text-align:left;border-bottom:1px solid var(--surf2);transition:opacity .2s}
+#kmcal .kcrs:active{opacity:.55}
+#kmcal .kcrp{flex:none;align-self:stretch;width:4px;min-height:36px;border-radius:2px;background:var(--c)}
 #kmcal .kcrb{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 #kmcal .kcrb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 16px/1.2 Inter,system-ui,sans-serif}
 #kmcal .kcrb b mark{background:color-mix(in srgb,var(--c) 38%,transparent);color:inherit;border-radius:4px;padding:0 1px}
-#kmcal .kcrb small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px/1.2 Inter,system-ui,sans-serif;color:var(--dim)}
-#kmcal .kcrp{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+#kmcal .kcrb small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13.5px/1.2 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmcal .kcrt{flex:none;max-width:42%;font:600 13.5px/1.2 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg);opacity:.75;white-space:nowrap}
 #kmcal .kcs0{margin:70px 20px 0;text-align:center;color:var(--dim);font:500 15px/1.5 Inter,system-ui,sans-serif}
 #kmcal .kcs0 b{display:block;margin-bottom:6px;color:var(--fg);font:800 20px/1.2 "Baloo 2",system-ui,sans-serif}
 #kmcal .kcm{display:flex;justify-content:center;align-items:center;gap:4px;height:6px}
@@ -12268,12 +12266,11 @@ function hl(t,q){
   var lo=t.toLocaleLowerCase("tr"),i=lo.length===t.length?lo.indexOf(q):-1;
   return i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length))}
 function sCard(x,q){
-  var o=x.o,d=pk(x.ds),cy=new Date().getFullYear(),mt=[];
-  if(o.hd)mt.push(o.hd==="w"?"Uluslararası gün":"Özel gün");
-  else{mt.push(o.ad?"Tüm gün":hm(o.s)+" – "+hm(o.e));
-  if(o.r&&o.r.f)mt.push(RL[o.r.f]||"Tekrar");
-  if(o.n)mt.push(String(o.n).replace(/\s+/g," ").trim())}
-  return'<button type="button" class="kcrs" data-ds="'+x.ds+'" style="--c:'+esc(o.c||CE[0])+'"><span class="kcrd"><small>'+GN[wi(d)]+'</small><b>'+d.getDate()+'</b><small>'+MN[d.getMonth()].slice(0,3)+(d.getFullYear()!==cy?" "+String(d.getFullYear()).slice(2):"")+'</small></span><span class="kcrb"><b>'+hl(o.t||"Adsız etkinlik",q)+'</b><small>'+esc(mt.join(" · "))+'</small></span></button>'}
+  var o=x.o,d=pk(x.ds),sub=d.getDate()+" "+MN[d.getMonth()]+" "+d.getFullYear(),
+  tm2=o.ad?"Tüm gün":hm(o.s)+" – "+hm(o.e);
+  if(o.hd)sub+=" · "+(o.hd==="w"?"Uluslararası gün":"Özel gün");
+  else if(o.r&&o.r.f)sub+=" · "+(RL[o.r.f]||"Tekrar");
+  return'<button type="button" class="kcrs" data-ds="'+x.ds+'" style="--c:'+esc(o.c||CE[0])+'"><i class="kcrp"></i><span class="kcrb"><b>'+hl(o.t||"Adsız etkinlik",q)+'</b><small>'+esc(sub)+'</small></span><span class="kcrt">'+tm2+'</span></button>'}
 function renderS(){
   var q=si.value.trim().toLocaleLowerCase("tr"),a=[],t=TODAY();
   $("kcsx").hidden=!si.value;
