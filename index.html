@@ -3901,6 +3901,7 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #sup{position:fixed;inset:0;z-index:240;background:var(--bg);color:var(--fg);transform:translateY(100%);visibility:hidden;transition:transform .62s cubic-bezier(.32,.72,0,1),visibility 0s .62s;will-change:transform}
 #sup.on{transform:none;visibility:visible;transition-delay:0s}
 #sup .subk{position:absolute;left:max(24px,env(safe-area-inset-left));top:max(56px,7lvh);z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--surf);color:var(--fg);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.3);transition:transform .5s var(--sp);-webkit-tap-highlight-color:transparent}
+#sup .suge{left:auto;right:max(24px,env(safe-area-inset-right))}
 #sup .subk:active{transform:scale(.9);transition-duration:.12s}
 #sup .subk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #sup .sutop{position:absolute;left:0;right:0;top:0;z-index:2;height:calc(max(56px,7lvh) + 52px);background:linear-gradient(var(--bg) 60%,transparent);pointer-events:none}
@@ -4300,6 +4301,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
 <section id="sup" role="dialog" aria-modal="true" aria-label="Süre ayarları" aria-hidden="true">
   <div class="sutop"></div>
   <button class="subk" id="subk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="subk suge" id="suge" type="button" aria-label="Genel ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   <div class="susc" id="susc"><div class="suin">
     <h2>Süre ayarları</h2>
     <p class="sulead">Sesleri, Pomodoro'yu ve kronometreyi tek yerden ayarla. Değişiklikler anında kaydedilir.</p>
@@ -5165,6 +5167,13 @@ $("#sup").addEventListener("pointerdown",function(e){
 });
 window.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#sup").classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();suClose()}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#stsheet").classList.contains("on")){e.preventDefault();stClose()}});
+/* Sağ üstteki çark: genel ayarlara (Yakala > Ayarlar) götürür */
+$("#suge").onclick=function(){
+  var H=document.documentElement,x=document.getElementById("mxb");
+  if(window.KMSettings&&KMSettings.open)KMSettings.open();
+  suClose();
+  if(H.classList.contains("sure")&&x)x.click();
+};
 /* Çalışma takibi: kronometre, geri sayım ve Pomodoro odak süresi güne yazılır */
 var STH=0,SL=0,SLS=Date.now(),STS={sel:"",wo:0,mo:0,dir:0},STI=0,STK=-1,SDAY=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
 function dk(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
@@ -10432,7 +10441,7 @@ function pageSet(c,id,on){
 function hubOff(){root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false")}
 function stOpen(){hubOff();paintRows();pageSet("st","kmst",true);vib(8)}
 function stClose(){modal(false);pageSet("ls","kmls",false);pageSet("st","kmst",false)}
-window.KMSettings={close:stClose};
+window.KMSettings={close:stClose,open:stOpen};
 $("kmsb").onclick=stOpen;
 $("kmstb").onclick=stClose;
 $("kmrls").onclick=function(){lsRender();pageSet("ls","kmls",true);vib(6)};
