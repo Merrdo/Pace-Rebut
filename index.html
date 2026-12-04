@@ -3106,6 +3106,140 @@ html.kmd #kmd{display:block}
 #kmd .kmth{flex:none;align-self:stretch;height:56px}
 }
 </style>
+<style id="kmrem-css">
+/* ===== Yakala > Hub > Hatırlatıcı (telefon) ===== */
+#kmd.hub #kmhub{height:216px}
+#kmd.rm .kmhub,#kmd.rm .kmsb{opacity:0;pointer-events:none}
+#kmd #kmrm{z-index:5}
+#kmd.rm #kmrm{transform:none;visibility:visible;transition-delay:0s}
+#kmrm button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#kmrm svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#kmrm input{-webkit-user-select:text;user-select:text}
+#kmrm .rmsc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(max(56px,7lvh) + 66px) 20px calc(env(safe-area-inset-bottom,0px) + 128px)}
+#kmrm .rmtop{position:absolute;left:0;right:0;top:0;height:calc(max(56px,7lvh) + 60px);z-index:2;background:linear-gradient(var(--bg) 88%,transparent);pointer-events:none}
+#kmrm #rmbk{position:absolute;z-index:3}
+#kmrm .rmhd{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:0 4px}
+#kmrm .rmhd small{display:block;margin-bottom:6px;color:var(--dim);font:600 13px/1.2 Inter,system-ui,sans-serif}
+#kmrm .rmhd h2{font:800 36px/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em}
+#kmrm .rmhd p{margin-top:4px;color:var(--dim);font:500 15px/1.4 Inter,system-ui,sans-serif}
+#kmrm .rmring{position:relative;flex:none;width:62px;height:62px;display:grid;place-items:center}
+#kmrm .rmring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);stroke-width:5}
+#kmrm .rmring circle:first-child{stroke:var(--surf2)}
+#kmrm .rmring circle+circle{stroke:#3ccf7a;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .9s var(--ease),opacity .3s}
+#kmrm .rmring b{font:800 15px/1 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#kmrm .rmseg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 6px;padding:4px;border-radius:999px;background:var(--surf2)}
+#kmrm .rmseg i{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/4);border-radius:999px;background:var(--surf);box-shadow:0 4px 12px -6px rgba(17,17,17,.35);transition:transform .55s cubic-bezier(.34,1.3,.5,1)}
+#kmrm .rmseg button{position:relative;height:38px;color:var(--dim);font:700 14.5px/1 "Baloo 2",system-ui,sans-serif;transition:color .3s}
+#kmrm .rmseg button.on{color:var(--fg)}
+:where(html[data-theme=dark]) #kmrm .rmseg i{background:#383838}
+
+/* gruplar */
+#kmrm .rmg{margin-top:20px}
+#kmrm .rmgh{display:flex;align-items:center;gap:2px;min-height:44px;padding-left:6px}
+#kmrm .rmgt{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:44px;text-align:left}
+#kmrm .rmgt u{flex:none;width:10px;height:10px;border-radius:50%;background:var(--gc,var(--dim))}
+#kmrm .rmgt b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 19px/1.3 "Baloo 2",system-ui,sans-serif}
+#kmrm .rmgt em{color:var(--dim);font:600 13px/1 Inter,system-ui,sans-serif;font-style:normal}
+#kmrm .rmgt svg{flex:none;width:16px;height:16px;color:var(--dim);transition:transform .45s var(--sp)}
+#kmrm .rmg.shut .rmgt svg{transform:rotate(-90deg)}
+#kmrm .rmib{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--dim);transition:transform .45s var(--sp),background .25s}
+#kmrm .rmib:active{transform:scale(.86);background:var(--surf2)}
+#kmrm .rmib svg{width:19px;height:19px}
+#kmrm .rmbd{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s var(--ease),opacity .3s}
+#kmrm .rmg.shut .rmbd{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .45s var(--ease),opacity .25s,visibility 0s .45s}
+#kmrm .rmbd>div{min-height:0;overflow:hidden}
+#kmrm .rml{display:flex;flex-direction:column;gap:8px;padding:4px 0 2px}
+
+/* satırlar */
+#kmrm .rmit{display:flex;align-items:flex-start;border-radius:22px;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 10px 24px -20px rgba(17,17,17,.4);transition:transform .45s var(--sp),opacity .35s var(--ease)}
+#kmrm .rmit:active{transform:scale(.985)}
+#kmrm .rmck{flex:none;width:58px;height:62px;display:grid;place-items:center}
+#kmrm .rmck span{position:relative;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 2.2px color-mix(in srgb,var(--gc,var(--dim)) 80%,var(--dim));transition:background .35s var(--ease),box-shadow .35s var(--ease),transform .5s var(--sp)}
+#kmrm .rmck:active span{transform:scale(.82)}
+#kmrm .rmck span:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #3ccf7a;opacity:0}
+#kmrm .rmck svg{width:17px;height:17px;color:#fff;stroke-width:3}
+#kmrm .rmck path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s var(--ease)}
+#kmrm .rmit.dn .rmck span{background:#3ccf7a;box-shadow:inset 0 0 0 2.2px #3ccf7a}
+#kmrm .rmit.dn .rmck path{stroke-dashoffset:0;transition-delay:.08s}
+#kmrm .rmit.pop .rmck span{animation:rmpop .55s var(--sp)}
+#kmrm .rmit.pop .rmck span:after{animation:rmburst .6s var(--ease)}
+#kmrm .rmtx{flex:1;min-width:0;min-height:62px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;padding:12px 18px 12px 0;text-align:left}
+#kmrm .rmtx b{max-width:100%;overflow-wrap:anywhere;font:600 16px/1.4 Inter,system-ui,sans-serif;transition:color .4s,opacity .4s}
+#kmrm .rmtx b span{background:linear-gradient(currentColor,currentColor) 0 56%/0 1.6px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .5s var(--ease)}
+#kmrm .rmit.dn .rmtx b{color:var(--dim)}
+#kmrm .rmit.dn .rmtx b span{background-size:100% 1.6px}
+#kmrm .rmtx small{display:flex;align-items:center;gap:5px;color:var(--dim);font:600 12.5px/1.3 Inter,system-ui,sans-serif}
+#kmrm .rmtx small svg{width:13px;height:13px}
+#kmrm .rmit.in{animation:rmin .6s var(--ease) backwards}
+#kmrm .rmit.new{animation:rmnew .7s var(--sp)}
+#kmrm .rmit.out{opacity:0;transform:translateX(-40px) scale(.96)}
+#kmrm .rmmt{padding:12px 18px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--fg) 14%,transparent);color:var(--dim);font:500 14px/1.45 Inter,system-ui,sans-serif}
+#kmrm .rmlat .rmit{opacity:.62}
+#kmrm .rmlat .rmck{visibility:hidden;width:18px}
+#kmrm .rmem{display:flex;flex-direction:column;align-items:center;padding:56px 18px 0;text-align:center;animation:rmin .6s var(--ease) backwards}
+#kmrm .rmem span{width:86px;height:86px;display:grid;place-items:center;border-radius:50%;background:var(--surf)}
+#kmrm .rmem svg{width:36px;height:36px;stroke-width:1.8;transform-origin:50% 10%;animation:rmbell 3.6s ease-in-out infinite}
+#kmrm .rmem b{margin-top:20px;font:800 22px/1.2 "Baloo 2",system-ui,sans-serif}
+#kmrm .rmem p{margin-top:8px;max-width:270px;color:var(--dim);font:500 15px/1.5 Inter,system-ui,sans-serif}
+#kmrm .rmng{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:24px;color:var(--dim);font:700 15px/1 "Baloo 2",system-ui,sans-serif}
+#kmrm .rmng svg{width:18px;height:18px}
+
+/* ekle düğmesi + bildirim */
+#kmrm .rmadd{position:absolute;z-index:3;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 34px);display:flex;align-items:center;gap:10px;height:58px;padding:0 26px 0 22px;border-radius:999px;background:var(--fg);color:var(--bg);white-space:nowrap;font:700 17px/1 "Baloo 2",system-ui,sans-serif;box-shadow:0 18px 34px -14px rgba(17,17,17,.55);transform:translateX(-50%);transition:transform .5s var(--sp)}
+#kmrm .rmadd:active{transform:translateX(-50%) scale(.93);transition-duration:.12s}
+#kmrm .rmadd svg{width:21px;height:21px;stroke-width:2.6}
+#kmrm .rmto{position:absolute;z-index:4;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 8px 0 20px;border-radius:26px;background:var(--surf);box-shadow:0 18px 40px -16px rgba(17,17,17,.45),0 0 0 1px color-mix(in srgb,var(--fg) 7%,transparent);font:600 14.5px/1.3 Inter,system-ui,sans-serif;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .45s var(--sp),visibility 0s .45s}
+#kmrm .rmto.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#kmrm .rmto button{height:38px;padding:0 16px;border-radius:19px;background:var(--surf2);font:700 14px/1 Inter,system-ui,sans-serif}
+
+/* alttan açılan sayfa */
+#kmrm .rmsh{position:absolute;inset:0;z-index:8;visibility:hidden;transition:visibility 0s .5s}
+#kmrm .rmsh.on{visibility:visible;transition-delay:0s}
+#kmrm .rmbg{position:absolute;inset:0;background:rgba(0,0,0,.34);opacity:0;transition:opacity .4s var(--ease)}
+#kmrm .rmsh.on .rmbg{opacity:1}
+#kmrm .rmpn{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 44px);overflow-y:auto;overscroll-behavior:contain;padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 24px);border-radius:32px 32px 0 0;background:var(--bg);transform:translateY(105%);transition:transform .55s cubic-bezier(.32,.72,0,1),bottom .25s var(--ease)}
+:where(html[data-theme=dark]) #kmrm .rmpn{background:#0c0c0c;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+#kmrm .rmsh.on .rmpn{transform:none}
+#kmrm .rmgr{width:40px;height:5px;margin:0 auto 8px;border-radius:3px;background:color-mix(in srgb,var(--fg) 16%,transparent)}
+#kmrm .rmph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#kmrm .rmph b{font:800 23px/1.2 "Baloo 2",system-ui,sans-serif}
+#kmrm .rmin{display:block;width:100%;height:56px;padding:0 18px;border:0;border-radius:18px;background:var(--surf);color:var(--fg);outline:0;font:600 16px Inter,system-ui,sans-serif;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 10%,transparent);transition:box-shadow .3s}
+#kmrm .rmin:focus{box-shadow:inset 0 0 0 2px var(--fg)}
+#kmrm .rmin.bad{animation:rmshake .45s}
+#kmrm .rml2{margin:18px 4px 8px;color:var(--dim);font:700 12.5px/1 Inter,system-ui,sans-serif}
+#kmrm .rmty{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#kmrm .rmty button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 4px 11px;border-radius:18px;background:var(--surf);font:700 15px/1 "Baloo 2",system-ui,sans-serif;transition:background .3s,color .3s,transform .45s var(--sp)}
+#kmrm .rmty svg{width:22px;height:22px;stroke-width:2}
+#kmrm .rmty button.on,#kmrm .rmch button.on{background:var(--fg);color:var(--bg)}
+#kmrm .rmty button:active,#kmrm .rmch button:active{transform:scale(.93)}
+#kmrm .rmhint{margin:9px 4px 0;color:var(--dim);font:500 13.5px/1.45 Inter,system-ui,sans-serif}
+#kmrm .rmx{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .4s var(--ease),opacity .25s,visibility 0s .4s}
+#kmrm .rmx.on{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
+#kmrm .rmx>div{min-height:0;overflow:hidden}
+#kmrm .rmch{display:flex;flex-wrap:wrap;gap:8px}
+#kmrm .rmch button{display:flex;align-items:center;gap:8px;max-width:100%;height:40px;padding:0 15px;border-radius:20px;background:var(--surf);font:600 14px/1 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;transition:background .3s,color .3s,transform .45s var(--sp)}
+#kmrm .rmch u{flex:none;width:9px;height:9px;border-radius:50%;background:var(--gc)}
+#kmrm .rmwd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding-top:8px}
+#kmrm .rmwd button{justify-content:center;padding:0;font-size:13px}
+#kmrm .rmx .rmin{height:50px;margin-top:8px}
+#kmrm .rmco{display:flex;flex-wrap:wrap;gap:12px;padding:2px}
+#kmrm .rmco button{width:36px;height:36px;border-radius:50%;background:var(--gc);transition:transform .45s var(--sp),box-shadow .25s}
+#kmrm .rmco button.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg)}
+#kmrm .rmac{display:flex;gap:10px;margin-top:24px}
+#kmrm .rmac button{height:54px;border-radius:27px;font:700 17px/1 "Baloo 2",system-ui,sans-serif;transition:transform .45s var(--sp)}
+#kmrm .rmac button:active{transform:scale(.95)}
+#kmrm .rmsv{flex:1;background:var(--fg)!important;color:var(--bg)!important}
+#kmrm .rmdl{padding:0 22px;background:rgba(209,47,53,.12)!important;color:#d12f35!important}
+:where(html[data-theme=dark]) #kmrm .rmdl{color:#ff7a7f!important}
+@keyframes rmin{from{opacity:0;transform:translateY(18px)}}
+@keyframes rmnew{from{opacity:0;transform:translateY(14px) scale(.92)}}
+@keyframes rmpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+@keyframes rmburst{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes rmbell{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(12deg)}80%{transform:rotate(-10deg)}85%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+@keyframes rmshake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media (orientation:landscape) and (max-height:520px){#kmrm .rmsc{padding-top:84px}#kmrm .rmtop{height:78px}}
+@media (prefers-reduced-motion:reduce){#kmrm .rmpn,#kmrm .rmbg,#kmrm .rmbd{transition-duration:.01ms!important}}
+</style>
 <script>/* Yazı tipleri açılışta yüklensin: Yıl görünümüne girince yazılar yer değiştirmesin */
 try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo 2\"")});["400","500","600"].forEach(function(w){document.fonts.load(w+" 16px Inter")});}catch(e){}
 </script>
@@ -4399,7 +4533,7 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
   <div class="kmhub" id="kmhub">
     <span class="kmhn">Hub</span>
     <button class="kmgb" id="kmgb" type="button" aria-label="Hub" aria-expanded="false" aria-controls="kmhl"><svg class="g1" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><svg class="g2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
-    <div class="kmhl" id="kmhl"><button class="kmhi" id="kmhs" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><b>Süre</b></button><button class="kmhi" id="kmhc" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><text x="12" y="18" text-anchor="middle">28</text></svg><b>Takvim</b></button></div>
+    <div class="kmhl" id="kmhl"><button class="kmhi" id="kmhs" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><b>Süre</b></button><button class="kmhi" id="kmhc" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><text x="12" y="18" text-anchor="middle">28</text></svg><b>Takvim</b></button><button class="kmhi" id="kmhrm" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg><b>Hatırlatıcı</b></button></div>
   </div>
   <section class="kmpz" id="kmcal" aria-label="Takvim" aria-hidden="true">
     <div class="kctop">
@@ -4428,6 +4562,19 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
       <div class="kcsb"><label class="kcsf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="kcsi" type="search" placeholder="Etkinlik ara" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Etkinlik ara"><button type="button" class="kcsx" id="kcsx" aria-label="Temizle" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></label><button type="button" class="kcsc2" id="kcsv">Vazgeç</button></div>
       <div class="kcsl" id="kcsl"></div>
     </div>
+  </section>
+  <section class="kmpz" id="kmrm" aria-label="Hatırlatıcı" aria-hidden="true">
+    <div class="rmsc" id="rmsc">
+      <div class="rmhd"><div><small id="rmdate"></small><h2>Hatırlatıcı</h2><p id="rmsum"></p></div>
+        <div class="rmring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle id="rmarc" cx="20" cy="20" r="16" pathLength="100"/></svg><b id="rmpc"></b></div></div>
+      <div class="rmseg" id="rmseg" role="tablist"><i></i><button type="button" role="tab" data-f="a">Tümü</button><button type="button" role="tab" data-f="d">Günlük</button><button type="button" role="tab" data-f="r">Rutin</button><button type="button" role="tab" data-f="n">Normal</button></div>
+      <div id="rmls"></div>
+    </div>
+    <div class="rmtop"></div>
+    <button class="kmbk" id="rmbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="rmadd" id="rmadd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Yeni ekle</button>
+    <div class="rmto" id="rmto" role="status"><span id="rmtot"></span><button type="button" id="rmund">Geri al</button></div>
+    <div class="rmsh" id="rmsh"><div class="rmbg" id="rmbg"></div><div class="rmpn" id="rmpn" role="dialog" aria-modal="true" aria-label="Hatırlatma"></div></div>
   </section>
   <button class="kmsb" id="kmsb" type="button" aria-label="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   <div class="kmc">
@@ -12764,6 +12911,274 @@ window.addEventListener("resize",function(){placeSel(false)});
 hb.onclick=open;$("kcbk").onclick=close;stamp();
 document.addEventListener("keydown",function(e){if(e.key!=="Escape"||!root.classList.contains("cal"))return;if(pg.classList.contains("vm"))viewMenu(false);else if(sp.classList.contains("on"))closeS();else if(sh.classList.contains("on"))closeSheet();else if(D.on)closeDay();else close()});
 document.addEventListener("visibilitychange",function(){if(document.hidden)return;stamp();if(root.classList.contains("cal")&&!sh.classList.contains("on")&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))render()});
+})();
+</script>
+<script>
+/* Yakala > Hub > Hatırlatıcı (telefon). Veriler "dd-remind" anahtarında ("dd-" öneki: yedeğe ve sıfırlamaya dahil).
+   Tür: n = normal (elle silinene dek kalır), d = günlük (eklendiği gün bitince 00.00'da silinir), r = rutin (her periyotta işareti sıfırlanır). */
+(function(){
+var $=function(i){return document.getElementById(i)},root=$("kmd"),pg=$("kmrm"),hb=$("kmhrm");
+if(!root||!pg||!hb)return;
+var K="dd-remind",sc=$("rmsc"),ls=$("rmls"),sh=$("rmsh"),pn=$("rmpn"),
+MN=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],
+GF=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],WD=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],
+COL=["#ff90e8","#8ecbff","#9be7a8","#ffd166","#c7b3ff","#ffab8a","#7fdcd2","#ff7f7f"],
+RN={d:"Her gün",w:"Her hafta",m:"Her ay",s:"Belirli günler"},
+HINT={n:"Sen silene kadar listede kalır. Zamanı gelmemiş işler ve alınacaklar için.",d:"Sadece bugün içindir. Gece 00.00'da kendiliğinden temizlenir.",r:"Seçtiğin periyotta tekrar gelir, işareti her seferinde sıfırlanır."},
+IC={n:'<path d="M7 4.500h10v15l-5-3.500-5 3.500z"/>',d:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/>',r:'<path d="M5 11a7 7 0 0 1 12-4.500L19 9M19 4v5h-5M19 13a7 7 0 0 1-12 4.500L5 15M5 20v-5h5"/>',
+  bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/>',ch:'<path d="M6 9l6 6 6-6"/>',pl:'<path d="M12 5v14M5 12h14"/>',ed:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+function I(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function p2(n){return(n<10?"0":"")+n}
+function dk(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function today(){return dk(new Date())}
+function wi(d){return(d.getDay()+6)%7}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+var RM=false;try{RM=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+
+/* ---------- veri ---------- */
+var S,F="a",SHUT={},lastDay=today();
+function load(){
+  var raw=null,v=null;
+  try{raw=localStorage.getItem(K);v=JSON.parse(raw)}catch(e){if(raw)try{localStorage.setItem(K+"-bak",raw)}catch(x){}}
+  S={g:[],it:[],shut:{}};
+  if(v&&typeof v==="object"){
+    if(Array.isArray(v.g))S.g=v.g.filter(function(x){return x&&x.id&&x.n});
+    if(Array.isArray(v.it))S.it=v.it.filter(function(x){return x&&x.id&&x.t});
+    if(v.shut&&typeof v.shut==="object")S.shut=v.shut;
+  }
+  SHUT=S.shut;purge();
+}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: cihazda yer kalmamış olabilir")}}
+/* Gün bitince günlük görevler silinir (uygulama kapalıyken geçtiyse açılışta) */
+function purge(){var t=today(),n=S.it.length;S.it=S.it.filter(function(x){return!(x.k==="d"&&x.day<t)});if(S.it.length!==n)save()}
+function period(it){
+  var d=new Date(),r=it.rep||{f:"d"};
+  if(r.f==="w")return"w"+dk(new Date(d.getFullYear(),d.getMonth(),d.getDate()-wi(d)));
+  if(r.f==="m")return"m"+d.getFullYear()+"-"+p2(d.getMonth()+1);
+  return today();
+}
+function isDone(it){return it.k==="r"?it.dp===period(it):!!it.dn}
+function setDone(it,on){if(it.k==="r"){if(on)it.dp=period(it);else delete it.dp}else it.dn=on?Date.now():0}
+function due(it){return!(it.k==="r"&&it.rep&&it.rep.f==="s"&&it.rep.wd.indexOf(wi(new Date()))<0)}
+function byId(id){return S.it.filter(function(x){return x.id===id})[0]}
+function gById(id){return S.g.filter(function(x){return x.id===id})[0]}
+function gOf(it){return gById(it.g)?it.g:""}
+function days(wd){return wd.slice().sort().map(function(i){return WD[i]}).join(", ")}
+function meta(it){
+  if(it.k==="d")return I("d")+"Bugün · 00.00'da silinir";
+  if(it.k==="r")return I("r")+(it.rep.f==="s"?days(it.rep.wd):RN[it.rep.f]);
+  var d=new Date(it.at||Date.now());return I("n")+d.getDate()+" "+MN[d.getMonth()]+" tarihinde eklendi";
+}
+
+/* ---------- çizim ---------- */
+function row(it,gc,late){
+  var dn=!late&&isDone(it);
+  return'<div class="rmit'+(dn?" dn":"")+'" data-id="'+esc(it.id)+'" style="--gc:'+gc+'"><button type="button" class="rmck" role="checkbox" aria-checked="'+dn+'" aria-label="Tamamlandı"'+(late?" disabled":"")+'><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></button><button type="button" class="rmtx"><b><span>'+esc(it.t)+'</span></b><small>'+meta(it)+'</small></button></div>';
+}
+function group(id,name,col,count,body,cls,tools){
+  return'<section class="rmg'+(SHUT[id]?" shut":"")+(cls||"")+'" data-g="'+esc(id)+'" style="--gc:'+col+'"><div class="rmgh"><button type="button" class="rmgt" aria-expanded="'+!SHUT[id]+'"><u></u><b>'+esc(name)+'</b><em>'+count+'</em>'+I("ch")+'</button>'+(tools||"")+'</div><div class="rmbd"><div><div class="rml">'+body+'</div></div></div></section>';
+}
+function render(mode,newId){
+  var old={};
+  [].forEach.call(ls.querySelectorAll(".rmit"),function(e){old[e.dataset.id]=e.getBoundingClientRect().top});
+  var shown=S.it.filter(function(x){return F==="a"||x.k===F}),now=shown.filter(due),later=shown.filter(function(x){return!due(x)}),h="";
+  var list=[{id:"",n:"Genel",c:"#b9b5ad"}].concat(S.g);
+  list.forEach(function(g){
+    var a=now.filter(function(x){return gOf(x)===g.id});
+    /* boş gruplar yalnızca "Tümü"nde görünür; boş "Genel" gizlenir */
+    if(!a.length&&(!g.id||F!=="a"))return;
+    a.sort(function(x,y){return(isDone(x)-isDone(y))||(y.at||0)-(x.at||0)});
+    var left=a.filter(function(x){return!isDone(x)}).length;
+    h+=group(g.id,g.n,g.c,a.length?(left?left+" kaldı":"hepsi tamam"):"boş",
+      a.length?a.map(function(x){return row(x,g.c)}).join(""):'<div class="rmmt">Bu grupta henüz bir şey yok.</div>',"",
+      (g.id?'<button type="button" class="rmib" data-a="ge" aria-label="Grubu düzenle">'+I("ed")+'</button>':"")+'<button type="button" class="rmib" data-a="ga" aria-label="Bu gruba ekle">'+I("pl")+'</button>');
+  });
+  if(later.length)h+=group("~later","Sırası gelmeyen rutinler","#b9b5ad",later.length,later.map(function(x){return row(x,"#b9b5ad",true)}).join("")," rmlat");
+  if(!shown.length&&!(F==="a"&&S.g.length)){
+    var E={a:["Aklında tutma, buraya bırak","Alacağın bir eşya, bugünün işi ya da her gün tekrarladığın bir alışkanlık olabilir."],d:["Bugün için görev yok","Günlük görevler gece 00.00'da kendiliğinden temizlenir."],r:["Henüz rutin yok","Her gün, hafta, ay ya da seçtiğin günlerde tekrar edenleri ekle."],n:["Bekleyen bir şey yok","Sen silene kadar burada duracak notlarını ekle."]}[F];
+    h='<div class="rmem"><span>'+I("bell")+'</span><b>'+E[0]+'</b><p>'+E[1]+'</p></div>'+h;
+  }
+  h+='<button type="button" class="rmng" data-a="gn">'+I("pl")+'Yeni grup</button>';
+  ls.innerHTML=h;
+  var n=0;
+  [].forEach.call(ls.querySelectorAll(".rmit"),function(e){
+    var id=e.dataset.id;
+    if(mode==="enter"){e.classList.add("in");e.style.animationDelay=Math.min(n++,9)*55+"ms"}
+    else if(id===newId&&!(id in old))e.classList.add("new");
+    else if(!RM&&e.animate&&id in old){var d=old[id]-e.getBoundingClientRect().top;if(Math.abs(d)>1&&Math.abs(d)<900)e.animate([{transform:"translateY("+d+"px)"},{transform:"none"}],{duration:480,easing:"cubic-bezier(.22,1,.36,1)"})}
+  });
+  head();
+}
+function head(){
+  var d=new Date(),a=S.it.filter(due),dn=a.filter(isDone).length,p=a.length?Math.round(dn/a.length*100):0;
+  $("rmdate").textContent=d.getDate()+" "+MN[d.getMonth()]+" "+GF[d.getDay()];
+  $("rmsum").textContent=!a.length?"Listen şu an boş":dn===a.length?"Hepsi tamam, eline sağlık":(a.length-dn)+" şey seni bekliyor";
+  $("rmpc").textContent=dn+"/"+a.length;
+  var arc=$("rmarc");arc.style.strokeDashoffset=100-p;arc.style.opacity=p?1:0;
+  var bs=[].slice.call($("rmseg").querySelectorAll("button"));
+  bs.forEach(function(b,i){var on=b.dataset.f===F;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);if(on)$("rmseg").firstElementChild.style.transform="translateX("+i*100+"%)"});
+}
+
+/* ---------- bildirim / geri al ---------- */
+var toT=0,undo=null;
+function toast(m,fn){undo=fn||null;$("rmtot").textContent=m;$("rmund").hidden=!fn;$("rmto").classList.add("on");clearTimeout(toT);toT=setTimeout(toastOff,fn?5000:2600)}
+function toastOff(){$("rmto").classList.remove("on");undo=null}
+$("rmund").onclick=function(){var f=undo;toastOff();if(f){f();save();render()}};
+
+/* ---------- ekle / düzenle ---------- */
+var D=null;
+function chips(){
+  return[{id:"",n:"Genel",c:"#b9b5ad"}].concat(S.g).map(function(g){return'<button type="button" data-gid="'+esc(g.id)+'" style="--gc:'+g.c+'"><u></u>'+esc(g.n)+'</button>'}).join("")+'<button type="button" data-gid="+">'+"+ Yeni grup"+'</button>';
+}
+function hdr(t){return'<div class="rmgr"></div><div class="rmph"><b>'+t+'</b><button type="button" class="rmib" data-a="x" aria-label="Kapat">'+I("x")+'</button></div>'}
+function sync(){
+  if(!D||D.mode!=="it")return;
+  [].forEach.call(pn.querySelectorAll("[data-k]"),function(b){b.classList.toggle("on",b.dataset.k===D.k)});
+  [].forEach.call(pn.querySelectorAll("[data-rf]"),function(b){b.classList.toggle("on",b.dataset.rf===D.f)});
+  [].forEach.call(pn.querySelectorAll("[data-wd]"),function(b){b.classList.toggle("on",D.wd.indexOf(+b.dataset.wd)>-1)});
+  [].forEach.call(pn.querySelectorAll("[data-gid]"),function(b){b.classList.toggle("on",b.dataset.gid===D.g)});
+  $("rmhint").textContent=HINT[D.k];
+  $("rmxr").classList.toggle("on",D.k==="r");$("rmxw").classList.toggle("on",D.f==="s");$("rmxg").classList.toggle("on",D.g==="+");
+}
+function openItem(id,g){
+  var it=id&&byId(id);
+  D={mode:"it",id:it?it.id:null,k:it?it.k:(F==="a"?"n":F),f:it&&it.rep?it.rep.f:"d",wd:it&&it.rep&&it.rep.wd?it.rep.wd.slice():[wi(new Date())],g:it?gOf(it):(g||"")};
+  pn.innerHTML=hdr(it?"Düzenle":"Yeni hatırlatma")+
+    '<input class="rmin" id="rmt" maxlength="200" placeholder="Neyi unutmamalısın?" autocomplete="off" enterkeyhint="done" aria-label="Hatırlatma metni">'+
+    '<div class="rml2">Tür</div><div class="rmty">'+[["n","Normal"],["d","Günlük"],["r","Rutin"]].map(function(x){return'<button type="button" data-k="'+x[0]+'">'+I(x[0])+x[1]+'</button>'}).join("")+'</div><p class="rmhint" id="rmhint"></p>'+
+    '<div class="rmx" id="rmxr"><div><div class="rml2">Periyot</div><div class="rmch">'+["d","w","m","s"].map(function(f){return'<button type="button" data-rf="'+f+'">'+RN[f]+'</button>'}).join("")+'</div>'+
+    '<div class="rmx" id="rmxw"><div><div class="rmch rmwd">'+WD.map(function(w,i){return'<button type="button" data-wd="'+i+'">'+w+'</button>'}).join("")+'</div></div></div></div></div>'+
+    '<div class="rml2">Grup</div><div class="rmch">'+chips()+'</div><div class="rmx" id="rmxg"><div><input class="rmin" id="rmgn" maxlength="40" placeholder="Grup adı (ör. Alınacaklar)" autocomplete="off" aria-label="Grup adı"></div></div>'+
+    '<div class="rmac">'+(it?'<button type="button" class="rmdl" data-a="del">Sil</button>':"")+'<button type="button" class="rmsv" data-a="save">'+(it?"Kaydet":"Ekle")+'</button></div>';
+  if(it)$("rmt").value=it.t;
+  sync();show();
+  if(!it)$("rmt").focus({preventScroll:true});
+}
+function openGroup(id){
+  var g=id&&gById(id);
+  D={mode:"g",id:g?g.id:null,c:g?g.c:COL[S.g.length%COL.length]};
+  pn.innerHTML=hdr(g?"Grubu düzenle":"Yeni grup")+'<input class="rmin" id="rmgn" maxlength="40" placeholder="Grup adı (ör. Alınacaklar)" autocomplete="off" enterkeyhint="done" aria-label="Grup adı">'+
+    '<div class="rml2">Renk</div><div class="rmco">'+COL.map(function(c){return'<button type="button" data-c="'+c+'" style="--gc:'+c+'" class="'+(c===D.c?"on":"")+'" aria-label="Renk"></button>'}).join("")+'</div>'+
+    (g?'<p class="rmhint">Grubu silersen içindekiler silinmez, "Genel"e taşınır.</p>':"")+
+    '<div class="rmac">'+(g?'<button type="button" class="rmdl" data-a="gdel">Grubu sil</button>':"")+'<button type="button" class="rmsv" data-a="gsave">Kaydet</button></div>';
+  if(g)$("rmgn").value=g.n;
+  show();
+  if(!g)$("rmgn").focus({preventScroll:true});
+}
+function show(){toastOff();pn.scrollTop=0;sh.classList.add("on");kb();vib(6)}
+function hide(){if(document.activeElement&&pn.contains(document.activeElement))document.activeElement.blur();sh.classList.remove("on");D=null}
+function bad(el){el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");el.focus({preventScroll:true});vib(30)}
+function addGroup(n,c){var g={id:uid(),n:n,c:c||COL[S.g.length%COL.length]};S.g.push(g);return g}
+function saveItem(){
+  var t=$("rmt").value.trim(),g=D.g,nid;
+  if(!t)return bad($("rmt"));
+  if(g==="+"){var n=$("rmgn").value.trim();if(!n)return bad($("rmgn"));g=addGroup(n).id}
+  if(D.k==="r"&&D.f==="s"&&!D.wd.length)return toast("En az bir gün seç");
+  var it=D.id&&byId(D.id),was=it?isDone(it):false,fresh=!it;
+  if(fresh){it={id:uid(),at:Date.now()};S.it.push(it)}
+  var oldKind=it.k;
+  it.t=t;it.g=g;it.k=D.k;
+  delete it.dn;delete it.dp;delete it.rep;
+  if(it.k==="r")it.rep=D.f==="s"?{f:"s",wd:D.wd.slice().sort()}:{f:D.f};
+  if(it.k==="d"){if(oldKind!=="d"||!it.day)it.day=today()}else delete it.day;
+  if(was)setDone(it,true);
+  nid=it.id;delete SHUT[g];if(!due(it))delete SHUT["~later"];
+  if(F!=="a"&&F!==it.k)F=it.k;
+  save();hide();render(null,nid);vib([12,30,12]);
+  setTimeout(function(){var e=ls.querySelector('.rmit[data-id="'+nid+'"]');if(e&&fresh)e.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})},60);
+}
+pn.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||!D)return;var d=b.dataset;
+  if(d.a==="x")return hide();
+  if(d.k){D.k=d.k;vib(6);return sync()}
+  if(d.rf){D.f=d.rf;vib(6);return sync()}
+  if(d.wd!==undefined){var i=D.wd.indexOf(+d.wd);if(i>-1)D.wd.splice(i,1);else D.wd.push(+d.wd);return sync()}
+  if(d.gid!==undefined){D.g=d.gid;sync();if(d.gid==="+")$("rmgn").focus({preventScroll:true});return}
+  if(d.c){D.c=d.c;[].forEach.call(pn.querySelectorAll("[data-c]"),function(x){x.classList.toggle("on",x===b)});return}
+  if(d.a==="save")return saveItem();
+  if(d.a==="del"){
+    var idx=-1;S.it.forEach(function(x,j){if(x.id===D.id)idx=j});if(idx<0)return hide();
+    var gone=S.it.splice(idx,1)[0],row0=ls.querySelector('.rmit[data-id="'+gone.id+'"]');
+    save();hide();if(row0)row0.classList.add("out");vib(15);
+    setTimeout(function(){render()},320);
+    return toast("Silindi",function(){S.it.push(gone);purge()});
+  }
+  if(d.a==="gsave"){
+    var nm=$("rmgn").value.trim();if(!nm)return bad($("rmgn"));
+    var g=D.id&&gById(D.id);if(g){g.n=nm;g.c=D.c}else addGroup(nm,D.c);
+    F="a";save();hide();return render();
+  }
+  if(d.a==="gdel"){
+    var gi=-1;S.g.forEach(function(x,j){if(x.id===D.id)gi=j});if(gi<0)return hide();
+    var og=S.g.splice(gi,1)[0],moved=S.it.filter(function(x){return x.g===og.id});
+    moved.forEach(function(x){x.g=""});save();hide();render();
+    return toast("Grup silindi",function(){S.g.splice(gi,0,og);moved.forEach(function(x){x.g=og.id})});
+  }
+});
+pn.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.isComposing||e.target.tagName!=="INPUT"||!D)return;e.preventDefault();if(D.mode==="it")saveItem();else pn.querySelector('[data-a="gsave"]').click()});
+$("rmbg").onclick=hide;
+
+/* Klavye açılınca alttaki sayfa klavyenin üstünde kalsın */
+function kb(){
+  var v=window.visualViewport,off=0;
+  if(v&&sh.classList.contains("on"))off=Math.max(0,root.getBoundingClientRect().bottom-(v.offsetTop+v.height));
+  var typing=document.activeElement&&document.activeElement.tagName==="INPUT"&&pn.contains(document.activeElement);
+  if(!typing)off=0;
+  pn.style.bottom=off+"px";pn.style.maxHeight="calc(100% - "+(off+44)+"px)";
+}
+if(window.visualViewport){visualViewport.addEventListener("resize",kb);visualViewport.addEventListener("scroll",kb)}
+pn.addEventListener("focusin",function(){setTimeout(kb,300)});
+pn.addEventListener("focusout",function(){setTimeout(kb,100)});
+
+/* ---------- liste ---------- */
+var sortT=0;
+ls.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var r=b.closest(".rmit"),g=b.closest(".rmg");
+  if(b.classList.contains("rmck")){
+    var it=byId(r.dataset.id);if(!it)return;
+    var on=!isDone(it);setDone(it,on);save();
+    r.classList.toggle("dn",on);r.classList.toggle("pop",on);r.classList.remove("in","new");b.setAttribute("aria-checked",on);vib(on?[10,30,16]:8);
+    head();clearTimeout(sortT);sortT=setTimeout(function(){render()},750);return;
+  }
+  if(b.classList.contains("rmtx"))return openItem(r.dataset.id);
+  if(b.classList.contains("rmgt")){
+    var id=g.dataset.g,s=!g.classList.contains("shut");g.classList.toggle("shut",s);b.setAttribute("aria-expanded",!s);
+    if(s)SHUT[id]=1;else delete SHUT[id];save();return;
+  }
+  if(b.dataset.a==="ge")return openGroup(g.dataset.g);
+  if(b.dataset.a==="ga")return openItem(null,g.dataset.g);
+  if(b.dataset.a==="gn")return openGroup();
+});
+$("rmseg").onclick=function(e){var b=e.target.closest("button");if(!b||b.dataset.f===F)return;F=b.dataset.f;vib(6);ls.innerHTML="";render("enter")};
+$("rmadd").onclick=function(){openItem()};
+
+/* ---------- gece yarısı ---------- */
+var midT=0;
+function arm(){clearTimeout(midT);var n=new Date();midT=setTimeout(tick,new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n+400)}
+function tick(){
+  var t=today();
+  load();
+  if(t!==lastDay){lastDay=t;toastOff();if(isOpen())render()}
+  arm();
+}
+function isOpen(){return root.classList.contains("rm")}
+
+/* ---------- aç / kapat ---------- */
+function open(){
+  root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false");
+  load();lastDay=today();arm();F="a";ls.innerHTML="";sc.scrollTop=0;render("enter");
+  root.classList.add("rm");pg.setAttribute("aria-hidden","false");vib(8);
+}
+function close(){hide();toastOff();root.classList.remove("rm");pg.setAttribute("aria-hidden","true")}
+hb.onclick=open;$("rmbk").onclick=close;
+document.addEventListener("keydown",function(e){if(e.key!=="Escape"||!isOpen())return;if(sh.classList.contains("on"))hide();else close()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
+window.addEventListener("pageshow",tick);
+window.addEventListener("storage",function(e){if(e.key===K||e.key===null){load();if(isOpen())render()}});
+load();arm();
 })();
 </script>
 </body>
