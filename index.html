@@ -13100,5 +13100,22 @@ window.PacePush={sync:function(){return sync(true)},prefs:function(){return P},m
 })();
 </script>
 
+<script id="pcfs">
+/* Yüklenmiş uygulamada (ana ekran simgesi) açılışta üstteki saat/tarih çubuğunu gizler: tarayıcılar tam ekranı yalnızca
+   kullanıcı dokunuşuyla izin verdiği için ilk dokunuşta tam ekrana geçilir; sistem çıkarırsa bir sonraki dokunuşta tekrar girilir. */
+(function(){
+"use strict";
+var de=document.documentElement;
+function pwa(){try{return navigator.standalone===true||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: standalone)").matches}catch(e){return false}}
+if(!pwa())return;
+var req=de.requestFullscreen||de.webkitRequestFullscreen;
+if(!req)return;
+function inFs(){return!!(document.fullscreenElement||document.webkitFullscreenElement)}
+function go(){
+  if(inFs())return;
+  try{var r=req.call(de,{navigationUI:"hide"});if(r&&r.catch)r.catch(function(){})}catch(e){}}
+["pointerup","touchend","click"].forEach(function(t){document.addEventListener(t,go,{capture:true,passive:true})});
+})();
+</script>
 </body>
 </html>
