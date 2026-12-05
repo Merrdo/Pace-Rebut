@@ -4615,6 +4615,95 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
   <input type="file" id="kmf" accept="image/*" multiple hidden>
   <input type="file" id="kmfc" accept="image/*" capture="environment" hidden>
 </div>
+<style id="pn-css">
+/* ===== Bildirim sistemi (PaceNotify): geçmiş kutusu + Ayarlar bölümü + Ayarlar sekmesinde okunmamış noktası ===== */
+.db{position:relative}
+.pndot{position:absolute;top:7px;right:9px;width:10px;height:10px;border-radius:50%;background:#d12f35;box-shadow:0 0 0 2px var(--bg);transform:scale(0);transition:transform .45s var(--sp);pointer-events:none}
+.pndot.on{transform:scale(1)}
+.sp-nav button .pnb{display:none;margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:#d12f35;color:#fff;font:700 12px/22px Inter,system-ui,sans-serif;text-align:center;font-style:normal}
+.sp-nav button .pnb.on{display:block}
+.pnc{padding:6px 0 0;overflow:hidden}
+.pnh{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 20px 14px}
+.pnh h2{margin:0}
+.pnh p{margin:4px 0 0;font:500 13.5px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+.pnact{display:flex;gap:8px;flex-wrap:wrap}
+.pnact .btn{padding:8px 14px;font-size:14px}
+.pnact .btn:disabled{opacity:.4;pointer-events:none}
+.pnl{border-top:1.5px solid var(--surf2);max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain}
+.pni{display:flex;align-items:center;gap:14px;padding:13px 20px}
+.pni+.pni{border-top:1.5px solid var(--surf2)}
+.pni i.pnk{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c,#9be7a8);color:#111}
+.pni i.pnk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pni .pnt{flex:1;min-width:0}
+.pni .pnt b{display:block;font:600 15px/1.3 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.pni .pnt small{display:block;margin-top:2px;font:500 12.5px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+.pni.un .pnt b{font-weight:700}
+.pni.un:after{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#d12f35}
+.pn-em{padding:30px 20px 34px;text-align:center;font:500 14.5px/1.4 Inter,system-ui,sans-serif;color:var(--dim)}
+</style>
+<script id="pn">
+/* PaceNotify: tek bildirim motoru.
+   - Uygulamadaki tüm toast'lar PaceNotify.log(metin) ile geçmişe yazılır (okunmuş). Hata/uyarı toast'ları okunmamış kalır.
+   - İleride uygulama kendi bildirimlerini PaceNotify.notify(başlık, tür) ile üretir (okunmamış olarak düşer, Ayarlar sekmesinde nokta yanar).
+   - Geçmiş "dd-notifs" anahtarında tutulur (en çok 100 kayıt); yedeğe girmez, "Tüm verileri sıfırla" ile silinir.
+   - Türler: ok (yeşil), info (mavi), err (kırmızı). */
+(function(){
+var KEY="dd-notifs",MAX=100,L=[],subs=[],box=null,tick=0,obs=null,rdT=0;
+function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(a))return a}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}}
+function unread(){var n=0;L.forEach(function(x){if(!x.r)n++});return n}
+function emit(){paintDot();subs.forEach(function(f){try{f()}catch(e){}})}
+function infer(t){return /(emedi|amadı|Çakışma)/i.test(t)?"err":"ok"}
+function add(t,ty,r){
+  t=String(t==null?"":t).replace(/\s+/g," ").trim().slice(0,160);if(!t)return;
+  var now=Date.now(),last=L[0];
+  if(last&&last.t===t&&now-last.ts<2500){last.ts=now;save();emit();return}
+  L.unshift({id:now.toString(36)+Math.random().toString(36).slice(2,6),t:t,ty:ty,ts:now,r:r?1:0});
+  if(L.length>MAX)L.length=MAX;save();emit()}
+function log(t,o){var ty=(o&&o.ty)||infer(t);add(t,ty,ty!=="err"&&ty!=="info")}
+function notify(t,ty){add(t,ty||"info",false)}
+function markRead(){var ch=false;L.forEach(function(x){if(!x.r){x.r=1;ch=true}});if(ch){save();emit()}}
+function clear(){L=[];save();emit()}
+function rel(ts){
+  var s=(Date.now()-ts)/1000;
+  if(s<45)return"az önce";if(s<3600)return Math.max(1,Math.round(s/60))+" dk önce";if(s<86400)return Math.round(s/3600)+" sa önce";
+  var d=new Date(ts),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1),hm=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+  if(d>=y)return"Dün "+hm;
+  return d.toLocaleDateString("tr-TR",{day:"numeric",month:"short"})+" "+hm}
+var IC={ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',err:'<path d="M12 7v6M12 17h.01"/>',info:'<path d="M12 11v6M12 7.5h.01"/>'},CL={ok:"#9be7a8",err:"#ff8a8a",info:"#6ec6ff"};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function paintDot(){
+  var n=unread(),d=document.getElementById("pndot");
+  if(d)d.classList.toggle("on",n>0);
+  var b=document.querySelector("#spn .pnb");if(b){b.textContent=n>99?"99+":n;b.classList.toggle("on",n>0)}}
+function render(){
+  if(!box)return;
+  var n=unread(),s=box.querySelector("#pns"),l=box.querySelector("#pnl");
+  if(!s||!l)return;
+  s.textContent=L.length?(n?n+" okunmamış, toplam "+L.length+" kayıt":"Hepsi okundu, toplam "+L.length+" kayıt"):"Uygulama uyarıları ve işlem kayıtların burada toplanır.";
+  var r=box.querySelector("#pnr"),x=box.querySelector("#pnx");if(r)r.disabled=!n;if(x)x.disabled=!L.length;
+  l.innerHTML=L.length?L.map(function(i){return'<div class="pni'+(i.r?"":" un")+'" style="--c:'+(CL[i.ty]||CL.info)+'"><i class="pnk"><svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[i.ty]||IC.info)+'</svg></i><div class="pnt"><b>'+esc(i.t)+'</b><small>'+rel(i.ts)+'</small></div></div>'}).join(""):'<div class="pn-em">Henüz bildirim yok.</div>'}
+function mount(el){
+  box=el;subs=subs.filter(function(f){return f!==render});
+  if(tick){clearInterval(tick);tick=0}if(obs){try{obs.disconnect()}catch(e){}obs=null}
+  if(!el)return;
+  subs.push(render);render();paintDot();
+  var r=el.querySelector("#pnr"),x=el.querySelector("#pnx");
+  if(r)r.onclick=markRead;if(x)x.onclick=clear;
+  tick=setInterval(function(){if(box&&document.body.contains(box))render();else{clearInterval(tick);tick=0}},30000);
+  /* Liste ekranda görününce 1,5 sn sonra okundu say */
+  try{obs=new IntersectionObserver(function(es){es.forEach(function(e){clearTimeout(rdT);if(e.isIntersecting&&e.intersectionRatio>=.3)rdT=setTimeout(function(){if(box&&document.body.contains(box)&&unread())markRead()},1500)})},{threshold:[0,.3]});obs.observe(el.querySelector("#pnl"))}catch(e){}}
+function init(){
+  var b=document.querySelector('.db[data-v="settings"]');
+  if(b&&!document.getElementById("pndot")){var d=document.createElement("i");d.id="pndot";d.className="pndot";d.setAttribute("aria-hidden","true");b.appendChild(d)}
+  paintDot()}
+var first=load();
+if(first)L=first;else{L=[];notify("Bildirim kutusu hazır. Uyarılar ve işlem kayıtların Ayarlar > Bildirimler'de toplanır.","info")}
+window.addEventListener("storage",function(e){if(e.key===KEY){var a=load();L=a||[];emit()}});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.PaceNotify={log:log,notify:notify,list:function(){return L.slice()},unread:unread,read:markRead,clear:clear,mount:mount};
+})();
+</script>
 <script>
 /* Yakala: telefon algılanınca (dar ekran ya da küçük dokunmatik cihaz) tablet arayüzü gizlenir. */
 (function(){var H=document.documentElement,mq=window.matchMedia("(max-width:767px)");
@@ -4983,7 +5072,7 @@ var WIPING=0;
    Yedek alma, geri yükleme ve sıfırlama bu öneke göre çalışır; takvim, arka plan gibi yeni özellikler kod değişmeden kapsanır.
    IndexedDB satırlarındaki Blob (soru görselleri, ileride arka plan resimleri) base64 olarak dosyaya yazılır. */
 var BK=(function(){
-  var PRE="dd-",SKIP={"dd-lastbk":1},LEG=["dd-q","dd-ink"],setRaw=Storage.prototype.setItem,jp=JSON.stringify;
+  var PRE="dd-",SKIP={"dd-lastbk":1,"dd-notifs":1},LEG=["dd-q","dd-ink"],setRaw=Storage.prototype.setItem,jp=JSON.stringify;
   function p0(n){return(n<10?"0":"")+n}
   function lsKeys(){var a=[],i,k;try{for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf(PRE)===0)a.push(k)}}catch(e){}return a}
   function lsAll(skip){var o={};lsKeys().forEach(function(k){if(skip&&SKIP[k])return;try{o[k]=localStorage.getItem(k)}catch(e){}});return o}
@@ -5212,13 +5301,14 @@ function buildSettings(){
     ul:'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/>',
     tr:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
     fl:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+    bil:'<path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15zM10 21h4"/>',
     gor:'<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>'
   };
   function I(k){return'<svg viewBox="0 0 24 24">'+P[k]+'</svg>'}
   function DMR(k,c,ic,t,d,dg){return'<button type="button" class="dmr'+(dg?" dgr2":"")+'" data-dm="'+k+'"><span class="dmi" style="--c:'+c+'">'+I(ic)+'</span><span class="dmt"><b>'+t+'</b><small>'+d+'</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'}
   $("#set").innerHTML='<div class="sp">'+
   '<aside class="sp-rail"><h1>Ayarlar</h1><p>Uygulamayı kendine göre düzenle, verilerini yönet.</p>'+
-    '<nav class="sp-nav" id="spn"><button data-s="gen" class="on">'+I("gen")+'Genel</button><button data-s="gor">'+I("gor")+'Görünüm</button><button data-s="dat">'+I("dat")+'Veri yönetimi</button></nav>'+
+    '<nav class="sp-nav" id="spn"><button data-s="gen" class="on">'+I("gen")+'Genel</button><button data-s="gor">'+I("gor")+'Görünüm</button><button data-s="bil">'+I("bil")+'Bildirimler<i class="pnb"></i></button><button data-s="dat">'+I("dat")+'Veri yönetimi</button></nav>'+
     '<div class="sp-foot" id="spf"></div></aside>'+
   '<div class="sp-main" id="spm"><div class="sp-in">'+
     '<section class="sp-sec" id="sp-gen"><div class="grp">Genel</div><div class="sp-g">'+
@@ -5229,6 +5319,7 @@ function buildSettings(){
     '<section class="sp-sec" id="sp-gor"><div class="grp">Görünüm</div><p class="sp-lead">Uygulamanın arkaplanını seç. Koyu tema saf siyah kullanır, OLED ekranlarda pil tasarrufu sağlar ve gece gözünü yormaz.</p><div class="sp-g"><div class="card wide"><h2>Arkaplan</h2><p>Tüm ekranlara anında uygulanır, bu cihazda hatırlanır.</p><div class="bgp" id="bgp" role="radiogroup" aria-label="Arkaplan">'+
       [["light","Açık","Sıcak krem arkaplan"],["dark","Koyu","Saf siyah arkaplan"]].map(function(r){return'<button type="button" class="bgt" data-t="'+r[0]+'" role="radio" aria-checked="false"><span class="bgv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="bgl"><span>'+r[1]+'<small>'+r[2]+'</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button>'}).join("")+
     '</div></div></div></section>'+
+    '<section class="sp-sec" id="sp-bil"><div class="grp">Bildirimler</div><p class="sp-lead">Uygulama içinde gösterilen uyarılar ve işlem kayıtları burada toplanır. Hatalar ve önemli uyarılar okunana kadar işaretli kalır.</p><div class="card pnc" id="pnbox"><div class="pnh"><div><h2>Bildirim kutusu</h2><p id="pns"></p></div><div class="pnact"><button type="button" class="btn" id="pnr">Okundu say</button><button type="button" class="btn" id="pnx">Temizle</button></div></div><div class="pnl" id="pnl"></div></div></section>'+
     '<section class="sp-sec" id="sp-dat"><div class="grp">Veri yönetimi</div><div class="dml">'+
       DMR("ex","#c6f36b","dl","Dışa aktar","Tüm verilerini tek bir yedek dosyasına kaydet")+
       DMR("im","#6ec6ff","ul","İçe aktar","Yedek dosyasından verilerini geri yükle")+
@@ -5236,6 +5327,7 @@ function buildSettings(){
     '</div></section>'+
   '</div></div></div>';
   var mn=$("#spm");if(keep)mn.scrollTop=keep;
+  try{PaceNotify.mount($("#pnbox"))}catch(e){}
 
   /* Görünüm: arkaplan (tema) seçici */
   (function(){var bs=$$("#bgp .bgt");
@@ -7640,7 +7732,7 @@ document.addEventListener("keydown",function(e){
     var p=n.k.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]),ds=d.getDate()+" "+AK[d.getMonth()]+" "+d.getFullYear(),
     tt=(n.t||"").length>26?n.t.slice(0,25)+"…":(n.t||""),
     msg=n.task?(n.n>1?n.n+" görev":"“"+tt+"” görevi"):(n.bd?"“"+tt+"” doğum günü":"“"+tt+"” etkinliği");
-    if(NT){NT.remove();NT=null}clearTimeout(NTt);
+    try{PaceNotify.log(ds+" tarihli güne "+msg+" eklendi")}catch(_){}if(NT){NT.remove();NT=null}clearTimeout(NTt);
     var e=document.createElement("div");e.className="c1nt";e.setAttribute("role","status");e.setAttribute("aria-live","polite");
     e.innerHTML='<i class="c1nti"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="c1ntx"><b>'+ds+'</b> tarihli güne '+msg+' eklenmiştir</span><button type="button" class="c1ntb">Gör</button>';
     document.body.appendChild(e);NT=e;
@@ -8086,7 +8178,7 @@ function kbLab(k){
   var t={" ":"Boşluk",ArrowLeft:"←",ArrowRight:"→",ArrowUp:"↑",ArrowDown:"↓"}[k]||(k.length===1?k.toUpperCase():k);
   return(m?(MAC?"⌘ + ":"Ctrl + "):"")+t;
 }
-function kbToast(t,go){
+function kbToast(t,go){try{PaceNotify.log(t)}catch(_){}
   var e=$("#kbt");e.innerHTML="";
   var s=document.createElement("span");s.textContent=t;e.appendChild(s);
   e.classList.toggle("ac",!!go);
@@ -8200,7 +8292,7 @@ function tx(mode,fn){return new Promise(function(res,rej){
 var SORT="new";try{if(localStorage.getItem("dd-qsort")==="old")SORT="old"}catch(e){}
 function sortItems(a){return a.sort(function(x,y){return SORT==="old"?x.ts-y.ts:y.ts-x.ts})}
 function loadAll(){return tx("readonly",function(st){return st.getAll()}).then(function(a){ITEMS=sortItems(a||[])})}
-function toast(t){var e=$("#qs");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove("on")},2400)}
+function toast(t){try{PaceNotify.log(t)}catch(_){}var e=$("#qs");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove("on")},2400)}
 function fmt(ts){var d=new Date(ts),m=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"][d.getMonth()];return d.getDate()+" "+m+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
 
 /* Arama: gizle/göster ile süzülür (yeniden çizim ve animasyon yok) */
@@ -10441,7 +10533,7 @@ var root=$("kmd");if(!root)return;
 var btn=$("kmb"),inp=$("kmf"),cam=$("kmfc"),alt=$("kmalt"),th=$("kmth"),turl=[],t1=$("kmt1"),t2=$("kmt2"),cnt=$("kmv"),to=$("kmto"),chip=$("kms"),chipT=$("kmss");/* etiket kaldırıldı */
 var hold=0,IDLE1="Soru ekle",IDLE2="Dokununca kamera açılır",MAX=1800,TMAX=640,toT=0,rsT=0,DB=null,busy=false;
 function say(a,b){[[t1,a],[t2,b]].forEach(function(p){if(p[0].textContent===p[1])return;p[0].textContent=p[1];p[0].classList.remove("kmsw");void p[0].offsetWidth;p[0].classList.add("kmsw")})}
-function toast(m){to.textContent=m;to.classList.add("on");clearTimeout(toT);toT=setTimeout(function(){to.classList.remove("on")},2600)}
+function toast(m){try{PaceNotify.log(m)}catch(_){}to.textContent=m;to.classList.add("on");clearTimeout(toT);toT=setTimeout(function(){to.classList.remove("on")},2600)}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function day(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function getN(){try{var j=JSON.parse(localStorage.getItem("dd-kmd"));if(j&&j.d===day())return+j.n||0}catch(e){}return 0}
