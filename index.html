@@ -4536,7 +4536,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
       <label class="rmin"><input type="text" id="rmti" placeholder="Görev adı" autocomplete="off" enterkeyhint="done"></label>
       <div class="rmfl"><small>Kategori</small><label class="rmin s"><input type="text" id="rmca" placeholder="Örn. Sağlık" autocomplete="off"></label><div class="rmch" id="rmcc"></div></div>
       <div class="rmfl" id="rmgw"><small>Grup</small><label class="rmin s"><input type="text" id="rmga" placeholder="Örn. Hap" autocomplete="off"></label><div class="rmch" id="rmgc"></div></div>
-      <div class="rmrw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Saat · bildirim</span><input type="time" id="rmtm"><button type="button" class="rmtx2" id="rmtx" aria-label="Saati kaldır" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+      <div class="rmrw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Saat · bildirim</span><em id="rmte">Seç</em><input type="time" id="rmtm" aria-label="Saat"><button type="button" class="rmtx2" id="rmtx" aria-label="Saati kaldır" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
       <div class="rmfl" id="rmdw"><small>Tekrar · seçili günlerde görünür</small><div class="rmdy" id="rmdy"><button type="button" data-d="0">Pzt</button><button type="button" data-d="1">Sal</button><button type="button" data-d="2">Çar</button><button type="button" data-d="3">Per</button><button type="button" data-d="4">Cum</button><button type="button" data-d="5">Cmt</button><button type="button" data-d="6">Paz</button></div></div>
       <button class="rmok" id="rmok" type="button">Ekle</button>
       <button class="rmdl" id="rmdl" type="button" hidden>Sil</button>
@@ -4632,8 +4632,11 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
 #kmrem .rmch button.on,#kmrem .rmdy button.on{background:var(--fg);color:var(--bg)}
 #kmrem .rmdy{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 #kmrem .rmdy button{padding:0;height:42px;border-radius:14px;font-size:13px}
-#kmrem .rmrw input[type=time]{flex:none;width:auto;min-width:0;font:600 16px Inter,system-ui,sans-serif;color:var(--fg);color-scheme:inherit;-webkit-appearance:none;appearance:none}
-#kmrem .rmtx2{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--surf2);color:var(--dim)}
+#kmrem .rmrw{position:relative}
+#kmrem .rmrw input[type=time]{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;z-index:1;font-size:16px;color-scheme:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
+#kmrem [hidden]{display:none!important}
+#kmrem .rmrw em.on{color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums}
+#kmrem .rmtx2{position:relative;z-index:2;flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--surf2);color:var(--dim)}
 #kmrem .rmtx2 svg{width:14px;height:14px;stroke-width:2.6}
 #kmrem .rmok:disabled{opacity:.35}
 #kmrem .rmdl{width:100%;height:48px;margin-top:6px;border-radius:999px;color:#e5484d;font:800 16px "Baloo 2",system-ui,sans-serif}
@@ -13281,7 +13284,7 @@ function sheet(on){pg.classList.toggle("sh",on);$("rmsh").setAttribute("aria-hid
 function openSheet(it){E=it||null;var r=!!tabI;
   $("rmsht").textContent=(it?"Düzenle":(r?"Yeni rutin":"Yeni görev"));$("rmok").textContent=it?"Kaydet":"Ekle";$("rmdl").hidden=!it;
   $("rmgw").hidden=!r;$("rmdw").hidden=!r;
-  $("rmti").value=it?it.title:"";$("rmca").value=it?(it.cat||""):"";$("rmga").value=it&&it.grp?it.grp:"";$("rmtm").value=it&&it.time?it.time:"";$("rmtx").hidden=!$("rmtm").value;
+  $("rmti").value=it?it.title:"";$("rmca").value=it?(it.cat||""):"";$("rmga").value=it&&it.grp?it.grp:"";$("rmtm").value=it&&it.time?it.time:"";tmShow();
   DYS={};(it&&r?it.days:[0,1,2,3,4,5,6]).forEach(function(d){DYS[d]=1});dys();
   $("rmti").placeholder=r?"Rutin adı (örn. Sabah)":"Görev adı";
   refChips();valid();sheet(true);vib(8)}
@@ -13360,8 +13363,10 @@ $("rmca").addEventListener("input",refChips);
 $("rmcc").onclick=function(e){var b=e.target.closest("button");if(!b)return;$("rmca").value=b.textContent;refChips();vib(5)};
 $("rmgc").onclick=function(e){var b=e.target.closest("button");if(!b)return;$("rmga").value=b.textContent;refChips();vib(5)};
 $("rmga").addEventListener("input",refChips);
-$("rmtm").addEventListener("input",function(){$("rmtx").hidden=!$("rmtm").value});
-$("rmtx").onclick=function(){$("rmtm").value="";$("rmtx").hidden=true};
+function tmShow(){var v=$("rmtm").value;$("rmtx").hidden=!v;var e=$("rmte");e.textContent=v||"Seç";e.classList.toggle("on",!!v)}
+["input","change"].forEach(function(ev){$("rmtm").addEventListener(ev,tmShow)});
+$("rmtm").addEventListener("click",function(){try{if(this.showPicker)this.showPicker()}catch(e){}});
+$("rmtx").onclick=function(){$("rmtm").value="";tmShow();vib(5)};
 $("rmdy").onclick=function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset.d;if(DYS[d])delete DYS[d];else DYS[d]=1;dys();vib(5)};
 $("rmpgs").addEventListener("click",function(e){var row=e.target.closest(".rmit");if(!row)return;
   var list=tabI?R.r:R.t,it=list.filter(function(x){return x.id===row.dataset.id})[0];if(!it)return;
