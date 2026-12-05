@@ -52,6 +52,20 @@ window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJI
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pace">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+/* OneSignal web push: mevcut sw.js servis çalışanı üzerinden çalışır */
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(function(OneSignal){
+  if(location.hostname!=="pace-rebut.vercel.app")return;
+  OneSignal.init({
+    appId:"4371b4bc-9db9-45a0-b10b-7d1a5644dce3",
+    serviceWorkerPath:"sw.js",
+    serviceWorkerParam:{scope:"/"},
+    notifyButton:{enable:false}
+  });
+});
+</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -12149,8 +12163,10 @@ function libReady(){
       sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:AUTHST}});
       sb.auth.onAuthStateChange(function(ev,s){
         setTimeout(function(){
-          if(s&&s.user){hideLogin();startSync(s.user)}
-          else if(ev==="SIGNED_OUT"||ev==="INITIAL_SESSION"){stopSync();showLogin()}
+          if(s&&s.user){hideLogin();startSync(s.user);
+            try{OneSignalDeferred.push(function(OS){if(!OS.User)return;OS.login(s.user.id);if(!window.__pcPushAsked){window.__pcPushAsked=1;setTimeout(function(){try{OS.Slidedown.promptPush()}catch(e){}},4000)}})}catch(e){}}
+          else if(ev==="SIGNED_OUT"||ev==="INITIAL_SESSION"){stopSync();showLogin();
+            try{OneSignalDeferred.push(function(OS){if(OS.User)OS.logout()})}catch(e){}}
         },0);
       });
       return sb;
