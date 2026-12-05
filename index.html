@@ -3150,7 +3150,8 @@ html.kmd.sure .mn.on{width:204px;border-radius:28px;box-shadow:0 1px 0 rgba(17,1
 :where(html[data-theme=dark]).kmd.sure .mn.on{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 28px 60px -18px rgba(0,0,0,.9)}
 html.kmd.sure .mn::before{content:"";position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:rgba(0,0,0,.28);opacity:0;visibility:hidden;z-index:-1;transition:opacity .4s var(--ease),visibility 0s .4s}
 html.kmd.sure .mn.on::before{opacity:1;visibility:visible;transition-delay:0s}
-.mnh{display:none}
+.mnh{position:absolute;left:20px;top:0;height:46px;display:flex;align-items:center;font:800 19px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;color:var(--fg);pointer-events:none;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .3s}
+.mn.on .mnh{opacity:1;transform:none;transition:opacity .4s var(--ease) .18s,transform .5s var(--ease) .18s}
 html.kmd.sure .mnh{position:absolute;left:20px;top:0;height:46px;display:flex;align-items:center;font:800 19px/1 "Baloo 2",system-ui,sans-serif;color:var(--fg);pointer-events:none;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .3s}
 html.kmd.sure .mn.on .mnh{opacity:1;transform:none;transition:opacity .4s var(--ease) .18s,transform .5s var(--ease) .18s}
 html.kmd.sure .mnw{position:static;display:grid;width:204px;overflow:visible;border-radius:0;background:none;box-shadow:none;padding:0;transform:none;visibility:hidden;transition:grid-template-rows .6s var(--ease),visibility 0s .6s}
@@ -3934,6 +3935,53 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 @keyframes suin{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){#sup{transition-duration:.01s!important;transition-delay:0s!important}#sup.on .sug,#sup.on .sucd,#sup.on .sufo{animation:none}}
 @media (orientation:landscape) and (max-height:520px){#sup .subk{top:18px}#sup .sutop{height:74px}#sup .susc{padding-top:92px}}
+
+/* ===== Tablet / geniş ekran: tam ekran iki sütun. Solda başlık + bölüm sekmeleri, sağda geniş içerik. Telefon (html.kmd) değişmez. ===== */
+#sunav{display:none}
+@media (min-width:700px){
+html:not(.kmd) #sup .sutop{display:none}
+html:not(.kmd) #sup .subk{left:28px;top:28px}
+html:not(.kmd) #sup .susc{overflow:hidden;padding:0}
+html:not(.kmd) #sup .suin{max-width:none;margin:0;height:100%;display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr)}
+html:not(.kmd) #sup .suhd{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:104px 20px 40px 28px}
+html:not(.kmd) #sup h2{font-size:42px}
+html:not(.kmd) #sup .sulead{max-width:270px;margin:10px 0 28px;font-size:16px}
+html:not(.kmd) #sunav{display:flex;flex-direction:column;gap:6px}
+html:not(.kmd) #sunav button{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;text-align:left;font-size:18px;font-weight:700;color:var(--dim);transition:background .35s var(--ease),color .35s var(--ease),transform .5s var(--sp)}
+html:not(.kmd) #sunav button:active{transform:scale(.97)}
+html:not(.kmd) #sunav button.on{background:var(--fg);color:var(--bg)}
+html:not(.kmd) #sunav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){html:not(.kmd) #sunav button:not(.on):hover{background:var(--surf2);color:var(--fg)}}
+html:not(.kmd) #sup .subody{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:104px 48px 56px 28px}
+html:not(.kmd) #sup .subw{max-width:860px}
+html:not(.kmd) #sup .susec:not(.on){display:none}
+html:not(.kmd) #sup .susec .sug:first-child{margin-top:0}
+html:not(.kmd) #sup .sucd{padding:6px 24px}
+html:not(.kmd) #sup .sucd .pm-row{padding:18px 0}
+html:not(.kmd) #sup .sucd .pm-row b{font-size:18px}
+html:not(.kmd) #sup .sucd .pm-row small{font-size:14px}
+html:not(.kmd) #sup .sucd .pm-stp{gap:10px}
+html:not(.kmd) #sup .sucd .pm-stp button{width:46px;height:46px}
+html:not(.kmd) #sup .sucd .pm-stp output{min-width:88px;font-size:21px}
+html:not(.kmd) #sup .pm-pick .chip{height:50px;line-height:50px;font-size:18px}
+html:not(.kmd) #sup .sn-r{padding:12px 0}
+html:not(.kmd) #sup .sufo{margin:14px 8px 0}
+}
+@media (min-width:700px) and (max-width:1000px){
+html:not(.kmd) #sup .suin{grid-template-columns:230px minmax(0,1fr)}
+html:not(.kmd) #sup .suhd{padding-left:22px}
+html:not(.kmd) #sup .subody{padding:104px 28px 56px 16px}
+}
+@media (min-width:700px) and (max-width:860px){
+html:not(.kmd) #sup .suin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+html:not(.kmd) #sup .suhd{padding:22px 24px 0 90px;overflow:visible}
+html:not(.kmd) #sup .suhd h2{font-size:32px;line-height:44px}
+html:not(.kmd) #sup .sulead{display:none}
+html:not(.kmd) #sunav{flex-direction:row;margin-top:14px}
+html:not(.kmd) #sunav button{padding:11px 16px;font-size:16px}
+html:not(.kmd) #sup .subody{padding:20px 24px 56px}
+}
+@media (prefers-reduced-motion:reduce){html:not(.kmd) #sunav button{transition:none}}
 </style>
 
 <style id="dm-css">
@@ -4165,48 +4213,172 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #kmcal .kcws .kcdh b{font-size:21px}
 #kmcal .kcws .kcw0{margin:0 2px;color:var(--dim);font:500 14px/1.3 Inter,system-ui,sans-serif}
 #kmcal .kcws.t .kcdh b{color:var(--fg)}
-/* etkinlik sayfası (alttan açılır) */
-#kmcal .kcsh{position:absolute;inset:0;z-index:8;visibility:hidden;transition:visibility 0s .55s}
+/* etkinlik sayfası (tam ekran) */
+#kmcal .kcsh{position:absolute;inset:0;z-index:9;visibility:hidden;transition:visibility 0s .5s}
 #kmcal .kcsh.on{visibility:visible;transition-delay:0s}
-#kmcal .kcbd{position:absolute;inset:0;background:rgba(0,0,0,.36);opacity:0;transition:opacity .45s var(--ease)}
-#kmcal .kcsh.on .kcbd{opacity:1}
-#kmcal .kcpn{position:absolute;left:0;right:0;bottom:0;max-height:92lvh;overflow-y:auto;overscroll-behavior:contain;padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 22px);border-radius:30px 30px 0 0;background:var(--bg);transform:translateY(104%);transition:transform .55s cubic-bezier(.32,.72,0,1);box-shadow:0 -24px 60px -24px rgba(0,0,0,.45)}
+#kmcal .kcpn{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);transform:translateY(100%);transition:transform .5s cubic-bezier(.32,.72,0,1)}
 #kmcal .kcsh.on .kcpn{transform:none}
-#kmcal .kcgr{width:40px;height:5px;margin:0 auto 10px;border-radius:3px;background:var(--surf2)}
-#kmcal .kcsth{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-#kmcal .kcsth h3{font:800 24px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
-#kmcal .kcx2{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--surf)}
-#kmcal .kcx2 svg{width:18px;height:18px}
-#kmcal .kcti2{display:block;width:100%;height:58px;margin-bottom:10px;padding:0 18px;border-radius:20px;background:var(--surf);font:700 20px/1 "Baloo 2",system-ui,sans-serif}
-#kmcal .kfrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-bottom:10px;padding:8px 10px 8px 18px;border-radius:20px;background:var(--surf)}
-#kmcal .kfrow label{font:600 16px/1.2 Inter,system-ui,sans-serif}
-#kmcal .kfrow.c{flex-direction:column;align-items:stretch;gap:6px;padding:10px 12px 12px;margin:0}
-#kmcal .kfrow.c label{color:var(--dim);font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-#kmcal input[type=date],#kmcal input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;height:40px;padding:0 12px;border-radius:12px;background:var(--surf2);font-size:16px;font-weight:600;text-align:left}
-#kmcal .kfrow.c input{width:100%}
-#kmcal .kf2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}#kmcal .kf2>*{min-width:0}#kmcal input[type=time]{padding:0 8px 0 12px}#kmcal input::-webkit-calendar-picker-indicator{margin:0;padding:0 0 0 4px}#kmcal input::-webkit-date-and-time-value{text-align:left}
-#kmcal .kf2[hidden]{display:none}
+#kmcal .kfhd{flex:none;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;padding:max(env(safe-area-inset-top,0px),var(--tp,18px)) 16px 10px;border-bottom:1px solid transparent;transition:border-color .25s}
+#kmcal .kcpn.sd .kfhd{border-color:var(--surf2)}
+#kmcal .kfhd h3{text-align:center;font:800 21px/1.1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+#kmcal .kcx2{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--surf)}
+#kmcal .kcx2 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#kmcal .kfsc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 28px}
+#kmcal .kfsc>*,#kmcal .kffoot>*{max-width:520px;margin-left:auto;margin-right:auto}
+#kmcal .kcti2{display:block;width:100%;height:64px;margin-bottom:14px;padding:0 20px;border-radius:22px;background:var(--surf);font:700 22px/1 "Baloo 2",system-ui,sans-serif}
+#kmcal .kfcard{margin-bottom:6px;border-radius:24px;background:var(--surf);overflow:hidden}
+#kmcal .kfrow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 14px 8px 18px;color:var(--fg);text-align:left}
+#kmcal .kfrow>span{flex:1;min-width:0;font:600 16px/1.2 Inter,system-ui,sans-serif}
+#kmcal .kfrow svg{flex:none;width:21px;height:21px;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kmcal .kfsec+.kfsec,#kmcal .kfsub+.kfsub{border-top:1px solid var(--surf2)}
+#kmcal .kfchip{flex:none;min-width:76px;padding:9px 13px;border-radius:13px;background:var(--surf2);font:700 16px/1.1 Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;text-align:center;transition:background .25s,color .25s}
+#kmcal [aria-expanded=true]>.kfchip{background:var(--fg);color:var(--bg)}
+#kmcal .kfx{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility 0s .45s}
+#kmcal .kfx.open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+#kmcal .kfx>div{min-height:0;overflow:hidden}
+#kmcal #kfM{border-top:1px solid var(--surf2)}
+#kmcal #kfM[hidden]{display:none}
+#kmcal .kfdur{margin-left:8px;color:var(--dim);font:500 13px Inter,system-ui,sans-serif;font-style:normal}
+/* kendi takvimimiz */
+#kmcal .kfcal{padding:0 10px 12px;touch-action:pan-y}
+#kmcal .kfch{display:flex;align-items:center;gap:6px;padding:2px 2px 8px 8px}
+#kmcal .kfch .kfmt{flex:1;display:flex;align-items:center;gap:6px;height:42px;color:var(--fg);font:800 19px/1 "Baloo 2",system-ui,sans-serif;text-align:left}
+#kmcal .kfch .kfmt svg{width:15px;height:15px;stroke-width:2.6;transition:transform .45s var(--sp)}
+#kmcal .kfcal.mo .kfmt svg{transform:rotate(180deg)}
+#kmcal .kfar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--bg);color:var(--fg)}
+#kmcal .kfar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#kmcal .kfwk,#kmcal .kfg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+#kmcal .kfwk span{padding:4px 0 6px;color:var(--dim);font:700 12px Inter,system-ui,sans-serif}
+#kmcal .kfg button{height:44px;display:grid;place-items:center;color:var(--fg);font:600 16px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#kmcal .kfg i{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-style:normal;transition:background .2s,transform .35s var(--sp)}
+#kmcal .kfg button:active i{transform:scale(.86)}
+#kmcal .kfg .o{color:var(--dim);opacity:.45}
+#kmcal .kfg .t i{box-shadow:inset 0 0 0 2px var(--dim)}
+#kmcal .kfg .s{opacity:1}
+#kmcal .kfg .s i{background:var(--pc);color:#111;font-weight:800;box-shadow:none}
+#kmcal .kfms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:290px;padding:2px 4px}
+#kmcal .kfms button{border-radius:18px;background:var(--bg);color:var(--fg);font:700 16px Inter,system-ui,sans-serif}
+#kmcal .kfms button.s{background:var(--pc);color:#111}
+/* kendi saat çarkımız */
+#kmcal .kfwh{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;height:220px;margin:0 14px 12px}
+#kmcal .kfwh:before{content:"";position:absolute;left:0;right:0;top:88px;height:44px;border-radius:14px;background:var(--surf2)}
+#kmcal .kfw{position:relative;width:96px;height:220px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;padding:88px 0;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
+#kmcal .kfw::-webkit-scrollbar{display:none}
+#kmcal .kfw i{display:block;height:44px;scroll-snap-align:center;color:var(--dim);font:500 22px/44px Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;text-align:center;-webkit-user-select:none;user-select:none}
+#kmcal .kfw i.on{color:var(--fg);font-weight:800;font-size:25px}
+#kmcal .kfwh b{position:relative;font:800 24px/1 Inter,system-ui,sans-serif}
 #kmcal .kcsw{position:relative;flex:none;width:52px;height:32px;border-radius:16px;background:var(--surf2);transition:background .3s var(--ease)}
 #kmcal .kcsw i{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .45s var(--sp)}
 #kmcal .kcsw.on{background:#2fbf71}#kmcal .kcsw.on i{transform:translateX(20px)}
 #kmcal .kfl{margin:16px 4px 8px;color:var(--dim);font:800 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
-#kmcal .kfc{display:flex;flex-wrap:wrap;gap:10px}
-#kmcal .kfc button{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--c);color:transparent;transition:transform .4s var(--sp)}
+#kmcal .kfc{display:flex;flex-wrap:wrap;gap:12px;padding:2px 4px}
+#kmcal .kfc button{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--c);color:transparent;transition:transform .4s var(--sp)}
 #kmcal .kfc button svg{width:18px;height:18px;stroke:currentColor;stroke-width:3}
 #kmcal .kfc button.on{color:#111;transform:scale(1.1);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
 #kmcal .kfq{display:flex;flex-wrap:wrap;gap:8px}
 #kmcal .kfq button{height:40px;padding:0 16px;border-radius:20px;background:var(--surf);font:600 14.5px/1 Inter,system-ui,sans-serif}
 #kmcal .kfq button.on{background:var(--fg);color:var(--bg)}
-#kmcal .kfn{display:block;width:100%;min-height:84px;margin-top:16px;padding:14px 16px;border-radius:20px;background:var(--surf);font-size:16px;line-height:1.4;resize:none}
+#kmcal .kfn{display:block;width:100%;min-height:110px;margin-top:18px;padding:16px 18px;border-radius:22px;background:var(--surf);font-size:16px;line-height:1.4;resize:none}
 #kmcal .kfh{margin:10px 4px 0;color:var(--dim);font:500 13px/1.35 Inter,system-ui,sans-serif}
-#kmcal .kfer{min-height:0;margin:10px 4px 0;color:#e5484d;font:600 14px/1.35 Inter,system-ui,sans-serif}
-#kmcal .kfb{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+#kmcal .kffoot{flex:none;padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 18px);border-top:1px solid var(--surf2);background:var(--bg)}
+#kmcal .kfer{color:#e5484d;font:600 14px/1.35 Inter,system-ui,sans-serif;text-align:center}
+#kmcal .kfer:not(:empty){margin-bottom:8px}
+#kmcal .kfb{display:flex;flex-direction:column;gap:8px}
+#kmcal .kfb.two{flex-direction:row}#kmcal .kfb.two .kcpr{flex:1}#kmcal .kfb.two .kcdl{flex:none;min-width:96px}
 #kmcal .kfb button{height:54px;padding:0 18px;border-radius:27px;font:700 17px/1 "Baloo 2",system-ui,sans-serif}
 #kmcal .kcpr{background:var(--fg);color:var(--bg)}
 #kmcal .kcdl,#kmcal .kcgh{background:var(--surf);color:#e5484d}#kmcal .kcgh{color:var(--fg)}
 #kmcal .kfb p{padding:6px 4px 2px;text-align:center;font:600 15px/1.3 Inter,system-ui,sans-serif}
-@media (max-width:360px){#kmcal .kf2{grid-template-columns:minmax(0,1fr)}#kmcal .kf2 .kfrow.c{flex-direction:row;align-items:center;justify-content:space-between;padding:8px 10px 8px 18px}#kmcal .kf2 .kfrow.c label{font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg)}#kmcal .kf2 .kfrow.c input{width:auto;min-width:130px}#kmcal .kf2{gap:10px}}
-@media (orientation:landscape) and (max-height:520px){#kmd #kmcal{--tp:18px}}
+/* Gün sayfası */
+#kmcal .kcdy{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;background:var(--bg);visibility:hidden;transform:translateX(100%);transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s .45s}
+#kmcal .kcdy.on{visibility:visible;transform:none;transition-delay:0s}
+#kmcal .kdhd{flex:none;display:flex;align-items:center;gap:10px;padding:max(env(safe-area-inset-top,0px),var(--tp,18px)) 16px 12px 22px}
+#kmcal .kdti{flex:1;min-width:0}
+#kmcal .kdti b{display:block;font:800 26px/1.1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.015em;white-space:nowrap}
+#kmcal .kdti small{display:block;margin-top:3px;color:var(--dim);font:600 14px/1.2 Inter,system-ui,sans-serif}
+#kmcal .kdb{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--surf);color:var(--fg)}
+#kmcal .kdb.dk2{background:var(--fg);color:var(--bg)}
+#kmcal .kdb svg,#kmcal .kdn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#kmcal .kdbar{flex:none;display:flex;align-items:center;gap:6px;padding:0 12px 10px;border-bottom:1px solid var(--surf2)}
+#kmcal .kdn{flex:none;width:40px;height:44px;display:grid;place-items:center;color:var(--dim)}
+#kmcal .kdsg{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:22px;background:var(--surf2)}
+#kmcal .kdsg button{height:36px;border-radius:18px;color:var(--fg);font:700 15px/1 Inter,system-ui,sans-serif}
+#kmcal .kdsg button[aria-selected=true]{background:var(--surf);box-shadow:0 2px 8px -3px rgba(0,0,0,.25)}
+#kmcal .kdsc{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px calc(env(safe-area-inset-bottom,0px) + 32px)}
+#kmcal .kdsc>*{max-width:560px;margin-left:auto;margin-right:auto}
+#kmcal .kdempty{display:block;width:100%;height:60px;border-radius:20px;border:2px dashed var(--surf2);color:var(--dim);font:700 15px Inter,system-ui,sans-serif}
+#kmcal .kctr input.kctx{flex:1;min-width:0;height:40px;font:600 16px Inter,system-ui,sans-serif;color:var(--fg);background:none;text-overflow:ellipsis}
+#kmcal .kfst.d .kcchk{background:var(--fg);box-shadow:none;color:var(--bg)}
+#kmcal .kctr.d input.kctx{text-decoration:line-through;color:var(--dim)}
+#kmcal .kcdy.plan .kdsc{padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 40px) 10px}
+#kmcal .kdad{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px 50px}
+#kmcal .kdad button{max-width:100%;padding:9px 14px;border-radius:14px;background:var(--c);color:#111;font:700 14px/1.2 Inter,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kmcal .kdg{position:relative;margin-top:8px;margin-bottom:12px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#kmcal .kdh{position:absolute;left:0;right:0;height:0;pointer-events:none}
+#kmcal .kdh:after{content:"";position:absolute;left:50px;right:0;top:0;border-top:1px solid var(--surf2)}
+#kmcal .kdh span{position:absolute;left:0;top:-7px;width:42px;text-align:right;color:var(--dim);font:600 12px/14px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#kmcal .kdlane{position:absolute;left:50px;right:0;top:0;bottom:0;pointer-events:none}
+#kmcal .kdt{position:absolute;pointer-events:auto;overflow:hidden;margin-top:1px;padding:7px 12px;border-radius:14px;background:var(--c);color:#111;cursor:pointer;transition:box-shadow .25s,transform .3s var(--sp)}
+#kmcal .kdt b{display:block;font:700 15px/1.25 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kmcal .kdt small{display:block;font:600 12px/1.35 Inter,system-ui,sans-serif;opacity:.7;font-variant-numeric:tabular-nums;white-space:nowrap}
+#kmcal .kdt.sm{display:flex;align-items:center;gap:8px;padding:0 10px}#kmcal .kdt.sm b{flex:1 0 auto;max-width:100%;font-size:13.5px}#kmcal .kdt.sm small{flex:0 1 auto;min-width:0;overflow:hidden}#kmcal .kdt.xs{border-radius:8px}#kmcal .kdt.xs small{display:none}
+#kmcal .kdtl{display:block;margin-top:4px}
+#kmcal .kdtl>span{display:flex;align-items:center;gap:6px;font:600 13px/20px Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden}
+#kmcal .kdtl i{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px #111}
+#kmcal .kdtl .d{text-decoration:line-through;opacity:.6}#kmcal .kdtl .d i{background:#111}
+#kmcal .kdrz{position:absolute;right:4px;bottom:0;width:52px;height:18px;touch-action:none;cursor:ns-resize}
+#kmcal .kdrz:after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:4px;border-radius:4px;background:#111;opacity:.3}
+#kmcal .kdt.sm .kdrz{display:none}
+#kmcal .kdt.lift{z-index:3;transform:scale(1.02);box-shadow:0 14px 30px -10px rgba(0,0,0,.45);touch-action:none}
+#kmcal .kdnow{position:absolute;left:50px;right:0;height:2px;margin-top:-1px;background:#ff4d4f;pointer-events:none;z-index:4}
+#kmcal .kdnow:before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#ff4d4f}
+#kmcal .kdtip{margin-top:6px;margin-bottom:0;text-align:center;color:var(--dim);font:500 13px Inter,system-ui,sans-serif;position:sticky;bottom:0;padding:8px;border-radius:14px;background:var(--surf)}
+/* alt görevler (etkinlik sayfası) */
+#kmcal .kfst{display:flex;align-items:center;gap:10px;min-height:54px;padding:4px 10px 4px 14px}
+#kmcal .kfst+.kfst{border-top:1px solid var(--surf2)}
+#kmcal .kfst input{flex:1;min-width:0;height:44px;font-size:16px;font-weight:600;background:none;color:var(--fg)}
+#kmcal .kfst.d input{text-decoration:line-through;color:var(--dim)}
+#kmcal .kfplus{flex:none;width:40px;height:40px;border-radius:50%;background:var(--surf2);color:var(--fg);font:600 22px/1 Inter,system-ui,sans-serif}
+/* görünüm değiştirici (Ay / Yıl) */
+#kmcal .kcvbd{position:absolute;inset:0;z-index:6;visibility:hidden}
+#kmcal .kcvm{position:absolute;z-index:7;right:15px;top:calc(var(--tp) + 52px);width:196px;padding:6px;border-radius:24px;background:var(--bg);box-shadow:0 0 0 1px var(--surf2),0 24px 50px -18px rgba(0,0,0,.38);transform-origin:calc(100% - 110px) -6px;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .22s var(--ease),transform .45s var(--sp),visibility 0s .45s}
+#kmcal.vm .kcvbd{visibility:visible}
+#kmcal.vm .kcvm{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#kmcal .kcvm button{width:100%;height:50px;display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:18px;color:var(--fg);font:700 17px/1 "Baloo 2",system-ui,sans-serif;text-align:left}
+#kmcal .kcvm button[aria-checked=true]{background:var(--surf)}
+#kmcal .kcvm button:active{opacity:.55}
+#kmcal .kcvm svg{flex:none;width:22px;height:22px}
+#kmcal .kcvm span{flex:1}
+#kmcal .kcvm .ck{width:19px;height:19px;stroke-width:2.8;opacity:0}
+#kmcal .kcvm button[aria-checked=true] .ck{opacity:1}
+/* Yıl görünümü */
+#kmd #kmcal.vy{--hh:54px}
+#kmcal.vy .kcwk,#kmcal.vy .kct small{display:none}
+#kmcal.vy .kchead{justify-content:center;border-bottom:1px solid var(--surf2)}
+#kmcal.vy .kch{align-items:center}
+#kmcal .kcys{padding-left:16px;padding-right:16px;visibility:hidden}
+#kmcal.vy .kcys{visibility:visible}
+#kmcal.vy #kcsc{visibility:hidden}
+#kmcal #kcyw{position:relative}
+#kmcal .kyr{padding-bottom:10px}
+#kmcal .kyh{margin:0 4px;padding:14px 0 8px;border-bottom:1px solid var(--surf2);font:800 22px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+#kmcal .kyg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;padding-top:10px}
+#kmcal .kym{display:block;min-width:0;padding:2px;border-radius:12px;color:var(--fg);text-align:left;transition:transform .4s var(--sp),background .2s}
+#kmcal .kym:active{transform:scale(.94);background:var(--surf);transition-duration:.1s}
+#kmcal .kym>b{display:block;width:fit-content;margin:0 0 3px;padding:2px 5px 1px;border-radius:6px;font:800 16px/1.15 "Baloo 2",system-ui,sans-serif}
+#kmcal .kym.cur>b{background:#7d1d3a;color:#fff}
+#kmcal .kyd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,19px);font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#kmcal .kyd span{position:relative;display:flex;justify-content:center;align-items:flex-start}
+#kmcal .kyd i{font-style:normal;width:15px;height:15px;display:grid;place-items:center;border-radius:50%}
+#kmcal .kyd .we i{color:var(--we)}
+#kmcal .kyd .t i{background:var(--fg);color:var(--bg);font-weight:800}
+#kmcal .kyd em{position:absolute;left:0;right:0;bottom:0;height:4px;display:flex;justify-content:center;align-items:center;gap:1px}
+#kmcal .kyd u{width:3.5px;height:3.5px;border-radius:50%;background:var(--c)}
+#kmcal .kyd u.st{flex:none;width:7px;height:7px;border-radius:0;background:#f5b400;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+#kmcal #kcsc.zi{animation:kczi .45s var(--ease)}#kmcal .kcys.zo{animation:kczo .45s var(--ease)}
+@keyframes kczi{from{opacity:0;transform:scale(.86)}}@keyframes kczo{from{opacity:0;transform:scale(1.12)}}
+@media (orientation:landscape){#kmcal .kyg{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px}}
+@media (orientation:landscape) and (max-height:520px){#kmd #kmcal{--tp:18px}#kmcal .kcvm{top:calc(var(--tp) + 48px)}}
 @media (prefers-reduced-motion:reduce){#kmcal *{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -4280,14 +4452,26 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
   <section class="kmpz" id="kmcal" aria-label="Takvim" aria-hidden="true">
     <div class="kctop">
       <button class="kcb" id="kcbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="kcr"><button class="kcb" id="kcsr" type="button" aria-label="Etkinlik ara"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="kcb" id="kcad" type="button" aria-label="Etkinlik ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <div class="kcr"><button class="kcb" id="kcvw" type="button" aria-label="Görünümü değiştir" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg></button><button class="kcb" id="kcsr" type="button" aria-label="Etkinlik ara"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="kcb" id="kcad" type="button" aria-label="Etkinlik ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
     </div>
     <div class="kchead" id="kchead">
       <div class="kch"><div class="kct"><small id="kcy">2026</small><b id="kcmn">Ay</b></div><div class="kcn"><button type="button" class="kcc" data-n="-1" aria-label="Önceki ay"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button type="button" class="kctd0" data-n="0" aria-label="Bugün"><span>Bugün</span><svg class="kd" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg></button><button type="button" class="kcc" data-n="1" aria-label="Sonraki ay"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div></div>
       <div class="kcwk"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span class="we">Cmt</span><span class="we">Paz</span></div>
     </div>
     <div class="kcsc" id="kcsc"><div class="kcin" id="kcin"><div id="kcmw"></div><div class="kcsel nt" id="kcsel"></div></div></div>
-    <div class="kcsh" id="kcsh"><div class="kcbd"></div><div class="kcpn" role="dialog" aria-modal="true" aria-label="Etkinlik"></div></div>
+    <div class="kcsc kcys" id="kcys"><div id="kcyw"></div></div>
+    <div class="kcvbd" id="kcvbd"></div>
+    <div class="kcvm" id="kcvm" role="menu" aria-label="Takvim görünümü"><button type="button" role="menuitemradio" data-v="m" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Ay</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="menuitemradio" data-v="y" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>Yıl</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+    <div class="kcdy" id="kcdy" role="dialog" aria-modal="true" aria-label="Gün" aria-hidden="true">
+      <div class="kdhd"><div class="kdti"><b id="kddt"></b><small id="kdwd"></small></div>
+        <button type="button" class="kdb dk2" id="kdadd" aria-label="Etkinlik ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" class="kdb" id="kdx" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="kdbar"><button type="button" class="kdn" data-nav="-1" aria-label="Önceki gün"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="kdsg" id="kdsg" role="tablist"><button type="button" role="tab" data-tab="g">Günüm</button><button type="button" role="tab" data-tab="p">Planlayıcı</button></div>
+        <button type="button" class="kdn" data-nav="1" aria-label="Sonraki gün"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="kdsc" id="kdsc"></div>
+    </div>
+    <div class="kcsh" id="kcsh"><div class="kcpn" role="dialog" aria-modal="true" aria-label="Etkinlik"></div></div>
     <div class="kcsp" id="kcsp" aria-hidden="true" role="dialog" aria-label="Etkinlik ara">
       <div class="kcsb"><label class="kcsf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="kcsi" type="search" placeholder="Etkinlik ara" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Etkinlik ara"><button type="button" class="kcsx" id="kcsx" aria-label="Temizle" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></label><button type="button" class="kcsc2" id="kcsv">Vazgeç</button></div>
       <div class="kcsl" id="kcsl"></div>
@@ -4611,9 +4795,17 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
   <div class="sutop"></div>
   <button class="subk" id="subk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="susc" id="susc"><div class="suin">
-    <h2>Süre ayarları</h2>
-    <p class="sulead">Sesleri, Pomodoro'yu ve kronometreyi tek yerden ayarla. Değişiklikler anında kaydedilir.</p>
-
+    <header class="suhd">
+      <h2>Süre ayarları</h2>
+      <p class="sulead">Sesleri, Pomodoro'yu ve kronometreyi tek yerden ayarla. Değişiklikler anında kaydedilir.</p>
+      <nav class="sunav" id="sunav" role="tablist" aria-label="Süre ayarları bölümleri">
+        <button type="button" role="tab" class="on" aria-selected="true" aria-controls="susec1" data-su="susec1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 010 6M18.2 6.5a8 8 0 010 11"/></svg><span>Sesler</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="susec2" data-su="susec2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1.2-3.4 3-4M9 7.6C7.8 7.3 6.8 6.6 6 5.5M12 10.5V14l2.2 1.4"/></svg><span>Pomodoro</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="susec3" data-su="susec3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 2.5h4M12 2.5V6M18.4 5.6l1.4-1.4"/></svg><span>Kronometre</span></button>
+      </nav>
+    </header>
+    <div class="subody" id="subody"><div class="subw">
+    <section class="susec on" id="susec1" role="tabpanel">
     <div class="sug" style="--i:0">Sesler</div>
     <div class="sucd" id="sus" style="--i:0">
       <div class="pm-row"><div><b>Sesleri kullan</b><small>Kapalıyken süre bitince yalnızca titreşim olur.</small></div><button class="tg on" data-sn="tg" role="switch" aria-label="Sesleri kullan"><i></i></button></div>
@@ -4621,18 +4813,24 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       <div id="snl"></div>
     </div>
 
+    </section>
+    <section class="susec" id="susec2" role="tabpanel">
     <div class="sug" style="--i:1">Pomodoro</div>
     <div class="sucd" style="--i:1">
       <div id="pml"></div>
     </div>
     <div class="sufo" style="--i:1"><p>Tur süresi değiştirilirse o an süren tur sıfırlanır.</p><button class="sulk" id="pdf" type="button">Varsayılana dön</button></div>
 
+    </section>
+    <section class="susec" id="susec3" role="tabpanel">
     <div class="sug" style="--i:2">Kronometre</div>
     <div class="sucd" style="--i:2">
       <div class="pm-row"><div><b>Salise göster</b><small>Saniyenin yanında yüzde birlik kısım</small></div><button class="tg" data-sk="c" role="switch" aria-label="Salise göster"><i></i></button></div>
       <div class="pm-row"><div><b>Saat basamağı</b><small>Bir saati geçmeden de 00 olarak göster</small></div><button class="tg" data-sk="h" role="switch" aria-label="Saat basamağı"><i></i></button></div>
     </div>
 
+    </section>
+    </div></div>
   </div></div>
 </section>
 
@@ -4927,7 +5125,7 @@ var BK=(function(){
 /* Eşitleme defterleri (hangi kayıt buluta gitti, hangi silme bekliyor, son indirme anı). Sıfırlanınca bunlar da silinmeli;
    yoksa uygulama yeniden açılınca "son indirme anı" kalmadığı için buluttaki HER ŞEY baştan indirilir.
    Hesap ve oturum anahtarları (pq-uid, pq-dev, pq-wipe, pq-remember, pq-email, sb-*) bilerek korunur: kullanıcı çıkış yapmış olmaz. */
-var SYNCKEYS=["pq-tua","pq-tcur","pq-up","pq-del"];
+var SYNCKEYS=["pq-tua","pq-tcur","pq-up","pq-del","pq-cal"];
 function wipeAll(){
   if(WIPING)return;WIPING=1;
   try{Storage.prototype.setItem=function(){}}catch(e){}
@@ -5398,7 +5596,7 @@ function sRender(){$$("#sup [data-sk]").forEach(function(b){var o=!!SS[b.dataset
 function sApply(){sRender();savT();paint()}
 function suOpen(){
   mnSet(false);snR();pRender();sRender();
-  var g=$("#sup");$("#susc").scrollTop=0;g.classList.add("on");g.setAttribute("aria-hidden","false");
+  var g=$("#sup");$("#susc").scrollTop=0;var sbd=$("#subody");if(sbd)sbd.scrollTop=0;g.classList.add("on");g.setAttribute("aria-hidden","false");
 }
 function suClose(){
   pStop();var g=$("#sup");g.classList.remove("on");g.setAttribute("aria-hidden","true");
@@ -5406,6 +5604,13 @@ function suClose(){
 }
 window.SuPage={open:suOpen,close:suClose};
 $("#sub").onclick=suOpen;$("#subk").onclick=suClose;
+/* Tablet: sol menüden bölüm seç (Sesler / Pomodoro / Kronometre) */
+$("#sunav").addEventListener("click",function(e){
+  var b=e.target.closest("[data-su]");if(!b)return;
+  $$("#sunav [data-su]").forEach(function(x){var o=x===b;x.classList.toggle("on",o);x.setAttribute("aria-selected",o?"true":"false")});
+  $$("#sup .susec").forEach(function(c){c.classList.toggle("on",c.id===b.dataset.su)});
+  var bd=$("#subody");if(bd)bd.scrollTop=0;
+});
 $("#sup").addEventListener("click",function(e){
   var t=e.target.closest("[data-sk]");
   if(t){SS[t.dataset.sk]=!SS[t.dataset.sk];sApply();try{navigator.vibrate&&navigator.vibrate(3)}catch(x){}return}
@@ -6316,6 +6521,13 @@ document.addEventListener("keydown",function(e){
     q=function(i){return document.getElementById(i)};
     try{var j0=JSON.parse(localStorage.getItem(K));if(j0&&j0.d)T=j0}catch(e){}
     Object.keys(T.d).forEach(function(k){T.d[k].forEach(function(x){if(x.id>=T.n)T.n=x.id+1})});
+    T.n=Math.max(T.n,Date.now());   /* cihazlar arası çakışmayan etkinlik kimliği */
+    /* Başka cihazdan gelen değişiklik: yalnızca değişen günler belleğe alınır */
+    window.addEventListener("pace-cal",function(e){
+      var n,l;try{n=JSON.parse(localStorage.getItem(K))||{};l=JSON.parse(localStorage.getItem("dd-cal-todo"))||{}}catch(x){return}
+      e.detail.forEach(function(c){var src=c.kind==="ev"?(n.d||{}):l,box=c.kind==="ev"?T.d:TL;if(src[c.day])box[c.day]=src[c.day];else delete box[c.day]});
+      var a=document.activeElement;
+      if(!ed&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))&&window.c1Refresh)window.c1Refresh()});
     function sv(){try{Object.keys(T.d).forEach(function(k){if(!T.d[k].length)delete T.d[k]});localStorage.setItem(K,JSON.stringify(T))}catch(e){}}
     function p2(n){return(n<10?"0":"")+n}
     function dk(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
@@ -10882,6 +11094,62 @@ window.addEventListener("blur",calm);
 })();
 </script>
 <script>
+/* Takvim eşitleme çekirdeği: "dd-todo" (etkinlikler) ve "dd-cal-todo" (yapılacaklar, not) gün gün satırlara bölünür.
+   Satır anahtarları: ev:YYYY-MM-DD, dl:YYYY-MM-DD. Çakışmada son değişiklik kazanır; ilk buluşmada iki taraf birleştirilir. */
+(function(){
+var ST="pq-cal",RX=/^(ev|dl):(\d{4}-\d{2}-\d{2})$/;
+function get(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v&&typeof v==="object"?v:f}catch(e){return f}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function cj(v){if(v&&typeof v==="object"){if(Array.isArray(v))return"["+v.map(cj).join(",")+"]";return"{"+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+":"+cj(v[k])}).join(",")+"}"}return JSON.stringify(v===undefined?null:v)}
+function read(){
+  var o={},T=get("dd-todo",{}),L=get("dd-cal-todo",{});
+  Object.keys(T.d||{}).forEach(function(d){if(T.d[d]&&T.d[d].length)o["ev:"+d]=T.d[d]});
+  Object.keys(L).forEach(function(d){var v=L[d];if(v&&((v.t&&v.t.length)||String(v.n||"").trim()))o["dl:"+d]=v});
+  return o}
+function detect(now){
+  var cur=read(),C=get(ST,{}),ch=false;
+  Object.keys(cur).concat(Object.keys(C)).forEach(function(k){
+    var h=cj(cur[k]),c=C[k];
+    if(c&&c.h===h)return;
+    if(!c){if(cur[k]===undefined)return;C[k]={h:h,ua:0,d:1}}
+    else if(!c.ua){if(cur[k]===undefined)delete C[k];else c.h=h}
+    else C[k]={h:h,ua:Math.max(now,c.ua+1),d:1};
+    ch=true});
+  if(ch)put(ST,C)}
+function merge(kind,a,b){
+  if(kind==="ev"){var seen={};a.forEach(function(x){seen[x.id]=1});return a.concat(b.filter(function(x){return!seen[x.id]}))}
+  var ids={},t=(a.t||[]).slice();t.forEach(function(x){ids[x.i]=1});(b.t||[]).forEach(function(x){if(!ids[x.i])t.push(x)});
+  var n=String(a.n||""),m=String(b.n||"");
+  return{t:t,n:!m.trim()||n.indexOf(m)>-1?n:!n.trim()||m.indexOf(n)>-1?m:n+"\n"+m}}
+function apply(rows,now){
+  var mine=rows.filter(function(r){return RX.test(r.key)&&r.data&&typeof r.data==="object"});if(!mine.length)return;
+  detect(now);
+  var C=get(ST,{}),T=get("dd-todo",{}),L=get("dd-cal-todo",{}),days=[];
+  if(!T.d)T={d:{},n:1};
+  mine.forEach(function(r){
+    var m=RX.exec(r.key),kind=m[1],day=m[2],box=kind==="ev"?T.d:L,c=C[r.key],ua=Number(r.ua)||0,v=r.data.v;
+    if(c&&c.ua&&ua<=c.ua)return;
+    if(v&&(kind==="ev"?!Array.isArray(v):typeof v!=="object"))return;
+    var val=v||undefined,dirty=0;
+    if(c&&!c.ua&&box[day]){val=v?merge(kind,box[day],v):box[day];if(cj(val)!==cj(v)){dirty=1;ua=Math.max(now,ua+1)}}
+    if(cj(box[day])!==cj(val))days.push({kind:kind,day:day});
+    if(val===undefined||(kind==="ev"&&!val.length)){delete box[day];val=undefined}else box[day]=val;
+    C[r.key]={h:cj(val),ua:ua,d:dirty}});
+  if(days.length){put("dd-todo",T);put("dd-cal-todo",L)}
+  put(ST,C);
+  if(days.length)try{window.dispatchEvent(new CustomEvent("pace-cal",{detail:days}))}catch(e){}}
+function pending(now){
+  detect(now);
+  var cur=read(),C=get(ST,{}),out=[];
+  Object.keys(C).forEach(function(k){var c=C[k];if(!c.d)return;if(!c.ua)c.ua=now;out.push({key:k,data:{v:cur[k]===undefined?null:cur[k]},ua:c.ua})});
+  if(out.length)put(ST,C);
+  return out.slice(0,200)}
+function sent(rows){var C=get(ST,{});rows.forEach(function(r){var c=C[r.key];if(c&&c.ua===r.ua)c.d=0});put(ST,C)}
+function reset(){["dd-todo","dd-cal-todo",ST].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
+window.PaceCal={is:function(k){return RX.test(k)},detect:detect,apply:apply,pending:pending,sent:sent,reset:reset};
+})();
+</script>
+<script>
 /* Sorular galerisi: akıcı kaydırma çubuğu (sürükle, tarih balonu) + tam ekran görüntüleyicide yakınlaştırma */
 (function(){
 var root=document.getElementById("kmd"),sc=document.getElementById("kmqp"),gr=document.getElementById("kmqg"),sb=document.createElement("div");sb.innerHTML="<i><b></b></i>";
@@ -11672,8 +11940,31 @@ function applyRows(rows,first){
   saveTUA();
   if(cfg||les||tm.length||nd)detect();             /* uygularken yerel olarak değişen bir şey olduysa (ör. süre bitmiş) gönderilir */
 }
+/* Takvim satırları ayrı işlenir (süre eşitlemesine karışmaz) */
+function calIn(rows){
+  var c=window.PaceCal;if(!c)return rows;
+  c.apply(rows.filter(function(r){return c.is(r.key)&&(Number(r.ua)||0)>WIPE}),nowS());
+  return rows.filter(function(r){return!c.is(r.key)});
+}
+var cbusy=false;
+async function cpush(){
+  var c=window.PaceCal;if(!c)return;
+  if(!sb||!USER||!TOK||TDIS||FROZEN||cbusy||navigator.onLine===false){c.detect(nowS());return}
+  var rows=c.pending(nowS());if(!rows.length)return;
+  cbusy=true;
+  try{
+    var r=await sb.from(TT).upsert(rows.map(function(x){return{user_id:USER.id,key:x.key,data:x.data,ua:x.ua}}),{onConflict:"user_id,key"});
+    if(r.error)throw r.error;
+    c.sent(rows);
+  }catch(e){if(window.console)console.warn("Pace takvim eşitleme:",e)}
+  cbusy=false;
+}
+setInterval(cpush,3000);
+document.addEventListener("visibilitychange",function(){if(document.hidden)cpush()});
 function handleTRows(rows){
   if(!TOK||TDIS||FROZEN)return;
+  var wr=rows.some(function(r){return r.key==="wipe"&&(Number(r.ua)||0)>WIPE});
+  if(!wr)rows=calIn(rows);
   detect();                                    /* yerelde henüz damgalanmamış değişiklik varsa önce o damgalansın */
   applyRows(rows,false);
 }
@@ -11761,6 +12052,7 @@ async function tinit(uid){
     if(!USER||USER.id!==uid)return;
     var max0=null;rows.forEach(function(x){if(x.updated_at&&(!max0||x.updated_at>max0))max0=x.updated_at});
     rows=epoch(rows);if(!rows)return;           /* başka cihaz sıfırlama yaptıysa: bu cihaz sıfırlanır, eski bulut satırları yok sayılır */
+    rows=calIn(rows);
     TSH=localSecs()||{};DIRTY={};
     var rem={},max=null,k;
     rows.forEach(function(x){rem[x.key]=x;if(x.updated_at&&(!max||x.updated_at>max))max=x.updated_at});
@@ -11799,7 +12091,7 @@ function startSync(u){
   if(USER&&USER.id===u.id){USER=u;return}
   USER=u;GATE=true;setTimeout(openGate,10000);
   var prev=lget(KU),p=Promise.resolve();
-  if(prev&&prev!==u.id){p=wipeLocal().catch(function(){});TUA={};saveTUA();lset(KTC,null)}   /* başka hesap: önceki hesabın soruları silinir */
+  if(prev&&prev!==u.id){if(window.PaceCal)PaceCal.reset();p=wipeLocal().catch(function(){});TUA={};saveTUA();lset(KTC,null)}   /* başka hesap: önceki hesabın soruları silinir */
   lset(KU,u.id);
   p.then(function(){
     if(!USER||USER.id!==u.id)return;
@@ -12055,7 +12347,6 @@ function addD(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function wi(d){return(d.getDay()+6)%7}
 function dn(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5)}
 function hm(m){return m>=1440?"24:00":p2(Math.floor(m/60))+":"+p2(m%60)}
-function tm(v){var a=/^(\d{1,2}):(\d{2})/.exec(v||"");return a?+a[1]*60+ +a[2]:null}
 function dur(m){var h=Math.floor(m/60),r=m%60;return(h?h+" sa":"")+(h&&r?" ":"")+(r?r+" dk":"")}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function J(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}}
@@ -12063,7 +12354,7 @@ function TODAY(){return dk(new Date())}
 var T,TL,SET,S={v:"m",sel:TODAY()},LC={};
 function load(){
   T=J("dd-todo",null);if(!T||typeof T!=="object"||!T.d||typeof T.d!=="object")T={d:{},n:1};
-  var mx=1;Object.keys(T.d).forEach(function(k){if(!Array.isArray(T.d[k]))T.d[k]=[];T.d[k].forEach(function(x){if(x&&x.id>=mx)mx=x.id+1})});T.n=Math.max(+T.n||1,mx);
+  var mx=1;Object.keys(T.d).forEach(function(k){if(!Array.isArray(T.d[k]))T.d[k]=[];T.d[k].forEach(function(x){if(x&&x.id>=mx)mx=x.id+1})});T.n=Math.max(+T.n||1,mx,Date.now());
   TL=J("dd-cal-todo",{});if(!TL||typeof TL!=="object")TL={};
   var c=J("dd-cal",{});SET=Object.assign({r:1,w:1,td:1},(c&&c.set)||{});LC={}}
 function saveT(){try{Object.keys(T.d).forEach(function(k){if(!T.d[k].length)delete T.d[k]});localStorage.setItem("dd-todo",JSON.stringify(T))}catch(e){}}
@@ -12126,7 +12417,7 @@ function dayHTML(ds,R,full,week){
   if(full&&SET.td){
     var v=TL[ds]||{t:[],n:""},ts=Array.isArray(v.t)?v.t:[],dd=ts.filter(function(a){return a.d}).length;
     h+='<div class="kcth"><b>Yapılacaklar</b><em>'+(ts.length?dd+"/"+ts.length:"")+'</em></div>'+
-    ts.map(function(a){return'<div class="kctr'+(a.d?" d":"")+'" data-i="'+esc(a.i)+'"><button type="button" class="kcchk" data-t="tk" aria-pressed="'+!!a.d+'" aria-label="Tamamla">'+CKI+'</button><span>'+esc(a.t)+'</span><button type="button" class="kcx" data-t="rm" aria-label="Sil">'+XI+'</button></div>'}).join("")+
+    ts.map(function(a){return'<div class="kctr'+(a.d?" d":"")+'" data-i="'+esc(a.i)+'"><button type="button" class="kcchk" data-t="tk" aria-pressed="'+!!a.d+'" aria-label="Tamamla">'+CKI+'</button><input type="text" class="kctx" maxlength="600" value="'+esc(a.t)+'" aria-label="Görev"><button type="button" class="kcx" data-t="rm" aria-label="Sil">'+XI+'</button></div>'}).join("")+
     '<div class="kcta"><input id="kcti" type="text" maxlength="200" placeholder="Görev ekle" enterkeyhint="done" autocomplete="off" aria-label="Görev ekle"><button type="button" data-t="add" aria-label="Görevi ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>'+
     '<div class="kcth"><b>Not</b></div><div class="kcnb"><textarea id="kcnt" maxlength="2000" rows="3" placeholder="Bu güne not yaz…" aria-label="Not">'+esc(v.n||"")+'</textarea></div>'}
   return h}
@@ -12144,6 +12435,7 @@ function pickDay(ds,b){
   [].forEach.call($("kcmw").querySelectorAll(".kcd.s"),function(x){x.classList.remove("s");x.setAttribute("aria-pressed","false")});
   b.classList.add("s");b.setAttribute("aria-pressed","true");placeSel(true);vib(5)}
 function updHead(){
+  if(S.v==="y")return;
   var w=$("kcmw"),st=$("kcsc").scrollTop,cur=null;
   for(var i=0;i<w.children.length;i++){var e=w.children[i];if(e.offsetTop+e.offsetHeight>st+60){cur=e;break}}
   if(!cur)return;var mi=+cur.dataset.mi;if(mi===HM)return;HM=mi;
@@ -12159,7 +12451,7 @@ function render(){
   var el=anc&&w.querySelector('[data-mi="'+anc.mi+'"]');
   if(el)c0.scrollTop=el.offsetTop-anc.off;
   else{var t=w.querySelector('[data-mi="'+c+'"]');if(t)c0.scrollTop=t.offsetTop}
-  HM=-1;placeSel(false);updHead()}
+  if(S.v==="m")HM=-1;placeSel(false);updHead();if(S.v==="y")renderY();if(D.on)dayPaint()}
 function recenter(){RG=null;$("kcmw").innerHTML="";render()}
 function addMonths(dir){
   var w=$("kcmw"),c0=$("kcsc"),n=12,h="",mi;
@@ -12170,6 +12462,7 @@ function scrollMonth(mi,smooth){
   var el=$("kcmw").querySelector('[data-mi="'+mi+'"]');if(!el)return;
   $("kcsc").scrollTo({top:el.offsetTop,behavior:smooth?"smooth":"auto"})}
 function goMonth(n){
+  if(S.v==="y"){goYear(n);return}
   var d=new Date(),mi;
   if(n===0){
     mi=d.getFullYear()*12+d.getMonth();var t=TODAY();
@@ -12184,75 +12477,300 @@ function revealSel(){
   var c0=$("kcsc"),b=$("kcmw").querySelector(".kcd.s");if(!b)return;
   var top=b.offsetTop,st=c0.scrollTop;
   if(top<st+20||top>st+c0.clientHeight-220)c0.scrollTo({top:Math.max(0,top-120),behavior:"smooth"})}
+/* ---- yıl görünümü ---- */
+var YG=null,HY=-1,ys=$("kcys"),yw=$("kcyw");
+function yearHTML(R,y){
+  var t=TODAY(),now=new Date(),h='<section class="kyr" data-y="'+y+'"><div class="kyh">'+y+'</div><div class="kyg">';
+  for(var m=0;m<12;m++){
+    var off=wi(new Date(y,m,1)),nd=new Date(y,m+1,0).getDate();
+    h+='<button type="button" class="kym'+(y===now.getFullYear()&&m===now.getMonth()?" cur":"")+'" data-mi="'+(y*12+m)+'" aria-label="'+MN[m]+" "+y+'"><b>'+MN[m]+'</b><span class="kyd" aria-hidden="true">';
+    for(var i=1;i<=nd;i++){
+      var d=new Date(y,m,i),ds=dk(d),q=occ(ds,R),a=[],star=false;
+      q.forEach(function(x){if(x.o.st&&x.o.ad)star=true;else a.push(x.o.c||CE[0])});
+      hs(ds).forEach(function(x){a.push(x.g==="w"?"#9b6cff":"#2fbf71")});
+      var u=(star?'<u class="st"></u>':"")+a.slice(0,star?2:3).map(function(c){return'<u style="--c:'+esc(c)+'"></u>'}).join("");
+      h+='<span class="'+(ds===t?"t ":"")+(wi(d)>4?"we":"")+'"'+(i===1?' style="grid-column-start:'+(off+1)+'"':"")+'><i>'+i+'</i>'+(u?'<em>'+u+'</em>':"")+'</span>'}
+    h+='</span></button>'}
+  return h+"</div></section>"}
+/* durulan konum: üstteki başlık yılı zaten gösterdiği için ay ızgarasından başlar */
+function yearTop(y){return yw.querySelector('[data-y="'+y+'"] .kyg').offsetTop}
+function updYHead(){
+  if(S.v!=="y")return;var cur=null;
+  for(var i=0;i<yw.children.length;i++){var e=yw.children[i];if(e.offsetTop+e.offsetHeight>ys.scrollTop+80){cur=e;break}}
+  if(!cur)return;HY=+cur.dataset.y;$("kcmn").textContent=HY}
+function renderY(y){
+  var keep=y===undefined&&YG?ys.scrollTop:null;
+  if(y===undefined)y=HY>0?HY:pk(S.sel).getFullYear();
+  if(keep===null||!YG)YG={a:y-2,b:y+2};
+  var h="";for(var k=YG.a;k<=YG.b;k++)h+=yearHTML(CR,k);
+  yw.innerHTML=h;
+  if(keep!==null)ys.scrollTop=keep;else ys.scrollTop=yearTop(y);
+  updYHead()}
+function addYear(dir){
+  if(dir<0){var b=ys.scrollHeight,st=ys.scrollTop;yw.insertAdjacentHTML("afterbegin",yearHTML(CR,--YG.a));ys.scrollTop=st+ys.scrollHeight-b}
+  else yw.insertAdjacentHTML("beforeend",yearHTML(CR,++YG.b))}
+function goYear(n){
+  var y=n===0?new Date().getFullYear():HY+n;
+  if(y<YG.a-3||y>YG.b+3){YG=null;renderY(y);return}
+  while(y<=YG.a)addYear(-1);
+  while(y>=YG.b)addYear(1);
+  ys.scrollTo({top:yearTop(y),behavior:"smooth"})}
+var yk=0;
+ys.addEventListener("scroll",function(){if(yk)return;yk=requestAnimationFrame(function(){yk=0;if(S.v!=="y"||!YG)return;updYHead();
+  if(ys.scrollTop<300)addYear(-1);else if(ys.scrollHeight-ys.scrollTop-ys.clientHeight<500)addYear(1)})},{passive:true});
+/* ---- görünüm değiştirici ---- */
+function viewMenu(on){pg.classList.toggle("vm",on);$("kcvw").setAttribute("aria-expanded",on)}
+function applyView(v){
+  S.v=v;pg.classList.toggle("vy",v==="y");
+  [].forEach.call($("kcvm").children,function(b){b.setAttribute("aria-checked",b.dataset.v===v)});
+  var c=pg.querySelectorAll(".kchead .kcc");
+  c[0].setAttribute("aria-label",v==="y"?"Önceki yıl":"Önceki ay");c[1].setAttribute("aria-label",v==="y"?"Sonraki yıl":"Sonraki ay");
+  $("kcsc").classList.remove("zi");ys.classList.remove("zo")}
+/* mi verilirse o aya gider; verilmezse ekranda kalınan ay / yıl korunur */
+function setView(v,mi){
+  if(v===S.v&&mi===undefined)return;
+  var from=S.v,shown=HM;
+  if(v==="y"){
+    var y=shown>0?Math.floor(shown/12):pk(S.sel).getFullYear();
+    applyView("y");YG=null;renderY(y);void ys.offsetWidth;ys.classList.add("zo");return}
+  if(mi===undefined){mi=Math.floor(shown/12)===HY?shown:HY*12}
+  applyView("m");
+  if(!RG||mi<RG.a+2||mi>RG.b-2){RG={a:mi-24,b:mi+36};$("kcmw").innerHTML=""}
+  render();scrollMonth(mi,false);HM=-1;updHead();
+  if(from==="y"){var s=$("kcsc");void s.offsetWidth;s.classList.add("zi")}}
+$("kcvw").onclick=function(){viewMenu(!pg.classList.contains("vm"));vib(6)};
+$("kcvbd").onclick=function(){viewMenu(false)};
+$("kcvm").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;viewMenu(false);setView(b.dataset.v);vib(8)});
+yw.addEventListener("click",function(e){var b=e.target.closest(".kym");if(!b)return;setView("m",+b.dataset.mi);vib(8)});
 /* ---- etkinlik sayfası ---- */
-var E=null,sh=$("kcsh"),pn=sh.querySelector(".kcpn");
-function openSheet(o,k,ds){
-  E={o:o||null,k:o?k:ds,ds:ds};
-  var n0=new Date(),s0=o?o.s:ds===TODAY()?Math.min(22,n0.getHours()+1)*60:540,e0=o?o.e:s0+60,ad=o?!!o.ad:false,c=o?o.c||CE[0]:CE[T.n%6],rf=o&&o.r&&o.r.f||"";
-  pn.innerHTML='<div class="kcgr"></div><div class="kcsth"><h3>'+(o?"Etkinliği düzenle":"Yeni etkinlik")+'</h3><button type="button" class="kcx2" data-s="x" aria-label="Kapat">'+XI+'</button></div>'+
-  '<input class="kcti2" id="kfT" type="text" maxlength="120" placeholder="Etkinlik adı" autocomplete="off" value="'+esc(o?o.t:"")+'">'+
-  '<div class="kfrow"><label for="kfA">Tüm gün</label><button type="button" class="kcsw'+(ad?" on":"")+'" id="kfA" role="switch" aria-checked="'+ad+'"><i></i></button></div>'+
-  '<div class="kfrow"><label for="kfD">'+(rf?"Başlangıç":"Tarih")+'</label><input type="date" id="kfD" value="'+E.k+'"></div>'+
-  '<div class="kf2" id="kfM"'+(ad?" hidden":"")+'><div class="kfrow c"><label for="kfS">Başlangıç</label><input type="time" id="kfS" value="'+hm(Math.min(s0,1439))+'"></div><div class="kfrow c"><label for="kfE">Bitiş</label><input type="time" id="kfE" value="'+hm(Math.min(e0,1439))+'"></div></div>'+
+var E=null,sh=$("kcsh"),pn=sh.querySelector(".kcpn"),WH=44;
+var CHL='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',CHR='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+function longD(k){var d=pk(k);return d.getDate()+" "+MN[d.getMonth()].slice(0,3)+" "+d.getFullYear()+", "+GN[wi(d)]}
+/* takvim */
+function calHTML(){
+  var y=E.cy,m=E.cm,i,h='<div class="kfch"><button type="button" class="kfmt" data-cal="mo" aria-label="Ay seç">'+(E.mo?y:MN[m]+" "+y)+'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="kfar" data-cal="-1" aria-label="Önceki">'+CHL+'</button><button type="button" class="kfar" data-cal="1" aria-label="Sonraki">'+CHR+'</button></div>';
+  if(E.mo)return h+'<div class="kfms">'+MN.map(function(n,j){return'<button type="button" class="'+(j===m?"s":"")+'" data-m="'+j+'">'+n+'</button>'}).join("")+'</div>';
+  h+='<div class="kfwk">'+GN.map(function(x){return"<span>"+x+"</span>"}).join("")+'</div><div class="kfg">';
+  var f=new Date(y,m,1),off=wi(f),t=TODAY();
+  for(i=0;i<42;i++){var d=new Date(y,m,1-off+i),k=dk(d);
+    h+='<button type="button" class="'+(d.getMonth()!==m?"o ":"")+(k===t?"t ":"")+(k===E.d?"s":"")+'" data-day="'+k+'" aria-pressed="'+(k===E.d)+'" aria-label="'+d.getDate()+" "+MN[d.getMonth()]+" "+d.getFullYear()+'"><i>'+d.getDate()+'</i></button>'}
+  return h+"</div>"}
+function calPaint(){var c=$("kfCal");c.classList.toggle("mo",E.mo);c.innerHTML=calHTML()}
+function calStep(n){
+  if(E.mo)E.cy+=n;else{var d=new Date(E.cy,E.cm+n,1);E.cy=d.getFullYear();E.cm=d.getMonth()}
+  calPaint();vib(4)}
+/* saat çarkı */
+function whHTML(k,n,st,lab){var h="",i;for(i=0;i<n;i++)h+="<i>"+p2(i*st)+"</i>";return'<div class="kfw" data-w="'+k+'" aria-label="'+lab+'">'+h+'</div>'}
+function wv(k){var v=k.charAt(0)==="s"?E.s:E.e;return k.charAt(1)==="h"?Math.floor(v/60):Math.min(11,Math.round(v%60/5))}
+function timeSync(src){
+  $("kfSv").textContent=hm(E.s);$("kfEv").textContent=hm(E.e);$("kfDur").textContent=E.e>E.s?dur(E.e-E.s):"";
+  [].forEach.call(pn.querySelectorAll(".kfw"),function(w){
+    var i=wv(w.dataset.w);[].forEach.call(w.children,function(c,j){c.classList.toggle("on",j===i)});
+    if(w!==src&&Math.abs(w.scrollTop-i*WH)>1){w._p=1;clearTimeout(w._t);w.scrollTop=i*WH;w._t=setTimeout(function(){w._p=0},120)}})}
+function commit(k,i,src){
+  var len=Math.max(5,E.e-E.s),h=k.charAt(1)==="h",v=k.charAt(0)==="s"?E.s:E.e;
+  v=h?i*60+v%60:Math.floor(v/60)*60+i*5;
+  if(k.charAt(0)==="s"){E.s=Math.max(0,Math.min(1435,v));E.e=Math.min(1440,E.s+len)}
+  else E.e=Math.max(E.s+5,Math.min(1440,v));
+  timeSync(src);$("kfX").textContent="";vib(3)}
+function wheelBind(w){
+  function user(){w._p=0}
+  w.addEventListener("pointerdown",user);w.addEventListener("touchstart",user,{passive:true});w.addEventListener("wheel",user,{passive:true});
+  w.addEventListener("scroll",function(){
+    if(!E||w._p)return;var k=w.dataset.w,i=Math.max(0,Math.min(w.children.length-1,Math.round(w.scrollTop/WH)));
+    if(i!==wv(k))commit(k,i,w);
+    clearTimeout(w._s);w._s=setTimeout(function(){if(E)timeSync()},180)},{passive:true});
+  w.addEventListener("click",function(e){if(e.target.tagName!=="I")return;w._p=0;w.scrollTo({top:[].indexOf.call(w.children,e.target)*WH,behavior:"smooth"})})}
+/* açılır bölümler: aynı anda yalnızca biri açık */
+function expand(id){
+  var was=id&&$(id).classList.contains("open");
+  [].forEach.call(pn.querySelectorAll(".kfx"),function(x){var on=x.id===id&&!was;x.classList.toggle("open",on);var b=pn.querySelector('[data-x="'+x.id+'"]');if(b)b.setAttribute("aria-expanded",on)});
+  if(!id||was)return;
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  if(id==="kfDx"){var d=pk(E.d);E.cy=d.getFullYear();E.cm=d.getMonth();E.mo=false;calPaint()}else timeSync();
+  setTimeout(function(){var sc2=pn.querySelector(".kfsc"),x=$(id);if(!E||!sc2||!x)return;
+    var sr=sc2.getBoundingClientRect(),r=x.parentNode.getBoundingClientRect(),by=Math.min(r.bottom-sr.bottom+10,r.top-sr.top-8);
+    if(by>0)sc2.scrollBy({top:by,behavior:"smooth"})},470)}
+function openSheet(o,k,ds,at){
+  load();if(o){o=find(k,o.id);if(!o)return}
+  var n0=new Date(),s0=o?o.s:at!=null?at:ds===TODAY()?Math.min(22,n0.getHours()+1)*60:540,e0=o?o.e:s0+60,ad=o?!!o.ad:false,c=o?o.c||CE[0]:CE[Math.floor(Math.random()*6)],rf=o&&o.r&&o.r.f||"";
+  if(s0==null)s0=540;if(e0==null)e0=s0+60;
+  E={o:o||null,sub:(o&&o.k||[]).map(function(a){return{t:a.t,d:!!a.d}}),k:o?k:ds,ds:ds,d:o?k:ds,s:s0,e:Math.min(1440,e0),cy:0,cm:0,mo:false};
+  function timeRow(p,lab,hours){return'<div class="kfsub"><button type="button" class="kfrow" data-x="kf'+p+'x" aria-expanded="false"><span>'+lab+(p==="E"?'<em class="kfdur" id="kfDur"></em>':"")+'</span><em class="kfchip" id="kf'+p+'v"></em></button><div class="kfx" id="kf'+p+'x"><div><div class="kfwh">'+whHTML(p.toLowerCase()+"h",hours,1,lab+" saati")+'<b>:</b>'+whHTML(p.toLowerCase()+"m",12,5,lab+" dakikası")+'</div></div></div></div>'}
+  pn.innerHTML='<div class="kfhd"><button type="button" class="kcx2" data-s="x" aria-label="Kapat">'+XI+'</button><h3>'+(o?"Etkinliği düzenle":"Yeni etkinlik")+'</h3></div>'+
+  '<div class="kfsc"><input class="kcti2" id="kfT" type="text" maxlength="120" placeholder="Etkinlik adı" autocomplete="off" enterkeyhint="done" value="'+esc(o?o.t:"")+'">'+
+  '<div class="kfcard">'+
+    '<div class="kfsec"><button type="button" class="kfrow" data-x="kfDx" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>'+(rf?"Başlangıç":"Tarih")+'</span><em class="kfchip" id="kfDv">'+longD(E.d)+'</em></button><div class="kfx" id="kfDx"><div><div class="kfcal" id="kfCal"></div></div></div></div>'+
+    '<div class="kfsec"><div class="kfrow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Tüm gün</span><button type="button" class="kcsw'+(ad?" on":"")+'" id="kfA" role="switch" aria-checked="'+ad+'" aria-label="Tüm gün"><i></i></button></div>'+
+    '<div id="kfM"'+(ad?" hidden":"")+'>'+timeRow("S","Başlangıç",24)+timeRow("E","Bitiş",25)+'</div></div>'+
+  '</div>'+
+  '<div class="kfl">Alt görevler</div><div class="kfcard" id="kfSub"></div>'+
   '<div class="kfl">Renk</div><div class="kfc" id="kfC">'+CE.map(function(x){return'<button type="button" class="'+(x===c?"on":"")+'" data-c="'+x+'" style="--c:'+x+'" aria-label="Renk">'+CKI+'</button>'}).join("")+'</div>'+
   '<div class="kfl">Tekrar</div><div class="kfq" id="kfQ">'+[["","Yok"],["d","Her gün"],["w","Her hafta"],["m","Her ay"],["y","Her yıl"]].map(function(x){return'<button type="button" class="'+(x[0]===rf?"on":"")+'" data-r="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'+
   '<textarea class="kfn" id="kfN" rows="3" maxlength="600" placeholder="Not ekle">'+esc(o?o.n||"":"")+'</textarea>'+
-  (rf?'<p class="kfh">Tekrarlayan etkinlik: değişiklikler tüm seriye uygulanır.</p>':"")+'<p class="kfer" id="kfX" role="alert"></p>'+
-  '<div class="kfb" id="kfB"><button type="button" class="kcpr" data-s="save">Kaydet</button>'+(o?'<button type="button" class="kcdl" data-s="del">Sil</button>':"")+'</div>';
-  pn.scrollTop=0;sh.classList.add("on");vib(8);
-  if(!o)setTimeout(function(){var i=$("kfT");if(i)i.focus({preventScroll:true})},420)}
+  (rf?'<p class="kfh">Tekrarlayan etkinlik: değişiklikler tüm seriye uygulanır.</p>':"")+'</div>'+
+  '<div class="kffoot"><p class="kfer" id="kfX" role="alert"></p><div class="kfb'+(o?" two":"")+'" id="kfB">'+footHTML(o)+'</div></div>';
+  pn.style.setProperty("--pc",c);pn.classList.remove("sd");
+  [].forEach.call(pn.querySelectorAll(".kfw"),wheelBind);
+  var sc2=pn.querySelector(".kfsc");sc2.addEventListener("scroll",function(){pn.classList.toggle("sd",sc2.scrollTop>4)},{passive:true});
+  var x0=null,y0=0,cal=$("kfCal");
+  cal.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  cal.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.5)calStep(dx<0?1:-1)},{passive:true});
+  $("kfT").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();e.target.blur()}});
+  $("kfT").addEventListener("focus",function(){expand(null)});
+  subPaint();
+  $("kfSub").addEventListener("input",function(e){var r=e.target.closest(".kfst");if(r)E.sub[+r.dataset.i].t=e.target.value;if(e.target.id==="kfNew")E.nv=e.target.value});
+  $("kfSub").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();if(e.target.id==="kfNew")subAdd();else e.target.blur()}});
+  timeSync();sh.classList.add("on");vib(8);
+  var mine=E;
+  if(!o)setTimeout(function(){var i=$("kfT");if(i&&E===mine&&!pn.querySelector(".kfx.open"))i.focus({preventScroll:true})},520)}
+function find(k,id){return(T.d[k]||[]).filter(function(x){return String(x.id)===String(id)})[0]||null}
+function subPaint(){
+  $("kfSub").innerHTML=E.sub.map(function(a,i){return'<div class="kfst'+(a.d?" d":"")+'" data-i="'+i+'"><button type="button" class="kcchk" data-sub="tk" aria-pressed="'+a.d+'" aria-label="Tamamla">'+CKI+'</button><input type="text" maxlength="160" value="'+esc(a.t)+'" aria-label="Alt görev"><button type="button" class="kcx" data-sub="rm" aria-label="Sil">'+XI+'</button></div>'}).join("")+
+  '<div class="kfst new"><input id="kfNew" type="text" maxlength="160" placeholder="Alt görev ekle" enterkeyhint="done" autocomplete="off"><button type="button" class="kfplus" data-sub="add" aria-label="Alt görevi ekle">+</button></div>'}
+function subAdd(){var i=$("kfNew"),v=i.value.trim();if(!v)return;E.sub.push({t:v,d:false});subPaint();$("kfNew").focus({preventScroll:true})}
+function footHTML(o){return'<button type="button" class="kcpr" data-s="save">Kaydet</button>'+(o?'<button type="button" class="kcdl" data-s="del">Sil</button>':"")}
 function closeSheet(){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();sh.classList.remove("on");E=null}
 function err(t){var x=$("kfX");x.textContent=t;vib([20,30,20])}
 function saveE(){
-  var t=$("kfT").value.trim(),ad=$("kfA").classList.contains("on"),dv=$("kfD").value,s=tm($("kfS").value),e=tm($("kfE").value);
+  var t=$("kfT").value.trim(),ad=$("kfA").classList.contains("on"),dv=E.d,s=E.s,e=E.e,nv=$("kfNew").value.trim();
   if(!t){err("Etkinliğe bir ad ver.");$("kfT").focus();return}
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(dv)){err("Geçerli bir tarih seç.");return}
-  if(!ad&&(s==null||e==null||e<=s)){err("Bitiş saati, başlangıçtan sonra olmalı.");return}
-  var ce=$("kfC").querySelector(".on"),c=ce?ce.dataset.c:CE[0],qe=$("kfQ").querySelector(".on"),rf=qe?qe.dataset.r:"",nt=$("kfN").value.trim(),o=E.o;
+  if(!ad&&e<=s){err("Bitiş saati, başlangıçtan sonra olmalı.");return}
+  var ce=$("kfC").querySelector(".on"),c=ce?ce.dataset.c:CE[0],qe=$("kfQ").querySelector(".on"),rf=qe?qe.dataset.r:"",nt=$("kfN").value.trim(),o=null;
+  var sub=E.sub.filter(function(a){return a.t.trim()});if(nv)sub.push({t:nv,d:false});
+  load();if(E.o){o=find(E.k,E.o.id);if(!o){err("Bu etkinlik başka cihazda silinmiş ya da taşınmış.");return}}
   if(o){
     if(E.k!==dv){var L=T.d[E.k]||[],i=L.indexOf(o);if(i>-1)L.splice(i,1);(T.d[dv]=T.d[dv]||[]).push(o)}
-    o.t=t;o.n=nt;o.c=c;o.ad=ad;if(!ad){o.s=s;o.e=e}else if(o.s==null||o.e==null){o.s=0;o.e=60}
+    o.t=t;o.n=nt;o.c=c;o.ad=ad;o.k=sub;if(!ad){o.s=s;o.e=e}else if(o.s==null||o.e==null){o.s=0;o.e=60}
     if(rf){if(!o.r||o.r.f!==rf)o.r={f:rf,n:1}}else delete o.r}
-  else{o={id:T.n++,t:t,n:nt,ad:ad,s:ad?0:s,e:ad?60:e,c:c,k:[]};if(rf)o.r={f:rf,n:1};(T.d[dv]=T.d[dv]||[]).push(o)}
-  saveT();S.sel=dv;closeSheet();render();revealSel();vib(10)}
+  else{o={id:T.n++,t:t,n:nt,ad:ad,s:ad?0:s,e:ad?60:e,c:c,k:sub};if(rf)o.r={f:rf,n:1};(T.d[dv]=T.d[dv]||[]).push(o)}
+  saveT();S.sel=dv;closeSheet();render();if(S.v==="y"){var dy=pk(dv).getFullYear()-HY;if(dy)goYear(dy)}else revealSel();vib(10)}
 function delE(all){
-  var o=E.o;if(!o)return;
+  if(!E.o)return;load();var o=find(E.k,E.o.id);if(!o){closeSheet();render();return}
   if(all||!(o.r&&o.r.f)){var L=T.d[E.k]||[],i=L.indexOf(o);if(i>-1)L.splice(i,1)}else(o.ex=o.ex||[]).push(E.ds);
   saveT();closeSheet();render();vib(10)}
 sh.addEventListener("click",function(e){
   var b=e.target.closest("button"),a=b&&b.dataset;
-  if(e.target.classList.contains("kcbd")){closeSheet();return}
-  if(!b)return;
+  if(!b||!E)return;
+  var ft=$("kfB");
   if(a.s==="x")closeSheet();
   else if(a.s==="save")saveE();
-  else if(a.s==="del"){var rp=E.o&&E.o.r&&E.o.r.f;$("kfB").innerHTML=rp?'<p>Bu etkinlik tekrar ediyor</p><button type="button" class="kcdl" data-s="d1">Yalnızca bu günü sil</button><button type="button" class="kcdl" data-s="dall">Tüm seriyi sil</button><button type="button" class="kcgh" data-s="no">Vazgeç</button>':'<p>Etkinlik silinsin mi?</p><button type="button" class="kcdl" data-s="dall">Evet, sil</button><button type="button" class="kcgh" data-s="no">Vazgeç</button>'}
+  else if(a.s==="del"){var rp=E.o&&E.o.r&&E.o.r.f;expand(null);ft.classList.remove("two");ft.innerHTML=rp?'<p>Bu etkinlik tekrar ediyor</p><button type="button" class="kcdl" data-s="d1">Yalnızca bu günü sil</button><button type="button" class="kcdl" data-s="dall">Tüm seriyi sil</button><button type="button" class="kcgh" data-s="no">Vazgeç</button>':'<p>Etkinlik silinsin mi?</p><button type="button" class="kcdl" data-s="dall">Sil</button><button type="button" class="kcgh" data-s="no">Vazgeç</button>'}
   else if(a.s==="d1")delE(false);else if(a.s==="dall")delE(true);
-  else if(a.s==="no")$("kfB").innerHTML='<button type="button" class="kcpr" data-s="save">Kaydet</button><button type="button" class="kcdl" data-s="del">Sil</button>';
-  else if(b.id==="kfA"){var on=b.classList.toggle("on");b.setAttribute("aria-checked",on);$("kfM").hidden=on}
-  else if(a.c){[].forEach.call($("kfC").children,function(x){x.classList.toggle("on",x===b)})}
+  else if(a.s==="no"){ft.classList.add("two");ft.innerHTML=footHTML(E.o)}
+  else if(a.sub){if(a.sub==="add")subAdd();else{var si2=+b.closest(".kfst").dataset.i;if(a.sub==="tk")E.sub[si2].d=!E.sub[si2].d;else E.sub.splice(si2,1);subPaint();vib(5)}}
+  else if(a.x)expand(a.x);
+  else if(a.cal){if(a.cal==="mo"){E.mo=!E.mo;calPaint()}else calStep(+a.cal)}
+  else if(a.m!==undefined){E.cm=+a.m;E.mo=false;calPaint()}
+  else if(a.day){E.d=a.day;var d=pk(a.day);E.cy=d.getFullYear();E.cm=d.getMonth();$("kfDv").textContent=longD(a.day);calPaint();vib(5)}
+  else if(b.id==="kfA"){var on=b.classList.toggle("on");b.setAttribute("aria-checked",on);if(on&&!pn.querySelector("#kfDx.open"))expand(null);$("kfM").hidden=on}
+  else if(a.c){[].forEach.call($("kfC").children,function(x){x.classList.toggle("on",x===b)});pn.style.setProperty("--pc",a.c)}
   else if(a.r!==undefined&&b.parentNode.id==="kfQ"){[].forEach.call($("kfQ").children,function(x){x.classList.toggle("on",x===b)})}
-  if(a.s!=="save")$("kfX")&&($("kfX").textContent="")});
-/* ---- sayfa içi dokunuşlar ---- */
-var sc=$("kcsc");
-function todoOf(){return TL[S.sel]||(TL[S.sel]={t:[],n:""})}
+  if(a.s!=="save"&&$("kfX"))$("kfX").textContent=""});
+/* ---- Gün sayfası: Günüm (etkinlik, yapılacak, not) + Planlayıcı (saat saat karolar) ---- */
+var dy=$("kcdy"),dsc=$("kdsc"),D={on:false,tab:"g"},PH=64,drag=null,sup=0;
+function todoOf(){var v=TL[S.sel]||(TL[S.sel]={t:[],n:""});if(!Array.isArray(v.t))v.t=[];return v}
 function addTodo(){
-  var i=$("kcti"),v=i&&i.value.trim();if(!v)return;var o=todoOf();if(!Array.isArray(o.t))o.t=[];
-  o.t.push({i:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:v,d:false});saveL();render();var n=$("kcti");if(n)n.focus({preventScroll:true});vib(6)}
-sc.addEventListener("click",function(e){
-  var b=e.target.closest("button");if(!b)return;var a=b.dataset;
+  var i=$("kcti"),v=i&&i.value.trim();if(!v)return;load();
+  todoOf().t.push({i:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:v,d:0});saveL();render();var n=$("kcti");if(n)n.focus({preventScroll:true});vib(6)}
+function lay(L){var o=[],c=[],ce=0,cols=[];
+  function fin(){c.forEach(function(x){x.n=cols.length});c=[];cols=[]}
+  L.slice().sort(function(a,b){return a.o.s-b.o.s||a.o.e-b.o.e}).forEach(function(q){
+    if(q.o.s>=ce){fin();ce=0}
+    var k=0;while(cols[k]>q.o.s)k++;cols[k]=q.o.e;ce=Math.max(ce,q.o.e);
+    var r={q:q,k:k,n:1};c.push(r);o.push(r)});
+  fin();return o}
+function tileHTML(r,ds){
+  var o=r.q.o,n=o.e-o.s,h=n*PH/60,k=o.k||[],dn2=k.filter(function(a){return a.d}).length,room=Math.floor((h-50)/20),ls="";
+  if(k.length&&room>0){var sh2=k.length<=room?k.length:room-1;
+    ls='<span class="kdtl">'+k.slice(0,sh2).map(function(a){return'<span class="'+(a.d?"d":"")+'"><i></i>'+esc(a.t)+'</span>'}).join("")+(k.length>sh2?'<span>+'+(k.length-sh2)+' daha</span>':"")+'</span>'}
+  return'<div class="kdt'+(n<=30?" sm":"")+(n<=15?" xs":"")+'" role="button" tabindex="0" data-e="'+esc(o.id)+'" data-k="'+r.q.k+'" style="--c:'+esc(o.c||CE[0])+';top:'+(o.s*PH/60)+'px;height:'+Math.max(18,h-2)+'px;left:'+(r.k/r.n*100)+'%;width:calc('+(100/r.n)+'% - 4px)">'+
+    '<b>'+esc(o.t||"Adsız etkinlik")+'</b><small>'+hm(o.s)+" – "+hm(o.e)+(k.length&&!ls?" · "+dn2+"/"+k.length:"")+'</small>'+ls+'<i class="kdrz" aria-hidden="true"></i></div>'}
+function planHTML(ds,R){
+  var q=occ(ds,R),ad=q.filter(function(x){return x.o.ad}),tm2=q.filter(function(x){return!x.o.ad}),h="",i,n=new Date();
+  if(ad.length)h+='<div class="kdad">'+ad.map(function(x){return'<button type="button" data-e="'+esc(x.o.id)+'" data-k="'+x.k+'" style="--c:'+esc(x.o.c||CE[0])+'">'+esc(x.o.t||"Adsız etkinlik")+'</button>'}).join("")+'</div>';
+  h+='<div class="kdg" style="height:'+(24*PH)+'px">';
+  for(i=0;i<=24;i++)h+='<div class="kdh" style="top:'+(i*PH)+'px"><span>'+p2(i)+':00</span></div>';
+  h+='<div class="kdlane">'+lay(tm2).map(function(r){return tileHTML(r,ds)}).join("")+'</div>';
+  if(ds===TODAY())h+='<div class="kdnow" style="top:'+((n.getHours()*60+n.getMinutes())*PH/60)+'px"></div>';
+  return h+'</div>'+(tm2.length?"":'<p class="kdtip">Plan eklemek için bir saate dokun</p>')}
+function dayPaint(){
+  var ds=S.sel,d=pk(ds),R=rec(),n=dn(pk(TODAY()),d),st=dsc.scrollTop;
+  $("kddt").textContent=d.getDate()+" "+MN[d.getMonth()]+" "+d.getFullYear();
+  $("kdwd").textContent=GF[wi(d)]+" · "+(n===0?"Bugün":n===1?"Yarın":n===-1?"Dün":n>0?n+" gün sonra":-n+" gün önce");
+  [].forEach.call($("kdsg").children,function(b){b.setAttribute("aria-selected",b.dataset.tab===D.tab)});
+  dy.classList.toggle("plan",D.tab==="p");
+  if(D.tab==="p")dsc.innerHTML=planHTML(ds,R);
+  else{
+    var q=occ(ds,R),hh=hs(ds),t=TODAY(),now=new Date().getHours()*60+new Date().getMinutes(),
+    v=TL[ds]||{t:[],n:""},ts=Array.isArray(v.t)?v.t:[],full=dayHTML(ds,R,true),h='<div class="kcth"><b>Etkinlikler</b><em>'+(q.length||"")+'</em></div>';
+    if(hh.length)h+='<div class="kchl">'+hh.map(function(x){return'<span style="--c:'+(x.g==="w"?"#9b6cff":"#2fbf71")+'"><i></i>'+esc(x.n)+'</span>'}).join("")+'</div>';
+    h+=q.length?q.map(function(x){return evHTML(x,ds,now,t)}).join(""):'<button type="button" class="kdempty" data-a="new">+ Etkinlik ekle</button>';
+    var cut=full.indexOf('<div class="kcth">');
+    dsc.innerHTML=h+(cut>-1?full.slice(cut):"")}
+  dsc.scrollTop=st}
+function planScroll(){
+  var q=occ(S.sel,rec()).filter(function(x){return!x.o.ad}),n=new Date(),
+  m=S.sel===TODAY()?n.getHours()*60+n.getMinutes()-60:q.length?Math.min.apply(null,q.map(function(x){return x.o.s}))-30:8*60-20,g=dsc.querySelector(".kdg");
+  if(g)dsc.scrollTop=Math.max(0,g.offsetTop+m*PH/60)}
+function setTab(t){D.tab=t;dsc.scrollTop=0;load();dayPaint();if(t==="p")planScroll();vib(5)}
+function openDay(ds){S.sel=ds;load();D.on=true;D.tab="g";dsc.scrollTop=0;dayPaint();dy.classList.add("on");dy.setAttribute("aria-hidden","false");vib(8)}
+function closeDay(){if(!D.on)return;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();D.on=false;drag=null;dy.classList.remove("on");dy.setAttribute("aria-hidden","true");render();revealSel()}
+function stepDay(n){var ds=dk(addD(pk(S.sel),n));S.sel=ds;load();dsc.scrollTop=0;dayPaint();if(D.tab==="p")planScroll();vib(5)}
+dy.addEventListener("click",function(e){
+  if(Date.now()-sup<400)return;
+  var el=e.target.closest("[data-e]");
+  if(el){load();var o=find(el.dataset.k,el.dataset.e);if(o)openSheet(o,el.dataset.k,S.sel);return}
+  var b=e.target.closest("button"),a=b&&b.dataset;
+  if(!b){
+    var g=e.target.closest(".kdg");
+    if(g){var m=Math.floor((e.clientY-g.getBoundingClientRect().top)/PH*2)*30;openSheet(null,null,S.sel,Math.max(0,Math.min(1380,m)))}
+    return}
+  if(a.tab){setTab(a.tab);return}
+  if(a.nav){stepDay(+a.nav);return}
+  if(b.id==="kdx"){closeDay();return}
+  if(b.id==="kdadd"||a.a==="new"){openSheet(null,null,S.sel);return}
   if(a.t){
     if(a.t==="add"){addTodo();return}
-    var r=b.closest(".kctr");if(!r)return;var o=todoOf(),i=o.t.findIndex(function(x){return x.i===r.dataset.i});if(i<0)return;
-    if(a.t==="tk")o.t[i].d=!o.t[i].d;else o.t.splice(i,1);
-    saveL();render();vib(6);return}
-  if(a.a==="new"){openSheet(null,null,a.d);return}
-  if(a.e!==undefined){var o2=(T.d[a.k]||[]).filter(function(x){return String(x.id)===a.e})[0];if(o2){E=null;openSheet(o2,a.k,a.d)}return}
-  if(a.d&&b.classList.contains("kcd")&&a.d!==S.sel)pickDay(a.d,b)});
-sc.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="kcti"){e.preventDefault();addTodo()}});
-var nt=0;
-sc.addEventListener("input",function(e){
-  if(e.target.id!=="kcnt")return;var v=e.target.value;clearTimeout(nt);
-  nt=setTimeout(function(){var o=todoOf();o.n=v;saveL()},350)});
+    var r=b.closest(".kctr");if(!r)return;load();var td=todoOf(),i=td.t.findIndex(function(x){return x.i===r.dataset.i});if(i<0)return;
+    if(a.t==="tk")td.t[i].d=td.t[i].d?0:1;else td.t.splice(i,1);
+    saveL();render();vib(6)}});
+dsc.addEventListener("keydown",function(e){if(e.key!=="Enter")return;if(e.target.id==="kcti"){e.preventDefault();addTodo()}else if(e.target.classList.contains("kctx")){e.preventDefault();e.target.blur()}});
+dsc.addEventListener("input",function(e){
+  var el=e.target;
+  if(el.id==="kcnt"){load();todoOf().n=el.value;saveL()}
+  else if(el.classList.contains("kctx")){load();var id=el.closest(".kctr").dataset.i,it=todoOf().t.filter(function(x){return x.i===id})[0];if(it){it.t=el.value;saveL()}}});
+/* karolar: basılı tut → taşı, alt tutamaç → süreyi değiştir (15 dk adım) */
+dsc.addEventListener("pointerdown",function(e){
+  var el=e.target.closest(".kdt");if(!el||drag||(e.pointerType==="mouse"&&e.button!==0))return;
+  load();var o=find(el.dataset.k,el.dataset.e);if(!o)return;
+  var g=drag={el:el,id:e.pointerId,k:el.dataset.k,e:el.dataset.e,s:o.s,en:o.e,ns:o.s,ne:o.e,y:e.clientY,cy:e.clientY,sc:dsc.scrollTop,rs:e.target.classList.contains("kdrz"),on:false,t:0};
+  function lift(){g.on=true;el.classList.add("lift");try{el.setPointerCapture(g.id)}catch(x){}vib(10)}
+  if(g.rs)lift();else g.t=setTimeout(function(){if(drag===g)lift()},320)});
+dsc.addEventListener("pointermove",function(e){
+  var g=drag;if(!g||e.pointerId!==g.id)return;g.cy=e.clientY;
+  if(!g.on){if(Math.abs(g.cy-g.y)>8){clearTimeout(g.t);drag=null}return}
+  var r=dsc.getBoundingClientRect();if(g.cy>r.bottom-50&&g.cy>g.y+8)dsc.scrollTop+=10;else if(g.cy<r.top+50&&g.cy<g.y-8)dsc.scrollTop-=10;
+  var dm=Math.round((g.cy-g.y+dsc.scrollTop-g.sc)/PH*4)*15,len=g.en-g.s;
+  if(g.rs)g.ne=Math.max(g.s+15,Math.min(1440,g.en+dm));else{g.ns=Math.max(0,Math.min(1440-len,g.s+dm));g.ne=g.ns+len}
+  g.el.style.top=(g.ns*PH/60)+"px";g.el.style.height=Math.max(18,(g.ne-g.ns)*PH/60-2)+"px";
+  g.el.querySelector("small").textContent=hm(g.ns)+" – "+hm(g.ne)});
+function dragEnd(e){
+  var g=drag;if(!g||e.pointerId!==g.id)return;drag=null;clearTimeout(g.t);
+  if(!g.on)return;
+  sup=Date.now();load();var o=find(g.k,g.e);
+  if(o&&e.type==="pointerup"&&(g.ns!==g.s||g.ne!==g.en)){o.s=g.ns;o.e=g.ne;saveT();vib(8)}
+  dayPaint()}
+dsc.addEventListener("pointerup",dragEnd);dsc.addEventListener("pointercancel",dragEnd);
+dsc.addEventListener("touchmove",function(e){if(drag&&drag.on&&e.cancelable)e.preventDefault()},{passive:false});
+dsc.addEventListener("contextmenu",function(e){if(e.target.closest(".kdt"))e.preventDefault()});
+window.addEventListener("pace-cal",function(){
+  var a=document.activeElement;
+  if(root.classList.contains("cal")&&!sh.classList.contains("on")&&!drag&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))render()});
+var sc=$("kcsc");
+sc.addEventListener("click",function(e){
+  var b=e.target.closest(".kcd");if(!b)return;var ds=b.dataset.d;
+  if(ds===S.sel)openDay(ds);else pickDay(ds,b)});
 /* sonsuz dikey kaydırma */
 var tk=0;
 sc.addEventListener("scroll",function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;updHead();
@@ -12298,8 +12816,9 @@ function openS(){load();si.value="";renderS();sl.scrollTop=0;sp.classList.add("o
 function closeS(){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();sp.classList.remove("on");sp.setAttribute("aria-hidden","true")}
 function goDay(ds){
   var d=pk(ds),c=d.getFullYear()*12+d.getMonth();S.sel=ds;
+  if(S.v==="y")applyView("m");
   if(c<RG.a+2||c>RG.b-2){recenter();return}
-  scrollMonth(c,false);var b=$("kcmw").querySelector('.kcd[data-d="'+ds+'"]');if(b)pickDay(ds,b)}
+  render();scrollMonth(c,false);var b=$("kcmw").querySelector('.kcd[data-d="'+ds+'"]');if(b)pickDay(ds,b)}
 $("kcsr").onclick=openS;$("kcsv").onclick=closeS;
 si.addEventListener("input",renderS);
 si.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();si.blur()}});
@@ -12308,11 +12827,11 @@ sl.addEventListener("click",function(e){var b=e.target.closest(".kcrs");if(!b)re
 /* aç / kapat */
 function hubOff(){root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false")}
 function stamp(){var t=hb.querySelector("text");if(t)t.textContent=new Date().getDate()}
-function open(){hubOff();S.sel=TODAY();RG=null;$("kcmw").innerHTML="";render();root.classList.add("cal");pg.setAttribute("aria-hidden","false");vib(8);requestAnimationFrame(function(){placeSel(false)})}
-function close(){closeSheet();closeS();root.classList.remove("cal");pg.setAttribute("aria-hidden","true")}
+function open(){hubOff();viewMenu(false);applyView("m");YG=null;HY=-1;S.sel=TODAY();RG=null;$("kcmw").innerHTML="";render();root.classList.add("cal");pg.setAttribute("aria-hidden","false");vib(8);requestAnimationFrame(function(){placeSel(false)})}
+function close(){viewMenu(false);closeSheet();closeDay();closeS();root.classList.remove("cal");pg.setAttribute("aria-hidden","true")}
 window.addEventListener("resize",function(){placeSel(false)});
 hb.onclick=open;$("kcbk").onclick=close;stamp();
-document.addEventListener("keydown",function(e){if(e.key!=="Escape"||!root.classList.contains("cal"))return;if(sp.classList.contains("on"))closeS();else if(sh.classList.contains("on"))closeSheet();else close()});
+document.addEventListener("keydown",function(e){if(e.key!=="Escape"||!root.classList.contains("cal"))return;if(pg.classList.contains("vm"))viewMenu(false);else if(sp.classList.contains("on"))closeS();else if(sh.classList.contains("on"))closeSheet();else if(D.on)closeDay();else close()});
 document.addEventListener("visibilitychange",function(){if(document.hidden)return;stamp();if(root.classList.contains("cal")&&!sh.classList.contains("on")&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))render()});
 })();
 </script>
