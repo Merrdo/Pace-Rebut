@@ -13300,7 +13300,7 @@ function del(){if(!E)return;R.x[E.id]=Date.now();if(tabI)R.r=R.r.filter(function
 function askPerm(){try{if("Notification"in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
 var tt=0;function toast(m){var t=$("rmtoast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},4200)}
 function fire(it){var m=it.title+(it.cat&&it.cat!=="Genel"?" · "+it.cat:"");
-  if(root.classList.contains("rem"))toast("⏰ "+it.time+"  "+it.title);
+  if(root.classList.contains("rem"))toast(it.time+"  "+it.title);
   try{if(!cloud()&&"Notification"in window&&Notification.permission==="granted"){var o={body:m,tag:"rem-"+it.id};
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.showNotification)r.showNotification("Hatırlatıcı",o);else new Notification("Hatırlatıcı",o)}).catch(function(){});
     else new Notification("Hatırlatıcı",o)}}catch(e){}}
