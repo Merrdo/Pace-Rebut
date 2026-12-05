@@ -31,7 +31,7 @@ window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJI
   function paint(d){
     if(d)h.setAttribute("data-theme","dark");else h.removeAttribute("data-theme");
     var m=meta("theme-color");if(m)m.setAttribute("content",d?"#000000":"#f4f2ee");
-    var s=meta("apple-mobile-web-app-status-bar-style");if(s)s.setAttribute("content",d?"black":"default");
+    var s=meta("apple-mobile-web-app-status-bar-style");if(s)s.setAttribute("content","black-translucent");
   }
   var cur="light";try{if(localStorage.getItem("dd-theme")==="dark")cur="dark"}catch(e){}
   paint(cur==="dark");
@@ -50,7 +50,7 @@ window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJI
 </script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pace">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -65,10 +65,10 @@ try{var _t="abcçdefgğhıijklmnoöprsştuüvyzABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜV
 :root{color-scheme:light;--bg:#f4f2ee;--fg:#111;--dim:#8a8782;--surf:#fff;--surf2:#e9e6e0;--ink:#111;--ac:#111;--c:#ff90e8;--ct:#b8189a;--sp:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1);--nav-h:58px;--nav-gap:18px;--dock-space:calc(var(--nav-h) + var(--nav-gap) + 28px + env(safe-area-inset-bottom,0px))}
 *{box-sizing:border-box;margin:0;padding:0}
 *{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}
-html,body{width:100%;height:100dvh;background:var(--bg);color:var(--fg);overflow:hidden;font-family:"Baloo 2",ui-rounded,"Avenir Next",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;touch-action:manipulation}
+html,body{width:100%;height:var(--full-h,100dvh);background:var(--bg);color:var(--fg);overflow:hidden;font-family:"Baloo 2",ui-rounded,"Avenir Next",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;touch-action:manipulation}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-.app{height:100dvh}
+.app{height:var(--full-h,100dvh)}
 
 /* Alt cubuk */
 .dock{--tw:112px;--th:calc(var(--nav-h) - 12px);--i:0;position:fixed;left:50%;bottom:calc(var(--nav-gap) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;padding:6px;border-radius:999px;background:var(--glass,rgba(255,255,255,.9));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--glass-sh,0 10px 32px rgba(0,0,0,.1))}
@@ -4381,6 +4381,20 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
 @media (orientation:landscape) and (max-height:520px){#kmd #kmcal{--tp:18px}#kmcal .kcvm{top:calc(var(--tp) + 48px)}}
 @media (prefers-reduced-motion:reduce){#kmcal *{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
+<script>
+/* TAM EKRAN: ana ekrandan acilan uygulamada (standalone) sayfa yuksekligi ekranin tamamina genisletilir (referans DD dosyasindaki --full-h yontemi). Tarayici sekmesinde dokunmaz. */
+(function(){
+  var st=false;try{st=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches}catch(e){}
+  if(!st)return;
+  function f(){
+    var portrait=innerHeight>=innerWidth;
+    var sh=portrait?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);
+    var h=Math.max(innerHeight,document.documentElement.clientHeight,sh);
+    document.documentElement.style.setProperty("--full-h",h+"px");
+  }
+  f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,250)});
+})();
+</script>
 </head>
 
 <body>
