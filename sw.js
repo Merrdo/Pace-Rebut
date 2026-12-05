@@ -1,4 +1,7 @@
-const CACHE = 'dd-v3'; // dosyaları değiştirince sürümü artır
+// OneSignal push: bu satir dosyanin EN USTUNDE kalmali
+importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');
+
+const CACHE = 'dd-v4'; // dosyaları değiştirince sürümü artır
 const ASSETS = [
   './', './index.html', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png',
