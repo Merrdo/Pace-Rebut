@@ -8171,7 +8171,7 @@ try{setTimeout(function(){var b=window.ddSheetGuard();if(b.length)console.warn("
 window.ddLessons=function(){return vis().map(function(l){return{g:l.g,n:l.n,c:l.c,ct:l.ct}})};
 (function(){
   /* Sürüm değişince eski servis çalışanı ve önbellek temizlenir: güncel dosya her zaman yüklenir */
-  var BUILD="2026-12-02-timersync";
+  var BUILD="2026-12-05-push";
   if(!("serviceWorker" in navigator)||location.protocol.indexOf("http")!==0)return;
   var last=null;try{last=localStorage.getItem("dd-build")}catch(e){}
   var reg=function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})};
@@ -12149,8 +12149,8 @@ function libReady(){
       sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:AUTHST}});
       sb.auth.onAuthStateChange(function(ev,s){
         setTimeout(function(){
-          if(s&&s.user){hideLogin();startSync(s.user)}
-          else if(ev==="SIGNED_OUT"||ev==="INITIAL_SESSION"){stopSync();showLogin()}
+          if(s&&s.user){hideLogin();startSync(s.user);try{window.PaceNotif&&PaceNotif.login(s.user.id)}catch(e){}}
+          else if(ev==="SIGNED_OUT"||ev==="INITIAL_SESSION"){stopSync();showLogin();try{window.PaceNotif&&PaceNotif.logout()}catch(e){}}
         },0);
       });
       return sb;
@@ -12262,6 +12262,7 @@ function injectAcc(){
   c.innerHTML='<div><h2>Hesap ve eşitleme</h2><p id="pcaccp"></p></div><button class="btn" id="pcout" type="button">Çıkış yap</button>';
   g.insertBefore(c,g.firstChild);
   $("#pcaccp").textContent=accText();
+  try{window.PaceNotif&&PaceNotif.card(c)}catch(e){}
   var armT=0,b=$("#pcout");
   b.onclick=function(){
     if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Emin misin?";clearTimeout(armT);armT=setTimeout(function(){b.classList.remove("arm");b.textContent="Çıkış yap"},3200);return}
@@ -12849,5 +12850,59 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape"||!root.class
 document.addEventListener("visibilitychange",function(){if(document.hidden)return;stamp();if(root.classList.contains("cal")&&!sh.classList.contains("on")&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))render()});
 })();
 </script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+/* ===== Bildirimler (OneSignal Web Push) =====
+   Kullanıcı Ayarlar > Genel > Bildirimler'den açar. Giriş yapılınca Supabase user_id, OneSignal external_id olur. */
+(function(){
+  var APP_ID="ae0ef241-0c0a-4b85-b71e-7d7c592fd0f6",OS=null,uid=null,cardEl=null;
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  OneSignalDeferred.push(function(o){
+    OS=o;
+    return o.init({appId:APP_ID,serviceWorkerPath:"sw.js",serviceWorkerParam:{scope:"/"},notifyButton:{enable:false},allowLocalhostAsSecureOrigin:true})
+      .then(function(){if(uid)o.login(uid);paint();
+        try{o.User.PushSubscription.addEventListener("change",paint);o.Notifications.addEventListener("permissionChange",paint)}catch(e){}})
+      .catch(function(){});
+  });
+  function ios(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+  function standalone(){return window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
+  function supported(){return "Notification" in window&&"serviceWorker" in navigator&&"PushManager" in window}
+  function state(){
+    if(ios()&&!standalone())return{t:"Bildirim için önce Pace'i ana ekrana ekle: Paylaş → Ana Ekrana Ekle. Sonra buradan aç.",b:"",off:1};
+    if(!supported())return{t:"Bu tarayıcı bildirimleri desteklemiyor.",b:"",off:1};
+    if(!OS)return{t:"Yükleniyor…",b:"Aç",off:1};
+    var perm=Notification.permission,on=false;
+    try{on=OS.User.PushSubscription.optedIn===true}catch(e){}
+    if(perm==="denied")return{t:"Bildirimler tarayıcı ayarlarından engellenmiş. Site ayarlarından izin ver.",b:"",off:1};
+    if(perm==="granted"&&on)return{t:"Açık. Hatırlatmalar bu cihaza gelir.",b:"Kapat",act:"off"};
+    return{t:"Çalışma hatırlatmalarını bu cihazda bildirim olarak al.",b:"Aç",act:"on"};
+  }
+  function paint(){
+    if(!cardEl||!cardEl.isConnected)return;
+    var s=state(),p=cardEl.querySelector("#pcntp"),b=cardEl.querySelector("#pcntb");
+    p.textContent=s.t;b.style.display=s.b?"":"none";b.textContent=s.b;b.disabled=!!s.off;b.dataset.act=s.act||"";
+  }
+  function click(e){
+    var b=e.currentTarget,a=b.dataset.act;if(!OS||!a)return;
+    b.disabled=true;
+    var run=a==="on"
+      ? OS.Notifications.requestPermission().then(function(){return Notification.permission==="granted"?OS.User.PushSubscription.optIn():0})
+      : OS.User.PushSubscription.optOut();
+    Promise.resolve(run).catch(function(){}).then(function(){paint()});
+  }
+  window.PaceNotif={
+    login:function(id){uid=id;if(OS)try{OS.login(id)}catch(e){}},
+    logout:function(){uid=null;if(OS)try{OS.logout()}catch(e){}},
+    card:function(after){
+      if(document.getElementById("pcnt"))return;
+      var c=document.createElement("div");c.className="card lc wide";c.id="pcnt";
+      c.innerHTML='<div><h2>Bildirimler</h2><p id="pcntp"></p></div><button class="btn" id="pcntb" type="button"></button>';
+      after.parentNode.insertBefore(c,after.nextSibling);
+      cardEl=c;c.querySelector("#pcntb").onclick=click;paint();
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
