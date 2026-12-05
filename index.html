@@ -52,21 +52,6 @@ window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJI
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pace">
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-/* ONESIGNAL (bildirimler): servis calisani sw.js icindeki importScripts ile ayni dosyayi kullanir */
-window.OneSignalDeferred=window.OneSignalDeferred||[];
-OneSignalDeferred.push(function(OneSignal){
-  OneSignal.init({
-    appId:"750b1caf-e10a-4e22-adcc-c48dae8d66a2",
-    serviceWorkerPath:"sw.js",
-    serviceWorkerParam:{scope:"/"},
-    allowLocalhostAsSecureOrigin:true
-  });
-});
-/* Bir butona bagla: onclick="paceNotify()" */
-window.paceNotify=function(){OneSignalDeferred.push(function(OneSignal){OneSignal.Notifications.requestPermission()})};
-</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -8172,7 +8157,7 @@ try{setTimeout(function(){var b=window.ddSheetGuard();if(b.length)console.warn("
 window.ddLessons=function(){return vis().map(function(l){return{g:l.g,n:l.n,c:l.c,ct:l.ct}})};
 (function(){
   /* Sürüm değişince eski servis çalışanı ve önbellek temizlenir: güncel dosya her zaman yüklenir */
-  var BUILD="2026-12-05-onesignal";
+  var BUILD="2026-12-02-timersync";
   if(!("serviceWorker" in navigator)||location.protocol.indexOf("http")!==0)return;
   var last=null;try{last=localStorage.getItem("dd-build")}catch(e){}
   var reg=function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})};
