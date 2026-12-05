@@ -4517,21 +4517,19 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
     </div>
   </section>
   <section class="kmpz" id="kmrem" aria-label="Hatırlatıcı" aria-hidden="true">
-    <div class="rmsc">
+    <div class="rmsc" id="rmsc">
+      <div class="rmday" id="rmday">
+        <header class="rmhd"><b id="rmdd">5 Aralık</b><small id="rmwd">Cumartesi · 2026</small></header>
+        <div class="rmpgs" id="rmpgs">
+          <div class="rmpg on" id="rmp0"><div class="rmem"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.4l2.7 2.7 5-5.4"/></svg></span><b>Henüz görev yok</b><p>Kategoriler oluştur, görevlerini ekle ve tamamladıkça işaretle.</p></div></div>
+          <div class="rmpg" id="rmp1"><div class="rmem"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 10-2.6 5.9M20 5v5h-5"/></svg></span><b>Henüz rutin yok</b><p>Her gün tekrar eden görevlerini gruplayıp buraya ekle.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rmbar">
       <button class="rmbk" id="rmbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <header class="rmhd">
-        <div class="rmdt"><small id="rmwd">Cumartesi</small><b id="rmdd">5 Aralık</b><em id="rmyy">2026</em></div>
-        <button class="rmadd" id="rmadd" type="button" aria-label="Görev ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-      </header>
-      <div class="rmseg" id="rmseg" role="tablist" style="--i:0">
-        <i class="rmind"></i>
-        <button type="button" role="tab" class="on" data-t="0">Yapılacaklar</button>
-        <button type="button" role="tab" data-t="1">Rutinler</button>
-      </div>
-      <div class="rmpgs" id="rmpgs">
-        <div class="rmpg on" id="rmp0"><div class="rmem"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.4l2.7 2.7 5-5.4"/></svg></span><b>Henüz görev yok</b><p>Kategoriler oluştur, görevlerini ekle ve tamamladıkça işaretle.</p></div></div>
-        <div class="rmpg" id="rmp1"><div class="rmem"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 10-2.6 5.9M20 5v5h-5"/></svg></span><b>Henüz rutin yok</b><p>Her gün tekrar eden görevlerini gruplayıp buraya ekle.</p></div></div>
-      </div>
+      <button class="rmsw" id="rmsw" type="button" aria-label="Yapılacaklar / Rutinler"><span class="rmlb" id="rmlb"><span class="in">Yapılacaklar</span></span></button>
+      <button class="rmadd" id="rmadd" type="button" aria-label="Görev ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     </div>
     <div class="rmscr" id="rmscr"></div>
     <div class="rmsh" id="rmsh" role="dialog" aria-modal="true" aria-label="Yeni görev" aria-hidden="true">
@@ -4540,7 +4538,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
       <label class="rmin"><input type="text" id="rmti" placeholder="Görev adı" autocomplete="off" enterkeyhint="done"></label>
       <div class="rmrw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 012-2h4l2 2.5h6a2 2 0 012 2V17a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg><span>Kategori</span><em>Seç</em></div>
       <div class="rmrw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Saat · bildirim</span><em>Yok</em></div>
-      <div class="rmrw" id="rmrep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 10-2.6 5.9M20 5v5h-5"/></svg><span>Tekrar</span><em>Her gün</em></div>
+      <div class="rmrw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 10-2.6 5.9M20 5v5h-5"/></svg><span>Tekrar</span><em>Her gün</em></div>
       <button class="rmok" id="rmok" type="button">Ekle</button>
     </div>
   </section>
@@ -4553,33 +4551,40 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
 #kmrem button{-webkit-tap-highlight-color:transparent}
 #kmrem svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #kmrem input{-webkit-user-select:text;user-select:text;font:500 17px Inter,system-ui,sans-serif;color:var(--fg);border:0;outline:0;background:none;width:100%}
-#kmrem .rmsc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(var(--tp) + 52px) 24px calc(env(safe-area-inset-bottom,0px) + 40px)}
-#kmrem .rmbk{position:absolute;left:15px;top:var(--tp);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--fg);transition:transform .5s var(--sp),opacity .2s;z-index:2}
-#kmrem .rmbk:active{transform:scale(.88);opacity:.6;transition-duration:.12s}
-#kmrem .rmbk svg{width:28px;height:28px;stroke-width:2.4}
-#kmrem .rmhd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:14px 0 26px}
-#kmrem .rmdt{min-width:0}
-#kmrem .rmdt small{display:block;margin-bottom:2px;color:var(--dim);font:600 15px/1.2 Inter,system-ui,sans-serif}
-#kmrem .rmdt b{display:block;font:800 44px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.025em;white-space:nowrap}
-#kmrem .rmdt em{display:block;margin-top:4px;color:var(--dim);font:600 13px/1 Inter,system-ui,sans-serif;font-style:normal}
-#kmrem .rmadd{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--fg);color:var(--bg);box-shadow:0 12px 26px -12px rgba(17,17,17,.55);transition:transform .5s var(--sp)}
-#kmrem .rmadd:active{transform:scale(.9);transition-duration:.12s}
-#kmrem .rmadd svg{width:24px;height:24px;stroke-width:2.6;transition:transform .6s var(--sp)}
-#kmrem .rmadd:active svg{transform:rotate(90deg)}
-#kmrem .rmseg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -14px rgba(17,17,17,.25)}
-#kmrem .rmind{position:absolute;top:5px;left:5px;width:calc(50% - 5px);height:calc(100% - 10px);border-radius:999px;background:var(--fg);transform:translateX(calc(var(--i)*100%));transition:transform .6s var(--ease)}
-#kmrem .rmseg button{position:relative;z-index:1;height:42px;border-radius:999px;font:700 16px/1 "Baloo 2",system-ui,sans-serif;color:var(--dim);transition:color .35s var(--ease),transform .4s var(--sp)}
-#kmrem .rmseg button:active{transform:scale(.96)}
-#kmrem .rmseg button.on{color:var(--bg)}
-#kmrem .rmpgs{position:relative;margin-top:22px}
+#kmrem .rmsc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;padding:calc(var(--tp) + 30px) 26px calc(var(--nav-gap) + 58px + env(safe-area-inset-bottom,0px) + 36px)}
+#kmrem .rmday{min-height:60vh}
+#kmrem .rmday.l{animation:rml .5s var(--ease)}
+#kmrem .rmday.r{animation:rmr .5s var(--ease)}
+@keyframes rml{from{opacity:0;transform:translateX(-46px)}}
+@keyframes rmr{from{opacity:0;transform:translateX(46px)}}
+#kmrem .rmhd{margin:0 0 26px}
+#kmrem .rmhd b{display:block;font:800 46px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.025em;white-space:nowrap}
+#kmrem .rmhd small{display:block;margin-top:6px;padding-left:2px;color:var(--dim);font:600 15px/1.2 Inter,system-ui,sans-serif}
 #kmrem .rmpg{display:none}
 #kmrem .rmpg.on{display:block;animation:rmup .6s var(--ease) backwards}
-@keyframes rmup{from{opacity:0;transform:translateY(14px)}}
-#kmrem .rmem{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px 0}
+@keyframes rmup{from{opacity:0;transform:translateY(12px)}}
+#kmrem .rmem{display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 24px 0}
 #kmrem .rmem span{width:84px;height:84px;display:grid;place-items:center;border-radius:50%;background:var(--surf);color:var(--dim);box-shadow:0 12px 30px -16px rgba(17,17,17,.3)}
 #kmrem .rmem span svg{width:36px;height:36px;stroke-width:1.8}
 #kmrem .rmem b{margin-top:20px;font:800 22px/1.1 "Baloo 2",system-ui,sans-serif}
 #kmrem .rmem p{margin-top:8px;max-width:250px;color:var(--dim);font:500 14.5px/1.45 Inter,system-ui,sans-serif}
+/* alt çubuk: geri · Yapılacaklar/Rutinler · ekle */
+#kmrem .rmbar{position:absolute;left:0;right:0;bottom:calc(var(--nav-gap) + env(safe-area-inset-bottom,0px));z-index:3;display:flex;align-items:center;gap:10px;padding:0 20px;pointer-events:none}
+#kmrem .rmbar>button{pointer-events:auto;height:58px;border-radius:999px;transition:transform .5s var(--sp)}
+#kmrem .rmbar>button:active{transform:scale(.94);transition-duration:.12s}
+#kmrem .rmbk,#kmrem .rmadd{flex:none;width:58px;display:grid;place-items:center}
+#kmrem .rmbk{background:var(--glass,var(--surf));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--fg);box-shadow:var(--glass-sh,0 10px 32px rgba(0,0,0,.1))}
+#kmrem .rmadd{background:var(--fg);color:var(--bg);box-shadow:0 12px 26px -12px rgba(17,17,17,.55)}
+#kmrem .rmbk svg{width:26px;height:26px;stroke-width:2.4}
+#kmrem .rmadd svg{width:26px;height:26px;stroke-width:2.6;transition:transform .6s var(--sp)}
+#kmrem .rmadd:active svg{transform:rotate(90deg)}
+#kmrem .rmsw{flex:1;min-width:0;background:var(--glass,var(--surf));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--fg);box-shadow:var(--glass-sh,0 10px 32px rgba(0,0,0,.1))}
+#kmrem .rmlb{position:relative;display:block;height:100%;overflow:hidden}
+#kmrem .rmlb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 19px/1 "Baloo 2",system-ui,sans-serif;white-space:nowrap}
+#kmrem .rmlb .in{animation:rmli .55s var(--ease) backwards}
+#kmrem .rmlb .out{animation:rmlo .45s var(--ease) forwards}
+@keyframes rmli{from{opacity:0;transform:translateY(100%) scale(.9)}}
+@keyframes rmlo{to{opacity:0;transform:translateY(-100%) scale(.9)}}
 #kmrem .rmscr{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.32);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s}
 #kmrem.sh .rmscr{opacity:1;visibility:visible;transition-delay:0s}
 #kmrem .rmsh{position:absolute;left:0;right:0;bottom:0;z-index:7;padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 22px);border-radius:32px 32px 0 0;background:var(--bg);box-shadow:0 -20px 60px -20px rgba(0,0,0,.35);transform:translateY(105%);visibility:hidden;transition:transform .6s cubic-bezier(.32,.72,0,1),visibility 0s .6s}
@@ -13180,24 +13185,40 @@ window.PacePush={sync:function(){return sync(true)},prefs:function(){return P},m
 </script>
 
 <script id="kmrem-js">
-/* Yakala > Hub > Hatırlatıcı: yalnızca tasarım iskeleti (içerik sonra eklenecek). */
+/* Yakala > Hub > Hatırlatıcı: tasarım iskeleti (içerik sonra eklenecek). Sağa/sola kaydırarak gün değişir; seçili sekme korunur. */
 (function(){
 var $=function(i){return document.getElementById(i)},root=$("kmd"),pg=$("kmrem"),hb=$("kmhr");
 if(!root||!pg||!hb)return;
 var MN=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],
-    DN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+    DN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],
+    T=["Yapılacaklar","Rutinler"],tabI=0,day=new Date();
 function vib(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
-function stamp(){var d=new Date();$("rmwd").textContent=DN[d.getDay()];$("rmdd").textContent=d.getDate()+" "+MN[d.getMonth()];$("rmyy").textContent=d.getFullYear()}
+function same(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
+function paint(){var n=new Date();$("rmdd").textContent=day.getDate()+" "+MN[day.getMonth()];
+  $("rmwd").textContent=(same(day,n)?"Bugün · ":"")+DN[day.getDay()]+" · "+day.getFullYear()}
+function shift(n){day=new Date(day.getFullYear(),day.getMonth(),day.getDate()+n);paint();
+  var d=$("rmday");d.classList.remove("l","r");void d.offsetWidth;d.classList.add(n>0?"r":"l");vib(6)}
 function sheet(on){pg.classList.toggle("sh",on);$("rmsh").setAttribute("aria-hidden",on?"false":"true");if(!on)$("rmti").blur()}
-function open(){root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false");stamp();root.classList.add("rem");pg.setAttribute("aria-hidden","false");vib(8)}
+function open(){root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false");day=new Date();paint();root.classList.add("rem");pg.setAttribute("aria-hidden","false");vib(8)}
 function close(){sheet(false);root.classList.remove("rem");pg.setAttribute("aria-hidden","true")}
-function tab(i){$("rmseg").style.setProperty("--i",i);[].forEach.call($("rmseg").querySelectorAll("button"),function(b){b.classList.toggle("on",+b.dataset.t===i)});[0,1].forEach(function(k){$("rmp"+k).classList.toggle("on",k===i)});$("rmsht").textContent=i?"Yeni rutin":"Yeni görev"}
-hb.onclick=open;$("rmbk").onclick=close;
+function tab(){tabI=tabI?0:1;
+  var lb=$("rmlb"),o=lb.querySelector(".in");if(o){o.className="out";setTimeout(function(){o.remove()},460)}
+  var n=document.createElement("span");n.className="in";n.textContent=T[tabI];lb.appendChild(n);
+  [0,1].forEach(function(k){$("rmp"+k).classList.toggle("on",k===tabI)});
+  $("rmsht").textContent=tabI?"Yeni rutin":"Yeni görev";vib(8)}
+hb.onclick=open;$("rmbk").onclick=close;$("rmsw").onclick=tab;
 $("rmadd").onclick=function(){sheet(true);vib(8)};
 $("rmscr").onclick=function(){sheet(false)};$("rmok").onclick=function(){sheet(false)};
-$("rmseg").addEventListener("click",function(e){var b=e.target.closest("button");if(b){tab(+b.dataset.t);vib(6)}});
-document.addEventListener("keydown",function(e){if(e.key!=="Escape"||!root.classList.contains("rem"))return;if(pg.classList.contains("sh"))sheet(false);else close()});
-document.addEventListener("visibilitychange",function(){if(!document.hidden)stamp()});
+/* kaydırma */
+var sx=0,sy=0,st=0,on=false;
+var sc=$("rmsc");
+sc.addEventListener("touchstart",function(e){if(pg.classList.contains("sh")||e.touches.length!==1){on=false;return}var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();on=true},{passive:true});
+sc.addEventListener("touchend",function(e){if(!on)return;on=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>54&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st<700)shift(dx<0?1:-1)},{passive:true});
+document.addEventListener("keydown",function(e){if(!root.classList.contains("rem"))return;
+  if(e.key==="Escape"){if(pg.classList.contains("sh"))sheet(false);else close()}
+  else if(!pg.classList.contains("sh")&&e.key==="ArrowLeft")shift(-1);else if(!pg.classList.contains("sh")&&e.key==="ArrowRight")shift(1)});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)paint()});
 })();
 </script>
 </body>
