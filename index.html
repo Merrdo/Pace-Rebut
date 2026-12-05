@@ -4408,6 +4408,17 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
 #kmd .pnsel{appearance:none;-webkit-appearance:none;border:0;border-radius:14px;padding:9px 14px;background:var(--surf2);color:var(--fg);font:600 15px Inter,system-ui,sans-serif}
 #kmd .pnbt{display:block;width:100%;margin-top:22px;padding:16px;border:0;border-radius:22px;background:var(--fg);color:var(--bg);font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
 #kmd .pnbt:disabled{opacity:.6}
+/* Tablet · Ayarlar > Bildirimler (mobildeki #kmpn ile ayni kontroller, data-pn ozellikleriyle baglanir) */
+.pnx{max-width:620px}
+.pnx .pncd{background:var(--surf);border-radius:22px;padding:6px 20px;margin-bottom:14px}
+.pnx .pncd small{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--dim)}
+.pnx .pnst{margin:0 0 14px;padding:13px 16px;border-radius:18px;background:var(--surf2);font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--dim)}
+.pnx .pnst[data-s="ok"]{color:var(--fg);background:color-mix(in srgb,#2fbf71 22%,var(--surf2))}
+.pnx .pnst[data-s="bad"]{color:var(--fg);background:color-mix(in srgb,#ff8a8a 28%,var(--surf2))}
+.pnx.off .pnsub,.pnx.off .pnbt{opacity:.45;pointer-events:none}
+.pnx .pnsel{appearance:none;-webkit-appearance:none;border:0;border-radius:14px;padding:9px 14px;background:var(--surf2);color:var(--fg);font:600 15px Inter,system-ui,sans-serif}
+.pnx .pnbt{display:block;width:100%;margin-top:8px;padding:16px;border:0;border-radius:22px;background:var(--fg);color:var(--bg);font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
+.pnx .pnbt:disabled{opacity:.6}
 </style>
 </head>
 
@@ -4551,27 +4562,27 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
       </div>
     </div></div></div>
   </section>
-  <section class="kmpz" id="kmpn" aria-label="Bildirimler" aria-hidden="true">
+  <section class="kmpz" id="kmpn" data-pn-wrap aria-label="Bildirimler" aria-hidden="true">
     <div class="kmtop"></div>
     <button class="kmbk" id="kmpnb" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="kmsc" id="kmpnsc"><div class="kmpi"><div class="kmpb">
       <h2 class="kme" style="--i:0">Bildirimler</h2>
       <p class="kme" style="--i:1">Etkinlik, doğum günü ve günlük özet bildirimleri bu cihaza gelir.</p>
-      <div class="pnst kme" id="kmpns" data-s="" style="--i:2" role="status">Bildirimler kapalı.</div>
+      <div class="pnst kme" id="kmpns" data-pn-status data-s="" style="--i:2" role="status">Bildirimler kapalı.</div>
       <div class="pncd kme" style="--i:3">
-        <div class="pm-row"><div><b>Bildirimleri aç</b><small>Bu cihaz için izin ister</small></div><button class="tg" id="kmpnm" type="button" role="switch" aria-checked="false" aria-label="Bildirimleri aç"><i></i></button></div>
+        <div class="pm-row"><div><b>Bildirimleri aç</b><small>Bu cihaz için izin ister</small></div><button class="tg" id="kmpnm" data-pn="on" type="button" role="switch" aria-checked="false" aria-label="Bildirimleri aç"><i></i></button></div>
       </div>
       <div class="kmlg kme" style="--i:4">Neler gelsin</div>
       <div class="pncd pnsub kme" style="--i:5">
-        <div class="pm-row"><div><b>Etkinlik hatırlatıcısı</b><small>Saatli etkinliklerden önce</small></div><button class="tg" id="kmpne" type="button" role="switch" aria-checked="true" aria-label="Etkinlik hatırlatıcısı"><i></i></button></div>
-        <div class="pm-row"><div><b>Ne kadar önce</b></div><select class="pnsel" id="kmpnl" aria-label="Ne kadar önce"><option value="0">Tam zamanında</option><option value="5">5 dk önce</option><option value="10">10 dk önce</option><option value="15">15 dk önce</option><option value="30">30 dk önce</option><option value="60">1 saat önce</option></select></div>
-        <div class="pm-row"><div><b>Doğum günleri</b><small>Doğum günü sabahı</small></div><button class="tg" id="kmpnbd" type="button" role="switch" aria-checked="true" aria-label="Doğum günleri"><i></i></button></div>
-        <div class="pm-row"><div><b>Doğum günü saati</b></div><select class="pnsel" id="kmpnh" aria-label="Doğum günü saati"><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="12">12:00</option><option value="18">18:00</option></select></div>
-        <div class="pm-row"><div><b>Bir gün önce de haber ver</b><small>Önceki akşam 20:00</small></div><button class="tg" id="kmpnbb" type="button" role="switch" aria-checked="false" aria-label="Bir gün önce de haber ver"><i></i></button></div>
-        <div class="pm-row"><div><b>Günlük özet</b><small>O günün etkinlik ve görevleri</small></div><button class="tg" id="kmpns2" type="button" role="switch" aria-checked="true" aria-label="Günlük özet"><i></i></button></div>
-        <div class="pm-row"><div><b>Özet saati</b></div><select class="pnsel" id="kmpnsh" aria-label="Özet saati"><option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option></select></div>
+        <div class="pm-row"><div><b>Etkinlik hatırlatıcısı</b><small>Saatli etkinliklerden önce</small></div><button class="tg" id="kmpne" data-pn="ev" type="button" role="switch" aria-checked="true" aria-label="Etkinlik hatırlatıcısı"><i></i></button></div>
+        <div class="pm-row"><div><b>Ne kadar önce</b></div><select class="pnsel" id="kmpnl" data-pn-sel="lead" aria-label="Ne kadar önce"><option value="0">Tam zamanında</option><option value="5">5 dk önce</option><option value="10">10 dk önce</option><option value="15">15 dk önce</option><option value="30">30 dk önce</option><option value="60">1 saat önce</option></select></div>
+        <div class="pm-row"><div><b>Doğum günleri</b><small>Doğum günü sabahı</small></div><button class="tg" id="kmpnbd" data-pn="bd" type="button" role="switch" aria-checked="true" aria-label="Doğum günleri"><i></i></button></div>
+        <div class="pm-row"><div><b>Doğum günü saati</b></div><select class="pnsel" id="kmpnh" data-pn-sel="bdh" aria-label="Doğum günü saati"><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="12">12:00</option><option value="18">18:00</option></select></div>
+        <div class="pm-row"><div><b>Bir gün önce de haber ver</b><small>Önceki akşam 20:00</small></div><button class="tg" id="kmpnbb" data-pn="bdb" type="button" role="switch" aria-checked="false" aria-label="Bir gün önce de haber ver"><i></i></button></div>
+        <div class="pm-row"><div><b>Günlük özet</b><small>O günün etkinlik ve görevleri</small></div><button class="tg" id="kmpns2" data-pn="sum" type="button" role="switch" aria-checked="true" aria-label="Günlük özet"><i></i></button></div>
+        <div class="pm-row"><div><b>Özet saati</b></div><select class="pnsel" id="kmpnsh" data-pn-sel="sumh" aria-label="Özet saati"><option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option></select></div>
       </div>
-      <button class="pnbt kme" id="kmpnt" type="button" style="--i:6">Test bildirimi gönder</button>
+      <button class="pnbt kme" id="kmpnt" data-pn-test type="button" style="--i:6">Test bildirimi gönder</button>
     </div></div></div>
   </section>
   <section class="kmpz" id="kmls" aria-label="Dersler" aria-hidden="true">
@@ -5250,13 +5261,27 @@ function buildSettings(){
     ul:'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/>',
     tr:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
     fl:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
-    gor:'<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>'
+    gor:'<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>',
+    bil:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>'
   };
+  function PTG(k,t,d){return'<div class="pm-row"><div><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</div><button class="tg" type="button" role="switch" aria-checked="false" aria-label="'+t+'" data-pn="'+k+'"><i></i></button></div>'}
+  function PSEL(k,t,o){return'<div class="pm-row"><div><b>'+t+'</b></div><select class="pnsel" data-pn-sel="'+k+'" aria-label="'+t+'">'+o.map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select></div>'}
+  var PNH='<section class="sp-sec pnx" id="sp-bil" data-pn-wrap><div class="grp">Bildirimler</div><p class="sp-lead">Etkinlik, doğum günü ve günlük özet bildirimleri bu cihaza gelir.</p>'+
+    '<div class="pnst" data-pn-status data-s="" role="status">Bildirimler kapalı.</div>'+
+    '<div class="pncd">'+PTG("on","Bildirimleri aç","Bu cihaz için izin ister")+'</div>'+
+    '<div class="pncd pnsub">'+PTG("ev","Etkinlik hatırlatıcısı","Saatli etkinliklerden önce")+
+      PSEL("lead","Ne kadar önce",[[0,"Tam zamanında"],[5,"5 dk önce"],[10,"10 dk önce"],[15,"15 dk önce"],[30,"30 dk önce"],[60,"1 saat önce"]])+
+      PTG("bd","Doğum günleri","Doğum günü sabahı")+
+      PSEL("bdh","Doğum günü saati",[[7,"07:00"],[8,"08:00"],[9,"09:00"],[10,"10:00"],[12,"12:00"],[18,"18:00"]])+
+      PTG("bdb","Bir gün önce de haber ver","Önceki akşam 20:00")+
+      PTG("sum","Günlük özet","O günün etkinlik ve görevleri")+
+      PSEL("sumh","Özet saati",[[6,"06:00"],[7,"07:00"],[8,"08:00"],[9,"09:00"],[10,"10:00"]])+
+    '</div><button class="pnbt" type="button" data-pn-test>Test bildirimi gönder</button></section>';
   function I(k){return'<svg viewBox="0 0 24 24">'+P[k]+'</svg>'}
   function DMR(k,c,ic,t,d,dg){return'<button type="button" class="dmr'+(dg?" dgr2":"")+'" data-dm="'+k+'"><span class="dmi" style="--c:'+c+'">'+I(ic)+'</span><span class="dmt"><b>'+t+'</b><small>'+d+'</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'}
   $("#set").innerHTML='<div class="sp">'+
   '<aside class="sp-rail"><h1>Ayarlar</h1><p>Uygulamayı kendine göre düzenle, verilerini yönet.</p>'+
-    '<nav class="sp-nav" id="spn"><button data-s="gen" class="on">'+I("gen")+'Genel</button><button data-s="gor">'+I("gor")+'Görünüm</button><button data-s="dat">'+I("dat")+'Veri yönetimi</button></nav>'+
+    '<nav class="sp-nav" id="spn"><button data-s="gen" class="on">'+I("gen")+'Genel</button><button data-s="gor">'+I("gor")+'Görünüm</button><button data-s="bil">'+I("bil")+'Bildirimler</button><button data-s="dat">'+I("dat")+'Veri yönetimi</button></nav>'+
     '<div class="sp-foot" id="spf"></div></aside>'+
   '<div class="sp-main" id="spm"><div class="sp-in">'+
     '<section class="sp-sec" id="sp-gen"><div class="grp">Genel</div><div class="sp-g">'+
@@ -5267,6 +5292,7 @@ function buildSettings(){
     '<section class="sp-sec" id="sp-gor"><div class="grp">Görünüm</div><p class="sp-lead">Uygulamanın arkaplanını seç. Koyu tema saf siyah kullanır, OLED ekranlarda pil tasarrufu sağlar ve gece gözünü yormaz.</p><div class="sp-g"><div class="card wide"><h2>Arkaplan</h2><p>Tüm ekranlara anında uygulanır, bu cihazda hatırlanır.</p><div class="bgp" id="bgp" role="radiogroup" aria-label="Arkaplan">'+
       [["light","Açık","Sıcak krem arkaplan"],["dark","Koyu","Saf siyah arkaplan"]].map(function(r){return'<button type="button" class="bgt" data-t="'+r[0]+'" role="radio" aria-checked="false"><span class="bgv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="bgl"><span>'+r[1]+'<small>'+r[2]+'</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button>'}).join("")+
     '</div></div></div></section>'+
+    PNH+
     '<section class="sp-sec" id="sp-dat"><div class="grp">Veri yönetimi</div><div class="dml">'+
       DMR("ex","#c6f36b","dl","Dışa aktar","Tüm verilerini tek bir yedek dosyasına kaydet")+
       DMR("im","#6ec6ff","ul","İçe aktar","Yedek dosyasından verilerini geri yükle")+
@@ -5298,6 +5324,7 @@ function buildSettings(){
   }
   mn.onscroll=spy;
   $$("#spn button").forEach(function(b){b.onclick=function(){mn.scrollTo({top:$("#sp-"+b.dataset.s).offsetTop,behavior:"smooth"})}});
+  if(window.PacePush&&PacePush.mount)PacePush.mount();
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){var f=$("#spf");if(f&&e&&e.usage)f.textContent="Bu cihazda kullanılan alan: "+BK.size(e.usage)},function(){});
 
 }
@@ -12955,7 +12982,7 @@ function loadOS(){
     var s=document.createElement("script");s.src=SDK;s.defer=true;s.onerror=function(){osP=null;rej(new Error("OneSignal yüklenemedi"))};document.head.appendChild(s)});
   osP.catch(function(){osP=null});return osP}
 function supported(){return OS&&OS.Notifications.isPushSupported()}
-function perm(){return OS?OS.Notifications.permission:false}
+function perm(){try{if(typeof Notification!=="undefined"&&Notification.permission==="granted")return true}catch(e){}return OS?OS.Notifications.permission:false}
 function denied(){try{return typeof Notification!=="undefined"&&Notification.permission==="denied"}catch(e){return false}}
 function bind(){
   var s=session();if(!OS)return;
@@ -12972,18 +12999,23 @@ function boot(){
     if(perm()&&!O.User.PushSubscription.optedIn)return O.User.PushSubscription.optIn();
   }).then(function(){sync(false)}).catch(function(){})}
 
-/* ---------- Ayar sayfası ---------- */
-function paintStatus(msg,cls){var e=$("kmpns");if(!e)return;e.textContent=msg;e.setAttribute("data-s",cls||"")}
+/* ---------- Ayar sayfası (mobil #kmpn + tablet #sp-bil; ikisi de data-pn ozellikleriyle baglanir) ---------- */
+function all(q){return Array.prototype.slice.call(document.querySelectorAll(q))}
+function tmo(p,ms,msg){return new Promise(function(res,rej){var t=setTimeout(function(){rej(new Error(msg))},ms);p.then(function(v){clearTimeout(t);res(v)},function(e){clearTimeout(t);rej(e)})})}
+function nativeAsk(){return new Promise(function(res){try{var r=Notification.requestPermission(res);if(r&&r.then)r.then(res,function(){res("default")})}catch(e){res("default")}})}
+function swHint(){
+  var base=location.pathname.replace(/[^\/]*$/,"");
+  return fetch(base+"sw.js",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){return/OneSignalSDK/.test(t)?"":" (sw.js içinde OneSignal satırı yok: en üste importScripts(\"https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js\"); ekle)"},function(){return" (sw.js okunamadı)"})}
+function paintStatus(msg,cls){all("[data-pn-status]").forEach(function(e){e.textContent=msg;e.setAttribute("data-s",cls||"")})}
 function paintRow(){
   var r=$("kmrpnn");if(!r)return;
   r.textContent=!READY?"Kurulum bekliyor":P.on&&perm()?"Açık":P.on&&denied()?"Tarayıcıda engelli":"Kapalı"}
 function paint(){
-  paintRow();if(!pg)return;
+  paintRow();
   var on=!!P.on;
-  $("kmpnm").classList.toggle("on",on);$("kmpnm").setAttribute("aria-checked",on);
-  [["ev","kmpne"],["bd","kmpnbd"],["sum","kmpns2"],["bdb","kmpnbb"]].forEach(function(x){var b=$(x[1]);b.classList.toggle("on",!!P[x[0]]);b.setAttribute("aria-checked",!!P[x[0]])});
-  $("kmpnl").value=P.lead;$("kmpnh").value=P.bdh;$("kmpnsh").value=P.sumh;
-  pg.classList.toggle("off",!on);
+  all("[data-pn]").forEach(function(b){var k=b.getAttribute("data-pn"),v=k==="on"?on:!!P[k];b.classList.toggle("on",v);b.setAttribute("aria-checked",v)});
+  all("[data-pn-sel]").forEach(function(x){x.value=P[x.getAttribute("data-pn-sel")]});
+  all("[data-pn-wrap]").forEach(function(w){w.classList.toggle("off",!on)});
   var m="",c="";
   if(!READY){m="OneSignal App ID girilmemiş. Dosyanın içindeki ONESIGNAL_APP_ID değerini doldur.";c="bad"}
   else if(!CFG||!session()){m="Bildirimler için hesabınla giriş yapmış olman gerekir.";c="bad"}
@@ -12993,42 +13025,53 @@ function paint(){
   else if(on){m="İzin bekleniyor.";c=""}
   else m="Bildirimler kapalı.";
   paintStatus(m,c)}
+function fail(msg,e){
+  P.on=0;saveP();paint();
+  swHint().then(function(h){paintStatus(msg+(e&&e.message?": "+e.message:"")+h,"bad")})}
+/* ONEMLI: izin penceresi, kullanici dokunusuyla ayni anda (senkron) istenmeli; Safari/PWA aksi halde pencereyi hic gostermez.
+   Bu yuzden once tarayicinin kendi izin penceresi acilir, SDK yuklemesi izin verildikten SONRA yapilir. */
 function enable(){
-  if(!READY){paint();return}
-  if(!session()){paint();return}
+  if(!READY||!CFG||!session()){paint();return}
+  if(isIOS()&&!standalone()){paint();return}
+  if(typeof Notification==="undefined"){paintStatus("Bu cihaz/tarayıcı bildirim izni vermiyor. iPhone/iPad'de uygulamayı Ana Ekrana ekleyip oradan aç.","bad");return}
+  if(denied()){paint();return}
   P.on=1;saveP();paint();
-  loadOS().then(function(O){
-    if(!supported()){paintStatus("Bu tarayıcı anlık bildirimi desteklemiyor.","bad");P.on=0;saveP();return}
-    return O.Notifications.requestPermission().then(function(){
-      if(!perm()){P.on=0;saveP();paint();return}
+  var ask=Notification.permission==="granted"?Promise.resolve("granted"):nativeAsk();
+  ask.then(function(r){
+    if(r!=="granted"){P.on=0;saveP();paint();return}
+    paintStatus("Cihaz kaydediliyor…","");
+    return tmo(loadOS(),20000,"bildirim servisi yanıt vermedi").then(function(O){
+      if(!O.Notifications.isPushSupported())throw new Error("bu cihaz anlık bildirimi desteklemiyor");
       bind();return O.User.PushSubscription.optIn().then(function(){sync(true);paint()})})
-  }).catch(function(){P.on=0;saveP();paintStatus("Bildirim açılamadı. Biraz sonra tekrar dene.","bad")})}
+  }).catch(function(e){fail("Bildirim açılamadı",e)})}
 function disable(){
   P.on=0;saveP();paint();
   sync(true);
   if(OS)try{OS.User.PushSubscription.optOut()}catch(e){}}
-function toggle(k,id){P[k]=P[k]?0:1;saveP();paint();sync(true)}
+function toggle(k){P[k]=P[k]?0:1;saveP();paint();sync(true)}
+function testPush(b){
+  if(!P.on||!perm()){paintStatus("Önce bildirimleri aç.","bad");return}
+  b.disabled=true;b.textContent="Gönderiliyor…";
+  call({action:"test"}).then(function(){paintStatus("Test bildirimi gönderildi. Birkaç saniye içinde gelmeli.","ok")})
+    .catch(function(e){paintStatus("Test gönderilemedi: "+e.message,"bad")})
+    .then(function(){b.disabled=false;b.textContent="Test bildirimi gönder"})}
+/* Mobil sayfa ve tablet bolumu ayni kontrolleri paylasir; tablet ayarlari yeniden cizilince mount() tekrar baglar */
+function mount(){
+  all("[data-pn]").forEach(function(b){var k=b.getAttribute("data-pn");b.onclick=function(){if(k==="on"){if(P.on)disable();else enable()}else toggle(k)}});
+  all("[data-pn-sel]").forEach(function(x){var k=x.getAttribute("data-pn-sel");x.onchange=function(){P[k]=+this.value;saveP();sync(true)}});
+  all("[data-pn-test]").forEach(function(b){b.onclick=function(){testPush(b)}});
+  paint();
+  if(READY&&CFG&&session())loadOS().then(function(){paint()}).catch(function(){})}
 
 if(pg&&root){
   var open=function(){paint();pg.querySelector(".kmsc").scrollTop=0;root.classList.add("pn");pg.setAttribute("aria-hidden","false");
     if(READY&&CFG)loadOS().then(function(){paint()}).catch(function(){})};
   var close=function(){root.classList.remove("pn");pg.setAttribute("aria-hidden","true")};
   $("kmrpn").onclick=open;$("kmpnb").onclick=close;
-  $("kmpnm").onclick=function(){if(P.on)disable();else enable()};
-  $("kmpne").onclick=function(){toggle("ev")};
-  $("kmpnbd").onclick=function(){toggle("bd")};
-  $("kmpns2").onclick=function(){toggle("sum")};
-  $("kmpnbb").onclick=function(){toggle("bdb")};
-  [["kmpnl","lead"],["kmpnh","bdh"],["kmpnsh","sumh"]].forEach(function(x){$(x[0]).onchange=function(){P[x[1]]=+this.value;saveP();sync(true)}});
-  $("kmpnt").onclick=function(){
-    var b=this;if(!P.on||!perm()){paintStatus("Önce bildirimleri aç.","bad");return}
-    b.disabled=true;b.textContent="Gönderiliyor…";
-    call({action:"test"}).then(function(){paintStatus("Test bildirimi gönderildi. Birkaç saniye içinde gelmeli.","ok")})
-      .catch(function(e){paintStatus("Test gönderilemedi: "+e.message,"bad")})
-      .then(function(){b.disabled=false;b.textContent="Test bildirimi gönder"})};
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&root.classList.contains("pn"))close()});
   if(window.KMSettings){var oc=KMSettings.close;KMSettings.close=function(){close();oc.apply(this,arguments)}}
 }
+mount();
 
 document.addEventListener("visibilitychange",function(){if(!document.hidden)boot()});
 window.addEventListener("online",function(){boot()});
@@ -13036,7 +13079,7 @@ window.addEventListener("online",function(){boot()});
 var hadUser=!!session();
 setInterval(function(){var s=session();if(hadUser&&!s){hadUser=false;if(OS)try{OS.logout()}catch(e){};try{localStorage.removeItem(KH)}catch(e){}}else if(s&&!hadUser){hadUser=true;boot()}paintRow()},5000);
 setTimeout(function(){paintRow();boot()},2500);
-window.PacePush={sync:function(){return sync(true)},prefs:function(){return P}};
+window.PacePush={sync:function(){return sync(true)},prefs:function(){return P},mount:mount};
 })();
 </script>
 
