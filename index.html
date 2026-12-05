@@ -12985,8 +12985,9 @@ function supported(){return OS&&OS.Notifications.isPushSupported()}
 function perm(){try{if(typeof Notification!=="undefined"&&Notification.permission==="granted")return true}catch(e){}return OS?OS.Notifications.permission:false}
 function denied(){try{return typeof Notification!=="undefined"&&Notification.permission==="denied"}catch(e){return false}}
 function bind(){
-  var s=session();if(!OS)return;
-  if(s){if(OS.User.externalId!==s.uid)OS.login(s.uid)}else if(OS.User.externalId)OS.logout()}
+  var s=session();if(!OS)return Promise.resolve();
+  try{if(s){if(OS.User.externalId!==s.uid)return Promise.resolve(OS.login(s.uid)).catch(function(){})}else if(OS.User.externalId)return Promise.resolve(OS.logout()).catch(function(){})}catch(e){}
+  return Promise.resolve()}
 function isIOS(){return/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
 function standalone(){return window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
 
@@ -13002,7 +13003,15 @@ function boot(){
 /* ---------- Ayar sayfası (mobil #kmpn + tablet #sp-bil; ikisi de data-pn ozellikleriyle baglanir) ---------- */
 function all(q){return Array.prototype.slice.call(document.querySelectorAll(q))}
 function tmo(p,ms,msg){return new Promise(function(res,rej){var t=setTimeout(function(){rej(new Error(msg))},ms);p.then(function(v){clearTimeout(t);res(v)},function(e){clearTimeout(t);rej(e)})})}
-function nativeAsk(){return new Promise(function(res){try{var r=Notification.requestPermission(res);if(r&&r.then)r.then(res,function(){res("default")})}catch(e){res("default")}})}
+/* Samsung Internet gibi bazı tarayıcılar izin verilse de sözü çözmeyebilir: durumu ayrıca yoklayarak da yakalarız */
+function nativeAsk(){return new Promise(function(res){
+  var done=false;function fin(v){if(done)return;done=true;clearInterval(iv);res(v)}
+  var iv=setInterval(function(){try{if(Notification.permission!=="default")fin(Notification.permission)}catch(e){}},400);
+  setTimeout(function(){fin(Notification.permission)},120000);
+  try{var r=Notification.requestPermission(fin);if(r&&r.then)r.then(fin,function(){})}catch(e){}
+})}
+function subState(){if(!OS)return"SDK yüklenmedi";var S=OS.User.PushSubscription;return"id="+(S.id?"var":"yok")+", optedIn="+S.optedIn+", token="+(S.token?"var":"yok")+", kullanıcı="+(OS.User.externalId?"bağlı":"yok")}
+function waitSub(O,ms){return new Promise(function(res,rej){var t0=Date.now();(function chk(){if(O.User.PushSubscription.id)return res();if(Date.now()-t0>ms)return rej(new Error("abonelik oluşmadı ("+subState()+")"));setTimeout(chk,500)})()})}
 function swHint(){
   var base=location.pathname.replace(/[^\/]*$/,"");
   return fetch(base+"sw.js",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){return/OneSignalSDK/.test(t)?"":" (sw.js içinde OneSignal satırı yok: en üste importScripts(\"https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js\"); ekle)"},function(){return" (sw.js okunamadı)"})}
@@ -13037,23 +13046,31 @@ function enable(){
   if(denied()){paint();return}
   P.on=1;saveP();paint();
   var ask=Notification.permission==="granted"?Promise.resolve("granted"):nativeAsk();
+  var warn=setTimeout(function(){if(Notification.permission==="default")paintStatus("İzin penceresi açılmadı (durum: "+Notification.permission+"). Adres çubuğundaki kilit/ayar simgesi > İzinler > Bildirimler'den izin ver; izin verince burası kendiliğinden devam eder.","bad")},6000);
   ask.then(function(r){
+    clearTimeout(warn);
     if(r!=="granted"){P.on=0;saveP();paint();return}
     paintStatus("Cihaz kaydediliyor…","");
     return tmo(loadOS(),20000,"bildirim servisi yanıt vermedi").then(function(O){
       if(!O.Notifications.isPushSupported())throw new Error("bu cihaz anlık bildirimi desteklemiyor");
-      bind();return O.User.PushSubscription.optIn().then(function(){sync(true);paint()})})
+      return bind().then(function(){return O.User.PushSubscription.optIn()}).then(function(){return waitSub(O,12000)}).then(function(){return bind()}).then(function(){sync(true);paint()})})
   }).catch(function(e){fail("Bildirim açılamadı",e)})}
 function disable(){
   P.on=0;saveP();paint();
   sync(true);
   if(OS)try{OS.User.PushSubscription.optOut()}catch(e){}}
 function toggle(k){P[k]=P[k]?0:1;saveP();paint();sync(true)}
+function sendTest(n){
+  return call({action:"test"}).catch(function(e){
+    if(n<4&&/invalid_aliases|not subscribed/.test(e.message||"")){
+      paintStatus("Cihaz kaydı tamamlanıyor, tekrar deneniyor…","");
+      return bind().then(function(){return new Promise(function(r){setTimeout(r,3000)})}).then(function(){return sendTest(n+1)})}
+    throw e})}
 function testPush(b){
   if(!P.on||!perm()){paintStatus("Önce bildirimleri aç.","bad");return}
   b.disabled=true;b.textContent="Gönderiliyor…";
-  call({action:"test"}).then(function(){paintStatus("Test bildirimi gönderildi. Birkaç saniye içinde gelmeli.","ok")})
-    .catch(function(e){paintStatus("Test gönderilemedi: "+e.message,"bad")})
+  sendTest(0).then(function(){paintStatus("Test bildirimi gönderildi. Birkaç saniye içinde gelmeli.","ok")})
+    .catch(function(e){var st=subState();paintStatus("Test gönderilemedi: "+e.message+" ["+st+"]","bad");if(/not subscribed/.test(e.message))swHint().then(function(h){if(h)paintStatus("Test gönderilemedi, cihaz OneSignal'e abone değil ["+st+"]"+h,"bad")})})
     .then(function(){b.disabled=false;b.textContent="Test bildirimi gönder"})}
 /* Mobil sayfa ve tablet bolumu ayni kontrolleri paylasir; tablet ayarlari yeniden cizilince mount() tekrar baglar */
 function mount(){
