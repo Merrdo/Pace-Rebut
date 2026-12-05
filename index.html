@@ -3150,7 +3150,8 @@ html.kmd.sure .mn.on{width:204px;border-radius:28px;box-shadow:0 1px 0 rgba(17,1
 :where(html[data-theme=dark]).kmd.sure .mn.on{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 28px 60px -18px rgba(0,0,0,.9)}
 html.kmd.sure .mn::before{content:"";position:fixed;left:0;top:0;width:100%;height:var(--app-h);background:rgba(0,0,0,.28);opacity:0;visibility:hidden;z-index:-1;transition:opacity .4s var(--ease),visibility 0s .4s}
 html.kmd.sure .mn.on::before{opacity:1;visibility:visible;transition-delay:0s}
-.mnh{display:none}
+.mnh{position:absolute;left:20px;top:0;height:46px;display:flex;align-items:center;font:800 19px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;color:var(--fg);pointer-events:none;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .3s}
+.mn.on .mnh{opacity:1;transform:none;transition:opacity .4s var(--ease) .18s,transform .5s var(--ease) .18s}
 html.kmd.sure .mnh{position:absolute;left:20px;top:0;height:46px;display:flex;align-items:center;font:800 19px/1 "Baloo 2",system-ui,sans-serif;color:var(--fg);pointer-events:none;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .3s}
 html.kmd.sure .mn.on .mnh{opacity:1;transform:none;transition:opacity .4s var(--ease) .18s,transform .5s var(--ease) .18s}
 html.kmd.sure .mnw{position:static;display:grid;width:204px;overflow:visible;border-radius:0;background:none;box-shadow:none;padding:0;transform:none;visibility:hidden;transition:grid-template-rows .6s var(--ease),visibility 0s .6s}
@@ -3934,6 +3935,53 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 @keyframes suin{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){#sup{transition-duration:.01s!important;transition-delay:0s!important}#sup.on .sug,#sup.on .sucd,#sup.on .sufo{animation:none}}
 @media (orientation:landscape) and (max-height:520px){#sup .subk{top:18px}#sup .sutop{height:74px}#sup .susc{padding-top:92px}}
+
+/* ===== Tablet / geniş ekran: tam ekran iki sütun. Solda başlık + bölüm sekmeleri, sağda geniş içerik. Telefon (html.kmd) değişmez. ===== */
+#sunav{display:none}
+@media (min-width:700px){
+html:not(.kmd) #sup .sutop{display:none}
+html:not(.kmd) #sup .subk{left:28px;top:28px}
+html:not(.kmd) #sup .susc{overflow:hidden;padding:0}
+html:not(.kmd) #sup .suin{max-width:none;margin:0;height:100%;display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr)}
+html:not(.kmd) #sup .suhd{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:104px 20px 40px 28px}
+html:not(.kmd) #sup h2{font-size:42px}
+html:not(.kmd) #sup .sulead{max-width:270px;margin:10px 0 28px;font-size:16px}
+html:not(.kmd) #sunav{display:flex;flex-direction:column;gap:6px}
+html:not(.kmd) #sunav button{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;text-align:left;font-size:18px;font-weight:700;color:var(--dim);transition:background .35s var(--ease),color .35s var(--ease),transform .5s var(--sp)}
+html:not(.kmd) #sunav button:active{transform:scale(.97)}
+html:not(.kmd) #sunav button.on{background:var(--fg);color:var(--bg)}
+html:not(.kmd) #sunav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){html:not(.kmd) #sunav button:not(.on):hover{background:var(--surf2);color:var(--fg)}}
+html:not(.kmd) #sup .subody{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:104px 48px 56px 28px}
+html:not(.kmd) #sup .subw{max-width:860px}
+html:not(.kmd) #sup .susec:not(.on){display:none}
+html:not(.kmd) #sup .susec .sug:first-child{margin-top:0}
+html:not(.kmd) #sup .sucd{padding:6px 24px}
+html:not(.kmd) #sup .sucd .pm-row{padding:18px 0}
+html:not(.kmd) #sup .sucd .pm-row b{font-size:18px}
+html:not(.kmd) #sup .sucd .pm-row small{font-size:14px}
+html:not(.kmd) #sup .sucd .pm-stp{gap:10px}
+html:not(.kmd) #sup .sucd .pm-stp button{width:46px;height:46px}
+html:not(.kmd) #sup .sucd .pm-stp output{min-width:88px;font-size:21px}
+html:not(.kmd) #sup .pm-pick .chip{height:50px;line-height:50px;font-size:18px}
+html:not(.kmd) #sup .sn-r{padding:12px 0}
+html:not(.kmd) #sup .sufo{margin:14px 8px 0}
+}
+@media (min-width:700px) and (max-width:1000px){
+html:not(.kmd) #sup .suin{grid-template-columns:230px minmax(0,1fr)}
+html:not(.kmd) #sup .suhd{padding-left:22px}
+html:not(.kmd) #sup .subody{padding:104px 28px 56px 16px}
+}
+@media (min-width:700px) and (max-width:860px){
+html:not(.kmd) #sup .suin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+html:not(.kmd) #sup .suhd{padding:22px 24px 0 90px;overflow:visible}
+html:not(.kmd) #sup .suhd h2{font-size:32px;line-height:44px}
+html:not(.kmd) #sup .sulead{display:none}
+html:not(.kmd) #sunav{flex-direction:row;margin-top:14px}
+html:not(.kmd) #sunav button{padding:11px 16px;font-size:16px}
+html:not(.kmd) #sup .subody{padding:20px 24px 56px}
+}
+@media (prefers-reduced-motion:reduce){html:not(.kmd) #sunav button{transition:none}}
 </style>
 
 <style id="dm-css">
@@ -4747,9 +4795,17 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
   <div class="sutop"></div>
   <button class="subk" id="subk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="susc" id="susc"><div class="suin">
-    <h2>Süre ayarları</h2>
-    <p class="sulead">Sesleri, Pomodoro'yu ve kronometreyi tek yerden ayarla. Değişiklikler anında kaydedilir.</p>
-
+    <header class="suhd">
+      <h2>Süre ayarları</h2>
+      <p class="sulead">Sesleri, Pomodoro'yu ve kronometreyi tek yerden ayarla. Değişiklikler anında kaydedilir.</p>
+      <nav class="sunav" id="sunav" role="tablist" aria-label="Süre ayarları bölümleri">
+        <button type="button" role="tab" class="on" aria-selected="true" aria-controls="susec1" data-su="susec1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 010 6M18.2 6.5a8 8 0 010 11"/></svg><span>Sesler</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="susec2" data-su="susec2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1.2-3.4 3-4M9 7.6C7.8 7.3 6.8 6.6 6 5.5M12 10.5V14l2.2 1.4"/></svg><span>Pomodoro</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="susec3" data-su="susec3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 2.5h4M12 2.5V6M18.4 5.6l1.4-1.4"/></svg><span>Kronometre</span></button>
+      </nav>
+    </header>
+    <div class="subody" id="subody"><div class="subw">
+    <section class="susec on" id="susec1" role="tabpanel">
     <div class="sug" style="--i:0">Sesler</div>
     <div class="sucd" id="sus" style="--i:0">
       <div class="pm-row"><div><b>Sesleri kullan</b><small>Kapalıyken süre bitince yalnızca titreşim olur.</small></div><button class="tg on" data-sn="tg" role="switch" aria-label="Sesleri kullan"><i></i></button></div>
@@ -4757,18 +4813,24 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       <div id="snl"></div>
     </div>
 
+    </section>
+    <section class="susec" id="susec2" role="tabpanel">
     <div class="sug" style="--i:1">Pomodoro</div>
     <div class="sucd" style="--i:1">
       <div id="pml"></div>
     </div>
     <div class="sufo" style="--i:1"><p>Tur süresi değiştirilirse o an süren tur sıfırlanır.</p><button class="sulk" id="pdf" type="button">Varsayılana dön</button></div>
 
+    </section>
+    <section class="susec" id="susec3" role="tabpanel">
     <div class="sug" style="--i:2">Kronometre</div>
     <div class="sucd" style="--i:2">
       <div class="pm-row"><div><b>Salise göster</b><small>Saniyenin yanında yüzde birlik kısım</small></div><button class="tg" data-sk="c" role="switch" aria-label="Salise göster"><i></i></button></div>
       <div class="pm-row"><div><b>Saat basamağı</b><small>Bir saati geçmeden de 00 olarak göster</small></div><button class="tg" data-sk="h" role="switch" aria-label="Saat basamağı"><i></i></button></div>
     </div>
 
+    </section>
+    </div></div>
   </div></div>
 </section>
 
@@ -5534,7 +5596,7 @@ function sRender(){$$("#sup [data-sk]").forEach(function(b){var o=!!SS[b.dataset
 function sApply(){sRender();savT();paint()}
 function suOpen(){
   mnSet(false);snR();pRender();sRender();
-  var g=$("#sup");$("#susc").scrollTop=0;g.classList.add("on");g.setAttribute("aria-hidden","false");
+  var g=$("#sup");$("#susc").scrollTop=0;var sbd=$("#subody");if(sbd)sbd.scrollTop=0;g.classList.add("on");g.setAttribute("aria-hidden","false");
 }
 function suClose(){
   pStop();var g=$("#sup");g.classList.remove("on");g.setAttribute("aria-hidden","true");
@@ -5542,6 +5604,13 @@ function suClose(){
 }
 window.SuPage={open:suOpen,close:suClose};
 $("#sub").onclick=suOpen;$("#subk").onclick=suClose;
+/* Tablet: sol menüden bölüm seç (Sesler / Pomodoro / Kronometre) */
+$("#sunav").addEventListener("click",function(e){
+  var b=e.target.closest("[data-su]");if(!b)return;
+  $$("#sunav [data-su]").forEach(function(x){var o=x===b;x.classList.toggle("on",o);x.setAttribute("aria-selected",o?"true":"false")});
+  $$("#sup .susec").forEach(function(c){c.classList.toggle("on",c.id===b.dataset.su)});
+  var bd=$("#subody");if(bd)bd.scrollTop=0;
+});
 $("#sup").addEventListener("click",function(e){
   var t=e.target.closest("[data-sk]");
   if(t){SS[t.dataset.sk]=!SS[t.dataset.sk];sApply();try{navigator.vibrate&&navigator.vibrate(3)}catch(x){}return}
