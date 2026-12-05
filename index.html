@@ -3983,6 +3983,49 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
 }
 @media (prefers-reduced-motion:reduce){html:not(.kmd) #sunav button{transition:none}}
 </style>
+<style id="mini-css">
+/* ===== Küçük / yüzen pencere (tablette uygulamanın üstüne küçük pencere olarak açıldığında): telefon moduna geçmeden kompakt tablet düzeni ===== */
+@media (max-width:620px),(max-height:440px){
+html:not(.kmd){--nav-h:46px;--nav-gap:6px;--dock-space:58px}
+html:not(.kmd) .dock{--tw:46px;--th:34px;padding:6px}
+html:not(.kmd) .db{gap:0;font-size:0}
+html:not(.kmd) .db svg{width:20px;height:20px}
+html:not(.kmd) .stb{top:8px;left:8px;width:38px;height:38px;padding:0;justify-content:center;gap:0;font-size:0}
+html:not(.kmd) .stb svg{width:20px;height:20px}
+html:not(.kmd) .fsb{top:8px;right:8px;width:38px;height:38px}
+html:not(.kmd) .fsb svg{width:20px;height:20px}
+html:not(.kmd) .mn{top:8px;right:54px;width:38px;border-radius:22px}
+html:not(.kmd) .mn.on{width:196px}
+html:not(.kmd) .mnb{width:38px;height:38px}
+html:not(.kmd) .mnb svg{width:20px;height:20px}
+html:not(.kmd) .mnh{height:38px;left:16px;font-size:17px}
+html:not(.kmd) .mni{height:42px;font-size:16px}
+html:not(.kmd) #v-timer .tw{padding:0 12px var(--dock-space);justify-content:flex-start}
+html:not(.kmd) .tswt{flex:1;min-height:0}
+html:not(.kmd) .tswt .swt-track{height:100%}
+html:not(.kmd) .app.fs #v-timer .tw{padding:12px}
+html:not(.kmd) .app.fs .tswt .swt-page{justify-content:center}
+html:not(.kmd) .tswt .swt-nav{top:8px;left:48px;right:94px;height:38px;gap:10px}
+html:not(.kmd) .tswt .swt-nav button{font-size:.8rem;white-space:nowrap}
+html:not(.kmd) .tswt .swt-page{padding-top:46px;justify-content:center}
+html:not(.kmd) .app.fs .tswt .swt-page{padding-top:0}
+html:not(.kmd) .clk{margin:2px 0 2px;font-size:min(16vw,22vh)}
+html:not(.kmd) .clk.h{font-size:min(11.5vw,20vh)}
+html:not(.kmd) .app.fs .clk{font-size:min(22vw,42vh)}
+html:not(.kmd) .app.fs .clk.h{font-size:min(15vw,34vh)}
+html:not(.kmd) .ts{min-height:0;margin-bottom:4px;font-size:13px}
+html:not(.kmd) .tctl{--g:14px;gap:14px;margin-top:6px}
+html:not(.kmd) .cb{width:42px;height:42px}
+html:not(.kmd) .cb.main{width:56px;height:56px}
+html:not(.kmd) .cb.main svg{width:28px;height:28px}
+html:not(.kmd) .tctl.pmx .cb.sk{width:42px}
+html:not(.kmd) .pre{gap:6px;max-width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:none}
+html:not(.kmd) .pre::-webkit-scrollbar{display:none}
+html:not(.kmd) .pre .chip{flex:none}
+html:not(.kmd) .chip{padding:5px 10px;font-size:13px}
+html:not(.kmd) .fold>div{padding:4px;margin:-4px}
+}
+</style>
 
 <style id="dm-css">
 /* ===== Veri yönetimi: tablet listesi + panel, telefon sayfası + alt panel (ortak içerik: .dmx-*) ===== */
@@ -4602,9 +4645,9 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
   <input type="file" id="kmfc" accept="image/*" capture="environment" hidden>
 </div>
 <script>
-/* Yakala: telefon algılanınca (dar ekran ya da küçük dokunmatik cihaz) tablet arayüzü gizlenir. */
+/* Yakala: telefon algılanınca (telefon ekranı ya da küçük dokunmatik cihaz) tablet arayüzü gizlenir. Tablette küçültülmüş / yüzen pencere telefon sayılmaz: tablet arayüzü kompakt düzenle kalır. */
 (function(){var H=document.documentElement,mq=window.matchMedia("(max-width:767px)");
-function ph(){var s=Math.min(screen.width||9999,screen.height||9999),c=false;try{c=matchMedia("(pointer:coarse)").matches}catch(e){}return mq.matches||(s<600&&c)}
+function ph(){var s=Math.min(screen.width||9999,screen.height||9999),c=false;try{c=matchMedia("(pointer:coarse)").matches}catch(e){}return (mq.matches&&s<768)||(s<600&&c)}
 function up(){H.classList.toggle("kmd",ph())}up();
 window.addEventListener("resize",up);window.addEventListener("orientationchange",up)})();
 </script>
