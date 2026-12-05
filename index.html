@@ -52,20 +52,6 @@ window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJI
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pace">
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-/* OneSignal web push: mevcut sw.js servis çalışanı üzerinden çalışır */
-window.OneSignalDeferred=window.OneSignalDeferred||[];
-OneSignalDeferred.push(function(OneSignal){
-  if(location.hostname!=="pace-rebut.vercel.app")return;
-  OneSignal.init({
-    appId:"4371b4bc-9db9-45a0-b10b-7d1a5644dce3",
-    serviceWorkerPath:"sw.js",
-    serviceWorkerParam:{scope:"/"},
-    notifyButton:{enable:false}
-  });
-});
-</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -5239,7 +5225,6 @@ function buildSettings(){
       '<div class="card lc"><div><h2>Dersler</h2><p>TYT ve AYT derslerini sırala, renklerini değiştir, yeni ders ekle.</p><div class="dots">'+vis().map(function(s){return'<i style="--c:'+s.c+'"></i>'}).join("")+'</div></div><button class="btn pr" id="ld">Düzenle</button></div>'+
       '<div class="card lc kbc"><button class="kbo" id="kbo"><div><h2>Klavye kısa yolları</h2><p>Sayfa geçişi, süre, konular ve takvim için kısa yolları gör ve özelleştir.</p></div><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="tg'+(KB.on?" on":"")+'" data-kb="tg" aria-label="Klavye kısa yolları"><i></i></button></div>'+
       '<div class="card lc wide"><div><h2>Soruda basılı tutma</h2><p>Bir soruya basılı tutunca ne olsun? İkisini deneyip birini seç.</p></div><div class="lpm" id="lpm"><button type="button" data-m="pop">Bastığım yerde panel</button><button type="button" data-m="bar">Seçim + alt çubuk</button></div></div>'+
-      '<div class="card lc wide"><div><h2>Bildirimler</h2><p id="pns">Hatırlatmaları bu cihaza bildirim olarak al.</p></div><button class="btn pr" id="pnb" type="button">Bildirimleri aç</button></div>'+
     '</div></section>'+
     '<section class="sp-sec" id="sp-gor"><div class="grp">Görünüm</div><p class="sp-lead">Uygulamanın arkaplanını seç. Koyu tema saf siyah kullanır, OLED ekranlarda pil tasarrufu sağlar ve gece gözünü yormaz.</p><div class="sp-g"><div class="card wide"><h2>Arkaplan</h2><p>Tüm ekranlara anında uygulanır, bu cihazda hatırlanır.</p><div class="bgp" id="bgp" role="radiogroup" aria-label="Arkaplan">'+
       [["light","Açık","Sıcak krem arkaplan"],["dark","Koyu","Saf siyah arkaplan"]].map(function(r){return'<button type="button" class="bgt" data-t="'+r[0]+'" role="radio" aria-checked="false"><span class="bgv"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="tx"></i><i class="tx2"></i><i class="dk"></i></span><span class="bgl"><span>'+r[1]+'<small>'+r[2]+'</small></span><span class="bgk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button>'}).join("")+
@@ -5265,25 +5250,6 @@ function buildSettings(){
   })();
   $("#ld").onclick=openSheet;
   $("#kbo").onclick=openKb;
-  /* Bildirimler (OneSignal): izin, kullanıcının dokunuşuyla istenir */
-  (function(){var bt=$("#pnb"),st=$("#pns");if(!bt||!st)return;
-    function say(t,lbl,dis){st.textContent=t;if(lbl)bt.textContent=lbl;bt.disabled=!!dis}
-    var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||(window.matchMedia&&matchMedia("(display-mode: fullscreen)").matches)||navigator.standalone===true;
-    var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-    function paint(){
-      if(!("Notification" in window)){say(ios?"iPhone'da bildirim için Pace'i Safari'den Ana Ekrana ekleyip simgesinden aç.":"Bu tarayıcı bildirimleri desteklemiyor.","Bildirimleri aç",true);return}
-      if(Notification.permission==="granted"){say("Bu cihazda bildirimler açık.","Açık",true)}
-      else if(Notification.permission==="denied"){say("Bildirimler engellenmiş. Cihaz ayarlarından Pace için izin ver.","Engelli",true)}
-      else{say(ios&&!standalone?"Önce Pace'i Ana Ekrana ekleyip simgesinden aç, sonra buradan izin ver.":"Hatırlatmaları bu cihaza bildirim olarak al.","Bildirimleri aç",false)}
-    }
-    paint();
-    bt.onclick=function(){
-      OneSignalDeferred.push(function(OS){
-        if(!OS.Notifications){say("Bildirim servisi bu adreste kapalı. Yayındaki siteden dene.");return}
-        OS.Notifications.requestPermission().then(function(){paint()},function(){paint()});
-      });
-    };
-  })();
 
   /* Sol menü: bölüme git, kaydırırken seçili bölümü işaretle */
   function spy(){
@@ -12183,10 +12149,8 @@ function libReady(){
       sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:AUTHST}});
       sb.auth.onAuthStateChange(function(ev,s){
         setTimeout(function(){
-          if(s&&s.user){hideLogin();startSync(s.user);
-            try{OneSignalDeferred.push(function(OS){if(!OS.User)return;OS.login(s.user.id);if(!window.__pcPushAsked){window.__pcPushAsked=1;setTimeout(function(){try{OS.Slidedown.promptPush()}catch(e){}},4000)}})}catch(e){}}
-          else if(ev==="SIGNED_OUT"||ev==="INITIAL_SESSION"){stopSync();showLogin();
-            try{OneSignalDeferred.push(function(OS){if(OS.User)OS.logout()})}catch(e){}}
+          if(s&&s.user){hideLogin();startSync(s.user)}
+          else if(ev==="SIGNED_OUT"||ev==="INITIAL_SESSION"){stopSync();showLogin()}
         },0);
       });
       return sb;
