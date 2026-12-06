@@ -4720,6 +4720,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
       <h2 class="hbtt" id="hbtt">Sabah yürüyüşü</h2>
       <p class="hbsub" id="hbsub"></p>
     </header>
+    <button class="hbadd" id="hbadd" type="button" aria-label="Yeni alışkanlık"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <div class="hbscr" id="hbscr"></div>
     <div class="hbhub" id="hbhub">
       <span class="hbhl" aria-hidden="true">Hub</span>
@@ -13452,6 +13453,13 @@ document.addEventListener("keydown",function(e){if(!root.classList.contains("rem
 #kmhab .hbtt{font:800 24px/44px "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #kmhab .hbsub{margin-top:-3px;font:500 13.5px/1.2 Inter,system-ui,sans-serif;color:var(--dim);transition:opacity .4s var(--ease)}
 
+/* + butonu (sol üst) */
+#kmhab .hbadd{position:absolute;left:24px;top:max(56px,7lvh);z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.25);transition:transform .5s var(--sp)}
+#kmhab .hbadd:active{transform:scale(.88);transition-duration:.12s}
+#kmhab .hbadd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--sp)}
+#kmhab .hbadd:active svg{transform:rotate(90deg);transition-duration:.15s}
+html[data-theme=dark] #kmhab .hbadd{box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+
 /* Hub */
 #kmhab .hbscr{position:absolute;inset:0;z-index:5;display:none}
 #kmhab .hbscr.on{display:block}
@@ -13496,20 +13504,23 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 #kmhab .hbst.done .hbhint{opacity:1}
 #kmhab .hbfx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 
-/* hafta çizgisi: gün seçilir, tarih dairenin içinde */
-#kmhab .hbwk{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translateX(-50%);z-index:1;display:flex;gap:2px;--c:min(32px,8.6vw)}
-#kmhab .hbd{width:min(46px,12.8vw);display:flex;flex-direction:column;align-items:center;gap:9px;padding:0;font:500 11.5px/1 Inter,system-ui,sans-serif;color:var(--dim);cursor:pointer;transition:color .3s var(--ease),transform .45s var(--sp)}
-#kmhab .hbd:active{transform:scale(.9);transition-duration:.1s}
-#kmhab .hbd i{display:grid;place-items:center;width:var(--c);height:var(--c);border-radius:50%;font:600 13.5px/1 Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;color:var(--fg);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 15%,transparent);transition:background .5s var(--ease),box-shadow .45s var(--ease),color .4s var(--ease)}
-#kmhab .hbd.fu{cursor:default;pointer-events:none}
-#kmhab .hbd.fu i{box-shadow:none;background:color-mix(in srgb,var(--fg) 6%,transparent);color:var(--dim)}
-#kmhab .hbd.td{color:var(--fg);font-weight:700}
-#kmhab .hbd.ok i{background:var(--hc);box-shadow:none;color:var(--hk)}
-#kmhab .hbd.sl{color:var(--fg)}
-#kmhab .hbd.sl i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
-#kmhab .hbd.sl.ok i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--hc)}
-#kmhab .hbd.pop i{animation:hbpop .75s var(--sp)}
-@keyframes hbpop{0%{transform:scale(.55)}100%{transform:scale(1)}}
+/* hafta şeridi: gün adı, tarih, altında durum noktası; seçili gün yükselen bir sekme olur */
+#kmhab .hbwk{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:1;display:flex;gap:2px}
+#kmhab .hbd{position:relative;width:min(46px,12.8vw);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 12px;border-radius:23px;color:var(--dim);cursor:pointer;transition:background .45s var(--ease),box-shadow .45s var(--ease),transform .45s var(--sp)}
+#kmhab .hbd:active{transform:scale(.92);transition-duration:.1s}
+#kmhab .hbd span{font:500 11px/1 Inter,system-ui,sans-serif}
+#kmhab .hbd b{font:600 17px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg);transition:color .3s}
+#kmhab .hbd i{display:block;width:6px;height:6px;border-radius:50%;box-shadow:inset 0 0 0 1.4px color-mix(in srgb,var(--fg) 20%,transparent);transition:background .5s var(--ease),box-shadow .5s var(--ease),transform .5s var(--sp)}
+#kmhab .hbd.ok i{background:var(--hc);box-shadow:none;transform:scale(1.25)}
+#kmhab .hbd.td span{color:var(--fg);font-weight:700}
+#kmhab .hbd.sl{background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 10px 22px -12px rgba(17,17,17,.4)}
+html[data-theme=dark] #kmhab .hbd.sl{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+#kmhab .hbd.sl span{color:var(--dim)}
+#kmhab .hbd.fu{pointer-events:none;cursor:default}
+#kmhab .hbd.fu b,#kmhab .hbd.fu span{opacity:.38}
+#kmhab .hbd.fu i{box-shadow:none;background:color-mix(in srgb,var(--fg) 8%,transparent)}
+#kmhab .hbd.pop i{animation:hbdot .8s var(--sp)}
+@keyframes hbdot{0%{transform:scale(.2)}100%{transform:scale(1.25)}}
 
 /* açılış: tek bir sahne hareketi (halka saat yönünde belirir, disk yerine oturur) */
 #kmhab.go .hbdisc{animation:hbdisc 1s cubic-bezier(.34,1.35,.5,1) .16s backwards}
@@ -13518,7 +13529,7 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 @keyframes hbtk{from{opacity:0;transform:scale(.82)}}
 #kmhab.go .hbtop,#kmhab.go .hbwk{animation:hbfd .8s var(--ease) .5s backwards}
 @keyframes hbfd{from{opacity:0}}
-@media (orientation:landscape) and (max-height:520px){#kmhab .hbtop,#kmhab .hbhub{top:18px}#kmhab .hbst{top:57%;--D:min(58vw,272px,52dvh)}#kmhab .hbwk{display:none}}
+@media (orientation:landscape) and (max-height:520px){#kmhab .hbtop,#kmhab .hbhub,#kmhab .hbadd{top:18px}#kmhab .hbst{top:57%;--D:min(58vw,272px,52dvh)}#kmhab .hbwk{display:none}}
 @media (prefers-reduced-motion:reduce){#kmhab .hbrip{animation:none!important}#kmhab.go .hbdisc,#kmhab.go .tk,#kmhab.go .hbtop,#kmhab.go .hbwk{animation:none!important}}
 </style>
 <script id="habits-js">
@@ -13554,7 +13565,7 @@ for(var i=0;i<N;i++){
 }
 var DAYS=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],MON=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],
     LONG=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],WK=[];
-DAYS.forEach(function(n){var d=document.createElement("button");d.type="button";d.className="hbd";d.innerHTML="<i></i><span>"+n+"</span>";wk.appendChild(d);WK.push(d)});
+DAYS.forEach(function(n){var d=document.createElement("button");d.type="button";d.className="hbd";d.innerHTML="<span>"+n+"</span><b></b><i></i>";wk.appendChild(d);WK.push(d)});
 function selKey(){return S.sel||key()}
 
 /* ---- durum ---- */
@@ -13731,7 +13742,7 @@ function ui(pop){
   var d=new Date(),off=(d.getDay()+6)%7;
   WK.forEach(function(el,i){
     var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off+i),dk=key(x);
-    el.dataset.k=dk;el.firstChild.textContent=x.getDate();
+    el.dataset.k=dk;el.querySelector("b").textContent=x.getDate();
     el.setAttribute("aria-label",x.getDate()+" "+MON[x.getMonth()]+" "+LONG[x.getDay()]);
     el.setAttribute("aria-pressed",dk===sk?"true":"false");
     el.classList.toggle("td",i===off);el.classList.toggle("fu",i>off);el.classList.toggle("ok",!!h.done[dk]);el.classList.toggle("sl",dk===sk);
@@ -13772,6 +13783,7 @@ function open(){
 }
 function close(){press(false);menu(false);root.classList.remove("hab");pg.setAttribute("aria-hidden","true")}
 hb.onclick=open;
+$("hbadd").onclick=function(){vib(6);try{document.dispatchEvent(new CustomEvent("pace-habit-add"))}catch(e){}};
 hbb.onclick=function(){menu(!hub.classList.contains("on"));vib(6)};
 scr.onclick=function(){menu(false)};
 $("hbset").onclick=function(){menu(false);var s=$("kmsb");if(s)s.click()};
