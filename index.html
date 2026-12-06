@@ -13725,9 +13725,9 @@ DAYS.forEach(function(n){var d=document.createElement("button");d.type="button";
 function selKey(){return S.sel||key()}
 
 /* ---- durum ---- */
-var S={p:0,lv:0,hold:false,done:false,lock:false,amp:0,ph:0,dA:0,ck:0,day:"",sel:"",bk:0,until:0,pt:9999};
+var S={p:0,lv:0,hold:false,done:false,lock:false,amp:0,ph:0,dA:0,ck:0,day:"",sel:"",bk:0,until:0,pt:9999,jx:0,jy:0,kk:0,kt:0};
 /* tema: "liquid" ya da "stars" (Ayarlar > Temalar, anahtar dd-habits-theme) */
-var STARS=false,FIELD=null,skd=1;
+var STARS=false,FIELD=null,skd=1,jLast="";
 function readTh(){var v="liquid";try{v=localStorage.getItem(TKEY)||"liquid"}catch(e){}return v==="stars"&&window.PaceStars?"stars":"liquid"}
 var W=0,dpr=1,FW=0,FH=0,FG="#111",TINT=.14,HC="#ff90e8",INK="#1a1512",PAL=[],bub=[],parts=[],rings=[],fxDirty=0,tN=-1,raf=0,last=0;
 
@@ -13878,7 +13878,7 @@ function step(dt){
   }else{
     if(!S.done)S.p=Math.max(0,S.p-dt/DRAIN);else S.p=Math.min(1,S.p+dt/REFILL);
   }
-  if(S.hold&&!S.lock&&!S.done){var b=Math.floor(S.p*4);if(b>S.bk&&b<4){S.bk=b;vib(5)}}
+  if(S.hold&&!S.lock&&!S.done){var b=Math.floor(S.p*4);if(b>S.bk&&b<4){S.bk=b;vib(5);S.kk=Math.max(S.kk,1.7)}}
   if(RM)S.lv=S.p;
   else{
     S.lv+=(S.p-S.lv)*(1-Math.exp(-dt/(S.hold?70:120)));
@@ -13889,6 +13889,14 @@ function step(dt){
   S.ph+=dt*(.0042+S.amp/Math.max(W,1)*.05);
   var dT=S.done?1:0;S.dA+=(dT-S.dA)*(1-Math.exp(-dt/110));if(Math.abs(dT-S.dA)<.01)S.dA=dT;
   if(S.done)S.ck=Math.min(1,S.ck+dt/(RM?60:520));else S.ck=Math.max(0,S.ck-dt/160);
+  /* SAHTE TİTREŞİM (iPhone Safari navigator.vibrate desteklemez): basılı tutarken ilerledikçe artan titreme,
+     çeyrek eşiklerde küçük tık, tamamlanınca güçlü vuruş. Halka + yıldız gökyüzü birlikte oynar. */
+  if(RM){S.jx=S.jy=0;S.kk=0}
+  else{
+    var am=(S.hold&&!S.lock)?(S.done?.5:.3+2.2*S.lv):0;
+    S.kk*=Math.exp(-dt/170);if(S.kk<.02)S.kk=0;S.kt+=dt;
+    S.jx=(Math.random()-.5)*2*am+S.kk*Math.sin(S.kt*.12);S.jy=(Math.random()-.5)*2*am+S.kk*Math.cos(S.kt*.1);
+  }
   /* baloncuklar */
   if(!RM){
     if(S.hold&&!S.lock&&S.lv>.06&&S.lv<.97&&bub.length<22&&Math.random()<dt/70)
@@ -13899,14 +13907,14 @@ function step(dt){
 }
 function busy(){
   return S.hold||S.lv!==S.p||S.amp>.05||bub.length||parts.length||rings.length||
-    Math.abs((S.done?1:0)-S.dA)>.001||(S.done&&S.ck<1)||(!S.done&&S.ck>0)||S.pt<1500||performance.now()<S.until;
+    Math.abs((S.done?1:0)-S.dA)>.001||(S.done&&S.ck<1)||(!S.done&&S.ck>0)||S.pt<1500||S.kk>0||performance.now()<S.until;
 }
 function live(){return STARS&&!RM&&!document.hidden&&root.classList.contains("hab")}   /* yıldızlar göz kırpsın */
 function active(){return root.classList.contains("hab")&&(busy()||live())}
 function pulse(){var t=S.pt;return t>3000?0:Math.min(1,(1-Math.exp(-t/45))*Math.exp(-t/380)*1.6)}
 function skDraw(t,dt){
   if(!FIELD||!FIELD.ok||!FW)return;
-  skc.setTransform(skd,0,0,skd,0,0);skc.clearRect(0,0,FW,FH);
+  skc.setTransform(skd,0,0,skd,0,0);skc.clearRect(-30,-30,FW+60,FH+60);skc.translate(S.jx,S.jy);
   FIELD.draw(skc,S.lv,t,{dt:dt,pulse:pulse(),col:HC,rm:RM,hold:S.hold&&!S.lock});
 }
 /* DÖNGÜ: tek zincir. Eskiden frame() başında raf=0 yapılıyordu; commit() → wake() çağrısı frame içinden
@@ -13917,6 +13925,8 @@ function frame(t){
   if(STARS&&dt<30&&!busy()){raf=requestAnimationFrame(frame);return}   /* boştayken ~30 fps */
   last=t;
   step(dt);draw();ticks();drawFx(dt);if(STARS)skDraw(t,dt);
+  var jt=(S.jx||S.jy)?"translate3d("+S.jx.toFixed(2)+"px,"+S.jy.toFixed(2)+"px,0)":"";
+  if(jt!==jLast){jLast=jt;ring.style.transform=jt}
   st.classList.toggle("idle",!S.done&&!S.hold&&S.p===0);
   raf=active()?requestAnimationFrame(frame):0;
 }
@@ -13959,9 +13969,9 @@ function commit(on){
   var h=cur();S.lock=true;
   if(on){
     S.pt=0;S.done=true;S.p=1;h.done[selKey()]=1;S.ck=0;S.amp=Math.max(S.amp,W*.055);
-    burst();popTicks();bub.forEach(function(b){b.vy*=3.2});vib([10,40,22]);wake(1800);
+    burst();popTicks();bub.forEach(function(b){b.vy*=3.2});vib([10,40,22]);S.kk=8;wake(1800);
   }else{
-    S.pt=9999;S.done=false;S.p=0;delete h.done[selKey()];S.amp=Math.max(S.amp,W*.03);vib(14);wake(900);
+    S.pt=9999;S.done=false;S.p=0;delete h.done[selKey()];S.amp=Math.max(S.amp,W*.03);vib(14);S.kk=4;wake(900);
   }
   save();ui(on);
 }
@@ -13970,7 +13980,7 @@ function press(on){
   if(on&&S.day!==key()){S.sel="";snap()}
   S.hold=on;if(!on)S.lock=false;
   ring.classList.toggle("press",on);
-  if(on){S.bk=Math.floor(S.p*4);vib(4)}
+  if(on){S.bk=Math.floor(S.p*4);vib(4);S.kk=Math.max(S.kk,1)}
   wake();
 }
 
