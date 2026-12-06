@@ -4752,6 +4752,9 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
       <div class="kmrl">
         <button class="kmrow kme" id="hsthemes" type="button" style="--i:2"><span class="kmri" style="--c:#ff90e8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 3.58-9 8s4.03 8 9 8h1.4a1.8 1.8 0 0 0 1.3-3 1.8 1.8 0 0 1 1.3-3H19a2 2 0 0 0 2-2c0-4.42-4.03-8-9-8z"/><circle cx="7.6" cy="11" r="1.1"/><circle cx="10.4" cy="7.4" r="1.1"/><circle cx="14.6" cy="7.4" r="1.1"/></svg></span><span class="kmrt"><b>Temalar</b><small id="hsthn">Sıvı dolum</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
+      <div class="pncd kme" style="--i:3;margin-top:14px">
+        <div class="pm-row"><div><b>Ses efektleri</b><small id="hssns">Açık</small></div><button class="tg" id="hssnd" type="button" role="switch" aria-checked="true" aria-label="Ses efektleri"><i></i></button></div>
+      </div>
     </div></div></div>
   </section>
   <section class="kmpz" id="kmht" aria-label="Habits temaları" aria-hidden="true">
@@ -4762,7 +4765,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
       <p class="kme" style="--i:1">Alışkanlığı tamamlarken oynayan animasyonu seç.</p>
       <div class="bgp" id="htp" role="radiogroup" aria-label="Animasyon teması">
         <div class="bgt on" data-th="liquid" role="radio" tabindex="0" aria-checked="true"><span class="bgv"><canvas id="htcv" aria-hidden="true"></canvas></span><span class="bgl"><span>Sıvı dolum<small>Basılı tut, daire dolsun, tamamlanınca damlalar sıçrasın</small></span><span class="bgk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.8l4.6 4.7L19 7.5"/></svg></span></span></div>
-        <div class="bgt hthsoon" data-th="soon" role="radio" aria-checked="false" aria-disabled="true"><span class="bgv"><span class="hthph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><b>Yakında</b></span></span><span class="bgl"><span>2. tema<small>Henüz tasarlanmadı</small></span></span></div>
+        <div class="bgt" data-th="soft" role="radio" tabindex="0" aria-checked="false"><span class="bgv"><canvas id="htcv2" aria-hidden="true"></canvas></span><span class="bgl"><span>Sakin<small>Yumuşak zemin, beyaz halka, sessiz dalga ve ses efektleri</small></span><span class="bgk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.8l4.6 4.7L19 7.5"/></svg></span></span></div>
       </div>
     </div></div></div>
   </section>
@@ -13592,6 +13595,7 @@ function selKey(){return S.sel||key()}
 
 /* ---- durum ---- */
 var S={p:0,lv:0,hold:false,done:false,lock:false,amp:0,ph:0,dA:0,ck:0,day:"",sel:"",bk:0,until:0};
+var T2=false,rip2=[],GX=0,GY=0,GR=60,T2cv=null,T2cx=null,INK2="#5a3a55",PR2=0;
 var W=0,dpr=1,FW=0,FH=0,FG="#111",TINT=.14,HC="#ff90e8",INK="#1a1512",PAL=[],bub=[],parts=[],rings=[],fxDirty=0,tN=-1,raf=0,last=0;
 
 function mix(hex,t,to){var n=parseInt(hex.slice(1),16),a=[n>>16&255,n>>8&255,n&255],b=to||[255,255,255];
@@ -13601,13 +13605,15 @@ function colors(){
   try{FG=getComputedStyle(pg).color}catch(e){}
   TINT=document.documentElement.getAttribute("data-theme")==="dark"?.085:.14;
   PAL=[HC,mix(HC,.42),mix(HC,.22),mix(HC,.3,[26,21,18]),mix(HC,.5,[26,21,18])];
+  if(window.PaceSoft){var bg=PaceSoft.bg(HC,document.documentElement.getAttribute("data-theme")==="dark");pg.style.setProperty("--b1",bg.c1);pg.style.setProperty("--b2",bg.c2);INK2=bg.c2}
 }
 function size(){
   dpr=Math.min(window.devicePixelRatio||1,3);
   W=cv.clientWidth;if(!W)return;
   cv.width=cv.height=Math.round(W*dpr);
   FW=pg.clientWidth;FH=pg.clientHeight;fx.width=Math.round(FW*dpr);fx.height=Math.round(FH*dpr);
-  draw();
+  geo2();
+  draw();if(T2)drawT2(0);
 }
 
 /* ---- çizim: sıvı ---- */
@@ -13723,7 +13729,7 @@ function step(dt){
   }else{
     if(!S.done)S.p=Math.max(0,S.p-dt/DRAIN);else S.p=Math.min(1,S.p+dt/REFILL);
   }
-  if(S.hold&&!S.lock&&!S.done){var b=Math.floor(S.p*4);if(b>S.bk&&b<4){S.bk=b;vib(5)}}
+  if(S.hold&&!S.lock&&!S.done){var b=Math.floor(S.p*4);if(b>S.bk&&b<4){S.bk=b;vib(5);if(T2)snd().tick(b)}}
   if(RM)S.lv=S.p;
   else{
     S.lv+=(S.p-S.lv)*(1-Math.exp(-dt/(S.hold?70:120)));
@@ -13736,19 +13742,19 @@ function step(dt){
   if(S.done)S.ck=Math.min(1,S.ck+dt/(RM?60:520));else S.ck=Math.max(0,S.ck-dt/160);
   /* baloncuklar */
   if(!RM){
-    if(S.hold&&!S.lock&&S.lv>.06&&S.lv<.97&&bub.length<22&&Math.random()<dt/70)
+    if(!T2&&S.hold&&!S.lock&&S.lv>.06&&S.lv<.97&&bub.length<22&&Math.random()<dt/70)
       bub.push({x:W*(.18+Math.random()*.64),y:W+4,r:(1.6+Math.random()*3.2)*W/272,vy:(38+Math.random()*60)*W/272,ph:Math.random()*6});
     var yb=level();
     for(var i=bub.length-1;i>=0;i--){var o=bub[i];o.y-=o.vy*dt/1000;o.ph+=dt/260;if(o.y<yb+2||S.lv<.02)bub.splice(i,1)}
   }else bub.length=0;
 }
 function active(){
-  return S.hold||S.lv!==S.p||S.amp>.05||bub.length||parts.length||rings.length||
+  return S.hold||S.lv!==S.p||S.amp>.05||bub.length||parts.length||rings.length||rip2.length||(T2&&Math.abs(PR2-(S.hold&&!S.lock?1:0))>.002)||
     Math.abs((S.done?1:0)-S.dA)>.001||(S.done&&S.ck<1)||(!S.done&&S.ck>0)||performance.now()<S.until;
 }
 function frame(t){
   raf=0;var dt=Math.min(48,t-last||16);last=t;
-  step(dt);draw();ticks();drawFx(dt);
+  step(dt);if(T2)drawT2(dt);else{draw();ticks();drawFx(dt)}
   st.classList.toggle("idle",!S.done&&!S.hold&&S.p===0);
   if(active())raf=requestAnimationFrame(frame);
 }
@@ -13773,16 +13779,16 @@ function ui(pop){
 }
 function snap(){
   var h=cur(),dn=!!h.done[selKey()];
-  S.day=key();S.done=dn;S.p=S.lv=dn?1:0;S.dA=dn?1:0;S.ck=dn?1:0;S.amp=0;S.lock=false;S.hold=false;bub.length=0;parts.length=0;rings.length=0;
-  ring.classList.remove("press");tN=-1;colors();ui();ticks();draw();
+  S.day=key();S.done=dn;S.p=S.lv=dn?1:0;S.dA=dn?1:0;S.ck=dn?1:0;S.amp=0;S.lock=false;S.hold=false;bub.length=0;parts.length=0;rings.length=0;rip2.length=0;PR2=0;
+  ring.classList.remove("press");tN=-1;colors();ui();ticks();draw();if(T2)drawT2(0);
 }
 function commit(on){
   var h=cur();S.lock=true;
   if(on){
     S.done=true;S.p=1;h.done[selKey()]=1;S.ck=0;S.amp=Math.max(S.amp,W*.055);
-    burst();popTicks();bub.forEach(function(b){b.vy*=3.2});vib([10,40,22]);wake(1800);
+    if(T2){if(!RM)rip2.push({t:0,T:2300,dir:1});snd().hold(false);snd().commit(true)}else{burst();popTicks();bub.forEach(function(b){b.vy*=3.2})}vib([10,40,22]);wake(2500);
   }else{
-    S.done=false;S.p=0;delete h.done[selKey()];S.amp=Math.max(S.amp,W*.03);vib(14);wake(900);
+    S.done=false;S.p=0;delete h.done[selKey()];S.amp=Math.max(S.amp,W*.03);if(T2){if(!RM)rip2.push({t:0,T:1500,dir:-1});snd().hold(false);snd().commit(false)}vib(14);wake(1400);
   }
   save();ui(on);
 }
@@ -13791,9 +13797,35 @@ function press(on){
   if(on&&S.day!==key()){S.sel="";snap()}
   S.hold=on;if(!on)S.lock=false;
   ring.classList.toggle("press",on);
+  if(T2)snd().hold(on);
   if(on){S.bk=Math.floor(S.p*4);vib(4)}
   wake();
 }
+
+/* ---- Tema 2 (Sakin): özel çizim PaceSoft modülünde, ses PaceSoftAudio'da ---- */
+var NOSND={hold:function(){},level:function(){},tick:function(){},commit:function(){}};
+function snd(){return window.PaceSoftAudio||NOSND}
+function themeId(){try{return localStorage.getItem("dd-habits-theme")||"liquid"}catch(e){return"liquid"}}
+function applyTheme(){
+  T2=themeId()==="soft"&&!!window.PaceSoft;
+  if(T2&&!T2cv){T2cv=document.createElement("canvas");T2cv.className="hbth2";T2cv.setAttribute("aria-hidden","true");pg.insertBefore(T2cv,tint.nextSibling);T2cx=T2cv.getContext("2d")}
+  pg.classList.toggle("th2",T2);colors();
+}
+function geo2(){
+  if(!T2cv||!FW)return;
+  T2cv.width=Math.round(FW*dpr);T2cv.height=Math.round(FH*dpr);
+  var rr=ring.getBoundingClientRect(),pr=pg.getBoundingClientRect();
+  GX=rr.left-pr.left+rr.width/2;GY=rr.top-pr.top+rr.height/2;GR=rr.width*.76923/2;
+}
+function drawT2(dt){
+  if(!T2cv||!T2cx||!window.PaceSoft||!FW)return;
+  var i,o,glow=0,pr=S.hold&&!S.lock?1:0;
+  for(i=rip2.length-1;i>=0;i--){o=rip2[i];o.t+=dt;if(o.t>=o.T){rip2.splice(i,1);continue}if(o.dir>0)glow=Math.max(glow,1-o.t/1000)}
+  PR2+=(pr-PR2)*(1-Math.exp(-dt/90));if(Math.abs(pr-PR2)<.002)PR2=pr;
+  snd().level(S.lv);
+  PaceSoft.draw(T2cx,{w:FW,h:FH,x:GX,y:GY,r:GR,lv:S.lv,dA:S.dA,ck:1-Math.pow(1-S.ck,3),dpr:dpr,rip:rip2,glow:glow,ink:INK2,sp:24,pr:PR2});
+}
+document.addEventListener("pace-habit-theme",function(){applyTheme();if(root.classList.contains("hab")){size();snap();wake()}});
 
 /* ---- giriş / çıkış ---- */
 function enter(){pg.classList.remove("go");void pg.offsetWidth;pg.classList.add("go");setTimeout(function(){pg.classList.remove("go")},2200)}
@@ -13801,9 +13833,9 @@ function menu(on){hub.classList.toggle("on",on);scr.classList.toggle("on",on);hb
 function open(){
   root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false");
   menu(false);S.sel="";root.classList.add("hab");pg.setAttribute("aria-hidden","false");vib(8);
-  size();snap();enter();wake(600);
+  applyTheme();size();snap();enter();wake(600);
 }
-function close(){press(false);menu(false);root.classList.remove("hab");pg.setAttribute("aria-hidden","true")}
+function close(){press(false);snd().hold(false);menu(false);root.classList.remove("hab");pg.setAttribute("aria-hidden","true")}
 hb.onclick=open;
 $("hbadd").onclick=function(){vib(6);try{document.dispatchEvent(new CustomEvent("pace-habit-add"))}catch(e){}};
 hbb.onclick=function(){menu(!hub.classList.contains("on"));vib(6)};
@@ -13846,7 +13878,7 @@ new MutationObserver(function(){
   if(root.classList.contains("st")){clearTimeout(uT);if(!root.classList.contains("habu"))root.classList.add("habu")}
   else if(root.classList.contains("habu")){clearTimeout(uT);uT=setTimeout(function(){root.classList.remove("habu")},800)}
 }).observe(root,{attributes:true,attributeFilter:["class"]});
-new MutationObserver(function(){colors();draw()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+new MutationObserver(function(){colors();draw();if(T2)wake(300)}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 window.addEventListener("resize",function(){if(root.classList.contains("hab"))size()});
 window.addEventListener("storage",function(e){if(e.key===KEY||e.key===null){D=load();if(root.classList.contains("hab")){snap();wake()}}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&root.classList.contains("hab")&&S.day!==key()&&!S.hold){S.sel="";snap()}});
@@ -13860,6 +13892,155 @@ window.PaceHabits={
   select:function(id){for(var i=0;i<D.list.length;i++)if(D.list[i].id===id){D.cur=id;save();snap();wake();return true}return false}
 };
 colors();ui();
+})();
+</script>
+<style id="habits-soft-css">
+/* HABITS TEMA 2 "Sakin": yumuşak, alışkanlığın renginden türeyen zemin; her şey beyaz. #kmhab.th2 */
+#kmhab .hbth2{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:none}
+#kmhab.th2 .hbth2{display:block}
+#kmhab.th2{--fg:#fff;--dim:rgba(255,255,255,.64);--surf:rgba(255,255,255,.16);--surf2:rgba(255,255,255,.22);--bg:var(--b2,#5a3a55);color:#fff;
+  background:radial-gradient(125% 88% at 50% 42%,var(--b1,#7a5173),var(--b2,#5a3a55))}
+#kmhab.th2 .hbtint,#kmhab.th2 .hbtk,#kmhab.th2 .hbfx{display:none}
+#kmhab.th2 .hbdisc{opacity:0;box-shadow:none}
+#kmhab.th2 #hbcv{visibility:hidden}
+#kmhab.th2 .hbrip{border-color:rgba(255,255,255,.5)}
+#kmhab.th2 .hbhub.on{background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 28px 60px -18px rgba(0,0,0,.45)}
+#kmhab.th2 .hbi:active{background:rgba(255,255,255,.16)}
+#kmhab.th2 .hbx{color:#ffd9db}
+#kmhab.th2 .hbx:active{background:rgba(255,255,255,.14)}
+#kmhab.th2 .hbd i{color:rgba(255,255,255,.82);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+#kmhab.th2 .hbd.fu i{background:rgba(255,255,255,.1);box-shadow:none;color:rgba(255,255,255,.5)}
+#kmhab.th2 .hbd.td i{box-shadow:inset 0 0 0 1.5px #fff;color:#fff}
+#kmhab.th2 .hbd.ok i,#kmhab.th2 .hbd.td.ok i{background:#fff;box-shadow:none;color:var(--b2,#5a3a55)}
+#kmhab.th2 .hbd.sl i{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 3px var(--b2,#5a3a55),0 0 0 4.5px #fff}
+#kmhab.th2 .hbd.sl.ok i{box-shadow:0 0 0 3px var(--b2,#5a3a55),0 0 0 4.5px #fff}
+#kmhab.go.th2 .hbth2{animation:hbfd 1s var(--ease) .1s backwards}
+</style>
+<script id="habits-soft-js">
+/* HABITS TEMA 2 "Sakin". Tamamen kendi çizimimiz: noktalardan oluşan ızgara + beyaz halka + içten dışa dolan beyaz disk + tek dalga.
+   PaceSoft.draw: hem Habits sayfasında hem Temalar önizlemesinde aynı kodla çizer.
+   PaceSoftAudio: ses dosyası yok; Web Audio ile üretilir (pad, çeyrek tıkları, cam çan). Açma/kapama: "dd-habits-snd". */
+(function(){
+function sm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
+function hsl(h,s,l){return"hsl("+Math.round(h)+","+s+"%,"+l+"%)"}
+/* alışkanlık renginden sakin, mat bir zemin üret */
+function bg(hex,dark){
+  var n=parseInt((hex||"#ff90e8").slice(1),16);if(isNaN(n))n=0xff90e8;
+  var r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,h=0;
+  if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}
+  var gray=d<.06;
+  return{c1:hsl(h,gray?5:(dark?22:28),dark?27:47),c2:hsl(h,gray?5:(dark?22:26),dark?15:35)};
+}
+function label(cx,x,y,W,col,hA,dA,ck){
+  cx.save();cx.translate(x-W/2,y-W/2);
+  cx.fillStyle=col;cx.strokeStyle=col;cx.textAlign="center";cx.textBaseline="middle";
+  if(hA>.01){cx.globalAlpha=hA;cx.font="800 "+(W*.092)+"px 'Baloo 2',ui-rounded,system-ui,sans-serif";cx.fillText("Basılı tut",W/2,W/2+W*.012)}
+  if(dA>.01){
+    cx.globalAlpha=dA;
+    var u=W*.1,ox=W/2,oy=W/2-W*.07,P=[[-u*.95,u*.05],[-u*.3,u*.75],[u*.95,-u*.7]],
+        l1=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]),l2=Math.hypot(P[2][0]-P[1][0],P[2][1]-P[1][1]),t=ck*(l1+l2);
+    cx.lineWidth=W*.032;cx.lineCap="round";cx.lineJoin="round";
+    if(t>0){cx.beginPath();cx.moveTo(ox+P[0][0],oy+P[0][1]);
+      if(t<=l1){var f=t/l1;cx.lineTo(ox+P[0][0]+(P[1][0]-P[0][0])*f,oy+P[0][1]+(P[1][1]-P[0][1])*f)}
+      else{var f2=(t-l1)/l2;cx.lineTo(ox+P[1][0],oy+P[1][1]);cx.lineTo(ox+P[1][0]+(P[2][0]-P[1][0])*f2,oy+P[1][1]+(P[2][1]-P[1][1])*f2)}
+      cx.stroke()}
+    cx.font="700 "+(W*.068)+"px 'Baloo 2',ui-rounded,system-ui,sans-serif";cx.fillText("Yapıldı",W/2,W/2+W*.175);
+  }
+  cx.restore();
+}
+/* o: {w,h,x,y,r,lv,dA,ck,dpr,rip,glow,ink,sp,pr} */
+function draw(cx,o){
+  var w=o.w,h=o.h,x=o.x,y=o.y,lv=o.lv,dA=o.dA,sp=o.sp||24,R0=o.r,r=R0*(1-.035*(o.pr||0)),
+      f=lv*(1-.65*dA),Rf=R0*1.3+(lv*lv*(3-2*lv))*Math.min(w,h)*.95,rip=o.rip||[],maxR=Math.hypot(w,h);
+  cx.setTransform(o.dpr,0,0,o.dpr,0,0);cx.clearRect(0,0,w,h);
+  /* sıcak hale (yalnızca tamamlanma anında) */
+  if(o.glow>.01){var g=cx.createRadialGradient(x,y,r*.9,x,y,r*2.3);g.addColorStop(0,"rgba(255,255,255,"+(.24*o.glow).toFixed(3)+")");g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.fillRect(0,0,w,h)}
+  /* nokta ızgarası: basılınca merkeze doğru hafif çekilir ve parlar; dalga geçerken ileri/geri itilir */
+  var x0=x%sp-sp,y0=y%sp-sp;cx.fillStyle="#fff";
+  for(var gy=y0;gy<h+sp;gy+=sp)for(var gx=x0;gx<w+sp;gx+=sp){
+    var dx=gx-x,dy=gy-y,d=Math.sqrt(dx*dx+dy*dy);if(d<R0*1.12)continue;
+    var ux=dx/d,uy=dy/d,wg=d<Rf?Math.pow(1-sm(0,Rf,d),1.6):0,pull=f*wg*13,a=.22+f*wg*.62,rad=1.15+f*wg*.8,px=gx-ux*pull,py=gy-uy*pull;
+    for(var k=0;k<rip.length;k++){
+      var q=rip[k],e=q.t/q.T,ee=1-(1-e)*(1-e),R=q.dir>0?ee*maxR:(1-ee)*maxR,z=(d-R)/62,am=Math.exp(-z*z)*Math.pow(1-e,.55);
+      if(am>.003){px+=ux*am*13*q.dir;py+=uy*am*13*q.dir;a+=am*.85;rad+=am*1.5}
+    }
+    a*=sm(R0*1.12,R0*1.4,d);if(a<.01)continue;
+    cx.globalAlpha=a>.95?.95:a;cx.beginPath();cx.arc(px,py,rad,0,7);cx.fill();
+  }
+  /* halka */
+  cx.globalAlpha=Math.min(1,.5+.4*sm(0,.3,lv)+.1*dA);cx.strokeStyle="#fff";cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,r,0,7);cx.stroke();cx.globalAlpha=1;
+  /* içten dışa dolan beyaz disk (kenarı yumuşak, tamamlanınca net) */
+  var rb=0;
+  if(lv>.002){
+    rb=r*Math.pow(lv,.62);
+    var fe=Math.min(10,rb)*(1-sm(.88,.99,lv)),g2=cx.createRadialGradient(x,y,Math.max(0,rb-fe),x,y,rb+.8);
+    g2.addColorStop(0,"rgba(255,255,255,.97)");g2.addColorStop(1,"rgba(255,255,255,0)");
+    cx.save();cx.beginPath();cx.arc(x,y,r+.5,0,7);cx.clip();cx.fillStyle=g2;cx.beginPath();cx.arc(x,y,rb+1,0,7);cx.fill();cx.restore();
+  }
+  /* yazılar: boşta beyaz; dolan kısmın içinde zemin renginde */
+  var W2=r*2,hA=(1-sm(.5,.92,lv))*(1-dA);
+  label(cx,x,y,W2,"#fff",hA,0,0);
+  if(rb>1){cx.save();cx.beginPath();cx.arc(x,y,rb,0,7);cx.clip();label(cx,x,y,W2,o.ink||"#5a3a55",hA,dA,o.ck);cx.restore()}
+  cx.globalAlpha=1;
+}
+window.PaceSoft={draw:draw,bg:bg};
+
+/* ---------------- SES ---------------- */
+var AC=window.AudioContext||window.webkitAudioContext,ctx=null,bus=null,dry=null,pad=null,SK="dd-habits-snd";
+function enabled(){try{return localStorage.getItem(SK)!=="0"}catch(e){return true}}
+function setEnabled(v){try{localStorage.setItem(SK,v?"1":"0")}catch(e){}if(!v)hold(false)}
+function ir(sec,decay){var n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,n,ctx.sampleRate);for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,decay)}return b}
+function init(){
+  if(ctx||!AC)return ctx;
+  try{ctx=new AC()}catch(e){ctx=null;return null}
+  var master=ctx.createGain();master.gain.value=1.2;
+  var comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=20;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
+  master.connect(comp);comp.connect(ctx.destination);
+  dry=ctx.createGain();dry.gain.value=.8;dry.connect(master);
+  var cv=ctx.createConvolver();cv.buffer=ir(1.9,2.6);var wet=ctx.createGain();wet.gain.value=.5;wet.connect(cv);cv.connect(master);
+  bus=ctx.createGain();bus.connect(dry);bus.connect(wet);
+  return ctx;
+}
+function wake(){var c=init();if(c&&c.state==="suspended"){try{var rp=c.resume();if(rp&&rp.catch)rp.catch(function(){})}catch(e){}}return c}
+function hold(on){
+  if(on){
+    if(pad||!enabled())return;var c=wake();if(!c)return;
+    var o1=c.createOscillator(),o2=c.createOscillator(),o3=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain(),g2=c.createGain(),g3=c.createGain();
+    o1.type=o2.type=o3.type="sine";o1.frequency.value=196;o2.frequency.value=294;o2.detune.value=4;o3.frequency.value=98;
+    g2.gain.value=.55;g3.gain.value=.5;lp.type="lowpass";lp.frequency.value=380;lp.Q.value=.5;g.gain.value=0;
+    o1.connect(lp);o2.connect(g2);g2.connect(lp);o3.connect(g3);g3.connect(lp);lp.connect(g);g.connect(bus);
+    o1.start();o2.start();o3.start();pad={o1:o1,o2:o2,o3:o3,lp:lp,g:g};
+  }else if(pad){
+    var p=pad;pad=null;var t=ctx.currentTime;p.g.gain.cancelScheduledValues(t);p.g.gain.setTargetAtTime(0,t,.08);
+    setTimeout(function(){try{p.o1.stop();p.o2.stop();p.o3.stop()}catch(e){}},700);
+  }
+}
+function level(lv){
+  if(!pad)return;var t=ctx.currentTime,f=196*Math.pow(2,lv*4/12);
+  pad.o1.frequency.setTargetAtTime(f,t,.05);pad.o2.frequency.setTargetAtTime(f*1.5,t,.05);pad.o3.frequency.setTargetAtTime(f/2,t,.05);
+  pad.lp.frequency.setTargetAtTime(380+lv*1900,t,.06);pad.g.gain.setTargetAtTime(.012+.05*Math.sqrt(Math.max(0,lv)),t,.08);
+}
+function bell(f,t,amp,dec){
+  [[1,1,1],[2.01,.28,.65],[3.02,.1,.4],[4.7,.04,.25]].forEach(function(p){
+    var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f*p[0];
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp*p[1],t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dec*p[2]);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+dec*p[2]+.05);
+  });
+}
+function thump(t){
+  var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(48,t+.4);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.5);
+  o.connect(g);g.connect(dry);o.start(t);o.stop(t+.55);
+}
+function commit(on){
+  if(!enabled())return;var c=wake();if(!c)return;var t=c.currentTime+.01;
+  if(on){bell(659.25,t,.16,2.2);bell(987.77,t+.11,.1,2.0);bell(1318.5,t+.22,.05,1.6);thump(t)}
+  else{bell(493.88,t,.09,1.4);bell(329.63,t+.12,.08,1.6)}
+}
+function tick(i){
+  if(!enabled()||!ctx)return;var f=[784,880,988][Math.max(0,Math.min(2,i-1))];bell(f,ctx.currentTime+.005,.035,.35);
+}
+window.PaceSoftAudio={enabled:enabled,setEnabled:setEnabled,hold:hold,level:level,commit:commit,tick:tick};
 })();
 </script>
 <style id="habits-set-css">
@@ -13884,14 +14065,17 @@ var $=function(i){return document.getElementById(i)},root=$("kmd"),hs=$("kmhs"),
 if(!root||!hs||!ht)return;
 var TK="dd-habits-theme",RM=false;try{RM=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-var NAMES={liquid:"Sıvı dolum"};
+var NAMES={liquid:"Sıvı dolum",soft:"Sakin"};
 function getT(){var v="liquid";try{v=localStorage.getItem(TK)||"liquid"}catch(e){}return NAMES[v]?v:"liquid"}
 function setT(v){try{localStorage.setItem(TK,v)}catch(e){}}
 function paint(){
-  var t=getT();$("hsthn").textContent=NAMES[t];
+  var t=getT();$("hsthn").textContent=NAMES[t];paintSnd();
   [].forEach.call(ht.querySelectorAll(".bgt[data-th]"),function(c){var on=c.dataset.th===t;c.classList.toggle("on",on);c.setAttribute("aria-checked",on?"true":"false")});
 }
 function on(c){return root.classList.contains(c)}
+var sb=$("hssnd");
+function paintSnd(){var e=window.PaceSoftAudio?PaceSoftAudio.enabled():true;sb.classList.toggle("on",e);sb.setAttribute("aria-checked",e?"true":"false");$("hssns").textContent=e?"Açık":"Kapalı"}
+sb.onclick=function(){if(!window.PaceSoftAudio)return;var n=!PaceSoftAudio.enabled();PaceSoftAudio.setEnabled(n);paintSnd();vib(8);if(n)PaceSoftAudio.commit(true)};
 function toTop(el){var s=el.querySelector(".kmsc");if(s)s.scrollTop=0}
 
 /* ---- sayfa aç / kapat ---- */
@@ -13905,7 +14089,7 @@ $("hsback").onclick=function(){vib(6);closeSet()};
 $("htback").onclick=function(){vib(6);closeThm()};
 $("htp").addEventListener("click",function(e){
   var c=e.target.closest(".bgt[data-th]");if(!c||c.getAttribute("aria-disabled")==="true")return;
-  if(c.dataset.th===getT())return;setT(c.dataset.th);paint();vib(8);
+  if(c.dataset.th===getT())return;setT(c.dataset.th);paint();vib(8);try{document.dispatchEvent(new CustomEvent("pace-habit-theme"))}catch(x){}if(c.dataset.th==="soft"&&window.PaceSoftAudio)PaceSoftAudio.commit(true);
 });
 $("htp").addEventListener("keydown",function(e){
   if(e.key!=="Enter"&&e.key!==" ")return;var c=e.target.closest(".bgt[data-th]");if(c){e.preventDefault();c.click()}
@@ -13919,19 +14103,21 @@ new MutationObserver(function(){
   if(!on("hab")&&(on("hset")||on("hthm")))closeSet();
 }).observe(root,{attributes:true,attributeFilter:["class"]});
 document.addEventListener("visibilitychange",function(){if(document.hidden)pvStop();else if(on("hthm"))pvStart()});
-window.addEventListener("resize",function(){if(on("hthm")){sizePv();if(RM)drawPv(2600)}});
+window.addEventListener("resize",function(){if(on("hthm")){sizePv();if(RM)drawPv(2600),drawPv2(2600)}});
 
 /* ---- 1. tema önizlemesi: gerçek animasyonun küçük, döngülü hâli (dolum → yapıldı → sıçrama → boşalma) ---- */
 var cv=$("htcv"),cx=cv.getContext("2d"),CW=0,CH=0,dpr=1,raf=0,t0=0,last=0,cyc=-1,parts=[],rings=[];
+var cv2=$("htcv2"),cx2=cv2.getContext("2d"),rip=[],cyc2=-1,INK2="#5a3a55",pv2={a:0,b:0};
 var T=4800,HC="#ff90e8",FG="#111",SURF="#fff",INK="#1a1512",N=72;
 function sm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
 function mix(hex,t,to){var n=parseInt(hex.slice(1),16),a=[n>>16&255,n>>8&255,n&255],b=to||[255,255,255];
   return"rgb("+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(",")+")"}
 function sizePv(){
   dpr=Math.min(window.devicePixelRatio||1,3);CW=cv.clientWidth;CH=cv.clientHeight;if(!CW)return;
-  cv.width=Math.round(CW*dpr);cv.height=Math.round(CH*dpr);
+  cv.width=Math.round(CW*dpr);cv.height=Math.round(CH*dpr);cv2.width=cv.width;cv2.height=cv.height;
   try{var cs=getComputedStyle(ht);FG=cs.color;SURF=cs.getPropertyValue("--surf").trim()||"#fff"}catch(e){}
   try{HC=(window.PaceHabits&&PaceHabits.current().color)||"#ff90e8"}catch(e){HC="#ff90e8"}
+  try{var bb=PaceSoft.bg(HC,document.documentElement.getAttribute("data-theme")==="dark");cv2.parentNode.style.background="radial-gradient(125% 88% at 50% 45%,"+bb.c1+","+bb.c2+")";INK2=bb.c2}catch(e){}
 }
 function wave(W,y,amp,k,ph){cx.beginPath();cx.moveTo(0,W+2);for(var x=0;x<=W+4;x+=4)cx.lineTo(x,y+Math.sin(x*k+ph)*amp);cx.lineTo(W+4,W+2);cx.closePath()}
 function crest(W,y,amp,k,ph){cx.beginPath();for(var x=0;x<=W+4;x+=4){var yy=y+Math.sin(x*k+ph)*amp;if(x)cx.lineTo(x,yy);else cx.moveTo(x,yy)}}
@@ -14004,19 +14190,30 @@ function drawPv(t,dt){
     cx.globalAlpha=Math.min(1,(1-o.l/o.L)*1.6);cx.fillStyle=o.c;cx.beginPath();cx.ellipse(o.x,o.y,len,s,Math.atan2(o.vy,o.vx),0,7);cx.fill()}
   cx.globalAlpha=1;
 }
+function drawPv2(t,dt){
+  if(!CW||!window.PaceSoft)return;dt=dt||16;
+  var cyN=Math.floor(t/T),tt=t-cyN*T,p=tt<450?0:tt<1950?(tt-450)/1500:tt<3950?1:Math.max(0,1-(tt-3950)/750),
+      dA=tt<1950?0:tt<3950?Math.min(1,(tt-1950)/110):Math.max(0,1-(tt-3950)/260),
+      ck=tt<1950?0:tt<3950?Math.min(1,(tt-1950)/520):Math.max(0,1-(tt-3950)/200);
+  if(cyc2!==cyN){cyc2=cyN;rip.length=0;pv2.a=pv2.b=0}
+  if(tt>=1950&&!pv2.a){pv2.a=1;if(!RM)rip.push({t:0,T:2300,dir:1})}
+  if(tt>=3950&&!pv2.b){pv2.b=1;if(!RM)rip.push({t:0,T:1500,dir:-1})}
+  var glow=0,i,o;for(i=rip.length-1;i>=0;i--){o=rip[i];o.t+=dt;if(o.t>=o.T){rip.splice(i,1);continue}if(o.dir>0)glow=Math.max(glow,1-o.t/1000)}
+  PaceSoft.draw(cx2,{w:CW,h:CH,x:CW/2,y:CH/2,r:46,lv:p,dA:dA,ck:1-Math.pow(1-ck,3),dpr:dpr,rip:rip,glow:glow,ink:INK2,sp:14,pr:0});
+}
 function loop(now){
   raf=0;if(!on("hthm")||document.hidden)return;
-  var dt=Math.min(48,now-last||16);last=now;drawPv(now-t0,dt);
+  var dt=Math.min(48,now-last||16);last=now;drawPv(now-t0,dt);drawPv2(now-t0,dt);
   raf=requestAnimationFrame(loop);
 }
 function pvStart(){
-  cancelAnimationFrame(raf);raf=0;parts.length=0;rings.length=0;cyc=-1;burst.c=-1;sizePv();
-  if(RM){drawPv(2600);return}
+  cancelAnimationFrame(raf);raf=0;parts.length=0;rings.length=0;rip.length=0;cyc=-1;cyc2=-1;burst.c=-1;sizePv();
+  if(RM){drawPv(2600),drawPv2(2600);return}
   t0=performance.now();last=t0;raf=requestAnimationFrame(loop);
 }
 function pvStop(){cancelAnimationFrame(raf);raf=0;parts.length=0;rings.length=0}
-new MutationObserver(function(){if(on("hthm")){sizePv();if(RM)drawPv(2600)}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-try{document.fonts&&document.fonts.ready.then(function(){if(on("hthm")&&RM)drawPv(2600)})}catch(e){}
+new MutationObserver(function(){if(on("hthm")){sizePv();if(RM)drawPv(2600),drawPv2(2600)}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+try{document.fonts&&document.fonts.ready.then(function(){if(on("hthm")&&RM)drawPv(2600),drawPv2(2600)})}catch(e){}
 paint();
 })();
 </script>
