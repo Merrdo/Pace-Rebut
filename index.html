@@ -13839,7 +13839,7 @@ document.addEventListener("keydown",function(e){
 var uT=0;
 new MutationObserver(function(){
   if(!root.classList.contains("hab")&&!root.classList.contains("habu"))return;
-  if(root.classList.contains("st")){clearTimeout(uT);root.classList.add("habu")}
+  if(root.classList.contains("st")){clearTimeout(uT);if(!root.classList.contains("habu"))root.classList.add("habu")}
   else if(root.classList.contains("habu")){clearTimeout(uT);uT=setTimeout(function(){root.classList.remove("habu")},800)}
 }).observe(root,{attributes:true,attributeFilter:["class"]});
 new MutationObserver(function(){colors();draw()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
