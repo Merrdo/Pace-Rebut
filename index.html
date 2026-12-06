@@ -13504,17 +13504,17 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 #kmhab .hbfx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 
 /* hafta çizgisi: küçük daireler, gün seçilebilir */
-#kmhab .hbwk{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);z-index:1;display:flex;gap:6px}
+#kmhab .hbwk{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:1;display:flex;gap:6px}
 #kmhab .hbd{width:38px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;font:500 11.5px/1 Inter,system-ui,sans-serif;color:var(--dim);cursor:pointer;transition:color .3s var(--ease),transform .45s var(--sp)}
 #kmhab .hbd:active{transform:scale(.9);transition-duration:.1s}
-#kmhab .hbd i{display:block;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 17%,transparent);transition:background .5s var(--ease),box-shadow .5s var(--ease)}
+#kmhab .hbd i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:600 12.5px/1 Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:color-mix(in srgb,var(--fg) 72%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 17%,transparent);transition:background .5s var(--ease),box-shadow .5s var(--ease),color .4s var(--ease)}
 #kmhab .hbd.fu{pointer-events:none;cursor:default}
-#kmhab .hbd.fu i{box-shadow:none;background:color-mix(in srgb,var(--fg) 7%,transparent)}
+#kmhab .hbd.fu i{box-shadow:none;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--dim)}
 #kmhab .hbd.td{color:var(--fg);font-weight:700}
-#kmhab .hbd.td i{box-shadow:inset 0 0 0 1.5px var(--fg)}
-#kmhab .hbd.ok i,#kmhab .hbd.td.ok i{background:var(--hc);box-shadow:none}
+#kmhab .hbd.td i{box-shadow:inset 0 0 0 1.5px var(--fg);color:var(--fg)}
+#kmhab .hbd.ok i,#kmhab .hbd.td.ok i{background:var(--hc);box-shadow:none;color:var(--hk)}
 #kmhab .hbd.sl{color:var(--fg)}
-#kmhab .hbd.sl i{box-shadow:inset 0 0 0 1.5px var(--fg),0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
+#kmhab .hbd.sl i{color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg),0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
 #kmhab .hbd.sl.ok i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--hc)}
 #kmhab .hbd.pop i{animation:hbpop .75s var(--sp)}
 @keyframes hbpop{0%{transform:scale(.5)}100%{transform:scale(1)}}
@@ -13739,7 +13739,7 @@ function ui(pop){
   var d=new Date(),off=(d.getDay()+6)%7;
   WK.forEach(function(el,i){
     var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off+i),dk=key(x);
-    el.dataset.k=dk;
+    el.dataset.k=dk;el.firstChild.textContent=x.getDate();
     el.setAttribute("aria-label",x.getDate()+" "+MON[x.getMonth()]+" "+LONG[x.getDay()]);
     el.setAttribute("aria-pressed",dk===sk?"true":"false");
     el.classList.toggle("td",i===off);el.classList.toggle("fu",i>off);el.classList.toggle("ok",!!h.done[dk]);el.classList.toggle("sl",dk===sk);
