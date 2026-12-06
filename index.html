@@ -4716,16 +4716,12 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
   <!-- HABITS >>> (silmek için bu bölümü, #kmhh düğmesini ve habits-css / habits-js bloklarını kaldır) -->
   <section class="kmpz" id="kmhab" aria-label="Habits" aria-hidden="true">
     <div class="hgl"></div>
-    <canvas id="hbcv" aria-hidden="true"></canvas>
     <div class="hbw">
-      <i class="hbh"></i>
-      <svg class="hbg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" pathLength="1"/></svg>
-      <i class="hbb" id="hbb"></i>
+      <i class="hbr"></i><i class="hbr r2"></i><i class="hbr r3" id="hbb"></i>
       <button class="hbo" id="hbo" type="button" aria-label="Basılı tut">
         <i class="hbf"></i>
-        <span class="hbt h1" id="hbt1">Basılı tut</span>
-        <span class="hbt h2" id="hbt2">0</span>
-        <svg class="hbk" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5.5 12.8l4.4 4.4L18.8 7.8"/></svg>
+        <span class="hbt" id="hbt1">Basılı tut</span>
+        <svg class="hbk" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 12.8l4.2 4.2L18.2 8"/></svg>
       </button>
     </div>
   </section>
@@ -13425,82 +13421,54 @@ document.addEventListener("keydown",function(e){if(!root.classList.contains("rem
 #kmd.hub:not(.gz-nc):not(.gz-nr) .kmhub{height:268px}
 </style>
 <style id="habits-css">
-/* HABITS: Hub > Habits. Daireye basılı tutarak enerji yükleme. Hub (sağ üst) sayfanın üstünde kalır, çıkış oradan. */
-#kmd #kmhab{z-index:4;--ac:#ffb02e;--ac2:#ffd978;--p:0;--d:min(68vw,300px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* HABITS: Hub > Habits. Beyaz, sade: basılı tutunca daire içi beyazla dolar. Hub (sağ üst) sayfanın üstünde kalır, çıkış oradan. */
+#kmd #kmhab{z-index:4;--p:0;--d:min(66vw,290px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #kmd.hab #kmhab{transform:none;visibility:visible;transition-delay:0s}
 #kmd.hab .kmsb{opacity:0;pointer-events:none}
-#kmhab .hgl{position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 48% at 50% 54%,color-mix(in srgb,var(--ac) 46%,transparent),transparent 72%);opacity:calc(.3 + var(--p)*.7)}
-#kmhab canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#kmhab .hbw{position:absolute;left:50%;top:54%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);animation:hbbr 4.6s ease-in-out infinite}
-@keyframes hbbr{50%{transform:scale(1.025)}}
-#kmhab .hbh{position:absolute;inset:-16%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 60%,transparent),transparent);opacity:calc(var(--p)*.95);transform:scale(calc(.85 + var(--p)*.4))}
-#kmhab .hbg{position:absolute;inset:-4%;width:108%;height:108%;pointer-events:none;transform:rotate(-90deg);overflow:visible}
-#kmhab .hbg circle{fill:none;stroke:var(--ac);stroke-width:1.1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p));opacity:calc(var(--p)*6)}
-#kmhab .hbb{position:absolute;inset:0;border-radius:50%;border:2px solid var(--ac);opacity:0;pointer-events:none}
-#kmhab .hbb.go{animation:hbgo 1s cubic-bezier(.2,.7,.2,1)}
-@keyframes hbgo{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
-#kmhab .hbo{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;color:var(--fg);-webkit-tap-highlight-color:transparent;touch-action:none;outline:0;
-  background:color-mix(in srgb,var(--ac) 13%,var(--surf));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 38%,transparent),0 24px 60px -26px color-mix(in srgb,var(--ac) 70%,transparent);
-  transform:translate(var(--sx,0px),var(--sy,0px)) scale(calc(1 + var(--p)*.07));will-change:transform}
-#kmhab .hbf{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 56%,var(--ac2),var(--ac) 58%,color-mix(in srgb,var(--ac) 72%,#7a3a00) 100%);transform:scale(calc(.05 + var(--p)*.95));opacity:calc(.25 + var(--p)*.75)}
-#kmhab .hbt{position:absolute;left:0;right:0;top:50%;text-align:center;transform:translateY(-50%);font:800 22px/1 "Baloo 2",system-ui,sans-serif;pointer-events:none}
-#kmhab .hbt.h1{opacity:calc(1 - var(--p)*7);letter-spacing:.01em}
-#kmhab .hbt.h2{font-size:64px;color:#17120a;font-variant-numeric:tabular-nums;opacity:clamp(0,calc((var(--p) - .1)*8),1)}
-#kmhab .hbk{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;fill:none;stroke:#17120a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#kmhab .hbk path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s cubic-bezier(.3,.8,.2,1)}
+#kmhab .hgl{position:absolute;inset:0;pointer-events:none;background:radial-gradient(62% 40% at 50% 54%,#fff,rgba(255,255,255,0) 72%);opacity:calc(var(--p)*.9)}
+:where(html[data-theme=dark]) #kmhab .hgl{opacity:calc(var(--p)*.16)}
+#kmhab .hbw{position:absolute;left:50%;top:54%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2)}
+#kmhab .hbr{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.7);opacity:0;pointer-events:none}
+:where(html[data-theme=dark]) #kmhab .hbr{background:rgba(255,255,255,.1)}
+#kmhab.hold .hbr{animation:hbrp 2.4s cubic-bezier(.25,.6,.3,1) infinite}
+#kmhab.hold .hbr.r2{animation-delay:.8s}
+#kmhab .hbr.r3.go{animation:hbrp 1.3s cubic-bezier(.2,.7,.2,1) 1}
+@keyframes hbrp{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.75);opacity:0}}
+#kmhab .hbo{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;color:var(--dim);-webkit-tap-highlight-color:transparent;touch-action:none;outline:0;
+  background:color-mix(in srgb,var(--fg) 3%,var(--bg));box-shadow:inset 0 3px 12px rgba(0,0,0,.09);
+  transform:scale(calc(1 + var(--p)*.035));transition:transform .5s cubic-bezier(.3,.8,.2,1)}
+:where(html[data-theme=dark]) #kmhab .hbo{background:#161616;box-shadow:inset 0 2px 10px rgba(0,0,0,.6)}
+#kmhab .hbf{position:absolute;inset:0;border-radius:50%;background:linear-gradient(#fff,#fbfaf8);box-shadow:0 10px 30px -10px rgba(0,0,0,.18);transform:scale(calc(.02 + var(--p)*.98));opacity:calc(.5 + var(--p)*.5)}
+#kmhab .hbt{position:absolute;left:0;right:0;top:50%;text-align:center;transform:translateY(-50%);font:600 17px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;opacity:calc(1 - var(--p)*5)}
+#kmhab .hbk{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#kmhab .hbk path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s cubic-bezier(.3,.8,.2,1)}
 #kmhab.ok .hbk path{stroke-dashoffset:0}
-#kmhab.ok .hbt.h2{opacity:0}
-@media (prefers-reduced-motion:reduce){#kmhab .hbw{animation:none}#kmhab .hbb.go{animation-duration:.01ms}}
+@media (prefers-reduced-motion:reduce){#kmhab .hbr{animation:none!important}#kmhab .hbo{transition:none}}
 </style>
 <script id="habits-js">
 (function(){
 var $=function(i){return document.getElementById(i)},root=$("kmd"),pg=$("kmhab"),hb=$("kmhh"),orb=$("hbo");
 if(!root||!pg||!hb||!orb)return;
-var cv=$("hbcv"),c2=cv.getContext("2d"),t2=$("hbt2"),bb=$("hbb"),
-    RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,
-    W=0,H=0,D=1,N=64,P=[],p=0,hold=false,done=false,burst=0,lock=false,raf=0,last=0,step=0,pct=-1,okT=0,CX=0,CY=0,OR=100;
+var bb=$("hbb"),p=0,hold=false,lock=false,done=false,raf=0,last=0,step=0,okT=0;
 function vib(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
-function size(){D=Math.min(window.devicePixelRatio||1,2);var r=pg.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);
-  var o=orb.parentNode.getBoundingClientRect();CX=o.left+o.width/2-r.left;CY=o.top+o.height/2-r.top;OR=o.width/2}
-function far(){return Math.max(W,H)*.62}
-function seed(){P=[];for(var i=0;i<N;i++)P.push({a:Math.random()*6.283,r:OR*1.15+Math.random()*(far()-OR*1.15),w:(Math.random()-.5)*.28,z:1+Math.random()*2.2,o:.22+Math.random()*.5})}
-function finish(){done=true;lock=true;burst=1;p=1;pg.classList.add("ok");bb.classList.remove("go");void bb.offsetWidth;bb.classList.add("go");vib([30,40,60]);
-  clearTimeout(okT);okT=setTimeout(function(){done=false;p=.99;pg.classList.remove("ok")},1700)}
+function finish(){done=true;lock=true;p=1;pg.classList.add("ok");bb.classList.remove("go");void bb.offsetWidth;bb.classList.add("go");vib([18,30,40]);
+  clearTimeout(okT);okT=setTimeout(function(){done=false;p=.99;pg.classList.remove("ok")},1600)}
 function frame(t){
   raf=requestAnimationFrame(frame);var dt=Math.min(.05,(t-last)/1000||.016);last=t;
-  if(!done){if(hold&&!lock)p=Math.min(1,p+dt/1.8);else p=Math.max(0,p-dt/1.1);if(p>=1)finish()}
+  if(!done){if(hold&&!lock)p=Math.min(1,p+dt/1.9);else p=Math.max(0,p-dt/1.0);if(p>=1)finish()}
   pg.style.setProperty("--p",p.toFixed(3));
-  var sh=hold&&!done&&!lock?p*p*2.4:0;orb.style.setProperty("--sx",((Math.random()-.5)*sh).toFixed(2)+"px");orb.style.setProperty("--sy",((Math.random()-.5)*sh).toFixed(2)+"px");
-  var n=Math.round(p*100);if(n!==pct){pct=n;t2.textContent=n}
-  var s=Math.floor(p*4);if(s>step&&hold&&!done&&!lock)vib(6);step=s;
-  if(burst>0)burst=Math.max(0,burst-dt*1.5);
-  if(RM){c2.clearRect(0,0,cv.width,cv.height);return}
-  c2.setTransform(D,0,0,D,0,0);c2.clearRect(0,0,W,H);c2.lineCap="round";c2.strokeStyle=c2.fillStyle="#ffb02e";
-  var pull=hold&&!done&&!lock?p:p*.4;
-  for(var i=0;i<P.length;i++){var o=P[i];
-    o.a+=o.w*dt*(1+pull*3);
-    o.r-=(5+pull*pull*300)*dt;o.r+=burst*burst*520*dt;
-    if(o.r<OR*.96){o.r=far()*(.75+Math.random()*.25);o.a=Math.random()*6.283}
-    if(o.r>far()*1.05)o.r=far()*1.05;
-    var al=o.o*(.45+pull*.9)*Math.min(1,(o.r-OR*.96)/70);
-    var x=CX+Math.cos(o.a)*o.r,y=CY+Math.sin(o.a)*o.r;
-    c2.globalAlpha=Math.max(0,Math.min(1,al));
-    var tail=(pull*pull*46+burst*40);
-    if(tail>2){c2.lineWidth=o.z;c2.beginPath();c2.moveTo(x,y);c2.lineTo(CX+Math.cos(o.a)*(o.r+tail*(burst>0?-1:1)),CY+Math.sin(o.a)*(o.r+tail*(burst>0?-1:1)));c2.stroke()}
-    else{c2.beginPath();c2.arc(x,y,o.z,0,6.283);c2.fill()}}
-  c2.globalAlpha=1}
-function run(){size();seed();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
-function stop(){cancelAnimationFrame(raf);hold=false;lock=false;done=false;p=0;pct=-1;step=0;clearTimeout(okT);pg.classList.remove("ok");pg.style.setProperty("--p","0")}
+  var s=Math.floor(p*3);if(s>step&&hold&&!done&&!lock)vib(5);step=s}
+function run(){last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+function stop(){cancelAnimationFrame(raf);hold=false;lock=false;done=false;p=0;step=0;clearTimeout(okT);pg.classList.remove("ok","hold");pg.style.setProperty("--p","0")}
 function open(){root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false");
-  root.classList.add("hab");pg.setAttribute("aria-hidden","false");vib(8);setTimeout(function(){if(root.classList.contains("hab"))run()},60)}
+  root.classList.add("hab");pg.setAttribute("aria-hidden","false");vib(8);run()}
 function close(){if(!root.classList.contains("hab"))return;root.classList.remove("hab");pg.setAttribute("aria-hidden","true");setTimeout(function(){if(!root.classList.contains("hab"))stop()},700)}
 hb.onclick=open;
 /* Çıkış: Hub'daki diğer sayfalar seçilince Habits kapanır */
 ["kmhs","kmhc","kmhr"].forEach(function(id){var b=$(id);if(b)b.addEventListener("click",close)});
-orb.addEventListener("pointerdown",function(e){hold=true;try{orb.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
-["pointerup","pointercancel","lostpointercapture"].forEach(function(n){orb.addEventListener(n,function(){hold=false;lock=false})});
+orb.addEventListener("pointerdown",function(e){hold=true;pg.classList.add("hold");try{orb.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();vib(4)});
+["pointerup","pointercancel","lostpointercapture"].forEach(function(n){orb.addEventListener(n,function(){hold=false;lock=false;pg.classList.remove("hold")})});
 orb.addEventListener("contextmenu",function(e){e.preventDefault()});
-window.addEventListener("resize",function(){if(root.classList.contains("hab"))size()});
 })();
 </script>
 <script id="gz-js">
