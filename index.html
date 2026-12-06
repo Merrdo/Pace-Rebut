@@ -4685,6 +4685,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
         <button class="kmrow kme" id="kmrsu" type="button" style="--i:6"><span class="kmri" style="--c:#ffb46e"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><span class="kmrt"><b>Süre ayarları</b><small>Sesler, Pomodoro, kronometre</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="kmrow kme" id="kmrgr" type="button" style="--i:7"><span class="kmri" style="--c:#6ec6ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg></span><span class="kmrt"><b>Görünüm</b><small id="kmrgrn">Açık</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="kmrow kme" id="kmrpn" type="button" style="--i:7"><span class="kmri" style="--c:#ffd166"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="kmrt"><b>Bildirimler</b><small id="kmrpnn">Kapalı</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="kmrow kme" id="kmrgz" type="button" style="--i:8"><span class="kmri" style="--c:#b9b4ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/></svg></span><span class="kmrt"><b>Gizli</b><small id="kmrgzn">Takvim ve Hatırlatıcı gizli</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="kmrow kme" id="kmrdm" type="button" style="--i:8"><span class="kmri" style="--c:#ff90e8"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg></span><span class="kmrt"><b>Veri yönetimi</b><small>Yedekle, geri yükle, sıfırla</small></span><svg class="kmch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div></div></div>
@@ -4712,6 +4713,20 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
       <button class="pnbt kme" id="kmpnt" data-pn-test type="button" style="--i:6">Test bildirimi gönder</button>
     </div></div></div>
   </section>
+  <!-- GİZLİ >>> (Takvim / Hatırlatıcı sayfalarını açıp kapatan panel; kaldırma notu #gz-js içinde) -->
+  <section class="kmpz" id="kmgz" aria-label="Gizli" aria-hidden="true">
+    <div class="kmtop"></div>
+    <button class="kmbk" id="kmgzb" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="kmsc" id="kmgzsc"><div class="kmpi"><div class="kmpb">
+      <h2 class="kme" style="--i:0">Gizli</h2>
+      <p class="kme" style="--i:1">Gizlenen sayfalar Hub menüsünde görünmez. Verilerin silinmez, tekrar açınca olduğu gibi gelir.</p>
+      <div class="pncd kme" style="--i:2">
+        <div class="pm-row"><div><b>Takvim</b><small id="kmgzcs">Gizli</small></div><button class="tg" id="kmgzc" data-gz="cal" type="button" role="switch" aria-checked="false" aria-label="Takvim sayfası"><i></i></button></div>
+        <div class="pm-row"><div><b>Hatırlatıcı</b><small id="kmgzrs">Gizli</small></div><button class="tg" id="kmgzr" data-gz="rem" type="button" role="switch" aria-checked="false" aria-label="Hatırlatıcı sayfası"><i></i></button></div>
+      </div>
+    </div></div></div>
+  </section>
+  <!-- <<< GİZLİ -->
   <section class="kmpz" id="kmls" aria-label="Dersler" aria-hidden="true">
     <div class="kmtop"></div>
     <button class="kmbk" id="kmlsb" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -13299,7 +13314,7 @@ function del(){if(!E)return;R.x[E.id]=Date.now();if(tabI)R.r=R.r.filter(function
 /* ---- bildirim (uygulama açıkken) ---- */
 function askPerm(){try{if("Notification"in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
 var tt=0;function toast(m){var t=$("rmtoast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},4200)}
-function fire(it){var m=it.title+(it.cat&&it.cat!=="Genel"?" · "+it.cat:"");
+function fire(it){if(root.classList.contains("gz-nr"))return;var m=it.title+(it.cat&&it.cat!=="Genel"?" · "+it.cat:"");
   if(root.classList.contains("rem"))toast(it.time+"  "+it.title);
   try{if(!cloud()&&"Notification"in window&&Notification.permission==="granted"){var o={body:m,tag:"rem-"+it.id};
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.showNotification)r.showNotification("Hatırlatıcı",o);else new Notification("Hatırlatıcı",o)}).catch(function(){});
@@ -13382,5 +13397,50 @@ document.addEventListener("keydown",function(e){if(!root.classList.contains("rem
   else if(!sh&&e.key==="ArrowLeft")shift(-1);else if(!sh&&e.key==="ArrowRight")shift(1)});
 })();
 </script>
+<style id="gz-css">
+/* GİZLİ: Takvim ve Hatırlatıcı sayfalarını gizleme. Sınıflar #kmd üzerinde: gz-nc = takvim gizli, gz-nr = hatırlatıcı gizli. */
+#kmd #kmgz{z-index:5}
+#kmd.gz #kmgz{transform:none;visibility:visible;transition-delay:0s}
+#kmd.gz .kmsb,#kmd.gz .kmhub{opacity:0;pointer-events:none}
+#kmd.gz-nc #kmhc,#kmd.gz-nr #kmhr{display:none}
+#kmd.hub.gz-nc:not(.gz-nr) .kmhub,#kmd.hub.gz-nr:not(.gz-nc) .kmhub{height:164px}
+#kmd.hub.gz-nc.gz-nr .kmhub{height:112px}
+</style>
+<script id="gz-js">
+/* GİZLİ: Ayarlar > Gizli. Takvim ve Hatırlatıcı sayfalarını Hub menüsünden gizler / açar.
+   Tercih "dd-gizli" anahtarında saklanır: {cal:1,rem:1} = açık. Anahtar yoksa ikisi de GİZLİ başlar.
+   Veriler ("dd-todo", "dd-cal-todo", "dd-cal", "dd-rem") hiç silinmez.
+
+   SAYFALARI KOMPLE SİLMEK İÇİN (sırayla):
+   1. Bu "gz-css" stil ve "gz-js" betik bloklarını sil.
+   2. GİZLİ başlangıç ve bitiş yorum satırları arasındaki #kmgz bölümünü sil.
+   3. Ayarlar listesindeki #kmrgz ("Gizli") satırını sil.
+   4. Hub listesindeki #kmhc (Takvim) ve #kmhr (Hatırlatıcı) düğmelerini sil; Hub yüksekliğini tek öğeye göre 112px yap ("#kmd.hub .kmhub{height:..}" kuralları).
+   5. "kmcal" ve "kmrem" bölümlerini, "kmrem-css" stilini, "kmrem-js" betiğini ve takvim betiğini ("Yakala > Hub > Takvim (telefon)") sil.
+   6. kmrem-js içindeki fire() başındaki gz-nr satırı 5. adımla birlikte gider. */
+(function(){
+var $=function(i){return document.getElementById(i)},root=$("kmd"),pg=$("kmgz"),K="dd-gizli";
+if(!root||!pg)return;
+function load(){var v=null;try{v=JSON.parse(localStorage.getItem(K))}catch(e){}return{cal:!!(v&&v.cal),rem:!!(v&&v.rem)}}
+var G=load();
+function save(){try{localStorage.setItem(K,JSON.stringify({cal:G.cal?1:0,rem:G.rem?1:0}))}catch(e){}}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function paint(){
+  root.classList.toggle("gz-nc",!G.cal);root.classList.toggle("gz-nr",!G.rem);
+  [["kmgzc","cal","kmgzcs"],["kmgzr","rem","kmgzrs"]].forEach(function(a){
+    var b=$(a[0]),on=G[a[1]];b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false");$(a[2]).textContent=on?"Açık · Hub'da görünür":"Gizli"});
+  var n=$("kmrgzn");if(n)n.textContent=G.cal||G.rem?(G.cal&&G.rem?"Takvim ve Hatırlatıcı açık":G.cal?"Takvim açık · Hatırlatıcı gizli":"Hatırlatıcı açık · Takvim gizli"):"Takvim ve Hatırlatıcı gizli"}
+function open(){paint();pg.querySelector(".kmsc").scrollTop=0;root.classList.add("gz");pg.setAttribute("aria-hidden","false");vib(6)}
+function close(){root.classList.remove("gz");pg.setAttribute("aria-hidden","true")}
+[].forEach.call(pg.querySelectorAll("[data-gz]"),function(b){b.onclick=function(){var k=b.getAttribute("data-gz");G[k]=!G[k];save();paint();vib(8)}});
+$("kmrgz").onclick=open;$("kmgzb").onclick=close;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&root.classList.contains("gz"))close()});
+if(window.KMSettings){var oc=KMSettings.close;KMSettings.close=function(){close();oc.apply(this,arguments)}}
+/* Başka sekmede/cihazda değişirse (eşitleme ya da geri yükleme) yeniden oku */
+window.addEventListener("storage",function(e){if(e.key===K||e.key===null){G=load();paint()}});
+paint();
+})();
+</script>
+
 </body>
 </html>
