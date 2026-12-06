@@ -4713,17 +4713,9 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
       <button class="pnbt kme" id="kmpnt" data-pn-test type="button" style="--i:6">Test bildirimi gönder</button>
     </div></div></div>
   </section>
-  <!-- HABITS >>> (silmek için bu bölümü, #kmhh düğmesini ve habits-css / habits-js bloklarını kaldır) -->
+  <!-- HABITS >>> (boş sayfa; silmek için bu bölümü, #kmhh düğmesini ve "habits-css/js" bloklarını kaldır) -->
   <section class="kmpz" id="kmhab" aria-label="Habits" aria-hidden="true">
-    <div class="hgl"></div>
-    <div class="hbw">
-      <i class="hbr"></i><i class="hbr r2"></i><i class="hbr r3" id="hbb"></i>
-      <button class="hbo" id="hbo" type="button" aria-label="Basılı tut">
-        <i class="hbf"></i>
-        <span class="hbt" id="hbt1">Basılı tut</span>
-        <svg class="hbk" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 12.8l4.2 4.2L18.2 8"/></svg>
-      </button>
-    </div>
+    <button class="kmbk" id="kmhabb" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   </section>
   <!-- <<< HABITS -->
   <!-- GİZLİ >>> (Takvim / Hatırlatıcı sayfalarını açıp kapatan panel; kaldırma notu #gz-js içinde) -->
@@ -13421,54 +13413,19 @@ document.addEventListener("keydown",function(e){if(!root.classList.contains("rem
 #kmd.hub:not(.gz-nc):not(.gz-nr) .kmhub{height:268px}
 </style>
 <style id="habits-css">
-/* HABITS: Hub > Habits. Beyaz, sade: basılı tutunca daire içi beyazla dolar. Hub (sağ üst) sayfanın üstünde kalır, çıkış oradan. */
-#kmd #kmhab{z-index:4;--p:0;--d:min(66vw,290px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* HABITS: Hub > Habits (şimdilik boş sayfa) */
+#kmd #kmhab{z-index:5}
 #kmd.hab #kmhab{transform:none;visibility:visible;transition-delay:0s}
-#kmd.hab .kmsb{opacity:0;pointer-events:none}
-#kmhab .hgl{position:absolute;inset:0;pointer-events:none;background:radial-gradient(62% 40% at 50% 54%,#fff,rgba(255,255,255,0) 72%);opacity:calc(var(--p)*.9)}
-:where(html[data-theme=dark]) #kmhab .hgl{opacity:calc(var(--p)*.16)}
-#kmhab .hbw{position:absolute;left:50%;top:54%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2)}
-#kmhab .hbr{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.7);opacity:0;pointer-events:none}
-:where(html[data-theme=dark]) #kmhab .hbr{background:rgba(255,255,255,.1)}
-#kmhab.hold .hbr{animation:hbrp 2.4s cubic-bezier(.25,.6,.3,1) infinite}
-#kmhab.hold .hbr.r2{animation-delay:.8s}
-#kmhab .hbr.r3.go{animation:hbrp 1.3s cubic-bezier(.2,.7,.2,1) 1}
-@keyframes hbrp{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.75);opacity:0}}
-#kmhab .hbo{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;color:var(--dim);-webkit-tap-highlight-color:transparent;touch-action:none;outline:0;
-  background:color-mix(in srgb,var(--fg) 3%,var(--bg));box-shadow:inset 0 3px 12px rgba(0,0,0,.09);
-  transform:scale(calc(1 + var(--p)*.035));transition:transform .5s cubic-bezier(.3,.8,.2,1)}
-:where(html[data-theme=dark]) #kmhab .hbo{background:#161616;box-shadow:inset 0 2px 10px rgba(0,0,0,.6)}
-#kmhab .hbf{position:absolute;inset:0;border-radius:50%;background:linear-gradient(#fff,#fbfaf8);box-shadow:0 10px 30px -10px rgba(0,0,0,.18);transform:scale(calc(.02 + var(--p)*.98));opacity:calc(.5 + var(--p)*.5)}
-#kmhab .hbt{position:absolute;left:0;right:0;top:50%;text-align:center;transform:translateY(-50%);font:600 17px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;opacity:calc(1 - var(--p)*5)}
-#kmhab .hbk{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#kmhab .hbk path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s cubic-bezier(.3,.8,.2,1)}
-#kmhab.ok .hbk path{stroke-dashoffset:0}
-@media (prefers-reduced-motion:reduce){#kmhab .hbr{animation:none!important}#kmhab .hbo{transition:none}}
+#kmd.hab .kmhub,#kmd.hab .kmsb{opacity:0;pointer-events:none}
 </style>
 <script id="habits-js">
 (function(){
-var $=function(i){return document.getElementById(i)},root=$("kmd"),pg=$("kmhab"),hb=$("kmhh"),orb=$("hbo");
-if(!root||!pg||!hb||!orb)return;
-var bb=$("hbb"),p=0,hold=false,lock=false,done=false,raf=0,last=0,step=0,okT=0;
-function vib(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
-function finish(){done=true;lock=true;p=1;pg.classList.add("ok");bb.classList.remove("go");void bb.offsetWidth;bb.classList.add("go");vib([18,30,40]);
-  clearTimeout(okT);okT=setTimeout(function(){done=false;p=.99;pg.classList.remove("ok")},1600)}
-function frame(t){
-  raf=requestAnimationFrame(frame);var dt=Math.min(.05,(t-last)/1000||.016);last=t;
-  if(!done){if(hold&&!lock)p=Math.min(1,p+dt/1.9);else p=Math.max(0,p-dt/1.0);if(p>=1)finish()}
-  pg.style.setProperty("--p",p.toFixed(3));
-  var s=Math.floor(p*3);if(s>step&&hold&&!done&&!lock)vib(5);step=s}
-function run(){last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
-function stop(){cancelAnimationFrame(raf);hold=false;lock=false;done=false;p=0;step=0;clearTimeout(okT);pg.classList.remove("ok","hold");pg.style.setProperty("--p","0")}
-function open(){root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false");
-  root.classList.add("hab");pg.setAttribute("aria-hidden","false");vib(8);run()}
-function close(){if(!root.classList.contains("hab"))return;root.classList.remove("hab");pg.setAttribute("aria-hidden","true");setTimeout(function(){if(!root.classList.contains("hab"))stop()},700)}
-hb.onclick=open;
-/* Çıkış: Hub'daki diğer sayfalar seçilince Habits kapanır */
-["kmhs","kmhc","kmhr"].forEach(function(id){var b=$(id);if(b)b.addEventListener("click",close)});
-orb.addEventListener("pointerdown",function(e){hold=true;pg.classList.add("hold");try{orb.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();vib(4)});
-["pointerup","pointercancel","lostpointercapture"].forEach(function(n){orb.addEventListener(n,function(){hold=false;lock=false;pg.classList.remove("hold")})});
-orb.addEventListener("contextmenu",function(e){e.preventDefault()});
+var $=function(i){return document.getElementById(i)},root=$("kmd"),pg=$("kmhab"),hb=$("kmhh");
+if(!root||!pg||!hb)return;
+function open(){root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false");root.classList.add("hab");pg.setAttribute("aria-hidden","false");try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+function close(){root.classList.remove("hab");pg.setAttribute("aria-hidden","true")}
+hb.onclick=open;$("kmhabb").onclick=close;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&root.classList.contains("hab"))close()});
 })();
 </script>
 <script id="gz-js">
