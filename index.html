@@ -13611,7 +13611,7 @@ function selKey(){return S.sel||key()}
 
 /* ---- durum ---- (çizime özel değerler, ör. dalga ya da parçacıklar, temaların kendi içinde durur) */
 var S={p:0,lv:0,hold:false,done:false,lock:false,dA:0,ck:0,day:"",sel:"",bk:0,until:0};
-var W=0,dpr=1,FW=0,FH=0,FG="#111",INK="#1a1512",SURF="#fff",DARK=false,TINT=.14,HC="#ff90e8",PAL=[],tN=-1,raf=0,last=0;
+var W=0,dpr=1,fdpr=1,FW=0,FH=0,FG="#111",INK="#1a1512",SURF="#fff",DARK=false,TINT=.14,HC="#ff90e8",PAL=[],tN=-1,raf=0,last=0;
 
 function mix(hex,t,to){var n=parseInt(hex.slice(1),16),a=[n>>16&255,n>>8&255,n&255],b=to||[255,255,255];
   return"rgb("+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(",")+")"}
@@ -13625,10 +13625,10 @@ function colors(){
   if(T&&T.colors)T.colors();
 }
 function size(){
-  dpr=Math.min(window.devicePixelRatio||1,3);
+  dpr=Math.min(window.devicePixelRatio||1,2);fdpr=Math.min(dpr,1.25);
   W=cv.clientWidth;if(!W)return;
   cv.width=cv.height=Math.round(W*dpr);
-  FW=pg.clientWidth;FH=pg.clientHeight;fx.width=Math.round(FW*dpr);fx.height=Math.round(FH*dpr);
+  FW=pg.clientWidth;FH=pg.clientHeight;fx.width=Math.round(FW*fdpr);fx.height=Math.round(FH*fdpr);
   if(T&&T.resize)T.resize();
   draw();
 }
@@ -13667,7 +13667,7 @@ var REG=[],T=null,TSAVED="";
 try{TSAVED=localStorage.getItem(TKEY)||""}catch(e){}
 var A={
   S:S,cv:cv,cx:cx,fx:fx,fc:fc,pg:pg,st:st,ring:ring,RM:RM,
-  get W(){return W},get dpr(){return dpr},get FW(){return FW},get FH(){return FH},
+  get W(){return W},get dpr(){return dpr},get fdpr(){return fdpr},get FW(){return FW},get FH(){return FH},
   get HC(){return HC},get FG(){return FG},get INK(){return INK},get SURF(){return SURF},get DARK(){return DARK},get PAL(){return PAL},
   sm:sm,mix:mix,vib:vib,wake:wake,label:label,geo:geo
 };
@@ -13982,7 +13982,7 @@ function burst(){
 function drawFx(dt){
   var FW=A.FW,FH=A.FH;
   if(!parts.length&&!rings.length){if(fxDirty){fc.setTransform(1,0,0,1,0,0);fc.clearRect(0,0,fx.width,fx.height);fxDirty=0}return}
-  fc.setTransform(A.dpr,0,0,A.dpr,0,0);fc.clearRect(0,0,FW,FH);fxDirty=1;
+  fc.setTransform(A.fdpr,0,0,A.fdpr,0,0);fc.clearRect(0,0,FW,FH);fxDirty=1;
   var i,o;
   for(i=rings.length-1;i>=0;i--){o=rings[i];
     if(o.d>0){o.d-=dt;continue}
@@ -14062,7 +14062,7 @@ var bgc=null,bc=null;
 var G={x:0,y:0,cx:0,cy:0,R:100,sc:.8,far:500,F:600};
 var P=[],B=[],SH=[],O=[],FL=[];
 var tm=0,flash=0,pulse=0,acc=0,ringAcc=0,filT=0,alt=false,tx=0,ty=0,ttx=0,tty=0,tiltOn=false,dirty=0,sprC=null,sprW=null,sprKey="",LT=[255,210,240];
-var CAP=320;
+var CAP=170,skip=0;
 function rnd(a,b){return a+Math.random()*(b-a)}
 function rgb(hex){var n=parseInt(hex.slice(1),16);return[n>>16&255,n>>8&255,n&255]}
 function rgba(c,a){return"rgba("+c[0]+","+c[1]+","+c[2]+","+a+")"}
@@ -14094,9 +14094,10 @@ function layout(){
   var g=A.geo();G.x=g.x;G.y=g.y;G.cx=g.cx;G.cy=g.cy;G.R=g.R;G.sc=g.R/136;G.F=760*G.sc;
   G.far=Math.hypot(Math.max(G.x,A.FW-G.x),Math.max(G.y,A.FH-G.y));
 }
+function BD(){return Math.min(A.fdpr,.8)}
 function resize(){
   layout();
-  if(bgc){var d=A.dpr;bgc.width=Math.round(A.FW*d);bgc.height=Math.round(A.FH*d)}
+  if(bgc){var d=BD();bgc.width=Math.round(A.FW*d);bgc.height=Math.round(A.FH*d)}
 }
 function onMove(e){
   if(!S.hold)return;
@@ -14161,7 +14162,7 @@ function step(dt){
   flash=Math.max(0,flash-s*1.5);pulse=Math.max(0,pulse-s*2.2);
 
   /* akış: ekran kenarlarından çekirdeğe */
-  var rate=undo?0:3.2+(charging?230*e:(S.done?3:80*e));
+  var rate=undo?0:3.2+(charging?140*e:(S.done?3:80*e));
   acc+=rate*s;while(acc>=1){acc--;if(P.length<CAP)spawn(false)}
   if(undo){acc+=70*s;while(acc>=1){acc--;if(P.length<CAP)spawn(true)}}
   for(i=P.length-1;i>=0;i--){
@@ -14289,7 +14290,7 @@ function drawStreaks(c,front){
     c.strokeStyle=pcol(p.ci);c.globalAlpha=Math.min(1,al);
     c.lineWidth=Math.max(.6,p.sz*p.k*(.55+.8*p.u));
     c.beginPath();c.moveTo(p.hx,p.hy);c.lineTo(p.x,p.y);c.stroke();
-    if(sprC){s=p.sz*p.k*(3+4*p.u);c.globalAlpha=Math.min(1,al*.85);c.drawImage(front&&p.u>.5?sprW:sprC,p.x-s,p.y-s,s*2,s*2)}
+    if(sprC&&(front||p.u>.5)){s=p.sz*p.k*(3+4*p.u);c.globalAlpha=Math.min(1,al*.85);c.drawImage(front&&p.u>.5?sprW:sprC,p.x-s,p.y-s,s*2,s*2)}
   }
   for(i=0;i<B.length;i++){
     p=B[i];if((p.wz<0)!==front)continue;
@@ -14314,13 +14315,15 @@ function drawOrbit(c,front){
   }
   c.globalAlpha=1;
 }
+function e0(){return S.lv}
 function fxDraw(dt){
   if(A.RM){if(dirty)wipe();return}
   if(!A.FW||!bc)return;
-  var d=A.dpr,W=A.FW,H=A.FH,e=S.lv,HC=rgb(A.HC),comp=A.DARK?"lighter":"source-over";
+  if(!S.hold&&e0()<.01&&!S.done&&!flash&&!B.length&&!SH.length){skip^=1;if(skip)return}
+  var d=A.fdpr,bd=BD(),W=A.FW,H=A.FH,e=S.lv,HC=rgb(A.HC),comp=A.DARK?"lighter":"source-over";
   /* arka tuval: hale, ışınlar, uzak katman */
   var bo=off(false),bx=G.x+bo.x,by=G.y+bo.y;
-  bc.setTransform(d,0,0,d,0,0);bc.clearRect(0,0,W,H);bc.globalCompositeOperation=comp;
+  bc.setTransform(bd,0,0,bd,0,0);bc.clearRect(0,0,W,H);bc.globalCompositeOperation=comp;
   if(e>.01){
     var r=G.R*(1.5+2.8*e),g=bc.createRadialGradient(bx,by,G.R*.3,bx,by,r),a=(A.DARK?.34:.3)*e;
     g.addColorStop(0,rgba(HC,a));g.addColorStop(.5,rgba(HC,a*.35));g.addColorStop(1,rgba(HC,0));
