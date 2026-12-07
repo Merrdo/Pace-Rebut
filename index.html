@@ -4756,7 +4756,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
         <p class="hwk">Yeni alışkanlık</p>
         <h2 class="hwh">Adı ne olsun?</h2>
         <p class="hws">Kısa ve net bir isim, yapmayı kolaylaştırır.</p>
-        <div class="hwin"><textarea id="hwnm" rows="2" maxlength="40" placeholder="Örn. Su iç" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="next" aria-label="Alışkanlık adı"></textarea><span class="hwct" id="hwct">0/40</span></div>
+        <div class="hwin"><textarea id="hwnm" rows="1" maxlength="40" placeholder="Örn. Su iç" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="next" aria-label="Alışkanlık adı"></textarea><span class="hwct" id="hwct">0/40</span></div>
         <div class="hwch" id="hwsg" aria-label="Öneriler"></div>
       </section>
       <section class="hwp" data-i="1">
@@ -14394,7 +14394,7 @@ html[data-theme=dark] #kmd #kmhw{--bg:#000;--fg:#fff;--dim:#9d9d9d;--k:255,255,2
 #kmhw .hwh{margin:0;font:800 40px/1.04 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.02em}
 #kmhw .hws{margin:12px 0 0;font:500 15.5px/1.35 Inter,system-ui,sans-serif;color:var(--dim);max-width:30ch}
 #kmhw .hwin{position:relative;margin-top:34px}
-#kmhw .hwin textarea{display:block;width:100%;box-sizing:border-box;min-height:calc(2*1.2em + 20px);padding:8px 0 32px;margin:0;border:0;border-bottom:1px solid var(--hl);border-radius:0;background:transparent;color:var(--fg);caret-color:var(--fg);font:800 30px/1.2 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;outline:none;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;transition:border-color .3s}
+#kmhw .hwin textarea{display:block;width:100%;box-sizing:border-box;min-height:calc(1.2em + 40px);padding:8px 0 32px;margin:0;border:0;border-bottom:1px solid var(--hl);border-radius:0;background:transparent;color:var(--fg);caret-color:var(--fg);font:800 30px/1.2 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;outline:none;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;transition:border-color .3s}
 #kmhw .hwin textarea::placeholder{color:rgba(var(--k),.3)}
 #kmhw .hwin textarea:focus{border-bottom-color:var(--fg)}
 #kmhw .hwct{position:absolute;right:0;bottom:9px;font:500 12px Inter,system-ui,sans-serif;color:rgba(var(--k),.42);font-variant-numeric:tabular-nums}
@@ -14618,7 +14618,7 @@ wheel($("hwh"),"h",23);wheel($("hwm"),"m",59);
 document.addEventListener("pace-habit-add",open);
 $("hwbk").addEventListener("click",back);
 $("hwgo").addEventListener("click",next);
-function hwGrow(){var t=$("hwnm");t.style.height="auto";t.style.height=t.scrollHeight+"px"}
+function hwGrow(){var t=$("hwnm");t.style.height="auto";var h=t.scrollHeight;if(h>0)t.style.height=h+"px"}
 $("hwnm").addEventListener("input",function(){if(/[\r\n]/.test(this.value))this.value=this.value.replace(/[\r\n]+/g," ");hwGrow();ST.name=this.value;$("hwct").textContent=this.value.length+"/40";paintSug();paintSum();valid()});
 $("hwnm").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();next()}});
 $("hwsg").addEventListener("click",function(e){
