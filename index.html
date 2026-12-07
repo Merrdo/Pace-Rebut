@@ -4743,6 +4743,47 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
     <canvas class="hbfx" id="hbfx" aria-hidden="true"></canvas>
   </section>
   <!-- <<< HABITS -->
+  <!-- HABITS YENİ >>> (+ düğmesi: tam ekran, 3 adımlı alışkanlık ekleme sihirbazı; silmek için bu bölümü ve "habits-new-css/js" bloklarını kaldır) -->
+  <section class="kmpz" id="kmhw" aria-label="Yeni alışkanlık" aria-hidden="true">
+    <svg class="hwbg" id="hwbg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <header class="hwtop">
+      <button class="hwbk s0" id="hwbk" type="button" aria-label="Kapat"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="hwpr" id="hwpr" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <span class="hwst" id="hwst">1 / 3</span>
+    </header>
+    <div class="hwbd" id="hwbd">
+      <section class="hwp cur" data-i="0">
+        <p class="hwk">Yeni alışkanlık</p>
+        <h2 class="hwh">Adı ne olsun?</h2>
+        <p class="hws">Kısa ve net bir isim, yapmayı kolaylaştırır.</p>
+        <div class="hwin"><input id="hwnm" type="text" maxlength="40" placeholder="Örn. Su iç" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="next" aria-label="Alışkanlık adı"><span class="hwct" id="hwct">0/40</span></div>
+        <div class="hwch" id="hwsg" aria-label="Öneriler"></div>
+      </section>
+      <section class="hwp" data-i="1">
+        <p class="hwk">Günler</p>
+        <h2 class="hwh">Hangi günler?</h2>
+        <p class="hws">Bu alışkanlığı yapmak istediğin günleri seç.</p>
+        <div class="hwdy" id="hwdy" role="group" aria-label="Günler"></div>
+        <div class="hwch" id="hwpz"></div>
+        <p class="hwsm" id="hwds"></p>
+      </section>
+      <section class="hwp" data-i="2">
+        <p class="hwk">Zaman</p>
+        <h2 class="hwh">Ne zaman?</h2>
+        <p class="hws">İstersen bir saat ekle, o saatte hatırlatalım.</p>
+        <div class="hwrow"><div><b>Belirli bir saat</b><small>Saat seçmek zorunlu değil</small></div><button class="hwtg" id="hwtm" type="button" role="switch" aria-checked="false" aria-label="Belirli bir saat"><i></i></button></div>
+        <div class="hwre" id="hwre"><div>
+          <div class="hwwl"><div class="hwwh" id="hwh" aria-label="Saat"></div><span class="hwcl">:</span><div class="hwwh" id="hwm" aria-label="Dakika"></div><div class="hwsel"></div></div>
+          <div class="hwch" id="hwtp"></div>
+        </div></div>
+        <div class="hwrow" id="hwnrow"><div><b>Bildirim</b><small id="hwns">Bildirim için önce bir saat seç</small></div><button class="hwtg" id="hwnt" type="button" role="switch" aria-checked="false" aria-label="Bildirim" disabled><i></i></button></div>
+        <p class="hwnote" id="hwnn" hidden></p>
+        <div class="hwsum"><b id="hwsn"></b><span id="hwsd"></span></div>
+      </section>
+    </div>
+    <footer class="hwft"><button class="hwgo" id="hwgo" type="button" disabled>Devam</button></footer>
+  </section>
+  <!-- <<< HABITS YENİ -->
   <!-- HABITS AYARLAR >>> (Habits > Hub > Ayarlar > Temalar; Habits'e özel, genel Ayarlar ile ilgisi yok. Silmek için bu bölümü ve "habits-set-css/js" bloklarını kaldır) -->
   <section class="kmpz" id="kmhs" aria-label="Habits ayarları" aria-hidden="true">
     <div class="kmtop"></div>
@@ -13280,21 +13321,27 @@ function fail(msg,e){
 /* ONEMLI: izin penceresi, kullanici dokunusuyla ayni anda (senkron) istenmeli; Safari/PWA aksi halde pencereyi hic gostermez.
    Bu yuzden once tarayicinin kendi izin penceresi acilir, SDK yuklemesi izin verildikten SONRA yapilir. */
 function enable(){
-  if(!READY||!CFG||!session()){paint();return}
-  if(isIOS()&&!standalone()){paint();return}
-  if(typeof Notification==="undefined"){paintStatus("Bu cihaz/tarayıcı bildirim izni vermiyor. iPhone/iPad'de uygulamayı Ana Ekrana ekleyip oradan aç.","bad");return}
-  if(denied()){paint();return}
+  if(!READY||!CFG||!session()){paint();return Promise.resolve("login")}
+  if(isIOS()&&!standalone()){paint();return Promise.resolve("ios")}
+  if(typeof Notification==="undefined"){paintStatus("Bu cihaz/tarayıcı bildirim izni vermiyor. iPhone/iPad'de uygulamayı Ana Ekrana ekleyip oradan aç.","bad");return Promise.resolve("unsupported")}
+  if(denied()){paint();return Promise.resolve("denied")}
   P.on=1;saveP();paint();
   var ask=Notification.permission==="granted"?Promise.resolve("granted"):nativeAsk();
   var warn=setTimeout(function(){if(Notification.permission==="default")paintStatus("İzin penceresi açılmadı (durum: "+Notification.permission+"). Adres çubuğundaki kilit/ayar simgesi > İzinler > Bildirimler'den izin ver; izin verince burası kendiliğinden devam eder.","bad")},6000);
-  ask.then(function(r){
+  return ask.then(function(r){
     clearTimeout(warn);
-    if(r!=="granted"){P.on=0;saveP();paint();return}
+    if(r!=="granted"){P.on=0;saveP();paint();return"denied"}
     paintStatus("Cihaz kaydediliyor…","");
     return tmo(loadOS(),20000,"bildirim servisi yanıt vermedi").then(function(O){
       if(!O.Notifications.isPushSupported())throw new Error("bu cihaz anlık bildirimi desteklemiyor");
-      return bind().then(function(){return O.User.PushSubscription.optIn()}).then(function(){return waitSub(O,12000)}).then(function(){return bind()}).then(function(){sync(true);paint()})})
-  }).catch(function(e){fail("Bildirim açılamadı",e)})}
+      return bind().then(function(){return O.User.PushSubscription.optIn()}).then(function(){return waitSub(O,12000)}).then(function(){return bind()}).then(function(){sync(true);paint();return"ok"})})
+  }).catch(function(e){fail("Bildirim açılamadı",e);return"error"})}
+/* Habits: alışkanlık bildirimi açılırken çağrılır. İzin hiç sorulmadıysa ilk seferinde sorulur; daha önce bildirim ayarı yapılmadıysa yalnızca alışkanlık bildirimi için açılır (etkinlik/doğum günü/günlük özet kapalı başlar). */
+function ensure(){
+  if(P.on&&perm())return Promise.resolve("ok");
+  var first=!P.on&&localStorage.getItem(KP)===null;
+  if(first){P.ev=0;P.bd=0;P.sum=0}
+  return enable()}
 function disable(){
   P.on=0;saveP();paint();
   sync(true);
@@ -13336,7 +13383,7 @@ window.addEventListener("online",function(){boot()});
 var hadUser=!!session();
 setInterval(function(){var s=session();if(hadUser&&!s){hadUser=false;if(OS)try{OS.logout()}catch(e){};try{localStorage.removeItem(KH)}catch(e){}}else if(s&&!hadUser){hadUser=true;boot()}paintRow()},5000);
 setTimeout(function(){paintRow();boot()},2500);
-window.PacePush={sync:function(){return sync(true)},prefs:function(){return P},mount:mount};
+window.PacePush={sync:function(){return sync(true)},prefs:function(){return P},mount:mount,ensure:ensure};
 })();
 </script>
 
@@ -14190,6 +14237,7 @@ function commit(on){
     S.pt=9999;S.done=false;S.p=0;delete h.done[selKey()];S.amp=Math.max(S.amp,W*.03);vib(14);S.kk=4;wake(900);snd("undo");
   }
   save();ui(on);
+  try{document.dispatchEvent(new CustomEvent("pace-habit-change",{detail:{id:h.id,date:selKey(),on:!!on}}))}catch(e){}
 }
 function press(on){
   if(on===S.hold)return;
@@ -14241,7 +14289,7 @@ ring.addEventListener("keyup",function(e){if(e.key===" "||e.key==="Enter")press(
 ring.addEventListener("blur",function(){press(false)});
 
 document.addEventListener("keydown",function(e){
-  if(e.key!=="Escape"||!root.classList.contains("hab")||root.classList.contains("st")||root.classList.contains("hset"))return;
+  if(e.key!=="Escape"||!root.classList.contains("hab")||root.classList.contains("st")||root.classList.contains("hset")||root.classList.contains("hnew"))return;
   if(hub.classList.contains("on"))menu(false);else close();
 });
 /* Ayarlar Habits'in üstünden açılır; kapanırken Habits'in altında kalmaması için ayarlar katmanı yükseltilir */
@@ -14261,11 +14309,375 @@ window.PaceHabits={
   theme:function(){try{return localStorage.getItem("dd-habits-theme")||"liquid"}catch(e){return"liquid"}},
   list:function(){return D.list.slice()},
   current:cur,
-  add:function(name,color){var id="h"+Date.now().toString(36);D.list.push({id:id,name:String(name||"Yeni görev"),color:color||"#ff90e8",done:{}});D.cur=id;save();if(root.classList.contains("hab")){snap();wake()}return id},
+  add:function(name,color,o){o=o||{};var id="h"+Date.now().toString(36),h={id:id,name:String(name||"Yeni görev"),color:color||"#ff90e8",done:{},u:Date.now()};
+    if(Array.isArray(o.days))h.days=o.days.slice();if(o.time){h.time=String(o.time);h.notify=!!o.notify}
+    D.list.push(h);D.cur=id;save();if(root.classList.contains("hab")){snap();wake()}return id},
   select:function(id){for(var i=0;i<D.list.length;i++)if(D.list[i].id===id){D.cur=id;save();snap();wake();return true}return false}
 };
 var th0=readTh();STARS=th0==="stars";CONT=th0==="contour";if(STARS){FIELD=PaceStars.create();pg.setAttribute("data-hth","stars")}else if(CONT){FIELD=PaceContour.create();pg.setAttribute("data-hth","contour")}
 colors();ui();
+})();
+</script>
+<style id="habits-new-css">
+/* HABITS YENİ: tam ekran alışkanlık ekleme sihirbazı (Kontur dili: siyah zemin, ince beyaz çizgiler) */
+#kmd #kmhw{z-index:12;--bg:#000;--fg:#fff;--dim:#9d9d9d;background:#000;color:#fff;--hl:rgba(255,255,255,.2)}
+#kmd.hnew #kmhw{transform:none;visibility:visible;transition-delay:0s}
+#kmhw .hwbg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+#kmhw .hwbg g{transform-box:fill-box;transform-origin:center;animation:hwdrift 140s linear infinite;transition:transform 1.1s var(--ease)}
+#kmhw .hwbg path{fill:none;stroke:#fff;stroke-opacity:.07;stroke-width:1}
+@keyframes hwdrift{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){#kmhw .hwbg g{animation:none}}
+#kmhw .hwtop{position:absolute;z-index:2;top:max(56px,7lvh);left:24px;right:24px;height:44px;display:flex;align-items:center;gap:16px}
+#kmhw .hwbk{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--hl);display:grid;place-items:center;color:#fff;transition:transform .5s var(--sp),background .25s}
+#kmhw .hwbk:active{transform:scale(.88);transition-duration:.12s;background:rgba(255,255,255,.08)}
+#kmhw .hwbk svg{position:absolute;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,transform .45s var(--sp)}
+#kmhw .hwbk .a{opacity:0;transform:translateX(6px)}
+#kmhw .hwbk:not(.s0) .a{opacity:1;transform:none}
+#kmhw .hwbk:not(.s0) .x{opacity:0;transform:rotate(-60deg) scale(.7)}
+#kmhw .hwpr{flex:1;display:flex;gap:6px}
+#kmhw .hwpr i{position:relative;flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+#kmhw .hwpr i::after{content:"";position:absolute;inset:0;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+#kmhw .hwpr i.on::after{transform:none}
+#kmhw .hwst{flex:none;min-width:36px;text-align:right;font:600 13px Inter,system-ui,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+#kmhw .hwbd{position:absolute;z-index:1;left:0;right:0;top:calc(max(56px,7lvh) + 44px + 18px);bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
+#kmhw .hwp{position:absolute;inset:0;padding:12px 28px 24px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;visibility:hidden;transform:translateX(36px);transition:opacity .4s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+#kmhw .hwp::-webkit-scrollbar{display:none}
+#kmhw .hwp.pv{transform:translateX(-36px)}
+#kmhw .hwp.cur{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#kmhw .hwk{margin:0 0 12px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+#kmhw .hwh{margin:0;font:800 40px/1.04 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.02em}
+#kmhw .hws{margin:12px 0 0;font:500 15.5px/1.35 Inter,system-ui,sans-serif;color:var(--dim);max-width:30ch}
+#kmhw .hwin{position:relative;margin-top:34px}
+#kmhw .hwin input{display:block;width:100%;box-sizing:border-box;padding:8px 52px 12px 0;border:0;border-bottom:1px solid var(--hl);border-radius:0;background:transparent;color:#fff;caret-color:#fff;font:800 30px/1.2 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;outline:none;transition:border-color .3s}
+#kmhw .hwin input::placeholder{color:#555}
+#kmhw .hwin input:focus{border-bottom-color:#fff}
+#kmhw .hwct{position:absolute;right:0;bottom:16px;font:500 12px Inter,system-ui,sans-serif;color:#6d6d6d;font-variant-numeric:tabular-nums}
+#kmhw .hwch{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#kmhw .hwch button{padding:10px 16px;border-radius:999px;border:1px solid var(--hl);background:transparent;color:#e6e6e6;font:600 14px Inter,system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .3s var(--sp)}
+#kmhw .hwch button:active{transform:scale(.94)}
+#kmhw .hwch button.on{background:#fff;border-color:#fff;color:#000}
+#kmhw .hwdy{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:34px}
+#kmhw .hwdy button{height:64px;border-radius:20px;border:1px solid var(--hl);background:transparent;color:#d8d8d8;font:700 13px Inter,system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .35s var(--sp)}
+#kmhw .hwdy button:active{transform:scale(.9)}
+#kmhw .hwdy button.on{background:#fff;border-color:#fff;color:#000}
+#kmhw .hwsm{margin:22px 0 0;font:600 15px/1.3 Inter,system-ui,sans-serif;color:#d8d8d8;min-height:1.3em}
+#kmhw .hwrow{display:flex;align-items:center;gap:16px;margin-top:26px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+#kmhw .hwrow b{display:block;font:700 18px/1.15 "Baloo 2",ui-rounded,system-ui,sans-serif}
+#kmhw .hwrow small{display:block;margin-top:3px;font:500 13.5px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmhw .hwrow>div:first-child{flex:1;min-width:0}
+#kmhw .hwrow.off{opacity:.5}
+#kmhw .hwtg{position:relative;flex:none;width:56px;height:34px;border-radius:999px;border:1px solid var(--hl);background:#111;transition:background .3s,border-color .3s}
+#kmhw .hwtg i{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#8a8a8a;transition:transform .45s var(--sp),background .3s}
+#kmhw .hwtg[aria-checked=true]{background:#fff;border-color:#fff}
+#kmhw .hwtg[aria-checked=true] i{transform:translateX(22px);background:#000}
+#kmhw .hwtg:disabled{cursor:default}
+#kmhw .hwre{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+#kmhw .hwre.on{grid-template-rows:1fr}
+#kmhw .hwre>div{overflow:hidden;min-height:0}
+#kmhw .hwwl{position:relative;display:flex;justify-content:center;align-items:center;gap:4px;height:156px;margin-top:4px}
+#kmhw .hwwh{width:92px;height:156px;box-sizing:border-box;padding:52px 0;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
+#kmhw .hwwh::-webkit-scrollbar{display:none}
+#kmhw .hwwh div{height:52px;display:grid;place-items:center;scroll-snap-align:center;font:800 40px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;color:#5a5a5a;font-variant-numeric:tabular-nums;transition:color .15s}
+#kmhw .hwwh div.sel{color:#fff}
+#kmhw .hwcl{font:800 38px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;margin-top:-4px}
+#kmhw .hwsel{position:absolute;left:50%;top:52px;width:236px;height:52px;transform:translateX(-50%);border-top:1px solid var(--hl);border-bottom:1px solid var(--hl);pointer-events:none}
+#kmhw .hwre .hwch{justify-content:center;margin:6px 0 10px}
+#kmhw .hwnote{margin:2px 0 0;padding:12px 14px;border-radius:14px;background:#141414;border:1px solid rgba(255,255,255,.1);font:500 13.5px/1.4 Inter,system-ui,sans-serif;color:#cfcfcf}
+#kmhw .hwnote[hidden]{display:none}
+#kmhw .hwsum{margin-top:22px;padding:16px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+#kmhw .hwsum b{display:block;font:800 20px/1.15 "Baloo 2",ui-rounded,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kmhw .hwsum span{display:block;margin-top:4px;font:500 13.5px/1.35 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmhw .hwft{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:16px 24px calc(env(safe-area-inset-bottom,0px) + 22px);background:linear-gradient(transparent,#000 40%)}
+#kmhw .hwgo{display:block;width:100%;height:60px;border-radius:30px;background:#fff;color:#000;font:700 17px Inter,system-ui,sans-serif;transition:transform .45s var(--sp),opacity .3s}
+#kmhw .hwgo:active{transform:scale(.97);transition-duration:.12s}
+#kmhw .hwgo:disabled{opacity:.26}
+@media (max-height:700px){#kmhw .hwh{font-size:34px}#kmhw .hwdy button{height:56px}}
+</style>
+<script id="habits-new-js">
+/* HABITS YENİ: + düğmesiyle açılan 3 adımlı sihirbaz (ad → günler → saat + bildirim). Kaydı PaceHabits.add(ad, renk, {days,time,notify}) yapar.
+   Bildirim: anahtar açılırken izin hiç sorulmamışsa (Notification.permission === "default") ilk seferinde sorulur; verilmişse/engelliyse tekrar sorulmaz.
+   Zamanlama: uygulama (ya da arka plandaki sekme/PWA) çalışırken her 20 sn'de bakılır; kapalıyken telefona bildirim gönderebilmek sunucu tarafı ister (bkz. sohbet notu). */
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)},root=$("kmd"),pg=$("kmhw");
+if(!root||!pg||!window.PaceHabits)return;
+var DN=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],DL=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+var SUG=["Su iç","Kitap oku","Yürüyüş","Meditasyon","Egzersiz","Erken kalk","Günlük yaz","Vitamin"];
+var PRE=[["Her gün",[0,1,2,3,4,5,6]],["Hafta içi",[0,1,2,3,4]],["Hafta sonu",[5,6]]];
+var TP=[["Sabah","07:00"],["Öğle","12:30"],["Akşam","18:00"],["Gece","21:30"]];
+var COL=["#ff90e8","#8fd3c4","#ffc98f","#a9b8ff","#c8e68a","#ff9a9a"];
+var ST={step:0,name:"",days:[0,1,2,3,4,5,6],timeOn:false,h:8,m:0,notify:false,perm:"",mode:""},RH=52,busy=false,lastTick=0;
+function p2(n){return n<10?"0"+n:""+n}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function snd(m,a,b){try{window.PaceSound&&PaceSound[m](a,b)}catch(e){}}
+function same(a,b){return a.length===b.length&&a.every(function(v,i){return v===b[i]})}
+function timeStr(){return p2(ST.h)+":"+p2(ST.m)}
+function daysText(){
+  var d=ST.days.slice().sort(function(a,b){return a-b});
+  for(var i=0;i<PRE.length;i++)if(same(d,PRE[i][1]))return PRE[i][0];
+  return d.map(function(x){return DN[x]}).join(", ")}
+function permState(){try{return"Notification"in window?Notification.permission:"unsupported"}catch(e){return"unsupported"}}
+
+/* ---------- arka plan: yavaş dönen kontur çizgileri ---------- */
+function drawBg(){
+  var svg=$("hwbg"),cx=330,cy=610,h='<g>',k,j,n=72;
+  for(k=0;k<11;k++){
+    var r=44+k*46,a1=1.5+k*.37,a2=3.1+k*.61,pts=[];
+    for(j=0;j<=n;j++){var t=j/n*Math.PI*2,rr=r*(1+.07*Math.sin(3*t+a1)+.045*Math.sin(5*t+a2)+.02*Math.sin(9*t+k));
+      pts.push((cx+Math.cos(t)*rr).toFixed(1)+" "+(cy+Math.sin(t)*rr*1.08).toFixed(1))}
+    h+='<path d="M'+pts.join("L")+'Z"/>';
+  }
+  svg.innerHTML=h+'</g>';
+}
+
+/* ---------- arayüz parçaları ---------- */
+function build(){
+  var sg=$("hwsg"),dy=$("hwdy"),pz=$("hwpz"),tp=$("hwtp"),i;
+  sg.innerHTML=SUG.map(function(s){return'<button type="button">'+s+'</button>'}).join("");
+  dy.innerHTML=DN.map(function(d,i){return'<button type="button" data-d="'+i+'" aria-label="'+DL[i]+'" aria-pressed="false">'+d+'</button>'}).join("");
+  pz.innerHTML=PRE.map(function(p,i){return'<button type="button" data-p="'+i+'">'+p[0]+'</button>'}).join("");
+  tp.innerHTML=TP.map(function(p){return'<button type="button" data-t="'+p[1]+'">'+p[0]+' · '+p[1]+'</button>'}).join("");
+  var H=$("hwh"),M=$("hwm"),a="",b="";
+  for(i=0;i<24;i++)a+='<div>'+p2(i)+'</div>';
+  for(i=0;i<60;i++)b+='<div>'+p2(i)+'</div>';
+  H.innerHTML=a;M.innerHTML=b;
+}
+function paintDays(){
+  [].forEach.call($("hwdy").children,function(b){var on=ST.days.indexOf(+b.dataset.d)>-1;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+  var d=ST.days.slice().sort(function(a,b){return a-b});
+  [].forEach.call($("hwpz").children,function(b){b.classList.toggle("on",same(d,PRE[+b.dataset.p][1]))});
+  $("hwds").textContent=ST.days.length?(ST.days.length===1?DL[ST.days[0]]+" günleri":daysText()):"En az bir gün seç";
+}
+function paintSug(){[].forEach.call($("hwsg").children,function(b){b.classList.toggle("on",b.textContent===ST.name.trim())})}
+function paintTime(){
+  [].forEach.call($("hwtp").children,function(b){b.classList.toggle("on",b.dataset.t===timeStr())});
+  [["hwh",ST.h],["hwm",ST.m]].forEach(function(x){var el=$(x[0]);for(var i=0;i<el.children.length;i++)el.children[i].classList.toggle("sel",i===x[1])});
+}
+function paintNotif(){
+  var tg=$("hwnt"),row=$("hwnrow"),n=$("hwnn"),s=$("hwns"),on=ST.timeOn&&ST.notify;
+  tg.disabled=!ST.timeOn;row.classList.toggle("off",!ST.timeOn);
+  tg.setAttribute("aria-checked",on?"true":"false");
+  s.textContent=!ST.timeOn?"Bildirim için önce bir saat seç":on?"Saat geldiğinde telefona bildirim gelir":"Kapalı: bu alışkanlık için bildirim gelmez";
+  var msg="";
+  if(ST.perm==="denied")msg="Bildirim izni kapalı. Telefon ya da tarayıcı ayarlarından Pace için bildirimi açman gerekiyor.";
+  else if(ST.perm==="unsupported")msg="Bu cihaz ya da tarayıcı bildirimi desteklemiyor. iPhone'da uygulamayı Ana Ekrana ekleyip oradan açmalısın.";
+  else if(ST.perm==="ios")msg="iPhone'da bildirim için uygulamayı Paylaş menüsünden “Ana Ekrana Ekle” ile kurup oradan açmalısın.";
+  else if(ST.perm==="error")msg="Bildirim açılamadı. Ayarlar > Bildirimler sayfasından durumu kontrol et.";
+  else if(ST.perm==="login")msg="Bildirimler için hesabınla giriş yapmış olman gerekir.";
+  else if(on&&ST.mode==="local")msg="Giriş yapmadığın için bu bildirim yalnızca uygulama açıkken gelir.";
+  n.hidden=!msg;n.textContent=msg;
+}
+function paintSum(){
+  $("hwsn").textContent=ST.name.trim()||"Alışkanlık";
+  var p=[daysText()];if(ST.timeOn)p.push(timeStr());p.push(ST.timeOn&&ST.notify?"Bildirim açık":"Bildirimsiz");
+  $("hwsd").textContent=p.join(" · ");
+}
+function valid(){
+  var ok=ST.step===0?ST.name.trim().length>0:ST.step===1?ST.days.length>0:true;
+  $("hwgo").disabled=!ok;return ok;
+}
+
+/* ---------- saat çarkı ---------- */
+function setWheel(el,i,smooth){try{el.scrollTo({top:i*RH,behavior:smooth?"smooth":"auto"})}catch(e){el.scrollTop=i*RH}}
+function wheel(el,key,max){
+  var tm=0,last=-1,lt=0;
+  el.addEventListener("scroll",function(){
+    var i=Math.max(0,Math.min(max,Math.round(el.scrollTop/RH)));
+    if(i===ST[key])return;ST[key]=i;paintTime();paintSum();
+    var n=Date.now();if(n-lt>55){lt=n;snd("tick",i%7);if(n-lastTick>40)vib(3)}
+  },{passive:true});
+}
+function setTime(on,keep){
+  ST.timeOn=on;$("hwtm").setAttribute("aria-checked",on?"true":"false");$("hwre").classList.toggle("on",on);
+  if(on){setTimeout(function(){setWheel($("hwh"),ST.h,false);setWheel($("hwm"),ST.m,false);paintTime()},30)}
+  else if(!keep){ST.notify=false}
+  paintNotif();paintSum();
+}
+
+/* ---------- bildirim izni: yalnızca hiç sorulmamışsa sorulur ---------- */
+function askPerm(){
+  return new Promise(function(res){
+    var p=permState();if(p!=="default"){res(p);return}
+    var done=false;function fin(v){if(done)return;done=true;clearInterval(iv);res(permState()==="default"?(v||"default"):permState())}
+    var iv=setInterval(function(){if(permState()!=="default")fin()},400);
+    try{var r=Notification.requestPermission(fin);if(r&&r.then)r.then(fin,function(){fin()})}catch(e){fin("denied")}
+  });
+}
+function toggleNotif(){
+  if(!ST.timeOn||busy)return;
+  if(ST.notify){ST.notify=false;snd("ui","off");vib(6);paintNotif();paintSum();return}
+  busy=true;
+  /* Oturum açıksa gerçek (sunucudan giden) push: izin penceresi dokunuşla aynı anda açılır. Oturum yoksa yalnızca yerel bildirim. */
+  var srv=!!(window.PacePush&&PacePush.ensure&&hasSession());
+  var pr=srv?PacePush.ensure():askPerm().then(function(p){return p==="granted"?"local":p});
+  pr.then(function(r){
+    busy=false;
+    ST.perm=r==="ok"||r==="local"?"granted":r;ST.mode=r==="ok"?"server":r==="local"?"local":"";
+    if(r==="ok"||r==="local"){ST.notify=true;snd("ui","on");vib([8,30,8])}
+    else{ST.notify=false;snd("ui","off");vib(20)}
+    paintNotif();paintSum();
+  });
+}
+
+/* ---------- adımlar ---------- */
+function go(n,silent){
+  var prev=ST.step;n=Math.max(0,Math.min(2,n));ST.step=n;
+  [].forEach.call(pg.querySelectorAll(".hwp"),function(p){var i=+p.dataset.i;p.classList.toggle("cur",i===n);p.classList.toggle("pv",i<n);if(i===n)p.scrollTop=0});
+  [].forEach.call($("hwpr").children,function(b,i){b.classList.toggle("on",i<=n)});
+  $("hwst").textContent=(n+1)+" / 3";
+  $("hwbk").classList.toggle("s0",n===0);$("hwbk").setAttribute("aria-label",n===0?"Kapat":"Geri");
+  $("hwgo").textContent=n===2?"Alışkanlığı oluştur":"Devam";
+  $("hwbg").firstChild&&($("hwbg").firstChild.style.transform="translate("+(-n*34)+"px,"+(n*-22)+"px) scale("+(1+n*.06)+")");
+  if(n===1)paintDays();if(n===2){paintTime();paintNotif();paintSum()}
+  valid();
+  if(n===0&&!silent)setTimeout(function(){try{$("hwnm").focus()}catch(e){}},420);else if(prev===0)try{$("hwnm").blur()}catch(e){}
+}
+function next(){
+  if(!valid()){vib(20);return}
+  if(ST.step<2){snd("ui","nav");vib(6);go(ST.step+1);return}
+  create();
+}
+function back(){if(ST.step===0){close();return}snd("ui","back");vib(6);go(ST.step-1)}
+
+function create(){
+  var name=ST.name.trim();if(!name)return;
+  var days=ST.days.slice().sort(function(a,b){return a-b});
+  var time=ST.timeOn?timeStr():"",notify=!!(ST.timeOn&&ST.notify&&(ST.mode==="server"||permState()==="granted"));
+  var color=COL[PaceHabits.list().length%COL.length];
+  PaceHabits.add(name,color,{days:days,time:time,notify:notify});
+  poke();
+  vib([10,40,18]);snd("done",0);
+  close(true);
+}
+
+/* ---------- aç / kapat ---------- */
+function open(){
+  ST={step:0,name:"",days:[0,1,2,3,4,5,6],timeOn:false,h:8,m:0,notify:false,perm:"",mode:""};
+  $("hwnm").value="";$("hwct").textContent="0/40";
+  $("hwre").classList.remove("on");$("hwtm").setAttribute("aria-checked","false");
+  drawBg();paintSug();paintDays();paintNotif();paintSum();
+  go(0,true);
+  root.classList.add("hnew");pg.setAttribute("aria-hidden","false");
+  setTimeout(function(){try{$("hwnm").focus()}catch(e){}},650);
+}
+function close(){
+  try{$("hwnm").blur()}catch(e){}
+  root.classList.remove("hnew");pg.setAttribute("aria-hidden","true");
+  if(arguments[0]!==true)snd("ui","close");
+}
+function isOpen(){return root.classList.contains("hnew")}
+
+build();
+wheel($("hwh"),"h",23);wheel($("hwm"),"m",59);
+document.addEventListener("pace-habit-add",open);
+$("hwbk").addEventListener("click",back);
+$("hwgo").addEventListener("click",next);
+$("hwnm").addEventListener("input",function(){ST.name=this.value;$("hwct").textContent=this.value.length+"/40";paintSug();paintSum();valid()});
+$("hwnm").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();next()}});
+$("hwsg").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  $("hwnm").value=b.textContent;ST.name=b.textContent;$("hwct").textContent=ST.name.length+"/40";
+  paintSug();paintSum();valid();snd("tick",[].indexOf.call(this.children,b)%7);vib(5);
+});
+$("hwdy").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var d=+b.dataset.d,i=ST.days.indexOf(d);
+  if(i>-1)ST.days.splice(i,1);else ST.days.push(d);
+  paintDays();paintSum();valid();snd("tick",d);vib(5);
+});
+$("hwpz").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;ST.days=PRE[+b.dataset.p][1].slice();
+  paintDays();paintSum();valid();snd("ui","on");vib(6);
+});
+$("hwtm").addEventListener("click",function(){var on=!ST.timeOn;snd("ui",on?"on":"off");vib(6);setTime(on)});
+$("hwtp").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var a=b.dataset.t.split(":");
+  ST.h=+a[0];ST.m=+a[1];setWheel($("hwh"),ST.h,true);setWheel($("hwm"),ST.m,true);paintTime();paintSum();snd("ui","on");vib(5);
+});
+$("hwnt").addEventListener("click",toggleNotif);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&isOpen()){e.preventDefault();e.stopPropagation();back()}},true);
+
+/* ---------- zamanlayıcı: saati gelen alışkanlıklar için bildirim ----------
+   Veri "dd-habits" içinde: {list:[{id,name,days:[0..6],time:"HH:MM",notify:true,done:{gün:1}}]}. Aynı gün/saat için bir kez gösterilir. */
+var FK="dd-habits-fired";
+function fire(h){
+  if(permState()!=="granted")return;
+  var o={body:"Alışkanlık zamanı. Açıp basılı tutarak tamamla.",tag:"habit-"+h.id,renotify:false};
+  function plain(){try{new Notification(h.name,o)}catch(e){}}
+  try{
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.showNotification)r.showNotification(h.name,o);else plain()}).catch(plain);
+    else plain();
+  }catch(e){plain()}
+}
+function tick(){
+  if(permState()!=="granted"||serverOn())return;
+  var D;try{D=JSON.parse(localStorage.getItem("dd-habits"))}catch(e){D=null}
+  if(!D||!Array.isArray(D.list))return;
+  var n=new Date(),today=n.getFullYear()+"-"+p2(n.getMonth()+1)+"-"+p2(n.getDate()),cur=n.getHours()*60+n.getMinutes(),wd=(n.getDay()+6)%7,F,ch=0;
+  try{F=JSON.parse(localStorage.getItem(FK))||{}}catch(e){F={}}if(F.d!==today)F={d:today,k:{}};
+  D.list.forEach(function(h){
+    if(!h.notify||!/^\d\d:\d\d$/.test(h.time||""))return;
+    if(Array.isArray(h.days)&&h.days.indexOf(wd)<0)return;
+    if(h.done&&h.done[today])return;
+    var a=h.time.split(":"),m=+a[0]*60+ +a[1],key=h.id+h.time;
+    if(!F.k[key]&&cur>=m&&cur-m<=5){F.k[key]=1;ch=1;fire(h)}
+  });
+  if(ch)try{localStorage.setItem(FK,JSON.stringify(F))}catch(e){}
+}
+setInterval(tick,20000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
+setTimeout(tick,3000);
+
+/* ---------- sunucu eşitleme (pace_habits) ----------
+   Alışkanlık listesi (ad, günler, saat, bildirim) ve son günlerin tamamlanma durumu Supabase'e yazılır; push-tick her dakika okuyup
+   vakti gelen ve bugün tamamlanmamış alışkanlıklar için OneSignal ile telefona bildirim gönderir. Uygulamanın açık olması gerekmez.
+   Birleştirme alışkanlık kimliğine göredir (başka cihazın alışkanlıkları silinmez); tamamlanma ±zaman damgasıyla izlenir. */
+var SBc=window.PACE_SB||{},SBon=/^https?:\/\//.test(SBc.url||"")&&!!SBc.key,DMK="dd-habits-dm",hBusy=0,hT=0,hFails=0,KEEP=4;
+function J(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}}
+function sess(){var st=[function(){return localStorage},function(){return sessionStorage}];
+  for(var a=0;a<2;a++){try{var g=st[a]();for(var i=0;i<g.length;i++){var k=g.key(i);if(/^sb-.+-auth-token$/.test(k)){var q=JSON.parse(g.getItem(k));if(q&&q.access_token&&q.user)return{uid:q.user.id,token:q.access_token}}}}catch(e){}}return null}
+function hasSession(){return SBon&&!!sess()}
+function serverOn(){try{return hasSession()&&!!window.PacePush&&!!PacePush.prefs().on}catch(e){return false}}
+function dayKey(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function keepFrom(){return dayKey(new Date(Date.now()-KEEP*864e5))}
+function cj(v){if(v&&typeof v==="object"){if(Array.isArray(v))return"["+v.map(cj).join(",")+"]";return"{"+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+":"+cj(v[k])}).join(",")+"}"}return JSON.stringify(v)}
+function localDoc(){
+  var D=J("dd-habits",null),h=[],d={},m=J(DMK,{}),lim=keepFrom(),k;
+  if(D&&Array.isArray(D.list))D.list.forEach(function(x){if(!x||!x.id)return;
+    var o={id:x.id,name:String(x.name||""),time:x.time||"",notify:!!x.notify,u:x.u||0};if(Array.isArray(x.days))o.days=x.days;h.push(o)});
+  for(k in m)if(k>=lim)d[k]=m[k];
+  return{h:h,d:d,x:{}}}
+function mergeDoc(a,b){
+  var map={},lim=keepFrom(),x={},d={},k,id;
+  (b.h||[]).concat(a.h||[]).forEach(function(it){if(!it||!it.id)return;var c=map[it.id];if(!c||(it.u||0)>=(c.u||0))map[it.id]=it});
+  [b.x||{},a.x||{}].forEach(function(m){for(id in m)x[id]=Math.max(x[id]||0,m[id])});
+  [b.d||{},a.d||{}].forEach(function(m){for(k in m){if(k<lim)continue;var o=d[k]||(d[k]={}),src=m[k];for(id in src)if(!(id in o)||Math.abs(src[id])>Math.abs(o[id]))o[id]=src[id]}});
+  return{h:Object.keys(map).sort().map(function(i){return map[i]}).filter(function(it){return!(x[it.id]>0&&x[it.id]>=(it.u||0))}),d:d,x:x}}
+function hApi(method,qs,body){
+  var s=sess();if(!s)return Promise.reject(new Error("oturum yok"));
+  return fetch(SBc.url+"/rest/v1/pace_habits"+qs,{method:method,headers:{apikey:SBc.key,Authorization:"Bearer "+s.token,"Content-Type":"application/json",Prefer:"return=representation"},body:body?JSON.stringify(body):undefined})
+    .then(function(r){if(!r.ok)return r.text().then(function(t){var e=new Error(t||r.status);e.status=r.status;throw e});return r.json()})}
+function hSync(){
+  if(!hasSession()||hBusy)return;hBusy=1;var s=sess(),tries=0;
+  (function go(){tries++;
+    hApi("GET","?select=data,ua&user_id=eq."+s.uid).then(function(rows){
+      var row=rows[0],remote=row&&row.data?row.data:{},doc=mergeDoc(localDoc(),remote);
+      if(row&&cj(doc)===cj(remote)){hBusy=0;hFails=0;return}
+      var ua=row?+row.ua:0,nu=Math.max(Date.now(),ua+1);
+      var req=row?hApi("PATCH","?user_id=eq."+s.uid+"&ua=eq."+ua,{data:doc,ua:nu,updated_at:new Date().toISOString()}):hApi("POST","",{user_id:s.uid,data:doc,ua:nu});
+      return req.then(function(res){if(row&&(!res||!res.length)&&tries<4)return go();hBusy=0;hFails=0},
+        function(e){if(!row&&tries<4&&e.status===409)return go();throw e})
+    }).catch(function(e){hBusy=0;hFails++;if(window.console)console.warn("Habits eşitleme:",e)})})()}
+function poke(){clearTimeout(hT);hT=setTimeout(hSync,hFails>2?15000:1200)}
+document.addEventListener("pace-habit-change",function(e){
+  var d=e.detail||{};if(!d.id||!d.date)return;
+  var m=J(DMK,{}),lim=keepFrom();for(var k in m)if(k<lim)delete m[k];
+  (m[d.date]||(m[d.date]={}))[d.id]=(d.on?1:-1)*Date.now();
+  try{localStorage.setItem(DMK,JSON.stringify(m))}catch(_){}
+  poke()});
+setTimeout(hSync,3500);
+setInterval(function(){if(!document.hidden)hSync()},60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)hSync()});
+window.addEventListener("online",function(){hSync()});
 })();
 </script>
 <style id="habits-sound-css">
