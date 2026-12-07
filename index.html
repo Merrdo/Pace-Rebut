@@ -13884,14 +13884,14 @@ Field.prototype.draw=function(c,lv,t,o){
   o=o||{};if(!this.ok)return;
   var dt=Math.max(1,o.dt||16),rm=!!o.rm,pl=o.pulse||0,pt=o.pt==null?9999:o.pt,hold=!!o.hold,
       W=this.W,H=this.H,cx=this.cx,cy=this.cy,R=this.R,cs=this.cs,nx=this.nx,ny=this.ny,g=this.g,dd=this.d,ks=this.ks,
-      tt=rm?0:t,i,j,k,id,x,y,n,e,u,h,q,hf=1-clamp(o.hp||0);
+      tt=rm?0:t,i,j,k,id,x,y,n,e,u,h,q,hm=clamp(o.hp||0),hf=1-hm;
   /* akış: tutarken çizgiler daireye doğru süzülür, bırakınca durulur */
   this.fl+=(((hold&&!rm)?.5+1.6*lv+.5*Math.min(2,o.kick||0):0)-this.fl)*(1-Math.exp(-dt/260));
   this.ph-=dt/1000*this.fl;if(this.ph<-5)this.ph+=5;
   /* yükseklik alanı */
   this.sk+=(clamp((o.streak||0)/21)-this.sk)*(1-Math.exp(-dt/600));
   var sk=this.sk,kk=Math.min(2,o.kick||0),
-      A=(22*Math.pow(lv,1.1)+17*sk*(1-.5*lv))*(1+(rm?0:.02*Math.sin(tt*.0011))+.03*kk)*hf,sg=this.L*(.08+.37*Math.max(lv,.55*sk)),Rp=R*1.25,nA=3*(1-.55*sm(0,1,lv))/2.6,
+      A=(22*Math.pow(lv,1.1)+17*sk*(1-.5*lv))*(1+(rm?0:.02*Math.sin(tt*.0011))+.03*kk),sg=this.L*(.08+.37*Math.max(lv,.55*sk)),Rp=R*1.25,nA=3*(1-.55*sm(0,1,lv))/2.6,
       p0=tt*.00009,p1=tt*.00014,p2=tt*.00011,p3=tt*.00007,
       sw=false,sT=-1,sAm=0,rw=0,wd=1,wb=0,ph=this.ph;
   /* boştayken ara sıra dairenin çevresinden çok hafif tek bir dalga geçer */
@@ -13901,13 +13901,17 @@ Field.prototype.draw=function(c,lv,t,o){
   var DU=2300;
   if(!rm){if(pt<3400){sT=pt;sAm=6.5;DU=3000}else if(this.ri>=0){sT=this.ri;sAm=.9;DU=9000}}
   if(sT>=0){sw=true;q=Math.min(1,sT/DU);rw=R*1.2+(this.far-R*1.2)*(1-Math.pow(1-q,2.2));wd=R*.5+q*R*1.2;wb=sAm*Math.exp(-sT/(DU*.48));if(DU>5000)wb*=sm(0,2500,sT)}
+  /* 2. sayfaya geçiş: tepe ERİTİLMEZ (onlarca çizgi bir anda akıp gidiyordu). Tepeli ve düz desen yerinde durur, biri solarken diğeri belirir. */
+  var pass,wt,tk;
+  for(pass=0;pass<2;pass++){
+  wt=pass?hm:hf;if(wt<=.003)continue;tk=pass?0:1;
   for(j=0;j<ny;j++)this.rA[j]=Math.sin(j*cs*.007*ks+p0);
   for(i=0;i<nx;i++)this.cA[i]=Math.sin(i*cs*.006*ks-p0*1.3+1.1);
   for(j=0;j<ny;j++){y=j*cs;
     for(i=0;i<nx;i++){x=i*cs;id=j*nx+i;
       n=(Math.sin(x*.011*ks+p1+1.6*this.rA[j])+Math.sin(y*.0093*ks-p2+1.4*this.cA[i])+.6*Math.sin((x+y)*.0052*ks+p3))*nA;
-      e=dd[id]-Rp;if(e<0)e=0;u=e/sg;q=1+u*u;h=A/(q*Math.sqrt(Math.sqrt(q)));
-      if(sw){q=(dd[id]-rw)/wd;if(q<3&&q>-3)h+=wb*hf*Math.exp(-q*q)}
+      e=dd[id]-Rp;if(e<0)e=0;u=e/sg;q=1+u*u;h=tk*A/(q*Math.sqrt(Math.sqrt(q)));
+      if(sw){q=(dd[id]-rw)/wd;if(q<3&&q>-3)h+=wb*tk*Math.exp(-q*q)}
       g[id]=n+h+ph}}
   /* çizgiler: marching squares, tam sayı seviyeleri */
   var sN=this.sN,sI=this.sI,a,b,cc,d,mn,mx,k0,k1,m,x0,x1,y0,y1,tx,ry,bx,ly,S;
@@ -13936,10 +13940,11 @@ Field.prototype.draw=function(c,lv,t,o){
     }
   }
   c.lineCap="butt";c.lineJoin="miter";c.strokeStyle=F;
-  c.globalAlpha=Math.min(1,.24+.22*lv+.5*pl);c.lineWidth=1;c.beginPath();
+  c.globalAlpha=Math.min(1,.24+.22*lv+.5*pl)*wt;c.lineWidth=1;c.beginPath();
   for(i=0;i<sN.length;i+=4){c.moveTo(sN[i],sN[i+1]);c.lineTo(sN[i+2],sN[i+3])}c.stroke();
-  c.globalAlpha=Math.min(1,.5+.28*lv+.5*pl);c.lineWidth=1.5;c.beginPath();
+  c.globalAlpha=Math.min(1,.5+.28*lv+.5*pl)*wt;c.lineWidth=1.5;c.beginPath();
   for(i=0;i<sI.length;i+=4){c.moveTo(sI[i],sI[i+1]);c.lineTo(sI[i+2],sI[i+3])}c.stroke();
+  }
   /* daire çevresi sakin kalsın; başlık ve hafta şeridi çizgilerden ayrışsın.
      Maske bir kez ayrı tuvale çizilir, her karede tek drawImage ile uygulanır (eskiden her karede 3 tam ekran gradyan dolgusu vardı). */
   c.globalAlpha=1;c.globalCompositeOperation="destination-out";
@@ -14235,17 +14240,26 @@ function step(dt){
   }else bub.length=0;
 }
 function busy(){
-  return S.hold||S.lv!==S.p||S.amp>.05||bub.length||parts.length||rings.length||
+  return S.hold||hzM!==hzHP||S.lv!==S.p||S.amp>.05||bub.length||parts.length||rings.length||
     Math.abs((S.done?1:0)-S.dA)>.001||(S.done&&S.ck<1)||(!S.done&&S.ck>0)||S.pt<1500||S.kk>0||performance.now()<S.until;
 }
 function live(){return(STARS||CONT)&&!RM&&!document.hidden&&root.classList.contains("hab")}   /* yıldızlar göz kırpsın */
 function active(){return root.classList.contains("hab")&&(busy()||live())}
 function pulse(){var t=S.pt;return t>3000?0:Math.min(1,(1-Math.exp(-t/45))*Math.exp(-t/380)*1.6)}
+/* arka plan geçiş değeri: hzHP'yi iki kademeli yumuşatmayla izler (ani başlamaz, ani durmaz) */
+function bgEase(dt){
+  if(RM){hzM=hzM1=hzHP;return}
+  var k=1-Math.exp(-dt/170);hzM1+=(hzHP-hzM1)*k;hzM+=(hzM1-hzM)*k;
+  if(Math.abs(hzHP-hzM)<.002&&Math.abs(hzHP-hzM1)<.002)hzM=hzM1=hzHP;
+}
 function skDraw(t,dt){
-  var FD=STARS&&hzHP>.5&&FIELD2&&FIELD2.ok?FIELD2:FIELD;
+  bgEase(dt);
+  /* yıldız teması: iki ayrı alan var, ortada solarak değişir */
+  if(STARS){var op=Math.abs(hzM-.5)*2;skcv.style.opacity=(op*op*(3-2*op)).toFixed(3)}
+  var FD=STARS&&hzM>.5&&FIELD2&&FIELD2.ok?FIELD2:FIELD;
   if(!FD||!FD.ok||!FW)return;
   skc.setTransform(skd,0,0,skd,0,0);skc.clearRect(-30,-30,FW+60,FH+60);skc.translate(S.jx,S.jy);
-  FD.draw(skc,S.lv,t,{dt:dt,pulse:pulse(),col:HC,rm:RM,hold:S.hold&&!S.lock,pt:S.pt,streak:SK,kick:S.kk,hp:hzHP});
+  FD.draw(skc,S.lv,t,{dt:dt,pulse:pulse(),col:HC,rm:RM,hold:S.hold&&!S.lock,pt:S.pt,streak:SK,kick:S.kk,hp:hzM});
 }
 /* DÖNGÜ: tek zincir. Eskiden frame() başında raf=0 yapılıyordu; commit() → wake() çağrısı frame içinden
    yeni bir zincir başlatıyordu, her tamamlamada bir zincir daha eklenip animasyon katlanarak hızlanıyordu.
@@ -14266,7 +14280,7 @@ function wake(ms){if(ms)S.until=Math.max(S.until,performance.now()+ms);if(!raf&&
 /* tema uygula */
 function applyTh(){
   var th=readTh();STARS=th==="stars";CONT=th==="contour";pg.setAttribute("data-hth",th);
-  FIELD=STARS?PaceStars.create():CONT?PaceContour.create():null;FIELD2=null;
+  FIELD=STARS?PaceStars.create():CONT?PaceContour.create():null;FIELD2=null;if(skcv)skcv.style.opacity="";
   if(!STARS&&!CONT&&skc&&skcv.width)skc.clearRect(0,0,skcv.width,skcv.height);
   tN=-1;colors();if(root.classList.contains("hab")&&pg.clientWidth)size();else draw();
   ui();ticks();wake(500);
@@ -14356,7 +14370,7 @@ wk.addEventListener("click",function(e){
 /* alt bölge sayfaları: parmağı izleyen, yaylı (spring) ve uçlarda iOS gibi esneyen dikey geçiş.
    0 = hafta çizgisi, 1 = bulunduğumuz ay.
    hzQ = anlık konum (0..1; uçlarda taşabilir → lastik etkisi), hzP = hedef sayfa, hzV = hız (sayfa/sn). */
-var hzP=0,hzN=2,hzSw=0,hzG=null,hzW=0,hzQ=0,hzV=0,hzTgt=0,hzRaf=0,hzLast=0,hzHP=0,hzK=0,hzC2=0,
+var hzP=0,hzN=2,hzSw=0,hzG=null,hzW=0,hzQ=0,hzV=0,hzTgt=0,hzRaf=0,hzLast=0,hzHP=0,hzM=0,hzM1=0,hzK=0,hzC2=0,
     HZD=170,                      /* bir sayfa geçişi için parmak yolu (px) */
     HZR=120,                      /* lastik etkisinin en çok uzayabileceği mesafe (px) */
     hzZ=document.createElement("div");
@@ -14385,11 +14399,6 @@ function hzApply(){
   ps.setProperty("--yw",(-hp*30+ov).toFixed(2)+"px");              /* tarih alanı: lastik etkisi burada */
   ps.setProperty("--y1",((1-hp)*30+ov).toFixed(2)+"px");
   ps.setProperty("--s0",(1-hp*.06).toFixed(4));
-  if(skcv){
-    /* yıldız teması: iki ayrı alan var, ortada kısa bir geçişle değişir */
-    if(STARS)skcv.style.opacity=Math.min(1,Math.abs(hp-.5)*3).toFixed(3);
-    else if(skcv.style.opacity!=="")skcv.style.opacity="";
-  }
   if(hzRaf||hzG)wake(140);
 }
 /* yay: sabit adımlarla entegre edilir, kare süresinden bağımsız ve kararlı */
@@ -14428,7 +14437,7 @@ function hzGo(i,quiet){
   i=Math.max(0,Math.min(hzN-1,i));
   var ch=hzSet(i,quiet);hzLaunch(i,0);return ch;
 }
-function hzReset(){hzStop();hzG=null;hzSet(0,true);hzMonth();hzQ=0;hzV=0;hzTgt=0;hzApply()}
+function hzReset(){hzStop();hzG=null;hzSet(0,true);hzMonth();hzM=hzM1=0;hzQ=0;hzV=0;hzTgt=0;hzApply()}
 hzZ.querySelector(".hbdots").addEventListener("click",function(e){var r=this.getBoundingClientRect();hzGo(e.clientY<r.top+r.height/2?0:1)});
 hzZ.addEventListener("pointerdown",function(e){
   if(e.pointerType==="mouse"&&e.button>0)return;
