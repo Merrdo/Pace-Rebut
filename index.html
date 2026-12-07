@@ -4727,7 +4727,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
     <canvas class="hbsk" id="hbsk" aria-hidden="true"></canvas>
     <div class="hbtint" id="hbtint" aria-hidden="true"></div>
     <header class="hbtop">
-      <h2 class="hbtt" id="hbtt">Sabah yürüyüşü</h2>
+      <h2 class="hbtt" id="hbtt" role="button" tabindex="0">Sabah yürüyüşü</h2>
       <p class="hbsub" id="hbsub"></p>
     </header>
     <button class="hbadd" id="hbadd" type="button" aria-label="Yeni alışkanlık"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -4793,6 +4793,30 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
     <footer class="hwft"><button class="hwgo" id="hwgo" type="button" disabled>Devam</button></footer>
   </section>
   <!-- <<< HABITS YENİ -->
+  <!-- HABITS DETAY >>> (başlığa dokununca açılan alışkanlık sayfası) -->
+  <section class="kmpz" id="kmhe" aria-label="Alışkanlık" aria-hidden="true">
+    <button class="hebk" id="hebk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="hesc" id="hesc">
+      <textarea class="henm" id="henm" rows="1" maxlength="40" spellcheck="false" autocapitalize="sentences" enterkeyhint="done" aria-label="Alışkanlık adı (değiştirmek için dokun)"></textarea>
+      <p class="hesub" id="hesub"></p>
+      <div class="herow">
+        <div><b>Alarm</b><small id="heas"></small></div>
+        <button class="hetg" id="heal" type="button" role="switch" aria-checked="false" aria-label="Alarm"><i></i></button>
+      </div>
+      <div class="heal" id="hebox"><div>
+        <input class="hetm" id="hetm" type="time" aria-label="Alarm saati">
+        <div class="hech" id="hech"></div>
+      </div></div>
+      <div class="herow" id="henr">
+        <div><b>Bildirim</b><small id="hens"></small></div>
+        <button class="hetg" id="hent" type="button" role="switch" aria-checked="false" aria-label="Bildirim"><i></i></button>
+      </div>
+      <p class="henote" id="henote" hidden></p>
+      <button class="hedel" id="hedel" type="button">Alışkanlığı sil</button>
+      <p class="hedn" id="hedn"></p>
+    </div>
+  </section>
+  <!-- <<< HABITS DETAY -->
   <!-- HABITS AYARLAR >>> (Habits > Hub > Ayarlar > Temalar; Habits'e özel, genel Ayarlar ile ilgisi yok. Silmek için bu bölümü ve "habits-set-css/js" bloklarını kaldır) -->
   <section class="kmpz" id="kmhs" aria-label="Habits ayarları" aria-hidden="true">
     <div class="kmtop"></div>
@@ -14414,6 +14438,9 @@ function open(){
 }
 function close(){press(false);menu(false);root.classList.remove("hab");pg.setAttribute("aria-hidden","true");snd("leave")}
 hb.onclick=open;
+function openDetail(){if(Date.now()-hzSw<350||hsRaf||hzP)return;menu(false);press(false);vib(6);snd("ui","nav");document.dispatchEvent(new CustomEvent("pace-habit-open"))}
+$("hbtt").addEventListener("click",openDetail);
+$("hbtt").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail()}});
 $("hbadd").onclick=function(){vib(6);snd("ui","add");try{document.dispatchEvent(new CustomEvent("pace-habit-add"))}catch(e){}};
 hbb.onclick=function(){var o=!hub.classList.contains("on");menu(o);vib(6);snd("ui",o?"open":"close")};
 scr.onclick=function(){menu(false);snd("ui","close")};
@@ -14623,13 +14650,13 @@ ring.addEventListener("keyup",function(e){if(e.key===" "||e.key==="Enter")press(
 ring.addEventListener("blur",function(){press(false)});
 
 document.addEventListener("keydown",function(e){
-  if(e.key!=="Escape"||!root.classList.contains("hab")||root.classList.contains("st")||root.classList.contains("hset")||root.classList.contains("hnew"))return;
+  if(e.key!=="Escape"||!root.classList.contains("hab")||root.classList.contains("st")||root.classList.contains("hset")||root.classList.contains("hnew")||root.classList.contains("hed"))return;
   if(hub.classList.contains("on"))menu(false);else close();
 });
 /* Ayarlar Habits'in üstünden açılır; kapanırken Habits'in altında kalmaması için ayarlar katmanı yükseltilir */
 var uT=0;
 new MutationObserver(function(){
-  var cv2=root.classList.contains("hnew");
+  var cv2=root.classList.contains("hnew")||root.classList.contains("hed");
   if(cv2!==!!coverT){clearTimeout(coverT);coverT=0;
     if(cv2)coverT=setTimeout(function(){covered=true},900);else{covered=false;wake()}}
   if(!root.classList.contains("hab")&&!root.classList.contains("habu"))return;
@@ -14649,6 +14676,11 @@ window.PaceHabits={
   add:function(name,color,o){o=o||{};var id="h"+Date.now().toString(36),h={id:id,name:String(name||"Yeni görev"),color:color||"#ff90e8",done:{},u:Date.now()};
     if(Array.isArray(o.days))h.days=o.days.slice();if(o.time){h.time=String(o.time);h.notify=!!o.notify}
     D.list.push(h);D.cur=id;save();if(root.classList.contains("hab")){snap();wake()}return id},
+  update:function(id,o){for(var i=0;i<D.list.length;i++){var h=D.list[i];if(h.id!==id)continue;
+    for(var k in o)h[k]=o[k];h.u=Date.now();save();ui();return true}return false},
+  remove:function(id){if(D.list.length<2)return false;
+    for(var i=0;i<D.list.length;i++){if(D.list[i].id!==id)continue;
+      D.list.splice(i,1);if(D.cur===id)D.cur=D.list[Math.min(i,D.list.length-1)].id;save();S.sel="";snap();wake(600);return true}return false},
   select:function(id){for(var i=0;i<D.list.length;i++)if(D.list[i].id===id){D.cur=id;save();snap();wake();return true}return false}
 };
 var th0=readTh();STARS=th0==="stars";CONT=th0==="contour";if(STARS){FIELD=PaceStars.create();pg.setAttribute("data-hth","stars")}else if(CONT){FIELD=PaceContour.create();pg.setAttribute("data-hth","contour")}
@@ -14906,6 +14938,79 @@ function close(){
 }
 function isOpen(){return root.classList.contains("hnew")}
 
+/* ---------- alışkanlık sayfası (başlığa dokununca) ---------- */
+var EP=$("kmhe"),EID="",ENOTE="",EBUSY=false,armT=0;
+function eh(){var l=PaceHabits.list();for(var i=0;i<l.length;i++)if(l[i].id===EID)return l[i];return null}
+function eSave(o){if(PaceHabits.update(EID,o))poke()}
+function eGrow(){var t=$("henm");t.style.height="auto";if(t.scrollHeight)t.style.height=t.scrollHeight+"px"}
+function eDisarm(){clearTimeout(armT);$("hedel").classList.remove("arm");$("hedel").textContent="Alışkanlığı sil";
+  var one=PaceHabits.list().length<2;$("hedel").disabled=one;$("hedn").textContent=one?"Tek alışkanlığın bu. Silmek için önce yeni bir tane ekle.":""}
+function ePaint(){
+  var h=eh();if(!h)return;
+  var on=/^\d\d:\d\d$/.test(h.time||""),nt=on&&!!h.notify,d=Array.isArray(h.days)?h.days.slice().sort(function(a,b){return a-b}):PRE[0][1],txt="",i;
+  for(i=0;i<PRE.length;i++)if(same(d,PRE[i][1]))txt=PRE[i][0];
+  var n=Object.keys(h.done||{}).length;
+  $("hesub").textContent=(txt||d.map(function(x){return DN[x]}).join(", "))+" · "+(n?n+" gün tamamlandı":"Henüz tamamlanmadı");
+  $("heal").setAttribute("aria-checked",on?"true":"false");$("hebox").classList.toggle("on",on);
+  $("heas").textContent=on?"Her planlı günde "+h.time:"Saat belirlenmedi";
+  if(on&&$("hetm").value!==h.time)$("hetm").value=h.time;
+  [].forEach.call($("hech").children,function(b){b.classList.toggle("on",b.dataset.t===h.time)});
+  $("hent").disabled=!on;$("henr").classList.toggle("off",!on);$("hent").setAttribute("aria-checked",nt?"true":"false");
+  $("hens").textContent=!on?"Önce alarmı aç":nt?"Saat gelince telefona bildirim gelir":"Kapalı";
+  $("henote").hidden=!ENOTE;$("henote").textContent=ENOTE;
+}
+function eOpen(){
+  var h=PaceHabits.current();EID=h.id;ENOTE="";$("henm").value=h.name;eDisarm();ePaint();$("hesc").scrollTop=0;
+  root.classList.add("hed");EP.setAttribute("aria-hidden","false");eGrow();
+}
+function eClose(){
+  try{document.activeElement&&EP.contains(document.activeElement)&&document.activeElement.blur()}catch(e){}
+  eDisarm();root.classList.remove("hed");EP.setAttribute("aria-hidden","true");
+}
+$("hech").innerHTML=TP.map(function(p){return'<button type="button" data-t="'+p[1]+'">'+p[0]+'</button>'}).join("");
+document.addEventListener("pace-habit-open",eOpen);
+$("hebk").addEventListener("click",function(){snd("ui","back");vib(6);eClose()});
+/* ad: yazdıkça kaydedilir; boş bırakılırsa eski ad geri gelir */
+$("henm").addEventListener("input",function(){
+  if(/[\r\n]/.test(this.value))this.value=this.value.replace(/[\r\n]+/g," ");eGrow();
+  var v=this.value.trim();if(v)eSave({name:v});
+});
+$("henm").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();this.blur()}});
+$("henm").addEventListener("blur",function(){var h=eh();if(h){this.value=h.name;eGrow()}});
+$("heal").addEventListener("click",function(){
+  var h=eh();if(!h)return;var on=!!h.time;ENOTE="";
+  eSave(on?{time:"",notify:false}:{time:"08:00"});snd("ui",on?"off":"on");vib(6);ePaint();
+});
+$("hetm").addEventListener("input",function(){if(this.value){eSave({time:this.value.slice(0,5)});ePaint()}});
+$("hech").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;eSave({time:b.dataset.t});snd("ui","on");vib(5);ePaint()});
+$("hent").addEventListener("click",function(){
+  var h=eh(),id=EID;if(!h||!h.time||EBUSY)return;ENOTE="";
+  if(h.notify){eSave({notify:false});snd("ui","off");vib(6);ePaint();return}
+  EBUSY=true;
+  var srv=!!(window.PacePush&&PacePush.ensure&&hasSession());
+  (srv?PacePush.ensure():askPerm().then(function(p){return p==="granted"?"local":p})).then(function(r){
+    EBUSY=false;var ok=r==="ok"||r==="local";
+    if(ok){if(PaceHabits.update(id,{notify:true}))poke()}
+    snd("ui",ok?"on":"off");vib(ok?[8,30,8]:20);
+    if(id!==EID)return;
+    ENOTE=r==="local"?"Giriş yapmadığın için bildirim yalnızca uygulama açıkken gelir.":ok?"":
+      r==="denied"?"Bildirim izni kapalı. Telefon ya da tarayıcı ayarlarından Pace için bildirimi açman gerekiyor.":
+      r==="unsupported"||r==="ios"?"iPhone'da bildirim için uygulamayı “Ana Ekrana Ekle” ile kurup oradan açmalısın.":
+      r==="login"?"Bildirimler için hesabınla giriş yapmış olman gerekir.":"Bildirim açılamadı.";
+    ePaint();
+  },function(){EBUSY=false});
+});
+/* silme: iki dokunuşla */
+$("hedel").addEventListener("click",function(){
+  var b=this;
+  if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Silmek için tekrar dokun";$("hedn").textContent="Tüm geçmişi de silinir, geri alınamaz.";vib(12);snd("ui","on");armT=setTimeout(eDisarm,3500);return}
+  var x=J("dd-habits-x",{});
+  if(!PaceHabits.remove(EID))return;
+  x[EID]=Date.now();try{localStorage.setItem("dd-habits-x",JSON.stringify(x))}catch(e){}
+  poke();vib([10,40,18]);snd("undo");eClose();
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&root.classList.contains("hed")){e.preventDefault();e.stopPropagation();eClose()}},true);
+
 build();
 wheel($("hwh"),"h",23);wheel($("hwm"),"m",59);
 document.addEventListener("pace-habit-add",open);
@@ -14985,7 +15090,7 @@ function localDoc(){
   if(D&&Array.isArray(D.list))D.list.forEach(function(x){if(!x||!x.id)return;
     var o={id:x.id,name:String(x.name||""),time:x.time||"",notify:!!x.notify,u:x.u||0};if(Array.isArray(x.days))o.days=x.days;h.push(o)});
   for(k in m)if(k>=lim)d[k]=m[k];
-  return{h:h,d:d,x:{}}}
+  return{h:h,d:d,x:J("dd-habits-x",{})}}
 function mergeDoc(a,b){
   var map={},lim=keepFrom(),x={},d={},k,id;
   (b.h||[]).concat(a.h||[]).forEach(function(it){if(!it||!it.id)return;var c=map[it.id];if(!c||(it.u||0)>=(c.u||0))map[it.id]=it});
@@ -15020,6 +15125,47 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)hSyn
 window.addEventListener("online",function(){hSync()});
 })();
 </script>
+<style id="habits-edit-css">
+/* HABITS DETAY: tam ekran alışkanlık sayfası */
+#kmd #kmhe{z-index:11;--bg:#f4f2ee;--fg:#111;--dim:#8a8782;--k:17,17,17;--red:#d12f35;background:var(--bg);color:var(--fg)}
+html[data-theme=dark] #kmd #kmhe{--bg:#000;--fg:#fff;--dim:#9d9d9d;--k:255,255,255;--red:#ff7b81}
+#kmd.hed #kmhe{transform:none;visibility:visible;transition-delay:0s}
+#kmhe .hebk{position:absolute;z-index:2;left:24px;top:max(56px,7lvh);width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--k),.18);display:grid;place-items:center;color:var(--fg);transition:transform .5s var(--sp)}
+#kmhe .hebk:active{transform:scale(.88)}
+#kmhe .hebk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#kmhe .hesc{position:absolute;left:0;right:0;top:calc(max(56px,7lvh) + 62px);bottom:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:18px 28px calc(env(safe-area-inset-bottom,0px) + 40px);display:flex;flex-direction:column}
+#kmhe .hesc>*{flex:none}
+#kmhe .henm{display:block;width:100%;box-sizing:border-box;margin:0;padding:0 0 6px;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:var(--fg);caret-color:var(--fg);font:800 40px/1.1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.02em;outline:none;resize:none;overflow:hidden;-webkit-user-select:text;user-select:text;transition:border-color .25s}
+#kmhe .henm:focus{border-bottom-color:rgba(var(--k),.3)}
+#kmhe .hesub{margin:8px 0 34px;font:500 14px/1.35 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmhe .herow{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid rgba(var(--k),.1);transition:opacity .3s}
+#kmhe .herow>div{flex:1;min-width:0}
+#kmhe .herow b{display:block;font:700 19px/1.15 "Baloo 2",ui-rounded,system-ui,sans-serif}
+#kmhe .herow small{display:block;margin-top:3px;font:500 13.5px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmhe .herow.off{opacity:.45}
+#kmhe .hetg{position:relative;flex:none;width:56px;height:34px;border-radius:999px;border:1px solid rgba(var(--k),.2);background:rgba(var(--k),.06);transition:background .3s,border-color .3s}
+#kmhe .hetg i{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:rgba(var(--k),.45);transition:transform .45s var(--sp),background .3s}
+#kmhe .hetg[aria-checked=true]{background:var(--fg);border-color:var(--fg)}
+#kmhe .hetg[aria-checked=true] i{transform:translateX(22px);background:var(--bg)}
+#kmhe .heal{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility 0s .5s}
+#kmhe .heal.on{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+#kmhe .heal>div{overflow:hidden;min-height:0}
+#kmhe .hetm{display:block;width:100%;box-sizing:border-box;height:88px;margin:0;padding:0;border:0;border-radius:24px;background:rgba(var(--k),.05);color:var(--fg);font:800 52px/88px "Baloo 2",ui-rounded,system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none;outline:none}
+#kmhe .hetm::-webkit-date-and-time-value{text-align:center;margin:0}
+#kmhe .hech{display:flex;justify-content:space-between;gap:8px;padding:12px 0 20px}
+#kmhe .hech button{flex:1;padding:9px 0;border-radius:999px;border:1px solid rgba(var(--k),.16);background:transparent;color:var(--fg);font:600 13px Inter,system-ui,sans-serif;transition:background .25s,color .25s}
+#kmhe .hech button.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+#kmhe .henote{margin:0;padding:12px 14px;border-radius:14px;background:rgba(var(--k),.05);font:500 13.5px/1.4 Inter,system-ui,sans-serif}
+#kmhe .henote[hidden]{display:none}
+#kmhe .hedel{margin-top:auto;height:56px;border-radius:28px;border:1px solid color-mix(in srgb,var(--red) 35%,transparent);background:transparent;color:var(--red);font:700 16px Inter,system-ui,sans-serif;transition:background .25s,color .25s,transform .4s var(--sp)}
+#kmhe .hedel:active{transform:scale(.97)}
+#kmhe .hedel.arm{background:var(--red);border-color:var(--red);color:var(--bg)}
+#kmhe .hedel:disabled{opacity:.35}
+#kmhe .hedn{margin:10px 0 0;min-height:1.3em;text-align:center;font:500 12.5px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmhab .hbtt{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+#kmhab .hbtt:active{opacity:.5}
+#kmhab[data-hp="1"] .hbtt{pointer-events:none}
+</style>
 <style id="habits-sound-css">
 /* HABITS SES: Ayarlar > Sesler sayfası (Habits'in üstünden açılır, #kmd.hsnd) */
 #kmd #kmhn{z-index:10}
