@@ -4804,9 +4804,15 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
         <button class="hetg" id="heal" type="button" role="switch" aria-checked="false" aria-label="Alarm"><i></i></button>
       </div>
       <div class="heal" id="hebox"><div>
-        <div class="hewl">
-          <span class="hesel" aria-hidden="true"></span>
-          <div class="hewh" id="heh" tabindex="0" aria-label="Saat"></div><span class="hecl" aria-hidden="true">:</span><div class="hewh" id="hem" tabindex="0" aria-label="Dakika"></div>
+        <div class="hecard" id="hecard">
+          <button class="hebig" id="hebig" type="button" aria-expanded="false" aria-label="Alarm saatini ayarla"></button>
+          <div class="hepn">
+            <div class="hewl">
+              <span class="hesel" aria-hidden="true"></span>
+              <div class="hewh" id="heh" tabindex="0" aria-label="Saat"></div><span class="hecl" aria-hidden="true">:</span><div class="hewh" id="hem" tabindex="0" aria-label="Dakika"></div>
+            </div>
+            <button class="heok" id="heok" type="button">Tamam</button>
+          </div>
         </div>
         <div class="hech" id="hech"></div>
       </div></div>
@@ -14965,6 +14971,7 @@ function eBind(el,part){
   el.addEventListener("click",function(e){var i=[].indexOf.call(el.children,e.target);if(i<0)return;el._p=0;setWheel(el,i,true)});
   el.addEventListener("keydown",function(e){if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;e.preventDefault();el._p=0;setWheel(el,Math.round(el.scrollTop/RH)+(e.key==="ArrowDown"?1:-1),false)});
 }
+function eEdit(on){$("hecard").classList.toggle("ed",on);$("hebig").setAttribute("aria-expanded",on?"true":"false")}
 function ePaint(){
   var h=eh();if(!h)return;
   var on=/^\d\d:\d\d$/.test(h.time||""),nt=on&&!!h.notify,d=Array.isArray(h.days)?h.days.slice().sort(function(a,b){return a-b}):PRE[0][1],txt="",i;
@@ -14973,14 +14980,14 @@ function ePaint(){
   $("hesub").textContent=(txt||d.map(function(x){return DN[x]}).join(", "))+" · "+(n?n+" gün tamamlandı":"Henüz tamamlanmadı");
   $("heal").setAttribute("aria-checked",on?"true":"false");$("hebox").classList.toggle("on",on);
   $("heas").textContent=on?"Her planlı günde "+h.time:"Saat belirlenmedi";
-  if(on)eMark(h.time);
+  if(on){eMark(h.time);$("hebig").textContent=h.time}
   [].forEach.call($("hech").children,function(b){b.classList.toggle("on",b.dataset.t===h.time)});
   $("hent").disabled=!on;$("henr").classList.toggle("off",!on);$("hent").setAttribute("aria-checked",nt?"true":"false");
   $("hens").textContent=!on?"Önce alarmı aç":nt?"Saat gelince telefona bildirim gelir":"Kapalı";
   $("henote").hidden=!ENOTE;$("henote").textContent=ENOTE;
 }
 function eOpen(){
-  var h=PaceHabits.current();EID=h.id;ENOTE="";$("henm").value=h.name;eDisarm();ePaint();$("hesc").scrollTop=0;
+  var h=PaceHabits.current();EID=h.id;ENOTE="";$("henm").value=h.name;eEdit(false);eDisarm();ePaint();$("hesc").scrollTop=0;
   root.classList.add("hed");EP.setAttribute("aria-hidden","false");eGrow();eWheel(false);
 }
 function eClose(){
@@ -14999,10 +15006,12 @@ $("henm").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDe
 $("henm").addEventListener("blur",function(){var h=eh();if(h){this.value=h.name;eGrow()}});
 $("heal").addEventListener("click",function(){
   var h=eh();if(!h)return;var on=!!h.time;ENOTE="";
-  eSave(on?{time:"",notify:false}:{time:"08:00"});snd("ui",on?"off":"on");vib(6);ePaint();eWheel(false);
+  eEdit(false);eSave(on?{time:"",notify:false}:{time:"08:00"});snd("ui",on?"off":"on");vib(6);ePaint();eWheel(false);
 });
 (function(){var a="",b="",i;for(i=0;i<24;i++)a+="<div>"+p2(i)+"</div>";for(i=0;i<60;i++)b+="<div>"+p2(i)+"</div>";$("heh").innerHTML=a;$("hem").innerHTML=b})();
 eBind($("heh"),0);eBind($("hem"),1);
+$("hebig").addEventListener("click",function(){eWheel(false);eEdit(true);snd("ui","open");vib(6)});
+$("heok").addEventListener("click",function(){eEdit(false);snd("ui","close");vib(6)});
 $("hech").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;eSave({time:b.dataset.t});snd("ui","on");vib(5);ePaint();eWheel(true)});
 $("hent").addEventListener("click",function(){
   var h=eh(),id=EID;if(!h||!h.time||EBUSY)return;ENOTE="";
@@ -15171,7 +15180,16 @@ html[data-theme=dark] #kmd #kmhe{--bg:#000;--fg:#fff;--dim:#9d9d9d;--k:255,255,2
 #kmhe .heal{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility 0s .5s}
 #kmhe .heal.on{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
 #kmhe .heal>div{overflow:hidden;min-height:0}
-#kmhe .hewl{position:relative;display:flex;justify-content:center;align-items:center;gap:8px;height:156px;border-radius:24px;background:rgba(var(--k),.05)}
+/* saat kartı: kapalıyken büyük saat; dokununca aynı kartın içi çarka dönüşür */
+#kmhe .hecard{position:relative;height:88px;overflow:hidden;border-radius:24px;background:rgba(var(--k),.05);transition:height .55s var(--ease)}
+#kmhe .hecard.ed{height:224px}
+#kmhe .hebig{position:absolute;left:0;right:0;top:0;height:88px;border:0;background:transparent;color:var(--fg);font:800 52px/88px "Baloo 2",ui-rounded,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;transition:opacity .3s var(--ease) .1s,transform .45s var(--ease) .1s,visibility 0s}
+#kmhe .hecard.ed .hebig{opacity:0;transform:scale(1.18);visibility:hidden;transition:opacity .2s,transform .35s var(--ease),visibility 0s .35s}
+#kmhe .hepn{position:absolute;left:0;right:0;top:0;padding-top:4px;opacity:0;transform:scale(.9);visibility:hidden;transition:opacity .2s,transform .35s var(--ease),visibility 0s .35s}
+#kmhe .hecard.ed .hepn{opacity:1;transform:none;visibility:visible;transition:opacity .35s var(--ease) .12s,transform .5s var(--ease) .08s,visibility 0s}
+#kmhe .hewl{position:relative;display:flex;justify-content:center;align-items:center;gap:8px;height:156px}
+#kmhe .heok{display:block;height:44px;margin:6px auto 0;padding:0 34px;border-radius:22px;border:0;background:var(--fg);color:var(--bg);font:700 15px Inter,system-ui,sans-serif;transition:transform .4s var(--sp)}
+#kmhe .heok:active{transform:scale(.94)}
 #kmhe .hewh{position:relative;width:92px;height:156px;box-sizing:border-box;padding:52px 0;overflow-y:scroll;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;touch-action:pan-y;outline:none;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
 #kmhe .hewh::-webkit-scrollbar{display:none}
 #kmhe .hewh div{height:52px;display:grid;place-items:center;scroll-snap-align:center;font:800 40px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:rgba(var(--k),.28);-webkit-user-select:none;user-select:none;transition:color .15s}
