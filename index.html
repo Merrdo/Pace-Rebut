@@ -13643,11 +13643,11 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 #kmhab .hbsoon{position:absolute;left:50%;bottom:var(--hzb);height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translate(-50%,calc(26px + var(--dy)));opacity:0;transition:transform .6s var(--ease),opacity .45s var(--ease)}
 #kmhab .hbzn[data-p="1"] .hbsoon{transform:translate(-50%,var(--dy));opacity:1;transition-delay:.06s}
 #kmhab .hbsoon span{display:block;padding:11px 22px 10px;border-radius:999px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--dim);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 17%,transparent)}
-#kmhab .hbdots{position:absolute;left:min(calc(50% + 147px),calc(100% - 26px));bottom:var(--hzb);width:26px;display:flex;flex-direction:column;align-items:center;z-index:1}
-#kmhab .hbdots button{width:26px;height:30px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#kmhab .hbdots i{display:block;width:4px;height:4px;border-radius:2px;background:var(--fg);opacity:.22;transition:height .5s var(--sp),opacity .35s var(--ease),transform .4s var(--sp)}
-#kmhab .hbdots button:active i{transform:scale(.75)}
-#kmhab .hbdots button[aria-selected="true"] i{height:11px;opacity:.85}
+#kmhab .hbdots{position:absolute;left:min(calc(50% + 150px),calc(100% - 26px));bottom:calc(var(--hzb) + 10px);width:26px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:1}
+#kmhab .hbdots i{display:block;width:5px;height:5px;border-radius:50%;background:var(--fg);opacity:.28;transform:scale(.9);transition:opacity .4s var(--ease),transform .5s var(--sp)}
+#kmhab .hbdots i.on{opacity:1;transform:scale(1.1)}
+/* akıcılık: geçişte hareket eden katmanlar kendi katmanında (GPU) çalışsın */
+#kmhab .hbtop,#kmhab .hbadd,#kmhab .hbhub,#kmhab .hbst,#kmhab .hbwk,#kmhab .hbsoon,#kmhab .hbsk{will-change:opacity,transform}
 /* ekran yerleşimi: başparmak rahat yetişsin diye daire ve tarih alanı biraz yukarıda */
 #kmhab .hbst{top:50%}
 /* 2. sayfa: Ekle / başlık / Hub / tamamlama dairesi gider, arka plan (desen, yıldız, kontur) aynen kalır */
@@ -14037,7 +14037,7 @@ function selKey(){return S.sel||key()}
 /* ---- durum ---- */
 var S={p:0,lv:0,hold:false,done:false,lock:false,amp:0,ph:0,dA:0,ck:0,day:"",sel:"",bk:0,until:0,pt:9999,jx:0,jy:0,kk:0,kt:0};
 /* tema: "liquid" ya da "stars" (Ayarlar > Temalar, anahtar dd-habits-theme) */
-var STARS=false,FIELD=null,skd=1,jLast="";
+var STARS=false,FIELD=null,FIELD2=null,skd=1,jLast="";
 var CONT=false,SK=0;
 function readTh(){var v="liquid";try{v=localStorage.getItem(TKEY)||"liquid"}catch(e){}return v==="stars"&&window.PaceStars?"stars":v==="contour"&&window.PaceContour?"contour":"liquid"}
 var W=0,dpr=1,FW=0,FH=0,FG="#111",TINT=.14,HC="#ff90e8",INK="#1a1512",PAL=[],bub=[],parts=[],rings=[],fxDirty=0,tN=-1,raf=0,last=0;
@@ -14067,7 +14067,9 @@ function size(){
   FW=pg.clientWidth;FH=pg.clientHeight;fx.width=Math.round(FW*dpr);fx.height=Math.round(FH*dpr);
   if((STARS||CONT)&&FW){skd=qSkd();skcv.width=Math.round(FW*skd);skcv.height=Math.round(FH*skd);
     /* düzen konumu (transform etkilemez): sahne left:50% / top:55% merkezli */
-    FIELD.build(FW,FH,st.offsetLeft,st.offsetTop,st.offsetWidth/1.3/2)}
+    FIELD.build(FW,FH,st.offsetLeft,st.offsetTop,st.offsetWidth/1.3/2);
+    /* 2. sayfa: daire yok, yalnız desen */
+    FIELD2=CONT?PaceContour.create():PaceStars.create();FIELD2.build(FW,FH,FW/2,FH/2,2)}
   TTW=-1;fitTitle();
   draw();
 }
@@ -14237,9 +14239,10 @@ function live(){return(STARS||CONT)&&!RM&&!document.hidden&&root.classList.conta
 function active(){return root.classList.contains("hab")&&(busy()||live())}
 function pulse(){var t=S.pt;return t>3000?0:Math.min(1,(1-Math.exp(-t/45))*Math.exp(-t/380)*1.6)}
 function skDraw(t,dt){
-  if(!FIELD||!FIELD.ok||!FW)return;
+  var FD=HZ&&FIELD2&&FIELD2.ok?FIELD2:FIELD;
+  if(!FD||!FD.ok||!FW)return;
   skc.setTransform(skd,0,0,skd,0,0);skc.clearRect(-30,-30,FW+60,FH+60);skc.translate(S.jx,S.jy);
-  FIELD.draw(skc,S.lv,t,{dt:dt,pulse:pulse(),col:HC,rm:RM,hold:S.hold&&!S.lock,pt:S.pt,streak:SK,kick:S.kk});
+  FD.draw(skc,S.lv,t,{dt:dt,pulse:pulse(),col:HC,rm:RM,hold:S.hold&&!S.lock,pt:S.pt,streak:SK,kick:S.kk});
 }
 /* DÖNGÜ: tek zincir. Eskiden frame() başında raf=0 yapılıyordu; commit() → wake() çağrısı frame içinden
    yeni bir zincir başlatıyordu, her tamamlamada bir zincir daha eklenip animasyon katlanarak hızlanıyordu.
@@ -14249,7 +14252,7 @@ function frame(t){
   if((STARS||CONT)&&dt<30&&!busy()){raf=requestAnimationFrame(frame);return}   /* boştayken ~30 fps */
   var wb=busy();if(last)qWatch(dt,wb);
   last=t;
-  step(dt);draw();ticks();drawFx(dt);if(STARS||CONT)skDraw(t,dt);
+  step(dt);if(!HZ){draw();ticks();drawFx(dt)}if(STARS||CONT)skDraw(t,dt);
   var jt=(S.jx||S.jy)?"translate3d("+S.jx.toFixed(2)+"px,"+S.jy.toFixed(2)+"px,0)":"";
   if(jt!==jLast){jLast=jt;ring.style.transform=jt}
   st.classList.toggle("idle",!S.done&&!S.hold&&S.p===0);
@@ -14260,7 +14263,7 @@ function wake(ms){if(ms)S.until=Math.max(S.until,performance.now()+ms);if(!raf&&
 /* tema uygula */
 function applyTh(){
   var th=readTh();STARS=th==="stars";CONT=th==="contour";pg.setAttribute("data-hth",th);
-  FIELD=STARS?PaceStars.create():CONT?PaceContour.create():null;
+  FIELD=STARS?PaceStars.create():CONT?PaceContour.create():null;FIELD2=null;
   if(!STARS&&!CONT&&skc&&skcv.width)skc.clearRect(0,0,skcv.width,skcv.height);
   tN=-1;colors();if(root.classList.contains("hab")&&pg.clientWidth)size();else draw();
   ui();ticks();wake(500);
@@ -14353,23 +14356,27 @@ var hzP=0,hzN=2,hzSw=0,hzG=null,hzW=0,
 hzZ.className="hbzn";hzZ.setAttribute("data-p","0");pg.setAttribute("data-hp","0");
 var hzC=document.createElement("div");hzC.className="hbpg2";hzC.id="hbpg2";hzC.setAttribute("aria-hidden","true");pg.insertBefore(hzC,wk);
 wk.parentNode.insertBefore(hzZ,wk);hzZ.appendChild(wk);
-hzZ.insertAdjacentHTML("beforeend",'<div class="hbsoon" aria-hidden="true"><span>Yakında</span></div><div class="hbdots" role="tablist" aria-label="Alt bölüm görünümü"><button type="button" role="tab" aria-selected="true" aria-label="Hafta" data-i="0"><i></i></button><button type="button" role="tab" aria-selected="false" aria-label="Yakında" data-i="1"><i></i></button></div>');
-var hzDots=[].slice.call(hzZ.querySelectorAll(".hbdots button")),hzSoon=hzZ.querySelector(".hbsoon");
+hzZ.insertAdjacentHTML("beforeend",'<div class="hbsoon" aria-hidden="true"><span>Yakında</span></div><div class="hbdots" role="group" aria-label="Sayfalar"><i class="on"></i><i></i></div>');
+var hzDots=[].slice.call(hzZ.querySelectorAll(".hbdots i")),hzSoon=hzZ.querySelector(".hbsoon"),hzT=0,HZ=false;
 function hzGo(i,quiet){
   i=Math.max(0,Math.min(hzN-1,i));if(i===hzP)return false;
   var fw=i>hzP;hzP=i;hzZ.setAttribute("data-p",String(i));
-  hzDots.forEach(function(b,j){b.setAttribute("aria-selected",j===i?"true":"false")});
+  hzDots.forEach(function(b,j){b.classList.toggle("on",j===i)});
   wk.setAttribute("aria-hidden",i===0?"false":"true");try{wk.inert=i!==0}catch(e){}
   hzSoon.setAttribute("aria-hidden",i===1?"false":"true");
   pg.setAttribute("data-hp",String(i));
   if(i!==0){press(false);menu(false)}
   [".hbtop",".hbadd",".hbhub",".hbst"].forEach(function(q){var el=pg.querySelector(q);if(!el)return;try{el.inert=i!==0}catch(e){}el.setAttribute("aria-hidden",i===0?"false":"true")});
   hzC.setAttribute("aria-hidden",i===1?"false":"true");
+  wake(1100);clearTimeout(hzT);
+  if(skcv&&(STARS||CONT)){skcv.style.transition="opacity .18s linear";skcv.style.opacity="0";
+    hzT=setTimeout(function(){HZ=hzP===1;skcv.style.opacity="1";wake(700)},190)}
+  else HZ=hzP===1;
   if(!quiet){vib(6);snd("ui",fw?"pgn":"pgp")}
   return true;
 }
 function hzReset(){hzGo(0,true)}
-hzZ.querySelector(".hbdots").addEventListener("click",function(e){var b=e.target.closest("button");if(b)hzGo(+b.dataset.i)});
+hzZ.querySelector(".hbdots").addEventListener("click",function(e){var r=this.getBoundingClientRect();hzGo(e.clientY<r.top+r.height/2?0:1)});
 hzZ.addEventListener("pointerdown",function(e){
   if(e.pointerType==="mouse"&&e.button>0)return;
   hzG={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),m:false};
@@ -14382,6 +14389,7 @@ hzZ.addEventListener("pointermove",function(e){
     else if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)){hzG=null;return}
     else return;
   }
+  wake(250);
   var ok=dy<0?hzP<hzN-1:hzP>0,v=ok?Math.max(-36,Math.min(36,dy*.45)):Math.max(-9,Math.min(9,dy*.14));
   hzZ.style.setProperty("--dy",v+"px");
 });
