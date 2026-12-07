@@ -4756,7 +4756,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
         <p class="hwk">Yeni alışkanlık</p>
         <h2 class="hwh">Adı ne olsun?</h2>
         <p class="hws">Kısa ve net bir isim, yapmayı kolaylaştırır.</p>
-        <div class="hwin"><input id="hwnm" type="text" maxlength="40" placeholder="Örn. Su iç" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="next" aria-label="Alışkanlık adı"><span class="hwct" id="hwct">0/40</span></div>
+        <div class="hwin"><textarea id="hwnm" rows="2" maxlength="40" placeholder="Örn. Su iç" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="next" aria-label="Alışkanlık adı"></textarea><span class="hwct" id="hwct">0/40</span></div>
         <div class="hwch" id="hwsg" aria-label="Öneriler"></div>
       </section>
       <section class="hwp" data-i="1">
@@ -14394,11 +14394,10 @@ html[data-theme=dark] #kmd #kmhw{--bg:#000;--fg:#fff;--dim:#9d9d9d;--k:255,255,2
 #kmhw .hwh{margin:0;font:800 40px/1.04 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.02em}
 #kmhw .hws{margin:12px 0 0;font:500 15.5px/1.35 Inter,system-ui,sans-serif;color:var(--dim);max-width:30ch}
 #kmhw .hwin{position:relative;margin-top:34px}
-#kmhw .hwin input{display:block;width:100%;box-sizing:border-box;padding:8px 52px 12px 0;border:0;border-bottom:1px solid var(--hl);border-radius:0;background:transparent;color:var(--fg);caret-color:var(--fg);font:800 30px/1.2 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;outline:none;transition:border-color .3s}
-#kmhw .hwin input::placeholder{color:rgba(var(--k),.3)}
-#kmhw .hwin input:focus{border-bottom-color:var(--fg)}
-#kmhw .hwin input,#kmhw .hwin input:focus{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;text-overflow:clip;overflow-x:auto;scroll-padding-right:52px}
-#kmhw .hwct{position:absolute;right:0;bottom:16px;font:500 12px Inter,system-ui,sans-serif;color:rgba(var(--k),.42);font-variant-numeric:tabular-nums}
+#kmhw .hwin textarea{display:block;width:100%;box-sizing:border-box;min-height:calc(2*1.2em + 20px);padding:8px 0 32px;margin:0;border:0;border-bottom:1px solid var(--hl);border-radius:0;background:transparent;color:var(--fg);caret-color:var(--fg);font:800 30px/1.2 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;outline:none;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;transition:border-color .3s}
+#kmhw .hwin textarea::placeholder{color:rgba(var(--k),.3)}
+#kmhw .hwin textarea:focus{border-bottom-color:var(--fg)}
+#kmhw .hwct{position:absolute;right:0;bottom:9px;font:500 12px Inter,system-ui,sans-serif;color:rgba(var(--k),.42);font-variant-numeric:tabular-nums}
 #kmhw .hwch{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 #kmhw .hwch button{padding:10px 16px;border-radius:999px;border:1px solid var(--hl);background:transparent;color:var(--fg);font:600 14px Inter,system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .3s var(--sp)}
 #kmhw .hwch button:active{transform:scale(.94)}
@@ -14600,7 +14599,7 @@ function create(){
 /* ---------- aç / kapat ---------- */
 function open(){
   ST={step:0,name:"",days:[0,1,2,3,4,5,6],timeOn:false,h:8,m:0,notify:false,perm:"",mode:""};
-  $("hwnm").value="";$("hwct").textContent="0/40";
+  $("hwnm").value="";hwGrow();$("hwct").textContent="0/40";
   $("hwre").classList.remove("on");$("hwtm").setAttribute("aria-checked","false");
   drawBg();paintSug();paintDays();paintNotif();paintSum();
   go(0,true);
@@ -14619,11 +14618,12 @@ wheel($("hwh"),"h",23);wheel($("hwm"),"m",59);
 document.addEventListener("pace-habit-add",open);
 $("hwbk").addEventListener("click",back);
 $("hwgo").addEventListener("click",next);
-$("hwnm").addEventListener("input",function(){ST.name=this.value;$("hwct").textContent=this.value.length+"/40";paintSug();paintSum();valid()});
+function hwGrow(){var t=$("hwnm");t.style.height="auto";t.style.height=t.scrollHeight+"px"}
+$("hwnm").addEventListener("input",function(){if(/[\r\n]/.test(this.value))this.value=this.value.replace(/[\r\n]+/g," ");hwGrow();ST.name=this.value;$("hwct").textContent=this.value.length+"/40";paintSug();paintSum();valid()});
 $("hwnm").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();next()}});
 $("hwsg").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
-  $("hwnm").value=b.textContent;ST.name=b.textContent;$("hwct").textContent=ST.name.length+"/40";
+  $("hwnm").value=b.textContent;hwGrow();ST.name=b.textContent;$("hwct").textContent=ST.name.length+"/40";
   paintSug();paintSum();valid();snd("tick",[].indexOf.call(this.children,b)%7);vib(5);
 });
 $("hwdy").addEventListener("click",function(e){
