@@ -13818,7 +13818,7 @@ Field.prototype.build=function(W,H,cx,cy,R){
   this.g=new Float32Array(nx*ny);this.d=new Float32Array(nx*ny);this.cA=new Float32Array(nx);this.rA=new Float32Array(ny);
   for(j=0;j<ny;j++)for(i=0;i<nx;i++){dx=i*cs-cx;dy=j*cs-cy;this.d[j*nx+i]=Math.sqrt(dx*dx+dy*dy)}
   this.far=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,H-cy),Math.hypot(W-cx,H-cy));
-  this.fl=0;this.ph=0;this.ri=-1;this.it=0;this.ok=true;
+  this.fl=0;this.ph=0;this.ri=-1;this.it=0;this.ok=true;this._mkey="";
 };
 /* beyaz dolumun ortalama yarıçapı */
 Field.prototype.front=function(lv,pl){var x=clamp((lv-.03)/.97);return this.R*(x>=1?1.003:Math.pow(x,.78))*(1+.035*(pl||0))};
@@ -13833,6 +13833,25 @@ Field.prototype.lake=function(c,r,t,amp,ph){
     if(i)c.lineTo(this.cx+Math.cos(a)*rr,this.cy+Math.sin(a)*rr);else c.moveTo(this.cx+Math.cos(a)*rr,this.cy+Math.sin(a)*rr)}
   c.closePath();
 };
+Field.prototype.mask=function(c,edge){
+  var sc=1;try{sc=c.getTransform().a||1}catch(e){}
+  sc=Math.round(sc*4)/4;
+  var key=this.W+"|"+this.H+"|"+this.cx+"|"+this.cy+"|"+this.R+"|"+sc+"|"+(edge?1:0);
+  if(this._mk&&this._mkey===key)return this._mk;
+  var W=this.W,H=this.H,cx=this.cx,cy=this.cy,R=this.R,mw=Math.ceil((W+60)*sc),mh=Math.ceil((H+60)*sc),m=this._mk||document.createElement("canvas");
+  m.width=mw;m.height=mh;var g=m.getContext("2d");if(!g)return null;
+  g.setTransform(sc,0,0,sc,30*sc,30*sc);
+  var rg=g.createRadialGradient(cx,cy,R*1.18,cx,cy,R*2.1);rg.addColorStop(0,"rgba(0,0,0,1)");rg.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=rg;g.fillRect(-30,-30,W+60,H+60);
+  if(edge){
+    var th=Math.min(180,H*.2),bh=Math.min(130,H*.15);
+    var tg=g.createLinearGradient(0,0,0,th);tg.addColorStop(0,"rgba(0,0,0,.8)");tg.addColorStop(1,"rgba(0,0,0,0)");
+    g.fillStyle=tg;g.fillRect(-30,-30,W+60,th+30);
+    var bg=g.createLinearGradient(0,H,0,H-bh);bg.addColorStop(0,"rgba(0,0,0,.85)");bg.addColorStop(1,"rgba(0,0,0,0)");
+    g.fillStyle=bg;g.fillRect(-30,H-bh,W+60,bh+30);
+  }
+  this._mk=m;this._mkey=key;return m;
+};
 Field.prototype.draw=function(c,lv,t,o){
   themeCols();
   o=o||{};if(!this.ok)return;
@@ -13846,20 +13865,22 @@ Field.prototype.draw=function(c,lv,t,o){
   this.sk+=(clamp((o.streak||0)/21)-this.sk)*(1-Math.exp(-dt/600));
   var sk=this.sk,kk=Math.min(2,o.kick||0),
       A=(22*Math.pow(lv,1.1)+17*sk*(1-.5*lv))*(1+(rm?0:.02*Math.sin(tt*.0011))+.03*kk),sg=this.L*(.08+.37*Math.max(lv,.55*sk)),Rp=R*1.25,nA=3*(1-.55*sm(0,1,lv))/2.6,
-      p0=tt*.00012,p1=tt*.00019,p2=tt*.00015,p3=tt*.0001,
+      p0=tt*.00009,p1=tt*.00014,p2=tt*.00011,p3=tt*.00007,
       sw=false,sT=-1,sAm=0,rw=0,wd=1,wb=0,ph=this.ph;
   /* boştayken ara sıra dairenin çevresinden çok hafif tek bir dalga geçer */
-  if(!rm&&lv<.02&&pt>=9999){this.it+=dt;if(this.ri<0&&this.it>8000){this.ri=0;this.it=0}}
-  if(this.ri>=0){this.ri+=dt;if(this.ri>3400)this.ri=-1}
-  if(!rm){if(pt<2600){sT=pt;sAm=6.5}else if(this.ri>=0){sT=this.ri;sAm=1.7}}
-  if(sT>=0){sw=true;q=Math.min(1,sT/2300);rw=R*1.2+(this.far-R*1.2)*(1-Math.pow(1-q,2.2));wd=R*.5+q*R*1.2;wb=sAm*Math.exp(-sT/1100)}
+  if(!rm&&lv<.02&&pt>=9999){this.it+=dt;if(this.ri<0&&this.it>22000){this.ri=0;this.it=0}}
+  if(this.ri>=0){this.ri+=dt;if(this.ri>11000)this.ri=-1}
+  /* boşta dalga çok yavaş ve yumuşak (11 sn, 22 sn'de bir); tamamlanınca biraz daha belirgin ama sakin */
+  var DU=2300;
+  if(!rm){if(pt<3400){sT=pt;sAm=6.5;DU=3000}else if(this.ri>=0){sT=this.ri;sAm=.9;DU=9000}}
+  if(sT>=0){sw=true;q=Math.min(1,sT/DU);rw=R*1.2+(this.far-R*1.2)*(1-Math.pow(1-q,2.2));wd=R*.5+q*R*1.2;wb=sAm*Math.exp(-sT/(DU*.48));if(DU>5000)wb*=sm(0,2500,sT)}
   for(j=0;j<ny;j++)this.rA[j]=Math.sin(j*cs*.007*ks+p0);
   for(i=0;i<nx;i++)this.cA[i]=Math.sin(i*cs*.006*ks-p0*1.3+1.1);
   for(j=0;j<ny;j++){y=j*cs;
     for(i=0;i<nx;i++){x=i*cs;id=j*nx+i;
       n=(Math.sin(x*.011*ks+p1+1.6*this.rA[j])+Math.sin(y*.0093*ks-p2+1.4*this.cA[i])+.6*Math.sin((x+y)*.0052*ks+p3))*nA;
-      e=dd[id]-Rp;if(e<0)e=0;u=e/sg;h=A/Math.pow(1+u*u,1.25);
-      if(sw){q=(dd[id]-rw)/wd;h+=wb*Math.exp(-q*q)}
+      e=dd[id]-Rp;if(e<0)e=0;u=e/sg;q=1+u*u;h=A/(q*Math.sqrt(Math.sqrt(q)));
+      if(sw){q=(dd[id]-rw)/wd;if(q<3&&q>-3)h+=wb*Math.exp(-q*q)}
       g[id]=n+h+ph}}
   /* çizgiler: marching squares, tam sayı seviyeleri */
   var sN=this.sN,sI=this.sI,a,b,cc,d,mn,mx,k0,k1,m,x0,x1,y0,y1,tx,ry,bx,ly,S;
@@ -13887,21 +13908,15 @@ Field.prototype.draw=function(c,lv,t,o){
       }
     }
   }
-  c.lineCap="round";c.lineJoin="round";c.strokeStyle=F;
+  c.lineCap="butt";c.lineJoin="miter";c.strokeStyle=F;
   c.globalAlpha=Math.min(1,.24+.22*lv+.5*pl);c.lineWidth=1;c.beginPath();
   for(i=0;i<sN.length;i+=4){c.moveTo(sN[i],sN[i+1]);c.lineTo(sN[i+2],sN[i+3])}c.stroke();
   c.globalAlpha=Math.min(1,.5+.28*lv+.5*pl);c.lineWidth=1.5;c.beginPath();
   for(i=0;i<sI.length;i+=4){c.moveTo(sI[i],sI[i+1]);c.lineTo(sI[i+2],sI[i+3])}c.stroke();
-  /* daire çevresi sakin kalsın; başlık ve hafta şeridi çizgilerden ayrışsın */
+  /* daire çevresi sakin kalsın; başlık ve hafta şeridi çizgilerden ayrışsın.
+     Maske bir kez ayrı tuvale çizilir, her karede tek drawImage ile uygulanır (eskiden her karede 3 tam ekran gradyan dolgusu vardı). */
   c.globalAlpha=1;c.globalCompositeOperation="destination-out";
-  var rg=c.createRadialGradient(cx,cy,R*1.18,cx,cy,R*2.1);rg.addColorStop(0,"rgba(0,0,0,1)");rg.addColorStop(1,"rgba(0,0,0,0)");
-  c.fillStyle=rg;c.fillRect(-30,-30,W+60,H+60);
-  if(o.edge!==false){
-    var tg=c.createLinearGradient(0,0,0,Math.min(180,H*.2));tg.addColorStop(0,"rgba(0,0,0,.8)");tg.addColorStop(1,"rgba(0,0,0,0)");
-    c.fillStyle=tg;c.fillRect(-30,-30,W+60,Math.min(180,H*.2)+30);
-    var bg=c.createLinearGradient(0,H,0,H-Math.min(130,H*.15));bg.addColorStop(0,"rgba(0,0,0,.85)");bg.addColorStop(1,"rgba(0,0,0,0)");
-    c.fillStyle=bg;c.fillRect(-30,H-Math.min(130,H*.15),W+60,Math.min(130,H*.15)+30);
-  }
+  var mk=this.mask(c,o.edge!==false);if(mk)c.drawImage(mk,-30,-30,W+60,H+60);
   c.globalCompositeOperation="source-over";
   /* beyaz dolum: organik kenarlı göl; kenarı çizgi gibi yayılır, dolunca tam daire */
   var fr=this.front(lv,pl),xx=clamp((lv-.03)/.97);
@@ -13917,7 +13932,7 @@ Field.prototype.draw=function(c,lv,t,o){
   }
   /* kıyı halkası: ilerleme saat yönünde ince bir kıyı çizgisi olarak çizilir, ucunda küçük bir ışık */
   var rr=R*1.17,pa=PI2*(lv>.992?1:clamp(lv));
-  c.lineCap="round";c.strokeStyle=F;c.globalAlpha=.17+.12*pl;c.lineWidth=1.2;this.ringPath(c,rr,tt,0,PI2,96);c.stroke();
+  c.lineCap="round";c.lineJoin="round";c.strokeStyle=F;c.globalAlpha=.17+.12*pl;c.lineWidth=1.2;this.ringPath(c,rr,tt,0,PI2,96);c.stroke();
   if(pa>.01){
     c.globalAlpha=1;c.lineWidth=2.2+1.6*pl;this.ringPath(c,rr,tt,0,pa,96);c.stroke();
     if(lv<.992){var ang=-Math.PI/2+pa,rt=rr*(1+.014*wob(ang,tt,5)),tx2=cx+Math.cos(ang)*rt,ty2=cy+Math.sin(ang)*rt,
@@ -14006,14 +14021,25 @@ function colors(){
   TINT=document.documentElement.getAttribute("data-theme")==="dark"?.085:.14;
   PAL=[HC,mix(HC,.42),mix(HC,.22),mix(HC,.3,[26,21,18]),mix(HC,.5,[26,21,18])];
 }
+/* Adaptif kalite: kareler sürekli beklenenden uzun sürüyorsa arka plan tuvalinin çözünürlüğü kademeli düşer (2x → 1.5x → 1x) */
+var Q={lv:0,ema:1,n:0,mn:99};
+function qSkd(){var b=Math.min(window.devicePixelRatio||1,2);return Q.lv===0?b:Q.lv===1?Math.min(b,1.5):1}
+function qWatch(dt,wasBusy){
+  if(!(STARS||CONT)||Q.lv>=2||document.hidden)return;
+  if(wasBusy&&dt>4&&dt<Q.mn)Q.mn=dt;   /* düşük güç modu gibi 30 Hz sınırlarını kalite sorunu sayma */
+  Q.ema+=(dt/(wasBusy?(Q.mn>26?33.3:16.7):33.3)-Q.ema)*.07;Q.n++;
+  if(Q.n>70&&Q.ema>1.45){Q.lv++;Q.n=0;Q.ema=1;
+    var nd=qSkd();if(Math.abs(nd-skd)>.01&&FW&&skcv){skd=nd;skcv.width=Math.round(FW*skd);skcv.height=Math.round(FH*skd)}}
+}
 function size(){
   dpr=Math.min(window.devicePixelRatio||1,3);
   W=cv.clientWidth;if(!W)return;
   cv.width=cv.height=Math.round(W*dpr);
   FW=pg.clientWidth;FH=pg.clientHeight;fx.width=Math.round(FW*dpr);fx.height=Math.round(FH*dpr);
-  if((STARS||CONT)&&FW){skd=Math.min(dpr,2);skcv.width=Math.round(FW*skd);skcv.height=Math.round(FH*skd);
+  if((STARS||CONT)&&FW){skd=qSkd();skcv.width=Math.round(FW*skd);skcv.height=Math.round(FH*skd);
     /* düzen konumu (transform etkilemez): sahne left:50% / top:55% merkezli */
     FIELD.build(FW,FH,st.offsetLeft,st.offsetTop,st.offsetWidth/1.3/2)}
+  TTW=-1;fitTitle();
   draw();
 }
 
@@ -14192,6 +14218,7 @@ function skDraw(t,dt){
 function frame(t){
   var dt=last?Math.max(0,Math.min(48,t-last)):16;
   if((STARS||CONT)&&dt<30&&!busy()){raf=requestAnimationFrame(frame);return}   /* boştayken ~30 fps */
+  var wb=busy();if(last)qWatch(dt,wb);
   last=t;
   step(dt);draw();ticks();drawFx(dt);if(STARS||CONT)skDraw(t,dt);
   var jt=(S.jx||S.jy)?"translate3d("+S.jx.toFixed(2)+"px,"+S.jy.toFixed(2)+"px,0)":"";
@@ -14212,10 +14239,24 @@ function applyTh(){
 document.addEventListener("pace-habit-theme",applyTh);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)wake()});
 
+/* Başlık: uzun alışkanlık adı tek satıra sığacak kadar küçülür (24px → en az 13px) */
+var TT=null,TTW=-1,TTN="";
+function fitTitle(){
+  var el=TT||(TT=$("hbtt"));if(!el)return;
+  var w=el.clientWidth;if(!w)return;
+  if(w===TTW&&el.textContent===TTN)return;
+  TTW=w;TTN=el.textContent;
+  el.style.fontSize="24px";
+  var sw=el.scrollWidth;
+  if(sw>w){var f=Math.max(13,Math.floor(24*(w-1)/sw*10)/10);el.style.fontSize=f+"px";
+    if(el.scrollWidth>w+0.5&&f>13){f=Math.max(13,f-.5);el.style.fontSize=f+"px"}}
+}
+window.addEventListener("resize",function(){TTW=-1;fitTitle()});
+try{document.fonts&&document.fonts.ready.then(function(){TTW=-1;fitTitle()})}catch(e){}
 /* ---- arayüz ---- */
 function ui(pop){
   var h=cur(),tk=key(),sk=selKey(),n=streak(h),dn=!!h.done[sk],isT=sk===tk,sd=new Date(sk+"T12:00:00");SK=n;
-  $("hbtt").textContent=h.name;
+  $("hbtt").textContent=h.name;fitTitle();
   $("hbsub").textContent=isT?(dn?(n>1?n+" gün üst üste":"Bugün tamam"):(n>0?n+" gündür sürüyor":"Bugün başlayabilirsin")):sd.getDate()+" "+MON[sd.getMonth()]+" "+LONG[sd.getDay()];
   ring.setAttribute("aria-label",(dn?"Geri almak için basılı tut: ":"Tamamlamak için basılı tut: ")+h.name);
   st.classList.toggle("done",S.done);
@@ -14711,8 +14752,8 @@ window.addEventListener("online",function(){hSync()});
 <script id="habits-sound-js">
 /* HABITS SES: Orijinal temalar (şu an "Kontur") için ses motoru. Hiç ses dosyası yok; her şey Web Audio ile canlı üretilir.
    - Müzik: D majör, sakin, üretken (generative). Yumuşak pad + sub + keçe piyano notaları + seyrek cam çan + hava dokusu. Her açılışta farklı çalar.
-   - Basılı tutma: "çizgiler akıyor" hissi. Yükselen ton katmanı + süzülen hava + alt titreşim; çeyrek eşiklerde çan notaları.
-   - Tamamlanma: alt vuruş + açık akor (piyano) + cam parıltı + dışa yayılan dalga. Geri alma: alçalan, yumuşak.
+   - Basılı tutma: yumuşak hava akışı + ilerledikçe sıklaşan ince mekanik tıklar; çeyrek eşiklerde ahşap (marimba) vuruşu.
+   - Tamamlanma: yumuşak alt vuruş + iki ahşap nota (D → A) + hafif nefes. Geri alma: iki alçalan ahşap nota.
    Ayar anahtarı "dd-habits-sound". Yeni orijinal tema eklenirse ORI listesine adını yazmak yeter (ses profili şimdilik hepsi için ortak).
    Kaldırmak için: bu bloğu, #kmhn bölümünü, #hssnd satırını ve habits-js içindeki snd(...) çağrılarını sil. */
 (function(){
@@ -14889,78 +14930,110 @@ function musicStop(){
     setTimeout(function(){if(AC&&!M.run)levels()},9000)}
 }
 
-/* ---------- basılı tutma katmanı: alçak, tek bir "hum" derinleşir ---------- */
+/* ---------- doğal sesler: ahşap vuruş, nefes, mekanik tık ----------
+   Sentetik "hum" yok. Basılı tutma: yumuşak bir hava akışı + ilerledikçe sıklaşan ince mekanik tıklar (kadran gibi).
+   Çeyrek eşik, tamamlama ve geri alma: marimba/ahşap tokmak vuruşları. Her vuruşta küçük rastgele fark (insan eli gibi). */
+function tap(t,v,dest,fc){
+  var s=NS(t,.05),bp=FIL("bandpass",fc||1300,1),g=G(0);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.0015);g.gain.setTargetAtTime(0,t+.0015,.007);
+  s.connect(bp);bp.connect(g);g.connect(dest);
+}
+function mallet(f,t,v,dest,pn,L){
+  L=L||1;var out=G(1),lp=FIL("lowpass",clamp(f*5.5,1400,3800),.3),P=PAN(pn||0),nodes=[],det=1+rnd(-.002,.002);
+  out.connect(lp);lp.connect(P);P.connect(dest);
+  var R=[1,3.97,9.9],A=[1,.2,.04],D=[.34,.07,.025];
+  for(var i=0;i<3;i++){
+    var fr=f*R[i]*det;if(fr>6000)break;
+    var o=OSC("sine",fr,t),g=G(0);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(A[i]*v,t+.003);g.gain.setTargetAtTime(0,t+.003,D[i]*L);
+    o.connect(g);g.connect(out);nodes.push(o);
+  }
+  tap(t,v*.55,out,f*2.4);
+  killAt(nodes,t+L*1.9+.25);
+}
+/* mekanik tık: çok kısa bant geçiren gürültü + minik gövde */
+function click(t,v,fc,dest,pn){
+  var s=NS(t,.04),bp=FIL("bandpass",fc,1.8),g=G(0),P=PAN(pn||0);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*1.5,t+.001);g.gain.setTargetAtTime(0,t+.001,.004);
+  s.connect(bp);bp.connect(g);g.connect(P);P.connect(dest);
+  var o=OSC("sine",fc*.34,t),og=G(0);
+  og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(v*.55,t+.0015);og.gain.setTargetAtTime(0,t+.0015,.006);
+  o.connect(og);og.connect(P);killAt([o],t+.06);
+}
+/* nefes: alçak geçiren gürültü, kısa yükselip sönen */
+function breath(t,dur,fa,fb,v,dest,pn){
+  var s=NS(t,dur+.5),bp=FIL("bandpass",fa,.6),lp=FIL("lowpass",1800,.4),g=G(0),P=PAN(pn||0);
+  bp.frequency.setValueAtTime(fa,t);bp.frequency.exponentialRampToValueAtTime(fb,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+dur*.3);g.gain.setTargetAtTime(0,t+dur*.3,dur*.28);
+  s.connect(bp);bp.connect(lp);lp.connect(g);g.connect(P);P.connect(dest);
+}
+
+/* ---------- basılı tutma katmanı: yumuşak hava akışı + ince tıklar ---------- */
 var H=null;
 function holdStart(undo,p0){
   if(!AC)return;holdStop(true);
-  var t=AC.currentTime,out=G(0),lp=FIL("lowpass",500,.5),nodes=[];
-  var o1=OSC("sine",146.8,t),o2=OSC("triangle",220,t),o3=OSC("sine",293.7,t),sb=OSC("sine",90,t);
-  var vl=OSC("sine",4.6,t),vg=G(0),am=G(.5),al=OSC("sine",8,t),ag=G(.5);
-  vl.connect(vg);vg.connect(o1.detune);vg.connect(o2.detune);vg.connect(o3.detune);
-  var g1=G(.6),g2=G(.2),g3=G(.16);o1.connect(g1);o2.connect(g2);o3.connect(g3);g1.connect(lp);g2.connect(lp);g3.connect(lp);
-  var pL=PAN(-.3),pR=PAN(.3);lp.connect(pL);lp.connect(pR);pL.connect(out);pR.connect(out);
-  var sg=G(0);al.connect(ag);ag.connect(am.gain);sb.connect(am);am.connect(sg);sg.connect(out);
-  var ns=NS(t),nb=FIL("bandpass",220,.9),ng=G(0);
-  ns.connect(nb);nb.connect(ng);ng.connect(out);
+  var t=AC.currentTime,out=G(0),ns=NS(t),bp=FIL("bandpass",300,.55),lp=FIL("lowpass",1500,.4),ng=G(0),P=PAN(0);
+  var lf=OSC("sine",.45+rnd(0,.2),t),lg=G(.18),mod=G(1);
+  lf.connect(lg);lg.connect(mod.gain);
+  ns.connect(bp);bp.connect(lp);lp.connect(mod);mod.connect(ng);ng.connect(P);P.connect(out);
   out.connect(fBus);
-  out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.4,t+.14);
-  nodes.push(o1,o2,o3,sb,vl,al,ns);
-  H={out:out,lp:lp,o1:o1,o2:o2,o3:o3,sb:sb,vg:vg,sg:sg,al:al,nb:nb,ng:ng,nodes:nodes,undo:!!undo,p:0,b:0};
-  var ip=p0==null?(undo?1:0):clamp(p0,0,1);H.p=ip;H.b=Math.floor(clamp(ip,0,.999)*4);
+  out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+.18);
+  H={out:out,bp:bp,lp:lp,ng:ng,nodes:[ns,lf],undo:!!undo,p:0,b:0,n:0,lt:0};
+  var ip=p0==null?(undo?1:0):clamp(p0,0,1);H.p=ip;H.b=Math.floor(clamp(ip,0,.999)*4);H.n=Math.floor(clamp(ip,0,.999)*32);
   holdSet(ip,true);
   var mt=AC.currentTime;musIn.frequency.cancelScheduledValues(mt);musIn.frequency.setTargetAtTime(1100,mt,.25);
   duck=.6;levels();
 }
 function holdSet(p,first){
-  if(!H||!AC)return;var t=AC.currentTime,tc=first?.01:.07,u=H.undo,e=Math.pow(p,1.15);
-  var base=146.8*Math.pow(2,p),third=u?1.189:1.4983;
-  H.o1.frequency.setTargetAtTime(base,t,tc);H.o2.frequency.setTargetAtTime(base*third,t,tc);H.o3.frequency.setTargetAtTime(base*2,t,tc);
-  H.sb.frequency.setTargetAtTime(120+p*30,t,tc);
-  H.lp.frequency.setTargetAtTime(u?320+p*700:380+p*1100,t,.1);
-  H.vg.gain.setTargetAtTime(1.5+p*7,t,.1);
-  H.al.frequency.setTargetAtTime(6+p*10,t,.1);
-  H.sg.gain.setTargetAtTime(.05+.12*p,t,.1);
-  H.nb.frequency.setTargetAtTime(200+p*600,t,.1);
-  H.ng.gain.setTargetAtTime((u?.03:.02)+(u?.05:.08)*e,t,.1);
+  if(!H||!AC)return;var t=AC.currentTime,tc=first?.01:.12,u=H.undo;
+  H.bp.frequency.setTargetAtTime(u?260+p*380:260+p*700,t,tc);
+  H.ng.gain.setTargetAtTime((u?.24:.2)+.6*Math.pow(p,1.1),t,tc);
 }
 function holdStop(hard,fall){
   if(!H)return;var h=H,t=AC.currentTime;H=null;
-  var rel=hard?.05:(fall?.6:.25);
+  var rel=hard?.05:(fall?.45:.22);
   try{
     h.out.gain.cancelScheduledValues(t);h.out.gain.setValueAtTime(h.out.gain.value,t);h.out.gain.setTargetAtTime(0,t,rel*.4);
-    if(fall){[h.o1,h.o2,h.o3].forEach(function(o){o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(o.frequency.value,t);o.frequency.exponentialRampToValueAtTime(Math.max(70,o.frequency.value*.6),t+rel)})}
+    if(fall)click(t+.005,.22,900,fBus,0);
   }catch(e){}
   killAt(h.nodes,t+rel*3+.4);
   if(!hard){var mt=AC.currentTime;musIn.frequency.cancelScheduledValues(mt);musIn.frequency.setTargetAtTime(3000,mt,.5);duck=1;levels()}
+}
+/* ilerleme tıkı: 32 kademe; çeyreklerde (8'in katları) tık yerine ahşap vuruş çalar */
+function detent(p){
+  var n=Math.floor(clamp(p,0,.999)*32);if(n===H.n)return;H.n=n;
+  var t=AC.currentTime;if(t<H.lt+.03||n%8===0)return;H.lt=t;
+  var u=H.undo,fc=u?2300-p*700:1500+p*1500,v=(.16+.2*p)*rnd(.85,1.15);
+  click(t+.003,v,fc*rnd(.96,1.04),fBus,rnd(-.2,.2));
 }
 
 /* ---------- olay sesleri ---------- */
 var QN=[57,62,66];           /* çeyrek eşik vuruşları: A3 D4 F#4 (yükselir) */
 var QD=[62,57,50];           /* geri alırken alçalır: D4 A3 D3 */
 function touch(){
-  var t=AC.currentTime+.005;thump(t,150,85,.18,.07,fBus);drum(mtof(52),t,.3,fBus,0,.7);
+  var t=AC.currentTime+.005;thump(t,140,78,.13,.06,fBus);tap(t,.5,fBus,900);
 }
 function quarter(i,undo){
   var t=AC.currentTime+.005;
-  if(undo){drum(mtof(QD[i]),t,.26,fBus,-.1,.9)}
-  else{drum(mtof(QN[i]),t,.28+i*.03,fBus,(i-1)*.15,1.2)}
+  if(undo){mallet(mtof(QD[i]),t,.3,fBus,-.1,.8)}
+  else{mallet(mtof(QN[i]),t,.32+i*.03,fBus,(i-1)*.15,1)}
 }
 function doneSnd(streak){
-  var t=AC.currentTime+.012,dB=G(.85);dB.connect(fBus);
-  thump(t,150,80,.18,.12,dB);
-  var N=[50,57,62,66],V=[.52,.4,.33,.25],off=[.02,.075,.13,.19],PN=[-.15,.1,-.1,.15];
-  N.forEach(function(m,i){drum(mtof(m),t+off[i],V[i],dB,PN[i],2.2)});
-  [50,57,62,66].forEach(function(m,i){pad(m,t+.03+i*.03,.5,.05,dB,(i-1.5)*.3)});
-  if((streak||0)>=5)drum(mtof(74),t+.27,.15,dB,.2,2.4);
-  if((streak||0)>=10)drum(mtof(81),t+.36,.1,dB,-.2,2.6);
-  sweep(t,.85,240,1300,.07,dB,-.5,.7);sweep(t+.02,.85,220,1200,.07,dB,.5,.7);
+  var t=AC.currentTime+.012,dB=G(.9);dB.connect(fBus);
+  thump(t,125,68,.17,.1,dB);
+  mallet(mtof(62),t+.01,.42,dB,-.12,1.5);
+  mallet(mtof(69),t+.11,.36,dB,.12,1.7);
+  if((streak||0)>=5)mallet(mtof(74),t+.23,.24,dB,0,1.9);
+  if((streak||0)>=10)mallet(mtof(78),t+.35,.18,dB,.18,2);
+  breath(t+.02,.7,600,1500,.06,dB,0);
   var mt=AC.currentTime;musIn.frequency.cancelScheduledValues(mt);musIn.frequency.setValueAtTime(1500,mt);musIn.frequency.setTargetAtTime(3000,mt+.15,.7);
   duck=1;levels();
 }
 function undoSnd(){
   var t=AC.currentTime+.012;
-  [62,57,54,50].forEach(function(m,i){drum(mtof(m),t+i*.11,.24-i*.03,fBus,.1-i*.07,1.1)});
-  sweep(t,.6,1100,220,.06,fBus,0,.7);
+  mallet(mtof(57),t,.34,fBus,.08,.9);
+  mallet(mtof(50),t+.13,.3,fBus,-.08,1.2);
+  breath(t,.5,1200,350,.05,fBus,0);
   var mt=AC.currentTime;musIn.frequency.cancelScheduledValues(mt);musIn.frequency.setTargetAtTime(3000,mt,.4);duck=1;levels();
 }
 function tickSnd(i){
@@ -15011,7 +15084,7 @@ var API={
     try{touch();holdStart(done,p)}catch(e){}
   },
   prog:function(p){
-    if(!H||!AC)return;holdSet(p);
+    if(!H||!AC)return;holdSet(p);try{detent(p)}catch(e){}
     var b=Math.floor(clamp(p,0,.999)*4);
     if(H.undo){if(b<H.b){H.b=b;try{quarter(clamp(2-b,0,2),true)}catch(e){}}}
     else if(b>H.b&&b<4){H.b=b;try{quarter(b-1,false)}catch(e){}}
