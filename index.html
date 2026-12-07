@@ -13637,7 +13637,7 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 
 /* alt bölge: dikey sayfalar (hafta çizgisi / Yakında) + sağda dikey noktalar. Geniş kaydırma alanı: ekranın alt yarısına yakın şerit */
 #kmhab .hbzn{position:absolute;left:0;right:0;bottom:0;height:calc(max(240px,33dvh) + env(safe-area-inset-bottom,0px));z-index:2;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--dy:0px;--hzb:calc(env(safe-area-inset-bottom,0px) + 62px)}
-#kmhab .hbzn .hbwk{bottom:var(--hzb);transform:translateX(-50%);opacity:var(--o0);translate:0 var(--y0)}
+#kmhab .hbzn .hbwk{bottom:var(--hzb);transform:translateX(-50%);opacity:var(--o0);translate:0 var(--yw)}
 #kmhab .hbzn[data-p="1"] .hbwk{pointer-events:none}
 #kmhab .hbsoon{position:absolute;left:50%;bottom:var(--hzb);height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translateX(-50%);translate:0 var(--y1);opacity:var(--o1)}
 #kmhab .hbsoon span{display:block;padding:11px 22px 10px;border-radius:999px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--dim);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 17%,transparent)}
@@ -13649,7 +13649,7 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 /* ekran yerleşimi: başparmak rahat yetişsin diye daire ve tarih alanı biraz yukarıda */
 #kmhab .hbst{top:50%}
 /* 2. sayfa: Ekle / başlık / Hub / tamamlama dairesi gider, arka plan (desen, yıldız, kontur) aynen kalır */
-#kmhab{--o0:1;--o1:0;--y0:0px;--y1:28px;--s0:1}
+#kmhab{--o0:1;--o1:0;--y0:0px;--yw:0px;--y1:28px;--s0:1}
 #kmhab .hbtop{opacity:var(--o0);translate:0 var(--y0)}
 #kmhab .hbadd{transition:transform .5s var(--sp);opacity:var(--o0);translate:0 var(--y0)}
 #kmhab .hbhub{transition:background .4s var(--ease),width .62s cubic-bezier(.34,1.32,.5,1),height .62s cubic-bezier(.34,1.32,.5,1),border-radius .62s cubic-bezier(.34,1.32,.5,1),box-shadow .4s var(--ease);opacity:var(--o0);translate:0 var(--y0)}
@@ -14382,11 +14382,11 @@ function hzApply(){
   hzHP=hp;HZ=hp>=.999;
   ps.setProperty("--o0",o0.toFixed(3));
   ps.setProperty("--o1",o1.toFixed(3));
-  ps.setProperty("--y0",(-hp*30+ov).toFixed(2)+"px");
+  ps.setProperty("--y0",(-hp*26).toFixed(2)+"px");                 /* üst içerik: yalnız solar, esnemez */
+  ps.setProperty("--yw",(-hp*30+ov).toFixed(2)+"px");              /* tarih alanı: lastik etkisi burada */
   ps.setProperty("--y1",((1-hp)*30+ov).toFixed(2)+"px");
   ps.setProperty("--s0",(1-hp*.06).toFixed(4));
   if(skcv){
-    skcv.style.transform="translate3d(0,"+(-hp*14+ov*.3).toFixed(2)+"px,0)";
     /* yıldız teması: iki ayrı alan var, ortada kısa bir geçişle değişir */
     if(STARS)skcv.style.opacity=Math.min(1,Math.abs(hp-.5)*3).toFixed(3);
     else if(skcv.style.opacity!=="")skcv.style.opacity="";
