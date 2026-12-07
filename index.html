@@ -13656,8 +13656,26 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 #kmhab .hbst{opacity:var(--o0);transform:translate(-50%,calc(-50% + var(--y0))) scale(var(--s0))}
 #kmhab[data-hp="1"] .hbadd,#kmhab[data-hp="1"] .hbhub{pointer-events:none}
 #kmhab[data-hp="1"] .hbst{pointer-events:none}
-/* 2. sayfanın içerik alanı: şimdilik boş, yeni tasarım buraya gelecek */
-#kmhab .hbpg2{position:absolute;inset:0;z-index:1;opacity:var(--o1);pointer-events:none}
+/* 2. sayfa: ayın noktaları. Dolu = yapıldı, soluk dolgu = kaçan gün, ince halka = gelecek, çizgisiz = planda olmayan gün */
+#kmhab .hbpg2{position:absolute;left:0;right:0;top:max(52px,7lvh);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);z-index:1;display:flex;align-items:center;justify-content:center;opacity:var(--o1);translate:0 var(--y1);pointer-events:none}
+#kmhab .hbm{width:min(calc(100% - 56px),340px,max(224px,calc((100dvh - 360px) * 1.12)))}
+#kmhab .hbmh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:38px;color:var(--fg)}
+#kmhab .hbmh>div{min-width:0}
+#kmhab .hbmh>div+div{text-align:right}
+#kmhab .hbmh b{display:block;font:800 46px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#kmhab .hbmh strong{display:block;font:700 16px/1.3 "Baloo 2",ui-rounded,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kmhab .hbmh span{display:block;margin-top:4px;font:500 13px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmhab .hbmg{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+#kmhab .hbmg em{font:600 10.5px/1 Inter,system-ui,sans-serif;font-style:normal;text-align:center;color:var(--dim);padding-bottom:6px}
+#kmhab .hbmg i{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font:500 11.5px/1 Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;color:var(--dim);background:var(--bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 15%,transparent)}
+#kmhab .hbmg i.ms{background:color-mix(in srgb,var(--fg) 9%,var(--bg));box-shadow:none}
+#kmhab .hbmg i.of{background:transparent;box-shadow:none;opacity:.5}
+#kmhab .hbmg i.ok{background:var(--fg);box-shadow:none;color:transparent;opacity:1}
+#kmhab .hbmg i.td{color:var(--fg);font-weight:700;opacity:1;box-shadow:inset 0 0 0 1.8px var(--fg)}
+#kmhab .hbmg i.td.ok{color:transparent;box-shadow:0 0 0 2.5px var(--bg),0 0 0 4px var(--fg)}
+#kmhab[data-hp="1"] .hbmg i[style]{animation:hbmd .55s var(--sp) calc(var(--n)*11ms) backwards}
+@keyframes hbmd{from{transform:scale(.55)}}
+@media (prefers-reduced-motion:reduce){#kmhab .hbmg i{animation:none!important}}
 @media (orientation:landscape) and (max-height:520px){#kmhab .hbzn{display:none}}
 @media (prefers-reduced-motion:reduce){#kmhab .hbzn .hbwk,#kmhab .hbsoon,#kmhab .hbdots i{transition-duration:.01s!important}}
 
@@ -13904,7 +13922,7 @@ Field.prototype.draw=function(c,lv,t,o){
   /* 2. sayfaya geçiş: tepe ERİTİLMEZ (onlarca çizgi bir anda akıp gidiyordu). Tepeli ve düz desen yerinde durur, biri solarken diğeri belirir. */
   var pass,wt,tk;
   for(pass=0;pass<2;pass++){
-  wt=pass?hm:hf;if(wt<=.003)continue;tk=pass?0:1;
+  wt=pass?hm*.4:hf;if(wt<=.003)continue;tk=pass?0:1;
   for(j=0;j<ny;j++)this.rA[j]=Math.sin(j*cs*.007*ks+p0);
   for(i=0;i<nx;i++)this.cA[i]=Math.sin(i*cs*.006*ks-p0*1.3+1.1);
   for(j=0;j<ny;j++){y=j*cs;
@@ -14316,6 +14334,23 @@ function ui(pop){
     el.classList.toggle("td",i===off);el.classList.toggle("fu",i>off);el.classList.toggle("ok",!!h.done[dk]);el.classList.toggle("sl",dk===sk);
     if(dk===sk&&pop){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
   });
+  monthDraw();
+}
+/* 2. sayfa: bu ayın noktaları (gün numarası: 0 = Pazartesi) */
+function monthDraw(){
+  if(!hzC)return;
+  var h=cur(),now=new Date(),y=now.getFullYear(),m=now.getMonth(),td=now.getDate(),len=new Date(y,m+1,0).getDate(),
+      off=(new Date(y,m,1).getDay()+6)%7,plan=0,did=0,g="",i,d,wd,ok,on,c,n=streak(h);
+  DAYS.forEach(function(x){g+="<em>"+x+"</em>"});
+  for(i=0;i<off;i++)g+="<span></span>";
+  for(d=1;d<=len;d++){
+    wd=(off+d-1)%7;ok=!!h.done[key(new Date(y,m,d))];on=!Array.isArray(h.days)||h.days.indexOf(wd)>-1;
+    if(d<=td&&(on||ok)){plan++;if(ok)did++}
+    c=(ok?"ok":!on?"of":d<td?"ms":"")+(d===td?" td":"");
+    g+='<i class="'+c+'" style="--n:'+d+'">'+d+"</i>";
+  }
+  hzC.innerHTML='<div class="hbm"><div class="hbmh"><div><b>%'+(plan?Math.round(did/plan*100):0)+'</b><span>'+did+" / "+plan+' gün</span></div><div><strong></strong><span>'+(n?n+" gün seri":"Seri yok")+'</span></div></div><div class="hbmg">'+g+"</div></div>";
+  hzC.querySelector("strong").textContent=h.name;
 }
 function snap(){
   var h=cur(),dn=!!h.done[selKey()];
@@ -14428,7 +14463,7 @@ function hzSet(i,quiet){
   if(i!==0){press(false);menu(false)}
   [".hbtop",".hbadd",".hbhub",".hbst"].forEach(function(q){var el=pg.querySelector(q);if(!el)return;try{el.inert=i!==0}catch(e){}el.setAttribute("aria-hidden",i===0?"false":"true")});
   hzC.setAttribute("aria-hidden",i===1?"false":"true");
-  if(i===1)hzMonth();
+  if(i===1){hzMonth();monthDraw()}
   wake(1100);
   if(!quiet){vib(6);snd("ui",fw?"pgn":"pgp")}
   return true;
