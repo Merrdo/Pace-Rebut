@@ -13781,20 +13781,22 @@ window.PaceStars={create:function(){return new Field()},label:label,sm:sm,color:
 <style id="habits-contour-css">
 /* HABITS · Orijinal tema "Kontur": saf siyah zemin, ince beyaz yükselti çizgileri tüm ekranı kaplar. Basılı tutunca çizgiler daireye doğru akar,
    daire organik bir kenarla beyaza dolar; tamamlanınca ekranın kenarlarına tek bir dalga gider. */
-#kmd #kmhab[data-hth=contour]{--bg:#000;--fg:#fff;--dim:#9d9d9d;--surf:#111;--surf2:#1e1e1e;color:#fff;background:#000}
+#kmd #kmhab[data-hth=contour]{--bg:#f4f2ee;--fg:#111;--dim:#8a8782;--surf:#fff;--surf2:#e9e6e0;--k:17,17,17;--ksh:rgba(0,0,0,.26);--kx:#d12f35;color:#111;background:#f4f2ee}
+html[data-theme=dark] #kmd #kmhab[data-hth=contour]{--bg:#000;--fg:#fff;--dim:#9d9d9d;--surf:#111;--surf2:#1e1e1e;--k:255,255,255;--ksh:rgba(0,0,0,.9);--kx:#e48a8e;color:#fff;background:#000}
 #kmd #kmhab[data-hth=contour] .hbsk{display:block}
 #kmd #kmhab[data-hth=contour] .hbtint{display:none}
-#kmd #kmhab[data-hth=contour] .hbdisc,#kmd #kmhab[data-hth=contour] .hbring.press .hbdisc{background:transparent;transform:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:box-shadow .6s var(--ease)}
-#kmd #kmhab[data-hth=contour] .hbring.press .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255,.34)}
+#kmd #kmhab[data-hth=contour] .hbdisc,#kmd #kmhab[data-hth=contour] .hbring.press .hbdisc{background:transparent;transform:none;box-shadow:inset 0 0 0 1px rgba(var(--k),.14);transition:box-shadow .6s var(--ease)}
+#kmd #kmhab[data-hth=contour] .hbring.press .hbdisc{box-shadow:inset 0 0 0 1px rgba(var(--k),.34)}
 #kmd #kmhab[data-hth=contour] .hbtk{display:none}
-#kmd #kmhab[data-hth=contour] .hbrip{border-color:#fff}
-#kmd #kmhab[data-hth=contour] .hbhub.on{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 28px 60px -18px rgba(0,0,0,.9)}
-#kmd #kmhab[data-hth=contour] .hbx{color:#e48a8e}
+#kmd #kmhab[data-hth=contour] .hbrip{border-color:var(--fg)}
+#kmd #kmhab[data-hth=contour] .hbhub.on{box-shadow:0 0 0 1px rgba(var(--k),.1),0 28px 60px -18px var(--ksh)}
+#kmd #kmhab[data-hth=contour] .hbx{color:var(--kx)}
 #kmd #kmhab[data-hth=contour] .hbx:active{background:rgba(228,138,142,.14)}
-#kmd #kmhab[data-hth=contour] .hbd.ok i,#kmd #kmhab[data-hth=contour] .hbd.td.ok i{background:#fff!important;color:#000}
-#kmd #kmhab[data-hth=contour] .hbd.ok:not(.sl) i{box-shadow:0 0 0 3px #000,0 0 0 4.3px rgba(255,255,255,.32)}
-#kmd #kmhab[data-hth=contour] .hbd.sl.ok i{box-shadow:0 0 0 3px #000,0 0 0 4.5px #fff}
-#kmd #kmho .bgp .bgt[data-th=contour] .bgv,#kmd #kmht .bgp .bgt[data-th=contour] .bgv{background:#000}
+#kmd #kmhab[data-hth=contour] .hbd.ok i,#kmd #kmhab[data-hth=contour] .hbd.td.ok i{background:var(--fg)!important;color:var(--bg)}
+#kmd #kmhab[data-hth=contour] .hbd.ok:not(.sl) i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.3px rgba(var(--k),.32)}
+#kmd #kmhab[data-hth=contour] .hbd.sl.ok i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
+#kmd #kmho .bgp .bgt[data-th=contour] .bgv,#kmd #kmht .bgp .bgt[data-th=contour] .bgv{background:var(--bg);box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
+html[data-theme=dark] #kmd #kmho .bgp .bgt[data-th=contour] .bgv,html[data-theme=dark] #kmd #kmht .bgp .bgt[data-th=contour] .bgv{box-shadow:none}
 </style>
 <script id="habits-contour-js">
 /* HABITS · "Kontur" motoru (Orijinal temalar). Habits sayfası ve tema önizlemesi aynı kodu kullanır.
@@ -13803,7 +13805,9 @@ window.PaceStars={create:function(){return new Field()},label:label,sm:sm,color:
    Basılı tutunca alan yukarı kayar → çizgiler daireye doğru akar. Tamamlanınca dairenin dışına doğru bir sırt dalgası ekranı tarar.
    Field.build(W,H,cx,cy,R) · Field.draw(ctx,lv,t,o) · Field.front(lv,pulse) = beyaz dolumun yarıçapı. */
 (function(){
-var PI2=6.2831853,F="#fff",INK="#000";
+var PI2=6.2831853,F="#fff",INK="#000",GL="255,255,255";
+/* renkler her çizimde uygulama temasından okunur: koyu = beyaz çizgi/siyah zemin, açık = koyu çizgi/açık zemin */
+function themeCols(){var dk=document.documentElement.getAttribute("data-theme")==="dark";F=dk?"#fff":"#111";INK=dk?"#000":"#f4f2ee";GL=dk?"255,255,255":"17,17,17"}
 function clamp(x){return x<0?0:x>1?1:x}
 function sm(a,b,x){x=clamp((x-a)/(b-a));return x*x*(3-2*x)}
 function wob(a,t,ph){return .5*Math.sin(3*a+t*.0011+ph)+.36*Math.sin(5*a-t*.0017+ph*1.7+1.3)+.26*Math.sin(2*a+t*.0007+ph*.6+.6)}
@@ -13830,6 +13834,7 @@ Field.prototype.lake=function(c,r,t,amp,ph){
   c.closePath();
 };
 Field.prototype.draw=function(c,lv,t,o){
+  themeCols();
   o=o||{};if(!this.ok)return;
   var dt=Math.max(1,o.dt||16),rm=!!o.rm,pl=o.pulse||0,pt=o.pt==null?9999:o.pt,hold=!!o.hold,
       W=this.W,H=this.H,cx=this.cx,cy=this.cy,R=this.R,cs=this.cs,nx=this.nx,ny=this.ny,g=this.g,dd=this.d,ks=this.ks,
@@ -13903,7 +13908,7 @@ Field.prototype.draw=function(c,lv,t,o){
   if(fr>.5){
     var wa=rm?0:.034*Math.pow(Math.sin(Math.PI*xx),.9),ga=.05*lv+.16*pl;
     if(ga>.004){var hg=c.createRadialGradient(cx,cy,fr*.9,cx,cy,fr*1.55);
-      hg.addColorStop(0,"rgba(255,255,255,"+ga.toFixed(3)+")");hg.addColorStop(1,"rgba(255,255,255,0)");
+      hg.addColorStop(0,"rgba("+GL+","+ga.toFixed(3)+")");hg.addColorStop(1,"rgba("+GL+",0)");
       c.fillStyle=hg;c.fillRect(cx-fr*1.6,cy-fr*1.6,fr*3.2,fr*3.2)}
     if(xx<.995){c.lineWidth=1;
       for(k=1;k<=3;k++){var er=fr+R*.075*k;
@@ -13916,7 +13921,7 @@ Field.prototype.draw=function(c,lv,t,o){
   if(pa>.01){
     c.globalAlpha=1;c.lineWidth=2.2+1.6*pl;this.ringPath(c,rr,tt,0,pa,96);c.stroke();
     if(lv<.992){var ang=-Math.PI/2+pa,rt=rr*(1+.014*wob(ang,tt,5)),tx2=cx+Math.cos(ang)*rt,ty2=cy+Math.sin(ang)*rt,
-        tg2=c.createRadialGradient(tx2,ty2,0,tx2,ty2,9);tg2.addColorStop(0,"rgba(255,255,255,.55)");tg2.addColorStop(1,"rgba(255,255,255,0)");
+        tg2=c.createRadialGradient(tx2,ty2,0,tx2,ty2,9);tg2.addColorStop(0,"rgba("+GL+",.55)");tg2.addColorStop(1,"rgba("+GL+",0)");
       c.fillStyle=tg2;c.fillRect(tx2-9,ty2-9,18,18);c.fillStyle=F;c.beginPath();c.arc(tx2,ty2,3,0,PI2);c.fill()}
   }
   c.globalAlpha=1;
@@ -13939,6 +13944,7 @@ function raw(c,W,col,hA,dA,ck){
   c.globalAlpha=1;
 }
 function label(c,W,hA,dA,ck,fr){
+  themeCols();
   if(fr>.5){
     c.save();c.beginPath();c.rect(-9,-9,W+18,W+18);c.arc(W/2,W/2,fr,0,PI2);c.clip("evenodd");raw(c,W,F,hA,dA,ck);c.restore();
     c.save();c.beginPath();c.arc(W/2,W/2,fr,0,PI2);c.clip();raw(c,W,INK,hA,dA,ck);c.restore();
@@ -14320,23 +14326,24 @@ colors();ui();
 </script>
 <style id="habits-new-css">
 /* HABITS YENİ: tam ekran alışkanlık ekleme sihirbazı (Kontur dili: siyah zemin, ince beyaz çizgiler) */
-#kmd #kmhw{z-index:12;--bg:#000;--fg:#fff;--dim:#9d9d9d;background:#000;color:#fff;--hl:rgba(255,255,255,.2)}
+#kmd #kmhw{z-index:12;--bg:#f4f2ee;--fg:#111;--dim:#8a8782;--k:17,17,17;--ki:244,242,238;--hl:rgba(17,17,17,.2);background:var(--bg);color:var(--fg)}
+html[data-theme=dark] #kmd #kmhw{--bg:#000;--fg:#fff;--dim:#9d9d9d;--k:255,255,255;--ki:0,0,0;--hl:rgba(255,255,255,.2)}
 #kmd.hnew #kmhw{transform:none;visibility:visible;transition-delay:0s}
 #kmhw .hwbg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
 #kmhw .hwbg g{transform-box:fill-box;transform-origin:center;animation:hwdrift 140s linear infinite;transition:transform 1.1s var(--ease)}
-#kmhw .hwbg path{fill:none;stroke:#fff;stroke-opacity:.07;stroke-width:1}
+#kmhw .hwbg path{fill:none;stroke:rgb(var(--k));stroke-opacity:.08;stroke-width:1}
 @keyframes hwdrift{to{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){#kmhw .hwbg g{animation:none}}
 #kmhw .hwtop{position:absolute;z-index:2;top:max(56px,7lvh);left:24px;right:24px;height:44px;display:flex;align-items:center;gap:16px}
-#kmhw .hwbk{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--hl);display:grid;place-items:center;color:#fff;transition:transform .5s var(--sp),background .25s}
-#kmhw .hwbk:active{transform:scale(.88);transition-duration:.12s;background:rgba(255,255,255,.08)}
+#kmhw .hwbk{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--hl);display:grid;place-items:center;color:var(--fg);transition:transform .5s var(--sp),background .25s}
+#kmhw .hwbk:active{transform:scale(.88);transition-duration:.12s;background:rgba(var(--k),.08)}
 #kmhw .hwbk svg{position:absolute;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,transform .45s var(--sp)}
 #kmhw .hwbk .a{opacity:0;transform:translateX(6px)}
 #kmhw .hwbk:not(.s0) .a{opacity:1;transform:none}
 #kmhw .hwbk:not(.s0) .x{opacity:0;transform:rotate(-60deg) scale(.7)}
 #kmhw .hwpr{flex:1;display:flex;gap:6px}
-#kmhw .hwpr i{position:relative;flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
-#kmhw .hwpr i::after{content:"";position:absolute;inset:0;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+#kmhw .hwpr i{position:relative;flex:1;height:3px;border-radius:2px;background:rgba(var(--k),.16);overflow:hidden}
+#kmhw .hwpr i::after{content:"";position:absolute;inset:0;border-radius:2px;background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
 #kmhw .hwpr i.on::after{transform:none}
 #kmhw .hwst{flex:none;min-width:36px;text-align:right;font:600 13px Inter,system-ui,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
 #kmhw .hwbd{position:absolute;z-index:1;left:0;right:0;top:calc(max(56px,7lvh) + 44px + 18px);bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
@@ -14348,28 +14355,28 @@ colors();ui();
 #kmhw .hwh{margin:0;font:800 40px/1.04 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.02em}
 #kmhw .hws{margin:12px 0 0;font:500 15.5px/1.35 Inter,system-ui,sans-serif;color:var(--dim);max-width:30ch}
 #kmhw .hwin{position:relative;margin-top:34px}
-#kmhw .hwin input{display:block;width:100%;box-sizing:border-box;padding:8px 52px 12px 0;border:0;border-bottom:1px solid var(--hl);border-radius:0;background:transparent;color:#fff;caret-color:#fff;font:800 30px/1.2 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;outline:none;transition:border-color .3s}
-#kmhw .hwin input::placeholder{color:#555}
-#kmhw .hwin input:focus{border-bottom-color:#fff}
-#kmhw .hwct{position:absolute;right:0;bottom:16px;font:500 12px Inter,system-ui,sans-serif;color:#6d6d6d;font-variant-numeric:tabular-nums}
+#kmhw .hwin input{display:block;width:100%;box-sizing:border-box;padding:8px 52px 12px 0;border:0;border-bottom:1px solid var(--hl);border-radius:0;background:transparent;color:var(--fg);caret-color:var(--fg);font:800 30px/1.2 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;outline:none;transition:border-color .3s}
+#kmhw .hwin input::placeholder{color:rgba(var(--k),.3)}
+#kmhw .hwin input:focus{border-bottom-color:var(--fg)}
+#kmhw .hwct{position:absolute;right:0;bottom:16px;font:500 12px Inter,system-ui,sans-serif;color:rgba(var(--k),.42);font-variant-numeric:tabular-nums}
 #kmhw .hwch{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-#kmhw .hwch button{padding:10px 16px;border-radius:999px;border:1px solid var(--hl);background:transparent;color:#e6e6e6;font:600 14px Inter,system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .3s var(--sp)}
+#kmhw .hwch button{padding:10px 16px;border-radius:999px;border:1px solid var(--hl);background:transparent;color:var(--fg);font:600 14px Inter,system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .3s var(--sp)}
 #kmhw .hwch button:active{transform:scale(.94)}
-#kmhw .hwch button.on{background:#fff;border-color:#fff;color:#000}
+#kmhw .hwch button.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 #kmhw .hwdy{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:34px}
-#kmhw .hwdy button{height:64px;border-radius:20px;border:1px solid var(--hl);background:transparent;color:#d8d8d8;font:700 13px Inter,system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .35s var(--sp)}
+#kmhw .hwdy button{height:64px;border-radius:20px;border:1px solid var(--hl);background:transparent;color:var(--fg);font:700 13px Inter,system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .35s var(--sp)}
 #kmhw .hwdy button:active{transform:scale(.9)}
-#kmhw .hwdy button.on{background:#fff;border-color:#fff;color:#000}
-#kmhw .hwsm{margin:22px 0 0;font:600 15px/1.3 Inter,system-ui,sans-serif;color:#d8d8d8;min-height:1.3em}
-#kmhw .hwrow{display:flex;align-items:center;gap:16px;margin-top:26px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+#kmhw .hwdy button.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+#kmhw .hwsm{margin:22px 0 0;font:600 15px/1.3 Inter,system-ui,sans-serif;color:var(--fg);min-height:1.3em}
+#kmhw .hwrow{display:flex;align-items:center;gap:16px;margin-top:26px;padding:16px 0;border-top:1px solid rgba(var(--k),.12)}
 #kmhw .hwrow b{display:block;font:700 18px/1.15 "Baloo 2",ui-rounded,system-ui,sans-serif}
 #kmhw .hwrow small{display:block;margin-top:3px;font:500 13.5px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
 #kmhw .hwrow>div:first-child{flex:1;min-width:0}
 #kmhw .hwrow.off{opacity:.5}
-#kmhw .hwtg{position:relative;flex:none;width:56px;height:34px;border-radius:999px;border:1px solid var(--hl);background:#111;transition:background .3s,border-color .3s}
-#kmhw .hwtg i{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#8a8a8a;transition:transform .45s var(--sp),background .3s}
-#kmhw .hwtg[aria-checked=true]{background:#fff;border-color:#fff}
-#kmhw .hwtg[aria-checked=true] i{transform:translateX(22px);background:#000}
+#kmhw .hwtg{position:relative;flex:none;width:56px;height:34px;border-radius:999px;border:1px solid var(--hl);background:rgba(var(--k),.06);transition:background .3s,border-color .3s}
+#kmhw .hwtg i{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:rgba(var(--k),.45);transition:transform .45s var(--sp),background .3s}
+#kmhw .hwtg[aria-checked=true]{background:var(--fg);border-color:var(--fg)}
+#kmhw .hwtg[aria-checked=true] i{transform:translateX(22px);background:var(--bg)}
 #kmhw .hwtg:disabled{cursor:default}
 #kmhw .hwre{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
 #kmhw .hwre.on{grid-template-rows:1fr}
@@ -14377,18 +14384,18 @@ colors();ui();
 #kmhw .hwwl{position:relative;display:flex;justify-content:center;align-items:center;gap:4px;height:156px;margin-top:4px}
 #kmhw .hwwh{width:92px;height:156px;box-sizing:border-box;padding:52px 0;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
 #kmhw .hwwh::-webkit-scrollbar{display:none}
-#kmhw .hwwh div{height:52px;display:grid;place-items:center;scroll-snap-align:center;font:800 40px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;color:#5a5a5a;font-variant-numeric:tabular-nums;transition:color .15s}
-#kmhw .hwwh div.sel{color:#fff}
+#kmhw .hwwh div{height:52px;display:grid;place-items:center;scroll-snap-align:center;font:800 40px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;color:rgba(var(--k),.3);font-variant-numeric:tabular-nums;transition:color .15s}
+#kmhw .hwwh div.sel{color:var(--fg)}
 #kmhw .hwcl{font:800 38px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;margin-top:-4px}
 #kmhw .hwsel{position:absolute;left:50%;top:52px;width:236px;height:52px;transform:translateX(-50%);border-top:1px solid var(--hl);border-bottom:1px solid var(--hl);pointer-events:none}
 #kmhw .hwre .hwch{justify-content:center;margin:6px 0 10px}
-#kmhw .hwnote{margin:2px 0 0;padding:12px 14px;border-radius:14px;background:#141414;border:1px solid rgba(255,255,255,.1);font:500 13.5px/1.4 Inter,system-ui,sans-serif;color:#cfcfcf}
+#kmhw .hwnote{margin:2px 0 0;padding:12px 14px;border-radius:14px;background:rgba(var(--k),.05);border:1px solid rgba(var(--k),.1);font:500 13.5px/1.4 Inter,system-ui,sans-serif;color:var(--fg)}
 #kmhw .hwnote[hidden]{display:none}
-#kmhw .hwsum{margin-top:22px;padding:16px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+#kmhw .hwsum{margin-top:22px;padding:16px 18px;border-radius:22px;border:1px solid rgba(var(--k),.14);background:rgba(var(--k),.03)}
 #kmhw .hwsum b{display:block;font:800 20px/1.15 "Baloo 2",ui-rounded,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #kmhw .hwsum span{display:block;margin-top:4px;font:500 13.5px/1.35 Inter,system-ui,sans-serif;color:var(--dim)}
-#kmhw .hwft{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:16px 24px calc(env(safe-area-inset-bottom,0px) + 22px);background:linear-gradient(transparent,#000 40%)}
-#kmhw .hwgo{display:block;width:100%;height:60px;border-radius:30px;background:#fff;color:#000;font:700 17px Inter,system-ui,sans-serif;transition:transform .45s var(--sp),opacity .3s}
+#kmhw .hwft{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:16px 24px calc(env(safe-area-inset-bottom,0px) + 22px);background:linear-gradient(rgba(var(--ki),0),var(--bg) 40%)}
+#kmhw .hwgo{display:block;width:100%;height:60px;border-radius:30px;background:var(--fg);color:var(--bg);font:700 17px Inter,system-ui,sans-serif;transition:transform .45s var(--sp),opacity .3s}
 #kmhw .hwgo:active{transform:scale(.97);transition-duration:.12s}
 #kmhw .hwgo:disabled{opacity:.26}
 @media (max-height:700px){#kmhw .hwh{font-size:34px}#kmhw .hwdy button{height:56px}}
