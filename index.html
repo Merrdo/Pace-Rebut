@@ -13636,18 +13636,31 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 @keyframes hbpop{0%{transform:scale(.5)}100%{transform:scale(1)}}
 
 /* alt bölge: dikey sayfalar (hafta çizgisi / Yakında) + sağda dikey noktalar. Geniş kaydırma alanı: ekranın alt yarısına yakın şerit */
-#kmhab .hbzn{position:absolute;left:0;right:0;bottom:0;height:calc(max(200px,27dvh) + env(safe-area-inset-bottom,0px));z-index:2;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--dy:0px}
-#kmhab .hbzn .hbwk{transform:translate(-50%,var(--dy));opacity:1;transition:transform .6s var(--ease),opacity .4s var(--ease)}
+#kmhab .hbzn{position:absolute;left:0;right:0;bottom:0;height:calc(max(240px,33dvh) + env(safe-area-inset-bottom,0px));z-index:2;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--dy:0px;--hzb:calc(env(safe-area-inset-bottom,0px) + 62px)}
+#kmhab .hbzn .hbwk{bottom:var(--hzb);transform:translate(-50%,var(--dy));opacity:1;transition:transform .6s var(--ease),opacity .4s var(--ease)}
 #kmhab .hbzn[data-p="1"] .hbwk{transform:translate(-50%,calc(-26px + var(--dy)));opacity:0;pointer-events:none}
 #kmhab .hbzn.drag .hbwk,#kmhab .hbzn.drag .hbsoon{transition:none}
-#kmhab .hbsoon{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translate(-50%,calc(26px + var(--dy)));opacity:0;transition:transform .6s var(--ease),opacity .45s var(--ease)}
+#kmhab .hbsoon{position:absolute;left:50%;bottom:var(--hzb);height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translate(-50%,calc(26px + var(--dy)));opacity:0;transition:transform .6s var(--ease),opacity .45s var(--ease)}
 #kmhab .hbzn[data-p="1"] .hbsoon{transform:translate(-50%,var(--dy));opacity:1;transition-delay:.06s}
 #kmhab .hbsoon span{display:block;padding:11px 22px 10px;border-radius:999px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--dim);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 17%,transparent)}
-#kmhab .hbdots{position:absolute;left:min(calc(50% + 160px),calc(100% - 30px));bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:30px;display:flex;flex-direction:column;align-items:center;z-index:1}
-#kmhab .hbdots button{width:30px;height:30px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#kmhab .hbdots i{display:block;width:6px;height:6px;border-radius:3px;background:var(--fg);opacity:.24;transition:height .5s var(--sp),opacity .35s var(--ease),transform .4s var(--sp)}
-#kmhab .hbdots button:active i{transform:scale(.8)}
-#kmhab .hbdots button[aria-selected="true"] i{height:18px;opacity:.95}
+#kmhab .hbdots{position:absolute;left:min(calc(50% + 147px),calc(100% - 26px));bottom:var(--hzb);width:26px;display:flex;flex-direction:column;align-items:center;z-index:1}
+#kmhab .hbdots button{width:26px;height:30px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#kmhab .hbdots i{display:block;width:4px;height:4px;border-radius:2px;background:var(--fg);opacity:.22;transition:height .5s var(--sp),opacity .35s var(--ease),transform .4s var(--sp)}
+#kmhab .hbdots button:active i{transform:scale(.75)}
+#kmhab .hbdots button[aria-selected="true"] i{height:11px;opacity:.85}
+/* ekran yerleşimi: başparmak rahat yetişsin diye daire ve tarih alanı biraz yukarıda */
+#kmhab .hbst{top:50%}
+/* 2. sayfa: Ekle / başlık / Hub / tamamlama dairesi gider, arka plan (desen, yıldız, kontur) aynen kalır */
+#kmhab .hbtop{transition:opacity .45s var(--ease),transform .6s var(--ease)}
+#kmhab .hbadd{transition:transform .5s var(--sp),opacity .45s var(--ease)}
+#kmhab .hbhub{transition:background .4s var(--ease),width .62s cubic-bezier(.34,1.32,.5,1),height .62s cubic-bezier(.34,1.32,.5,1),border-radius .62s cubic-bezier(.34,1.32,.5,1),box-shadow .4s var(--ease),opacity .45s var(--ease)}
+#kmhab .hbst{transition:opacity .5s var(--ease),transform .65s var(--ease)}
+#kmhab[data-hp="1"] .hbtop{opacity:0;transform:translateY(-14px)}
+#kmhab[data-hp="1"] .hbadd,#kmhab[data-hp="1"] .hbhub{opacity:0;pointer-events:none}
+#kmhab[data-hp="1"] .hbst{opacity:0;transform:translate(-50%,calc(-50% - 26px)) scale(.94);pointer-events:none}
+/* 2. sayfanın içerik alanı: şimdilik boş, yeni tasarım buraya gelecek */
+#kmhab .hbpg2{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;transition:opacity .5s var(--ease) .08s}
+#kmhab[data-hp="1"] .hbpg2{opacity:1}
 @media (orientation:landscape) and (max-height:520px){#kmhab .hbzn{display:none}}
 @media (prefers-reduced-motion:reduce){#kmhab .hbzn .hbwk,#kmhab .hbsoon,#kmhab .hbdots i{transition-duration:.01s!important}}
 
@@ -14337,7 +14350,8 @@ wk.addEventListener("click",function(e){
 /* alt bölge sayfaları: yukarı/aşağı kaydır ya da noktalara dokun. 0 = hafta çizgisi, 1 = Yakında */
 var hzP=0,hzN=2,hzSw=0,hzG=null,hzW=0,
     hzZ=document.createElement("div");
-hzZ.className="hbzn";hzZ.setAttribute("data-p","0");
+hzZ.className="hbzn";hzZ.setAttribute("data-p","0");pg.setAttribute("data-hp","0");
+var hzC=document.createElement("div");hzC.className="hbpg2";hzC.id="hbpg2";hzC.setAttribute("aria-hidden","true");pg.insertBefore(hzC,wk);
 wk.parentNode.insertBefore(hzZ,wk);hzZ.appendChild(wk);
 hzZ.insertAdjacentHTML("beforeend",'<div class="hbsoon" aria-hidden="true"><span>Yakında</span></div><div class="hbdots" role="tablist" aria-label="Alt bölüm görünümü"><button type="button" role="tab" aria-selected="true" aria-label="Hafta" data-i="0"><i></i></button><button type="button" role="tab" aria-selected="false" aria-label="Yakında" data-i="1"><i></i></button></div>');
 var hzDots=[].slice.call(hzZ.querySelectorAll(".hbdots button")),hzSoon=hzZ.querySelector(".hbsoon");
@@ -14347,6 +14361,10 @@ function hzGo(i,quiet){
   hzDots.forEach(function(b,j){b.setAttribute("aria-selected",j===i?"true":"false")});
   wk.setAttribute("aria-hidden",i===0?"false":"true");try{wk.inert=i!==0}catch(e){}
   hzSoon.setAttribute("aria-hidden",i===1?"false":"true");
+  pg.setAttribute("data-hp",String(i));
+  if(i!==0){press(false);menu(false)}
+  [".hbtop",".hbadd",".hbhub",".hbst"].forEach(function(q){var el=pg.querySelector(q);if(!el)return;try{el.inert=i!==0}catch(e){}el.setAttribute("aria-hidden",i===0?"false":"true")});
+  hzC.setAttribute("aria-hidden",i===1?"false":"true");
   if(!quiet){vib(6);snd("ui",fw?"pgn":"pgp")}
   return true;
 }
