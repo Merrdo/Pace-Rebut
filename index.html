@@ -13566,7 +13566,7 @@ document.addEventListener("keydown",function(e){if(!root.classList.contains("rem
 
 /* üst: görev adı */
 #kmhab .hbtop{position:absolute;left:76px;right:76px;top:max(56px,7lvh);z-index:2;text-align:center;pointer-events:none}
-#kmhab .hbtt{font:800 24px/44px "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kmhab .hbtt{display:flex;align-items:center;justify-content:center;min-height:44px;font:800 28px/1.08 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;white-space:normal;overflow-wrap:anywhere;word-break:break-word;text-wrap:balance;overflow:hidden}
 #kmhab .hbsub{margin-top:-3px;font:500 13.5px/1.2 Inter,system-ui,sans-serif;color:var(--dim);transition:opacity .4s var(--ease)}
 
 /* + butonu (sol üst) */
@@ -14239,17 +14239,15 @@ function applyTh(){
 document.addEventListener("pace-habit-theme",applyTh);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)wake()});
 
-/* Başlık: uzun alışkanlık adı tek satıra sığacak kadar küçülür (24px → en az 13px) */
+/* Başlık: en fazla 2 satır; sığmazsa punto 28px → en az 15px arasında küçülür */
 var TT=null,TTW=-1,TTN="";
 function fitTitle(){
   var el=TT||(TT=$("hbtt"));if(!el)return;
   var w=el.clientWidth;if(!w)return;
   if(w===TTW&&el.textContent===TTN)return;
   TTW=w;TTN=el.textContent;
-  el.style.fontSize="24px";
-  var sw=el.scrollWidth;
-  if(sw>w){var f=Math.max(13,Math.floor(24*(w-1)/sw*10)/10);el.style.fontSize=f+"px";
-    if(el.scrollWidth>w+0.5&&f>13){f=Math.max(13,f-.5);el.style.fontSize=f+"px"}}
+  var f=28;el.style.fontSize=f+"px";
+  while(f>15&&el.scrollHeight>Math.ceil(f*1.08*2)+1){f-=1;el.style.fontSize=f+"px"}
 }
 window.addEventListener("resize",function(){TTW=-1;fitTitle()});
 try{document.fonts&&document.fonts.ready.then(function(){TTW=-1;fitTitle()})}catch(e){}
@@ -14399,6 +14397,7 @@ html[data-theme=dark] #kmd #kmhw{--bg:#000;--fg:#fff;--dim:#9d9d9d;--k:255,255,2
 #kmhw .hwin input{display:block;width:100%;box-sizing:border-box;padding:8px 52px 12px 0;border:0;border-bottom:1px solid var(--hl);border-radius:0;background:transparent;color:var(--fg);caret-color:var(--fg);font:800 30px/1.2 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;outline:none;transition:border-color .3s}
 #kmhw .hwin input::placeholder{color:rgba(var(--k),.3)}
 #kmhw .hwin input:focus{border-bottom-color:var(--fg)}
+#kmhw .hwin input,#kmhw .hwin input:focus{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;text-overflow:clip;overflow-x:auto;scroll-padding-right:52px}
 #kmhw .hwct{position:absolute;right:0;bottom:16px;font:500 12px Inter,system-ui,sans-serif;color:rgba(var(--k),.42);font-variant-numeric:tabular-nums}
 #kmhw .hwch{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 #kmhw .hwch button{padding:10px 16px;border-radius:999px;border:1px solid var(--hl);background:transparent;color:var(--fg);font:600 14px Inter,system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .3s var(--sp)}
