@@ -13636,11 +13636,11 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 @keyframes hbpop{0%{transform:scale(.5)}100%{transform:scale(1)}}
 
 /* alt bölge: dikey sayfalar (hafta çizgisi / Yakında) + sağda dikey noktalar. Geniş kaydırma alanı: ekranın alt yarısına yakın şerit */
-#kmhab .hbzn{position:absolute;left:0;right:0;bottom:0;height:calc(max(240px,33dvh) + env(safe-area-inset-bottom,0px));z-index:2;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--dy:0px;--hzb:calc(env(safe-area-inset-bottom,0px) + 62px)}
+#kmhab .hbzn{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);height:128px;z-index:2;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--dy:0px;--hzb:32px}
 #kmhab .hbzn .hbwk{bottom:var(--hzb);transform:translateX(-50%);opacity:var(--o0);translate:0 var(--yw)}
 #kmhab .hbzn[data-p="1"] .hbwk{pointer-events:none}
 #kmhab .hbsoon{position:absolute;left:50%;bottom:var(--hzb);height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translateX(-50%);translate:0 var(--y1);opacity:var(--o1)}
-#kmhab .hbsoon span{display:block;padding:11px 22px 10px;border-radius:999px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--dim);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 17%,transparent)}
+#kmhab .hbsoon span{display:block;font:800 24px/1.1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;color:var(--fg)}
 #kmhab .hbdots{position:absolute;left:min(calc(50% + 150px),calc(100% - 26px));bottom:calc(var(--hzb) + 10px);width:26px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:1}
 #kmhab .hbdots i{display:block;width:5px;height:5px;border-radius:50%;background:var(--fg);opacity:.28;transform:scale(.9);transition:opacity .4s var(--ease),transform .5s var(--sp)}
 #kmhab .hbdots i.on{opacity:1;transform:scale(1.1)}
@@ -14367,8 +14367,7 @@ hzZ.insertAdjacentHTML("beforeend",'<div class="hbsoon" aria-hidden="true"><span
 var hzDots=[].slice.call(hzZ.querySelectorAll(".hbdots i")),hzSoon=hzZ.querySelector(".hbsoon"),hzMo=hzZ.querySelector("#hbmo"),HZ=false;
 var TR_AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 function hzMonth(){
-  var m=TR_AY[new Date().getMonth()],u=m;
-  try{u=m.toLocaleUpperCase("tr-TR")}catch(e){u=m.replace(/i/g,"İ").toUpperCase()}
+  var u=TR_AY[new Date().getMonth()];
   if(hzMo.textContent!==u)hzMo.textContent=u;
 }
 hzMonth();
