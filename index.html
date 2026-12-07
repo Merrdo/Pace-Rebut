@@ -13646,7 +13646,7 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 
 /* alt bölge: dikey sayfalar (hafta çizgisi / Yakında) + sağda dikey noktalar. Geniş kaydırma alanı: ekranın alt yarısına yakın şerit */
 #kmhab .hbzn{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);height:128px;z-index:2;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--dy:0px;--hzb:32px}
-#kmhab .hbzn .hbwk{bottom:var(--hzb);transform:translateX(-50%);opacity:var(--o0);translate:0 var(--yw)}
+#kmhab .hbzn .hbwk{bottom:var(--hzb);transform:translateX(-50%);opacity:calc(var(--o0) * var(--hxo,1));translate:var(--hx,0px) var(--yw)}
 #kmhab .hbzn[data-p="1"] .hbwk{pointer-events:none}
 #kmhab .hbsoon{position:absolute;left:50%;bottom:var(--hzb);height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translateX(-50%);translate:0 var(--y1);opacity:var(--o1)}
 #kmhab .hbsoon span{display:block;font:800 24px/1.1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;color:var(--fg)}
@@ -13659,14 +13659,14 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 #kmhab .hbst{top:50%}
 /* 2. sayfa: Ekle / başlık / Hub / tamamlama dairesi gider, arka plan (desen, yıldız, kontur) aynen kalır */
 #kmhab{--o0:1;--o1:0;--y0:0px;--yw:0px;--y1:28px;--s0:1}
-#kmhab .hbtop{opacity:var(--o0);translate:0 var(--y0)}
+#kmhab .hbtop{opacity:calc(var(--o0) * var(--hxo,1));translate:var(--hx,0px) var(--y0)}
 #kmhab .hbadd{transition:transform .5s var(--sp);opacity:var(--o0);translate:0 var(--y0)}
 #kmhab .hbhub{transition:background .4s var(--ease),width .62s cubic-bezier(.34,1.32,.5,1),height .62s cubic-bezier(.34,1.32,.5,1),border-radius .62s cubic-bezier(.34,1.32,.5,1),box-shadow .4s var(--ease);opacity:var(--o0);translate:0 var(--y0)}
-#kmhab .hbst{opacity:var(--o0);transform:translate(-50%,calc(-50% + var(--y0))) scale(var(--s0))}
+#kmhab .hbst{opacity:calc(var(--o0) * var(--hxo,1));translate:var(--hx,0px) 0;transform:translate(-50%,calc(-50% + var(--y0))) scale(var(--s0))}
 #kmhab[data-hp="1"] .hbadd,#kmhab[data-hp="1"] .hbhub{pointer-events:none}
 #kmhab[data-hp="1"] .hbst{pointer-events:none}
 /* 2. sayfa: ayın noktaları. Dolu = yapıldı, soluk dolgu = kaçan gün, ince halka = gelecek, çizgisiz = planda olmayan gün */
-#kmhab .hbpg2{position:absolute;left:0;right:0;top:max(52px,7lvh);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);z-index:1;display:flex;align-items:center;justify-content:center;opacity:var(--o1);translate:0 var(--y1);pointer-events:none}
+#kmhab .hbpg2{position:absolute;left:0;right:0;top:max(52px,7lvh);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);z-index:1;display:flex;align-items:center;justify-content:center;opacity:calc(var(--o1) * var(--hxo,1));translate:var(--hx,0px) var(--y1);pointer-events:none}
 #kmhab .hbm{width:min(calc(100% - 56px),340px,max(224px,calc((100dvh - 360px) * 1.12)))}
 #kmhab .hbmh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:38px;color:var(--fg)}
 #kmhab .hbmh>div{min-width:0}
@@ -13684,6 +13684,13 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 #kmhab .hbmg i.td.ok{color:transparent;box-shadow:0 0 0 2.5px var(--bg),0 0 0 4px var(--fg)}
 #kmhab[data-hp="1"] .hbmg i[style]{animation:hbmd .55s var(--sp) calc(var(--n)*11ms) backwards}
 @keyframes hbmd{from{transform:scale(.55)}}
+/* birden fazla alışkanlık: yatay kaydır; sık dizili noktalar hangisinde olduğunu gösterir */
+#kmhab{touch-action:none}
+#kmhab .hbhd{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:12px;min-height:5px}
+#kmhab .hbhd u{width:5px;height:5px;border-radius:50%;background:var(--fg);opacity:.26;text-decoration:none}
+#kmhab .hbhd u.on{opacity:1;transform:scale(1.15)}
+#kmhab .hbm .hbhd{margin-top:26px}
+#kmhab .hbskx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#kmhab .hbmg i{animation:none!important}}
 @media (orientation:landscape) and (max-height:520px){#kmhab .hbzn{display:none}}
 @media (prefers-reduced-motion:reduce){#kmhab .hbzn .hbwk,#kmhab .hbsoon,#kmhab .hbdots i{transition-duration:.01s!important}}
@@ -13772,6 +13779,7 @@ Field.prototype.draw=function(c,lv,t,o){
     x=s.x+(cx-s.x)*par*s.f;y=((s.y+this.off*s.f*DRIFT)%H+H)%H;
     c.globalAlpha=s.a*dim*tw;sl=bo*s.f*46;
     if(sl>1.5){c.lineWidth=s.s*.8;c.beginPath();c.moveTo(x,y);c.lineTo(x,y-sl);c.stroke()}else c.fillRect(x,y,s.s,s.s)}
+  c.save();if(lv>.01)c.translate(o.hx||0,0);
   /* beyaz dolum */
   if(fr>.6&&hc>.003){
     var gl=c.createRadialGradient(cx,cy,fr*.92,cx,cy,fr*1.3);
@@ -13803,7 +13811,7 @@ Field.prototype.draw=function(c,lv,t,o){
     c.fillStyle=(hc>.5&&Math.sqrt((x-cx)*(x-cx)+(y-cy)*(y-cy))<fr-1)?INK:F;
     c.globalAlpha=al>1?1:al;c.fillRect(x-sz/2,y-sz/2,sz,sz);
   }
-  c.globalAlpha=1;
+  c.restore();c.globalAlpha=1;
 };
 /* yazı + onay: beyaz dolumun dışında krem, içinde koyu (dolum yazının üstünden geçerken renk değişir) */
 function raw(c,W,col,hA,dA,ck){
@@ -13983,6 +13991,7 @@ Field.prototype.draw=function(c,lv,t,o){
   }
   c.globalCompositeOperation="source-over";
   /* beyaz dolum: organik kenarlı göl; kenarı çizgi gibi yayılır, dolunca tam daire */
+  c.save();c.translate(o.hx||0,0);
   var fr=this.front(lv,pl),xx=clamp((lv-.03)/.97);
   if(fr>.5&&hc>.003){
     var wa=rm?0:.034*Math.pow(Math.sin(Math.PI*xx),.9),ga=(.05*lv+.16*pl)*hc;
@@ -14003,7 +14012,7 @@ Field.prototype.draw=function(c,lv,t,o){
         tg2=c.createRadialGradient(tx2,ty2,0,tx2,ty2,9);tg2.addColorStop(0,"rgba("+GL+",.55)");tg2.addColorStop(1,"rgba("+GL+",0)");
       c.fillStyle=tg2;c.fillRect(tx2-9,ty2-9,18,18);c.fillStyle=F;c.beginPath();c.arc(tx2,ty2,3,0,PI2);c.fill()}
   }
-  c.globalAlpha=1;
+  c.restore();c.globalAlpha=1;
 };
 /* yazı + onay: dolumun dışında beyaz, içinde siyah */
 function raw(c,W,col,hA,dA,ck){
@@ -14287,7 +14296,7 @@ function skDraw(t,dt){
   var FD=STARS&&hzM>.5&&FIELD2&&FIELD2.ok?FIELD2:FIELD;
   if(!FD||!FD.ok||!FW)return;
   skc.setTransform(skd,0,0,skd,0,0);skc.clearRect(-30,-30,FW+60,FH+60);skc.translate(S.jx,S.jy);
-  FD.draw(skc,S.lv,t,{dt:dt,pulse:pulse(),col:HC,rm:RM,hold:S.hold&&!S.lock,pt:S.pt,streak:SK,kick:S.kk,hp:hzM,hc:1-sm(0,.45,hzHP)});
+  FD.draw(skc,S.lv,t,{dt:dt,pulse:pulse(),col:HC,rm:RM,hold:S.hold&&!S.lock,pt:S.pt,streak:SK,kick:S.kk,hp:hzM,hc:(1-sm(0,.45,hzHP))*hxo,hx:hx});
 }
 /* DÖNGÜ: tek zincir. Eskiden frame() başında raf=0 yapılıyordu; commit() → wake() çağrısı frame içinden
    yeni bir zincir başlatıyordu, her tamamlamada bir zincir daha eklenip animasyon katlanarak hızlanıyordu.
@@ -14344,9 +14353,17 @@ function ui(pop){
     el.classList.toggle("td",i===off);el.classList.toggle("fu",i>off);el.classList.toggle("ok",!!h.done[dk]);el.classList.toggle("sl",dk===sk);
     if(dk===sk&&pop){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
   });
+  var hd=pg.querySelector(".hbtop .hbhd");
+  if(!hd){hd=document.createElement("div");hd.className="hbhd";hd.setAttribute("aria-hidden","true");pg.querySelector(".hbtop").appendChild(hd)}
+  hd.innerHTML=habDots();
   monthDraw();
 }
 /* 2. sayfa: bu ayın noktaları (gün numarası: 0 = Pazartesi) */
+function habDots(){
+  var n=D.list.length,c=cur(),h="";
+  if(n>1)for(var i=0;i<n;i++)h+="<u"+(D.list[i]===c?' class="on"':"")+"></u>";
+  return h;
+}
 function monthDraw(){
   if(!hzC)return;
   var h=cur(),now=new Date(),y=now.getFullYear(),m=now.getMonth(),td=now.getDate(),len=new Date(y,m+1,0).getDate(),
@@ -14359,7 +14376,7 @@ function monthDraw(){
     c=(ok?"ok":!on?"of":d<td?"ms":"")+(d===td?" td":"");
     g+='<i class="'+c+'" style="--n:'+d+'">'+d+"</i>";
   }
-  hzC.innerHTML='<div class="hbm"><div class="hbmh"><div><b>%'+(plan?Math.round(did/plan*100):0)+'</b><span>'+did+" / "+plan+' gün</span></div><div><strong></strong><span>'+(n?n+" gün seri":"Seri yok")+'</span></div></div><div class="hbmg">'+g+"</div></div>";
+  hzC.innerHTML='<div class="hbm"><div class="hbmh"><div><b>%'+(plan?Math.round(did/plan*100):0)+'</b><span>'+did+" / "+plan+' gün</span></div><div><strong></strong><span>'+(n?n+" gün seri":"Seri yok")+'</span></div></div><div class="hbmg">'+g+'</div><div class="hbhd" aria-hidden="true">'+habDots()+"</div></div>";
   hzC.querySelector("strong").textContent=h.name;
 }
 function snap(){
@@ -14393,7 +14410,7 @@ function menu(on){hub.classList.toggle("on",on);scr.classList.toggle("on",on);hb
 function open(){
   root.classList.remove("hub");var g=$("kmgb");if(g)g.setAttribute("aria-expanded","false");
   menu(false);S.sel="";root.classList.add("hab");pg.setAttribute("aria-hidden","false");vib(8);
-  hzReset();size();snap();enter();wake(600);snd("enter");
+  hzReset();hsG=null;cancelAnimationFrame(hsRaf);hsRaf=0;hxSet(0);size();snap();enter();wake(600);snd("enter");
 }
 function close(){press(false);menu(false);root.classList.remove("hab");pg.setAttribute("aria-hidden","true");snd("leave")}
 hb.onclick=open;
@@ -14535,6 +14552,64 @@ hzApply();
 ["selectstart","contextmenu","gesturestart","dragstart"].forEach(function(ev){pg.addEventListener(ev,function(e){e.preventDefault()})});
 ring.addEventListener("touchstart",function(e){e.preventDefault()},{passive:false});
 pg.addEventListener("touchstart",function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+
+/* ---- alışkanlıklar arası yatay kaydırma ---- */
+var hx=0,hxo=1,hsG=null,hsRaf=0,HXD=110;
+function hxSet(x){
+  hx=x;hxo=Math.max(0,1-Math.abs(x)/HXD);
+  pg.style.setProperty("--hx",x.toFixed(1)+"px");pg.style.setProperty("--hxo",hxo.toFixed(3));wake(120);
+}
+function hxTween(to,ms,done){
+  cancelAnimationFrame(hsRaf);
+  if(RM){hsRaf=0;hxSet(to);if(done)done();return}
+  var from=hx,t0=0;
+  hsRaf=requestAnimationFrame(function f(t){
+    if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);hxSet(from+(to-from)*e);
+    if(k<1)hsRaf=requestAnimationFrame(f);else{hsRaf=0;if(done)done()}
+  });
+}
+/* arka plan: eski desenin görüntüsü üstte solar, yenisi altından belirir (çizgiler akıp sıçramaz) */
+function bgSwap(){
+  if(RM||!(STARS||CONT)||!skcv.width||!skcv.animate)return;
+  var c=document.createElement("canvas");c.className="hbskx";c.width=skcv.width;c.height=skcv.height;
+  c.getContext("2d").drawImage(skcv,0,0);skcv.parentNode.insertBefore(c,skcv.nextSibling);
+  c.animate([{opacity:1},{opacity:0}],{duration:650,easing:"ease-in-out",fill:"forwards"});
+  skcv.animate([{opacity:0},{opacity:1}],{duration:650,easing:"ease-in-out"});
+  setTimeout(function(){c.remove()},680);
+}
+function habIndex(){return D.list.indexOf(cur())}
+function habGo(dir){
+  var j=habIndex()+dir;if(j<0||j>=D.list.length){hxTween(0,380);return}
+  vib(6);snd("ui",dir>0?"pgn":"pgp");
+  hxTween(-dir*HXD,150,function(){
+    bgSwap();D.cur=D.list[j].id;save();snap();
+    if(CONT&&FIELD)FIELD.sk=Math.min(1,SK/21);
+    hxSet(dir*HXD);hxTween(0,420);
+  });
+}
+pg.addEventListener("pointerdown",function(e){
+  if(!e.isPrimary||D.list.length<2||hsRaf||hub.classList.contains("on")||(e.pointerType==="mouse"&&e.button>0)||e.target.closest(".hbadd,.hbhub,.hbscr,.hbdots"))return;
+  hsG={id:e.pointerId,x:e.clientX,y:e.clientY,m:false,t:0};
+});
+pg.addEventListener("pointermove",function(e){
+  var g=hsG;if(!g||e.pointerId!==g.id)return;
+  var dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(!g.m){
+    if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){hsG=null;return}
+    if(Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.3)return;
+    g.m=true;g.x=e.clientX;g.t=performance.now();dx=0;hsG=g;
+    press(false);try{pg.setPointerCapture(e.pointerId)}catch(_){}
+  }
+  var i=habIndex(),edge=(dx>0&&i===0)||(dx<0&&i===D.list.length-1);
+  g.dx=dx;hxSet(Math.max(-HXD*.85,Math.min(HXD*.85,dx*(edge?.18:.6))));
+});
+function hsEnd(e){
+  var g=hsG;if(!g||e.pointerId!==g.id)return;hsG=null;if(!g.m)return;
+  hzSw=Date.now();                                  /* kaydırma sonrası gün seçilmesin */
+  var dx=g.dx||0,fast=Math.abs(dx)>24&&performance.now()-g.t<250;
+  if(e.type==="pointerup"&&(Math.abs(dx)>70||fast))habGo(dx<0?1:-1);else hxTween(0,380);
+}
+pg.addEventListener("pointerup",hsEnd);pg.addEventListener("pointercancel",hsEnd);
 
 /* basılı tutma */
 ring.addEventListener("pointerdown",function(e){
