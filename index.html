@@ -13312,6 +13312,7 @@ function sync(force){
 
 /* ---------- OneSignal SDK ---------- */
 var OS=null,osP=null;
+function pnClick(ev){try{var d=(ev&&ev.notification&&ev.notification.additionalData)||{},r=d.ref||d.pn;if(r&&window.PaceHabits&&PaceHabits.openRef)PaceHabits.openRef(r)}catch(e){}}
 function loadOS(){
   if(osP)return osP;
   osP=new Promise(function(res,rej){
@@ -13319,7 +13320,7 @@ function loadOS(){
     var base=location.pathname.replace(/[^\/]*$/,"");
     window.OneSignalDeferred.push(function(O){
       O.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:(base+"sw.js").replace(/^\//,""),serviceWorkerParam:{scope:base},
-        notifyButton:{enable:false},allowLocalhostAsSecureOrigin:true}).then(function(){OS=O;res(O)},rej)});
+        notifyButton:{enable:false},allowLocalhostAsSecureOrigin:true}).then(function(){OS=O;try{O.Notifications.addEventListener("click",pnClick)}catch(e){}res(O)},rej)});
     var s=document.createElement("script");s.src=SDK;s.defer=true;s.onerror=function(){osP=null;rej(new Error("OneSignal yüklenemedi"))};document.head.appendChild(s)});
   osP.catch(function(){osP=null});return osP}
 function supported(){return OS&&OS.Notifications.isPushSupported()}
@@ -13699,6 +13700,8 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 #kmhab .hbzn{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);height:128px;z-index:2;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--dy:0px;--hzb:32px}
 #kmhab .hbzn .hbwk{bottom:var(--hzb);transform:translateX(-50%);opacity:calc(var(--o0) * var(--hxo,1));translate:var(--hx,0px) var(--yw)}
 #kmhab .hbzn[data-p="1"] .hbwk{pointer-events:none}
+#kmhab .hbtdb{position:absolute;left:50%;bottom:100%;margin-bottom:16px;transform:translateX(-50%);padding:7px 16px;border-radius:999px;border:1px solid var(--dim);background:transparent;color:var(--fg,#111);font:600 13px/1 Inter,system-ui,sans-serif;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+#kmhab .hbtdb[hidden]{display:none}
 #kmhab .hbsoon{position:absolute;left:50%;bottom:var(--hzb);height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translateX(-50%);translate:0 var(--y1);opacity:var(--o1)}
 #kmhab .hbsoon span{display:block;font:800 24px/1.1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;color:var(--fg)}
 #kmhab .hbdots{position:absolute;left:min(calc(50% + 150px),calc(100% - 26px));bottom:calc(var(--hzb) + 10px);width:26px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:1;opacity:var(--hxo,1);translate:var(--hx,0px) 0;will-change:opacity,transform}
@@ -14407,7 +14410,8 @@ function ui(pop){
   var h=cur(),tk=key(),sk=selKey(),n=TODO?0:streak(h),dn=!!h.done[sk],isT=sk===tk,sd=new Date(sk+"T12:00:00");SK=n;
   pg.classList.toggle("tdz",TODO&&!h.id);
   $("hbtt").textContent=h.name;fitTitle();
-  $("hbsub").textContent=TODO?tdSub(h,sk,isT,dn,sd):isT?(dn?(n>1?n+" gün üst üste":"Bugün tamam"):(n>0?n+" gündür sürüyor":"Bugün başlayabilirsin")):sd.getDate()+" "+MON[sd.getMonth()]+" "+LONG[sd.getDay()];
+  $("hbsub").textContent=(TODO||h.id)?tdSub(h,sk,isT,dn,sd):isT?"Bugün başlayabilirsin":sd.getDate()+" "+MON[sd.getMonth()]+" "+LONG[sd.getDay()];
+  if(typeof tdb!=="undefined"&&tdb)tdb.hidden=!(TODO&&!isT);
   ring.setAttribute("aria-label",(dn?"Geri almak için basılı tut: ":"Tamamlamak için basılı tut: ")+h.name);
   st.classList.toggle("done",S.done);
   var d=TODO?new Date(sk+"T12:00:00"):new Date(),off=(d.getDay()+6)%7,tdk=key();
@@ -14517,6 +14521,19 @@ $("hbtd").onclick=function(){menu(false);vib(6);snd("ui","nav");setMode(!TODO)};
 $("hbexit").onclick=function(){vib(6);snd("ui","exit");close()};
 
 /* gün seçimi */
+var tdb=document.createElement("button");tdb.type="button";tdb.className="hbtdb";tdb.textContent="Bugüne dön";tdb.hidden=true;wk.appendChild(tdb);
+tdb.addEventListener("click",function(e){e.stopPropagation();if(!S.sel)return;press(false);S.sel="";snap();wake(900);vib(6)});
+/* To-Do: hafta çubuğunu yana kaydırınca önceki/sonraki hafta */
+var wsG=null;
+wk.addEventListener("pointerdown",function(e){if(!TODO||!e.isPrimary||e.target.closest(".hbtdb")||(e.pointerType==="mouse"&&e.button>0))return;wsG={id:e.pointerId,x:e.clientX,y:e.clientY,m:false}});
+wk.addEventListener("pointermove",function(e){var g=wsG;if(!g||e.pointerId!==g.id)return;var dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){wsG=null;return}
+  if(!g.m&&Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.3)g.m=true});
+function wsEnd(e){var g=wsG;if(!g||e.pointerId!==g.id)return;wsG=null;if(!g.m||e.type!=="pointerup")return;
+  var dx=e.clientX-g.x;if(Math.abs(dx)<40)return;hzSw=Date.now();
+  var b=new Date(selKey()+"T12:00:00");b.setDate(b.getDate()+(dx<0?7:-7));
+  var nk=key(b);S.sel=nk===key()?"":nk;press(false);snap();wake(900);vib(8)}
+wk.addEventListener("pointerup",wsEnd);wk.addEventListener("pointercancel",wsEnd);
 wk.addEventListener("click",function(e){
   var b=e.target.closest(".hbd");if(!b||b.classList.contains("fu")||!b.dataset.k)return;
   var k=b.dataset.k,nk=k===key()?"":k;if(nk===S.sel)return;
@@ -14686,7 +14703,7 @@ function habGo(dir){
   });
 }
 pg.addEventListener("pointerdown",function(e){
-  if(!e.isPrimary||LST().length<2||hsRaf||hub.classList.contains("on")||(e.pointerType==="mouse"&&e.button>0)||e.target.closest(".hbadd,.hbhub,.hbscr,.hbdots"))return;
+  if(!e.isPrimary||LST().length<2||hsRaf||hub.classList.contains("on")||(e.pointerType==="mouse"&&e.button>0)||e.target.closest(".hbadd,.hbhub,.hbscr,.hbdots")||(TODO&&e.target.closest(".hbwk")))return;
   hsG={id:e.pointerId,x:e.clientX,y:e.clientY,m:false,t:0};
 });
 pg.addEventListener("pointermove",function(e){
@@ -14746,6 +14763,17 @@ window.PaceHabits={
   current:cur,
   mode:function(){return TODO?"todo":"habit"},
   selDate:function(){return selKey()},
+  /* Bildirime basınca: ilgili alışkanlığın / görevin ekranını açar. ref: "hab:<id>[:gün:saat]" ya da "todo:<id>[:gün:saat]" */
+  openRef:function(ref){
+    var m=/^(hab|todo):([^:]+)/.exec(String(ref||""));if(!m)return false;
+    var t=m[1]==="todo",id=m[2],st=t?TDS:HDS,h=null,i;
+    for(i=0;i<st.list.length;i++)if(st.list[i].id===id)h=st.list[i];
+    if(!root.classList.contains("hab"))open();
+    setMode(t,true);
+    S.sel=t&&h&&h.date&&h.date!==key()?h.date:"";
+    if(h){D.cur=id;save()}
+    hzReset();hsG=null;cancelAnimationFrame(hsRaf);hsRaf=0;hxSet(0);snap();wake(900);
+    return true},
   add:function(name,color,o){o=o||{};var id=(TODO?"t":"h")+Date.now().toString(36),h={id:id,name:String(name||"Yeni görev"),color:color||"#ff90e8",done:{},u:Date.now()};
     if(Array.isArray(o.days))h.days=o.days.slice();if(o.time){h.time=String(o.time);h.notify=!!o.notify}
     if(TODO){h.date=/^\d{4}-\d\d-\d\d$/.test(o.date||"")?o.date:key();S.sel=h.date===key()?"":h.date}
@@ -14759,6 +14787,15 @@ window.PaceHabits={
 };
 var th0=readTh();STARS=th0==="stars";CONT=th0==="contour";if(STARS){FIELD=PaceStars.create();pg.setAttribute("data-hth","stars")}else if(CONT){FIELD=PaceContour.create();pg.setAttribute("data-hth","contour")}
 colors();ui();
+/* Uygulama bildirimden açıldıysa (adres ?pn=...) doğrudan ilgili ekrana git; parametre adresten silinir */
+(function(){
+  var m=/[?&]pn=([^&#]+)/.exec(location.search);if(!m)return;
+  var ref="";try{ref=decodeURIComponent(m[1])}catch(e){return}
+  try{var u=new URL(location.href);u.searchParams.delete("pn");history.replaceState(null,"",u.pathname+u.search+u.hash)}catch(e){}
+  setTimeout(function(){try{PaceHabits.openRef(ref)}catch(e){}},1200);
+})();
+/* Servis çalışanı bildirime basıldığında sayfaya "pn" iletirse de aynı ekran açılır */
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",function(e){var d=e.data;if(d&&d.pn)PaceHabits.openRef(d.pn)})}catch(e){}
 })();
 </script>
 <style id="habits-new-css">
@@ -15223,8 +15260,9 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&isOpen()){e
 var FK="dd-habits-fired";
 function fire(h){
   if(permState()!=="granted")return;
-  var o={body:h.date?"Görev zamanı. Açıp basılı tutarak tamamla.":"Alışkanlık zamanı. Açıp basılı tutarak tamamla.",tag:(h.date?"todo-":"habit-")+h.id,renotify:false};
-  function plain(){try{new Notification(h.name,o)}catch(e){}}
+  var o={body:h.date?"Görev zamanı. Açıp basılı tutarak tamamla.":"Alışkanlık zamanı. Açıp basılı tutarak tamamla.",tag:(h.date?"todo-":"habit-")+h.id,renotify:false},pn=(h.date?"todo:":"hab:")+h.id;
+  o.data={pn:pn,url:/^https:/.test(location.href)?location.origin+location.pathname+"?pn="+encodeURIComponent(pn):""};
+  function plain(){try{var n=new Notification(h.name,o);n.onclick=function(){try{window.focus();n.close();PaceHabits.openRef(pn)}catch(e){}}}catch(e){}}
   try{
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.showNotification)r.showNotification(h.name,o);else plain()}).catch(plain);
     else plain();
@@ -15280,14 +15318,14 @@ function localDoc(){
   var T=J("dd-todos",null),t=[];
   if(T&&Array.isArray(T.list))T.list.forEach(function(x){if(!x||!x.id||!/^\d{4}-\d\d-\d\d$/.test(x.date||"")||x.date<lim)return;
     t.push({id:x.id,name:String(x.name||""),date:x.date,time:x.time||"",notify:!!x.notify,u:x.u||0})});
-  return{h:h,t:t,d:d,x:J("dd-habits-x",{})}}
+  return{h:h,t:t,d:d,x:J("dd-habits-x",{}),b:/^https:\/\//.test(location.href)?location.origin+location.pathname:""}}
 function mergeDoc(a,b){
   var map={},tm={},lim=keepFrom(),x={},d={},k,id;
   (b.h||[]).concat(a.h||[]).forEach(function(it){if(!it||!it.id)return;var c=map[it.id];if(!c||(it.u||0)>=(c.u||0))map[it.id]=it});
   (b.t||[]).concat(a.t||[]).forEach(function(it){if(!it||!it.id)return;var c=tm[it.id];if(!c||(it.u||0)>=(c.u||0))tm[it.id]=it});
   [b.x||{},a.x||{}].forEach(function(m){for(id in m)x[id]=Math.max(x[id]||0,m[id])});
   [b.d||{},a.d||{}].forEach(function(m){for(k in m){if(k<lim)continue;var o=d[k]||(d[k]={}),src=m[k];for(id in src)if(!(id in o)||Math.abs(src[id])>Math.abs(o[id]))o[id]=src[id]}});
-  return{h:Object.keys(map).sort().map(function(i){return map[i]}).filter(function(it){return!(x[it.id]>0&&x[it.id]>=(it.u||0))}),t:Object.keys(tm).sort().map(function(i){return tm[i]}).filter(function(it){return it.date>=lim&&!(x[it.id]>0&&x[it.id]>=(it.u||0))}),d:d,x:x}}
+  return{h:Object.keys(map).sort().map(function(i){return map[i]}).filter(function(it){return!(x[it.id]>0&&x[it.id]>=(it.u||0))}),t:Object.keys(tm).sort().map(function(i){return tm[i]}).filter(function(it){return it.date>=lim&&!(x[it.id]>0&&x[it.id]>=(it.u||0))}),d:d,x:x,b:a.b||b.b||""}}
 function hApi(method,qs,body){
   var s=sess();if(!s)return Promise.reject(new Error("oturum yok"));
   return fetch(SBc.url+"/rest/v1/pace_habits"+qs,{method:method,headers:{apikey:SBc.key,Authorization:"Bearer "+s.token,"Content-Type":"application/json",Prefer:"return=representation"},body:body?JSON.stringify(body):undefined})
