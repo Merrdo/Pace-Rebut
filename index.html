@@ -13694,6 +13694,9 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 #kmhab .hbd.sl i{color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg),0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
 #kmhab .hbd.sl.ok i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--hc)}
 #kmhab .hbd.pop i{animation:hbpop .75s var(--sp)}
+#kmhab .hbtoday{position:absolute;left:50%;bottom:calc(100% + 4px);translate:-50% 8px;padding:7px 14px;border-radius:999px;font:700 12.5px/1 Inter,system-ui,sans-serif;color:var(--fg);background:color-mix(in srgb,var(--fg) 12%,transparent);opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .3s var(--ease),translate .45s var(--sp),scale .3s var(--sp)}
+#kmhab .hbtoday.on{opacity:1;pointer-events:auto;translate:-50% 0}
+#kmhab .hbtoday:active{scale:.94;transition-duration:.1s}
 @keyframes hbpop{0%{transform:scale(.5)}100%{transform:scale(1)}}
 
 /* alt bölge: dikey sayfalar (hafta çizgisi / Yakında) + sağda dikey noktalar. Geniş kaydırma alanı: ekranın alt yarısına yakın şerit */
@@ -14136,6 +14139,14 @@ for(var i=0;i<N;i++){
 var DAYS=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],MON=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],
     LONG=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],WK=[];
 DAYS.forEach(function(n){var d=document.createElement("button");d.type="button";d.className="hbd";d.innerHTML="<i></i><span>"+n+"</span>";wk.appendChild(d);WK.push(d)});
+/* Başka haftadayken görünen "Bugün" düğmesi: bulunulan haftaya tek dokunuşla döner */
+var WKT=document.createElement("button");WKT.type="button";WKT.className="hbtoday";WKT.textContent="Bugün";WKT.tabIndex=-1;WKT.setAttribute("aria-label","Bugüne dön");WKT.setAttribute("aria-hidden","true");wk.appendChild(WKT);
+function wkMon(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate()-(x.getDay()+6)%7)}
+function wkTodayUi(d){
+  var on=key(wkMon(d))!==key(wkMon(new Date()));
+  WKT.classList.toggle("on",on);WKT.tabIndex=on?0:-1;WKT.setAttribute("aria-hidden",on?"false":"true");
+  wk.setAttribute("aria-label",on?"Seçili hafta":"Bu hafta");
+}
 function selKey(){return S.sel||key()}
 
 /* ---- durum ---- */
@@ -14398,20 +14409,30 @@ function fitTitle(){
 window.addEventListener("resize",function(){TTW=-1;fitTitle()});
 try{document.fonts&&document.fonts.ready.then(function(){TTW=-1;fitTitle()})}catch(e){}
 /* ---- arayüz ---- */
-function tdSub(h,sk,isT,dn,sd){
+function dayLb(sk,isT,sd){
   var tm=new Date();tm.setDate(tm.getDate()+1);
-  var lb=isT?"Bugün":sk===key(tm)?"Yarın":sd.getDate()+" "+MON[sd.getMonth()]+" "+LONG[sd.getDay()];
+  return isT?"Bugün":sk===key(tm)?"Yarın":sd.getDate()+" "+MON[sd.getMonth()]+" "+LONG[sd.getDay()];
+}
+function tdSub(h,sk,isT,dn,sd){
+  var lb=dayLb(sk,isT,sd);
   if(!h.id)return lb+" için görev yok";
   return dn?"Tamamlandı":lb+(h.time?" · "+h.time:"");
+}
+/* Alışkanlık alt başlığı: seri/tamamlandı bilgisi varsa o, yoksa görevdeki gibi tarih · saat */
+function habSub(h,sk,isT,dn,n,sd){
+  if(isT&&dn)return n>1?n+" gün üst üste":"Bugün tamam";
+  if(isT&&n>0)return n+" gündür sürüyor";
+  return dayLb(sk,isT,sd)+(h.id&&/^\d\d:\d\d$/.test(h.time||"")?" · "+h.time:"");
 }
 function ui(pop){
   var h=cur(),tk=key(),sk=selKey(),n=TODO?0:streak(h),dn=!!h.done[sk],isT=sk===tk,sd=new Date(sk+"T12:00:00");SK=n;
   pg.classList.toggle("tdz",TODO&&!h.id);
   $("hbtt").textContent=h.name;fitTitle();
-  $("hbsub").textContent=TODO?tdSub(h,sk,isT,dn,sd):isT?(dn?(n>1?n+" gün üst üste":"Bugün tamam"):(n>0?n+" gündür sürüyor":"Bugün başlayabilirsin")):sd.getDate()+" "+MON[sd.getMonth()]+" "+LONG[sd.getDay()];
+  $("hbsub").textContent=TODO?tdSub(h,sk,isT,dn,sd):habSub(h,sk,isT,dn,n,sd);
   ring.setAttribute("aria-label",(dn?"Geri almak için basılı tut: ":"Tamamlamak için basılı tut: ")+h.name);
   st.classList.toggle("done",S.done);
-  var d=TODO?new Date(sk+"T12:00:00"):new Date(),off=(d.getDay()+6)%7,tdk=key();
+  var d=new Date(sk+"T12:00:00"),off=(d.getDay()+6)%7,tdk=key();
+  wkTodayUi(d);
   WK.forEach(function(el,i){
     var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off+i),dk=key(x);
     el.dataset.k=dk;el.firstChild.textContent=x.getDate();
@@ -14421,7 +14442,7 @@ function ui(pop){
       var ts=D.list.filter(function(t){return t.date===dk}),al=ts.length>0&&ts.every(function(t){return!!t.done[dk]});
       el.classList.toggle("td",dk===tdk);el.classList.remove("fu");el.classList.toggle("ok",al);el.classList.toggle("hs",ts.length>0&&!al);el.classList.toggle("sl",dk===sk);
     }else{
-      el.classList.toggle("td",i===off);el.classList.toggle("fu",i>off);el.classList.toggle("ok",!!h.done[dk]);el.classList.remove("hs");el.classList.toggle("sl",dk===sk);
+      el.classList.toggle("td",dk===tdk);el.classList.toggle("fu",dk>tdk);el.classList.toggle("ok",!!h.done[dk]);el.classList.remove("hs");el.classList.toggle("sl",dk===sk);
     }
     if(dk===sk&&pop){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
   });
@@ -14518,14 +14539,52 @@ $("hbtd").onclick=function(){menu(false);vib(6);snd("ui","nav");setMode(!TODO)};
 $("hbexit").onclick=function(){vib(6);snd("ui","exit");close()};
 
 /* gün seçimi */
-wk.addEventListener("click",function(e){
-  var b=e.target.closest(".hbd");if(!b||b.classList.contains("fu")||!b.dataset.k)return;
-  var k=b.dataset.k,nk=k===key()?"":k;if(nk===S.sel)return;
+function pickDay(k,i){
+  var nk=k===key()?"":k;if(nk===S.sel)return false;
   press(false);S.sel=nk;
-  if(TODO){snap();wake(900);vib(6);snd("tick",WK.indexOf(b));return}
+  if(TODO){snap();wake(900);vib(6);snd("tick",i);return true}
   var dn=!!cur().done[k];
   S.done=dn;S.p=dn?1:0;S.lock=false;S.ck=0;S.amp=Math.max(S.amp,W*.035);bub.length=0;
-  ui();wake(900);vib(6);snd("tick",WK.indexOf(b));
+  ui();wake(900);vib(6);snd("tick",i);return true;
+}
+wk.addEventListener("click",function(e){
+  var b=e.target.closest(".hbd");if(!b||b.classList.contains("fu")||!b.dataset.k)return;
+  pickDay(b.dataset.k,WK.indexOf(b));
+});
+/* hafta değiştirme: şeritte yatay kaydır (veya ←/→). Aynı gün adı korunur; alışkanlıkta gelecek haftalara geçilmez. */
+function wkSlide(dir){
+  if(RM||!dir)return;
+  WK.forEach(function(el,i){try{el.animate([{opacity:0,transform:"translateX("+dir*22+"px)"},{opacity:1,transform:"none"}],{duration:300,delay:i*14,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"})}catch(_){}});
+}
+function wkShift(n){
+  var d=new Date(selKey()+"T12:00:00");d.setDate(d.getDate()+7*n);
+  var nk=key(d),tk=key();
+  if(!TODO&&nk>tk){
+    if(key(wkMon(d))!==key(wkMon(new Date()))){vib(8);return false}   /* alışkanlıkta ileri hafta yok */
+    nk=tk;d=new Date();
+  }
+  if(!pickDay(nk,(d.getDay()+6)%7))return false;
+  wkSlide(n);return true;
+}
+WKT.addEventListener("click",function(){
+  var d=new Date(selKey()+"T12:00:00"),t=new Date(),n=d<t?1:-1;
+  if(pickDay(key(),(t.getDay()+6)%7))wkSlide(n);
+});
+var wsG=null;
+wk.addEventListener("pointerdown",function(e){
+  if(!e.isPrimary||(e.pointerType==="mouse"&&e.button>0))return;
+  wsG={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+wk.addEventListener("pointerup",function(e){
+  var g=wsG;wsG=null;if(!g||e.pointerId!==g.id)return;
+  var dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(Math.abs(dx)<36||Math.abs(dx)<Math.abs(dy)*1.3)return;
+  hzSw=Date.now();                                  /* kaydırma sonrası gün seçilmesin */
+  wkShift(dx<0?1:-1);
+});
+wk.addEventListener("pointercancel",function(){wsG=null});
+wk.addEventListener("keydown",function(e){
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();wkShift(e.key==="ArrowRight"?1:-1)}
 });
 
 /* alt bölge sayfaları: parmağı izleyen, yaylı (spring) ve uçlarda iOS gibi esneyen dikey geçiş.
@@ -14687,7 +14746,7 @@ function habGo(dir){
   });
 }
 pg.addEventListener("pointerdown",function(e){
-  if(!e.isPrimary||LST().length<2||hsRaf||hub.classList.contains("on")||(e.pointerType==="mouse"&&e.button>0)||e.target.closest(".hbadd,.hbhub,.hbscr,.hbdots"))return;
+  if(!e.isPrimary||LST().length<2||hsRaf||hub.classList.contains("on")||(e.pointerType==="mouse"&&e.button>0)||e.target.closest(".hbadd,.hbhub,.hbscr,.hbdots,.hbwk"))return;
   hsG={id:e.pointerId,x:e.clientX,y:e.clientY,m:false,t:0};
 });
 pg.addEventListener("pointermove",function(e){
