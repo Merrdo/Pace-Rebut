@@ -4750,6 +4750,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
         <span class="hbrip" aria-hidden="true"></span>
         <div class="hbdisc"><canvas id="hbcv" aria-hidden="true"></canvas></div>
       </div>
+      <button class="hbem" id="hbem" type="button"><b id="hbemt"></b><i aria-hidden="true">+</i></button>
       <p class="hbhint" id="hbhint">Geri almak için basılı tut</p>
     </div>
     <div class="hbwk" id="hbwk" role="group" aria-label="Bu hafta"></div>
@@ -13731,6 +13732,7 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 #kmhab .hbtoday{position:absolute;left:50%;bottom:calc(100% + 4px);translate:-50% 8px;padding:7px 14px;border-radius:999px;font:700 12.5px/1 Inter,system-ui,sans-serif;color:var(--fg);background:color-mix(in srgb,var(--fg) 12%,transparent);opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .3s var(--ease),translate .45s var(--sp),scale .3s var(--sp)}
 #kmhab .hbtoday.on{opacity:1;pointer-events:auto;translate:-50% 0}
 #kmhab .hbtoday:active{scale:.94;transition-duration:.1s}
+#kmhab .hbem i{position:absolute;left:0;right:0;bottom:20%;text-align:center;font:400 42px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;font-style:normal}
 @keyframes hbpop{0%{transform:scale(.5)}100%{transform:scale(1)}}
 
 /* alt bölge: dikey sayfalar (hafta çizgisi / Yakında) + sağda dikey noktalar. Geniş kaydırma alanı: ekranın alt yarısına yakın şerit */
@@ -14477,7 +14479,8 @@ function ui(pop){
   var h=cur(),tk=key(),sk=selKey(),n=TODO?0:streak(h),dn=!!h.done[sk],isT=sk===tk,sd=new Date(sk+"T12:00:00");SK=n;
   var was=pg.classList.contains("tdz");pg.classList.toggle("tdz",!h.id);if(was&&h.id&&root.classList.contains("hab"))size();
   $("hbtt").textContent=h.name;fitTitle();
-  $("hbsub").textContent=!h.id?"Eklemek için + düğmesine dokun":TODO?tdSub(h,sk,isT,dn,sd):habSub(h,sk,isT,dn,n,sd);
+  $("hbemt").textContent=h.name;$("hbem").setAttribute("aria-label",h.name+(TODO?". Yeni görev ekle":". Yeni alışkanlık ekle"));
+  $("hbsub").textContent=TODO?tdSub(h,sk,isT,dn,sd):habSub(h,sk,isT,dn,n,sd);
   ring.setAttribute("aria-label",(dn?"Geri almak için basılı tut: ":"Tamamlamak için basılı tut: ")+h.name);
   st.classList.toggle("done",S.done);
   var d=new Date(sk+"T12:00:00"),off=(d.getDay()+6)%7,tdk=key();
@@ -14582,6 +14585,7 @@ hb.onclick=open;
 function openDetail(){if(Date.now()-hzSw<350||hsRaf||hzP||!cur().id)return;menu(false);press(false);vib(6);snd("ui","nav");document.dispatchEvent(new CustomEvent("pace-habit-open"))}
 $("hbtt").addEventListener("click",openDetail);
 $("hbtt").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail()}});
+$("hbem").onclick=function(){$("hbadd").onclick()};
 $("hbadd").onclick=function(){vib(6);snd("ui","add");try{document.dispatchEvent(new CustomEvent("pace-habit-add"))}catch(e){}};
 hbb.onclick=function(){var o=!hub.classList.contains("on");menu(o);vib(6);snd("ui",o?"open":"close")};
 scr.onclick=function(){menu(false);snd("ui","close")};
@@ -15613,8 +15617,14 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #kmhab[data-mode=todo] .hbi .ti{display:none}
 #kmhab[data-mode=todo] .hbi .hi{display:block}
 /* boş ekran: hiç alışkanlık / bugün için görev yok */
-#kmhab.tdz .hbst,#kmhab.tdz .hbzn,#kmhab.tdz .hbpg2{display:none}
-#kmhab.tdz .hbtop{top:44%}
+#kmhab.tdz .hbzn,#kmhab.tdz .hbpg2,#kmhab.tdz .hbhint{display:none}
+#kmhab.tdz .hbtop,#kmhab.tdz .hbring{visibility:hidden}
+/* dairenin kendisi "ekle" düğmesi: başlık tam ortada */
+#kmhab .hbem{display:none;position:absolute;inset:11.5385%;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--fg);flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .5s var(--sp),background .3s var(--ease)}
+#kmhab.tdz .hbem{display:flex}
+#kmhab .hbem:active{transform:scale(.955);background:color-mix(in srgb,var(--fg) 6%,transparent);transition-duration:.15s}
+#kmhab:not([data-hth=contour]):not([data-hth=stars]) .hbem{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 14%,transparent)}
+#kmhab .hbem b{font:800 28px/1.1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
 #kmhab .hbd.hs i{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 48%,transparent)}
 #kmhab .hbd.hs.sl i{box-shadow:inset 0 0 0 1.5px var(--fg),0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
 /* sihirbaz: tarih seçici */
