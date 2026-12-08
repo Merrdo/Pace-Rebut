@@ -14147,7 +14147,7 @@ function sm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
 
 /* ---- veri ---- */
 function load(){var v=null;try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(!v||!Array.isArray(v.list)||!v.list.length)v={cur:"h1",list:[{id:"h1",name:"Sabah yürüyüşü",color:"#ff90e8",done:{}}]};
+  if(!v||!Array.isArray(v.list))v={cur:"h1",list:[{id:"h1",name:"Sabah yürüyüşü",color:"#ff90e8",done:{}}]};
   return v}
 /* To-Do modu: aynı sayfa, ayrı kayıt ("dd-todos": {cur, list:[{id,name,color,date:"YYYY-AA-GG",done:{tarih:1}}]}).
    Görevler tek seferliktir ve bir tarihe bağlıdır; sayfada seçili günün görevleri listelenir. D, aktif kayıt olarak değişir. */
@@ -14168,8 +14168,11 @@ function todoDrop(id){
 }
 function save(){try{localStorage.setItem(TODO?TKEYD:KEY,JSON.stringify(D))}catch(e){}}
 var EMPTYT={id:"",name:"Görev yok",color:"#8fd3c4",done:{}};
-function LST(){return TODO?D.list.filter(function(t){return t.date===selKey()}):D.list}
-function cur(){var L=LST();for(var i=0;i<L.length;i++)if(L[i].id===D.cur)return L[i];return L.length?L[0]:TODO?EMPTYT:D.list[0]}
+/* saatsizler en başta (eklenme sırasıyla), saatliler saatine göre */
+function byTime(a,b){return(a.time||"").localeCompare(b.time||"")}
+var EMPTYH={id:"",name:"Alışkanlık yok",color:"#ff90e8",done:{}};
+function LST(){return(TODO?D.list.filter(function(t){return t.date===selKey()}):D.list.slice()).sort(byTime)}
+function cur(){var L=LST();for(var i=0;i<L.length;i++)if(L[i].id===D.cur)return L[i];return L.length?L[0]:TODO?EMPTYT:EMPTYH}
 function streak(h){var d=new Date(),n=0;if(!h.done[key(d)])d.setDate(d.getDate()-1);while(h.done[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
 
 /* ---- DOM ---- */
@@ -14472,9 +14475,9 @@ function habSub(h,sk,isT,dn,n,sd){
 }
 function ui(pop){
   var h=cur(),tk=key(),sk=selKey(),n=TODO?0:streak(h),dn=!!h.done[sk],isT=sk===tk,sd=new Date(sk+"T12:00:00");SK=n;
-  pg.classList.toggle("tdz",TODO&&!h.id);
+  var was=pg.classList.contains("tdz");pg.classList.toggle("tdz",!h.id);if(was&&h.id&&root.classList.contains("hab"))size();
   $("hbtt").textContent=h.name;fitTitle();
-  $("hbsub").textContent=TODO?tdSub(h,sk,isT,dn,sd):habSub(h,sk,isT,dn,n,sd);
+  $("hbsub").textContent=!h.id?"Eklemek için + düğmesine dokun":TODO?tdSub(h,sk,isT,dn,sd):habSub(h,sk,isT,dn,n,sd);
   ring.setAttribute("aria-label",(dn?"Geri almak için basılı tut: ":"Tamamlamak için basılı tut: ")+h.name);
   st.classList.toggle("done",S.done);
   var d=new Date(sk+"T12:00:00"),off=(d.getDay()+6)%7,tdk=key();
@@ -14508,7 +14511,7 @@ function habDots(){
 }
 function monthDraw(){
   if(!hzC)return;
-  if(TODO){hzC.innerHTML="";return}     /* To-Do: 2. sayfa şimdilik boş */
+  if(TODO||!cur().id){hzC.innerHTML="";return}     /* To-Do: 2. sayfa şimdilik boş */
   var h=cur(),now=new Date(),y=now.getFullYear(),m=now.getMonth(),td=now.getDate(),len=new Date(y,m+1,0).getDate(),
       off=(new Date(y,m,1).getDay()+6)%7,plan=0,did=0,g="",i,d,wd,ok,on,c,n=streak(h);
   DAYS.forEach(function(x){g+="<em>"+x+"</em>"});
@@ -14914,7 +14917,7 @@ function tlDraw(){
   if(!TL.classList.contains("on"))return;
   var toks=tlNz(tlIn.value).split(/\s+/).filter(Boolean),
       L=TDS.list.filter(function(t){return t.date&&(!toks.length||tlMatch(t,toks))}).sort(function(a,b){
-        return a.date.localeCompare(b.date)||(a.time||"99").localeCompare(b.time||"99")||String(a.name).localeCompare(String(b.name),"tr")}),
+        return a.date.localeCompare(b.date)||byTime(a,b)}),
       h="",last="";
   L.forEach(function(t){
     if(t.date!==last){var hd=tlHead(t.date);h+=(last?"</section>":"")+'<section><h3>'+hd.b+"<small>"+hd.s+"</small></h3>";last=t.date}
@@ -14944,7 +14947,7 @@ tlSc.addEventListener("click",function(e){
 window.PaceHabits={
   theme:function(){try{return localStorage.getItem("dd-habits-theme")||"liquid"}catch(e){return"liquid"}},
   list:function(){return D.list.slice()},
-  all:function(){return HDS.list.slice()},
+  all:function(){return HDS.list.slice().sort(byTime)},
   current:cur,
   mode:function(){return TODO?"todo":"habit"},
   selDate:function(){return selKey()},
@@ -14965,7 +14968,7 @@ window.PaceHabits={
     D.list.push(h);D.cur=id;save();if(root.classList.contains("hab")){snap();wake()}return id},
   update:function(id,o){for(var i=0;i<D.list.length;i++){var h=D.list[i];if(h.id!==id)continue;
     for(var k in o)h[k]=o[k];h.u=Date.now();save();ui();return true}return false},
-  remove:function(id){if(!TODO&&D.list.length<2)return false;
+  remove:function(id){
     for(var i=0;i<D.list.length;i++){if(D.list[i].id!==id)continue;
       D.list.splice(i,1);if(D.cur===id)D.cur=D.list.length?D.list[Math.min(i,D.list.length-1)].id:"";save();if(!TODO)S.sel="";snap();wake(600);return true}return false},
   select:function(id){for(var i=0;i<D.list.length;i++)if(D.list[i].id===id){D.cur=id;save();snap();wake();return true}return false}
@@ -15282,7 +15285,7 @@ function eh(){var l=PaceHabits.list();for(var i=0;i<l.length;i++)if(l[i].id===EI
 function eSave(o){if(PaceHabits.update(EID,o))poke()}
 function eGrow(){var t=$("henm");t.style.height="auto";if(t.scrollHeight)t.style.height=t.scrollHeight+"px"}
 function eDisarm(){clearTimeout(armT);$("hedel").classList.remove("arm");$("hedel").textContent=ETD?"Görevi sil":"Alışkanlığı sil";
-  var one=!ETD&&PaceHabits.list().length<2;$("hedel").disabled=one;$("hedn").textContent=one?"Tek alışkanlığın bu. Silmek için önce yeni bir tane ekle.":""}
+  $("hedel").disabled=false;$("hedn").textContent=""}
 /* saat çarkı (sihirbazdakiyle aynı tasarım). _p: kodla kaydırırken ara değerler kaydedilmesin */
 /* Alttan açılan panelde çark taslak (EST) üzerinde çalışır; "Onayla"ya basılınca kaydedilir, panel kapatılırsa vazgeçilir. */
 var EST={h:8,m:0};
@@ -15609,7 +15612,9 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #kmhab .hbi .hi{display:none}
 #kmhab[data-mode=todo] .hbi .ti{display:none}
 #kmhab[data-mode=todo] .hbi .hi{display:block}
-#kmhab.tdz .hbring{opacity:.35;pointer-events:none}
+/* boş ekran: hiç alışkanlık / bugün için görev yok */
+#kmhab.tdz .hbst,#kmhab.tdz .hbzn,#kmhab.tdz .hbpg2{display:none}
+#kmhab.tdz .hbtop{top:44%}
 #kmhab .hbd.hs i{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 48%,transparent)}
 #kmhab .hbd.hs.sl i{box-shadow:inset 0 0 0 1.5px var(--fg),0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
 /* sihirbaz: tarih seçici */
