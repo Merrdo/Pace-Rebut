@@ -14982,18 +14982,18 @@ function tlDraw(){
   tlNum();
 }
 /* giriş animasyonu: öğeler sırayla, hafifçe yukarı süzülerek belirir */
-function tlNum(){var a=tlSc.querySelectorAll("h3,.tlit,.tlem"),i;for(i=0;i<a.length;i++){if(i<12)a[i].style.setProperty("--n",Math.min(i,7));a[i].classList.toggle("nx",i>=12)}}
-function tlEnt(){tlSc.classList.add("ent");clearTimeout(tlET);tlET=setTimeout(function(){tlSc.classList.remove("ent")},800)}
+function tlNum(){var a=tlSc.querySelectorAll("h3,.tlit,.tlem"),i;for(i=0;i<a.length;i++){if(i<12)a[i].style.setProperty("--n",Math.min(i,8));a[i].classList.toggle("nx",i>=12)}}
+function tlEnt(){tlSc.classList.add("ent");clearTimeout(tlET);tlET=setTimeout(function(){tlSc.classList.remove("ent")},1500)}
 function tlSwap(fn){
   if(tlSw)return;tlSw=true;tlSc.classList.add("out");
-  setTimeout(function(){fn();tlSc.classList.remove("out");tlEnt();tlSw=false},130);
+  setTimeout(function(){fn();tlSc.classList.remove("out");tlEnt();tlSw=false},170);
 }
 function tlSearch(on){
   tlSr.classList.toggle("on",on);TL.classList.toggle("sch",on);tlSb.setAttribute("aria-expanded",on?"true":"false");
   if(on)tlIn.focus({preventScroll:true});else{tlIn.blur();tlIn.value="";tlDraw()}
 }
-function tlOpen(){press(false);tlHis=false;tlSw=false;tlSc.classList.remove("out");TL.classList.remove("his");tlSc.scrollTop=0;tlDraw();tlEnt();TL.classList.add("on");TL.setAttribute("aria-hidden","false");clearTimeout(tlCT);tlCT=setTimeout(function(){tlCov=true},320)}
-function tlClose(){if(!TL.classList.contains("on"))return;tlHis=false;TL.classList.remove("his");tlSearch(false);TL.classList.remove("on");TL.setAttribute("aria-hidden","true");clearTimeout(tlCT);tlCov=false;if(tlDirty){tlDirty=false;requestAnimationFrame(function(){snap();wake(600)})}else wake(600)}
+function tlOpen(){tlSc.classList.remove("lv");press(false);tlHis=false;tlSw=false;tlSc.classList.remove("out");TL.classList.remove("his");tlSc.scrollTop=0;tlDraw();tlEnt();TL.classList.add("on");TL.setAttribute("aria-hidden","false");clearTimeout(tlCT);tlCT=setTimeout(function(){tlCov=true},320)}
+function tlClose(){if(!TL.classList.contains("on"))return;tlSc.classList.add("lv");tlHis=false;TL.classList.remove("his");tlSearch(false);TL.classList.remove("on");TL.setAttribute("aria-hidden","true");clearTimeout(tlCT);tlCov=false;if(tlDirty){tlDirty=false;requestAnimationFrame(function(){snap();wake(600)})}else wake(600)}
 tlSb.onclick=function(){vib(6);tlSearch(!tlSr.classList.contains("on"))};
 tlIn.addEventListener("input",function(){tlSc.scrollTop=0;tlDraw()});
 tlIn.addEventListener("keydown",function(e){if(e.key==="Enter")tlIn.blur()});
@@ -15006,7 +15006,7 @@ function tlGo(id){
   D.cur=id;S.sel=t.date===key()?"":t.date;save();
   hzReset();hsG=null;cancelAnimationFrame(hsRaf);hsRaf=0;hxSet(0);
   tlSearch(false);tlHis=false;TL.classList.remove("his");
-  clearTimeout(tlCT);tlCov=false;tlDirty=false;
+  clearTimeout(tlCT);tlCov=false;tlDirty=false;tlSc.classList.add("lv");
   snap();wake(1400);                    /* sayfa hâlâ örtülüyken hazırlanır */
   TL.classList.remove("on");TL.setAttribute("aria-hidden","true");
   setTimeout(enter,140);                /* örtü sönerken sahne girişi oynar */
@@ -15804,21 +15804,23 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #hbtl .tlit:active{transform:scale(.985)}
 #hbtl .tlit{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
 /* ===== AKICI GEÇİŞ: örtü hızlı, içerik boşluk bırakmadan sırayla belirir, düğmeler ani kaybolmaz ===== */
-#kmd #kmhab #hbtl{transition:opacity .26s cubic-bezier(.3,.7,.2,1),visibility 0s .26s;will-change:opacity;contain:layout paint style}
-#kmd #kmhab #hbtl.on{transition:opacity .2s cubic-bezier(.3,.7,.2,1),visibility 0s}
-@keyframes tlin{from{opacity:0;transform:translateY(10px)}}
-#hbtl .tlsc{transition:opacity .13s ease;will-change:opacity}
-#hbtl .tlsc.ent h3,#hbtl .tlsc.ent .tlit,#hbtl .tlsc.ent .tlem{animation:tlin .38s cubic-bezier(.2,.8,.2,1) calc(.02s + var(--n,0)*28ms) backwards}
+#kmd #kmhab #hbtl{transition:opacity .42s ease,visibility 0s .42s;will-change:opacity;contain:layout paint style}
+#kmd #kmhab #hbtl.on{transition:opacity .42s ease,visibility 0s}
+@keyframes tlin{from{opacity:0;transform:translateY(18px)}}
+#hbtl .tlsc{transition:opacity .17s ease,transform .17s ease;will-change:opacity}
+#hbtl .tlsc.out{transform:translateY(-6px)}
+#hbtl .tlsc.lv{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .4s cubic-bezier(.22,1,.36,1)}
+#hbtl .tlsc.ent h3,#hbtl .tlsc.ent .tlit,#hbtl .tlsc.ent .tlem{animation:tlin .7s cubic-bezier(.22,1,.36,1) calc(.06s + var(--n,0)*55ms) backwards}
 #hbtl .tlsc.ent .nx{animation:none}
-#hbtl.on .tlbk,#hbtl.on .tlsr,#hbtl.on .tlhb{animation:tlin .36s cubic-bezier(.2,.8,.2,1) backwards}
-#hbtl.on .tlhb{animation-delay:.02s}#hbtl.on .tlsr{animation-delay:.04s}
-#kmd #kmhab #hbtl .tlsr{transition:width .5s var(--ease),opacity .18s ease,visibility 0s}
-#kmd #kmhab #hbtl .tlhb{transition:opacity .18s ease,transform .45s var(--sp),visibility 0s}
-#kmd #kmhab #hbtl.his .tlsr{transition:width .5s var(--ease),opacity .18s ease,visibility 0s .18s}
-#kmd #kmhab #hbtl.his .tlhb{transition:opacity .18s ease,transform .45s var(--sp),visibility 0s .18s}
+#hbtl.on .tlbk,#hbtl.on .tlsr,#hbtl.on .tlhb{animation:tlin .6s cubic-bezier(.22,1,.36,1) backwards}
+#hbtl.on .tlhb{animation-delay:.05s}#hbtl.on .tlsr{animation-delay:.1s}
+#kmd #kmhab #hbtl .tlsr{transition:width .5s var(--ease),opacity .3s ease,visibility 0s}
+#kmd #kmhab #hbtl .tlhb{transition:opacity .3s ease,transform .45s var(--sp),visibility 0s}
+#kmd #kmhab #hbtl.his .tlsr{transition:width .5s var(--ease),opacity .3s ease,visibility 0s .3s}
+#kmd #kmhab #hbtl.his .tlhb{transition:opacity .3s ease,transform .45s var(--sp),visibility 0s .3s}
 #kmd #kmhab #hbtl.his .tlsr,#kmd #kmhab #hbtl.his .tlhb{opacity:0;visibility:hidden;pointer-events:none}
-#hbtl .tlht{transition:opacity .2s ease}
-#hbtl .tlbk{transition:opacity .2s ease}
+#hbtl .tlht{transition:opacity .4s ease}
+#hbtl .tlbk{transition:opacity .3s ease}
 #hbtl .tlit{will-change:auto}
 #kmd #hsexit{color:#d12f35}
 @media (prefers-reduced-motion:reduce){}
