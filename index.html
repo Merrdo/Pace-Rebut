@@ -14043,7 +14043,7 @@ Field.prototype.draw=function(c,lv,t,o){
       g[id]=n+h+ph}}
   /* çizgiler: marching squares, tam sayı seviyeleri */
   var sN=this.sN,sI=this.sI,a,b,cc,d,mn,mx,k0,k1,m,x0,x1,y0,y1,tx,ry,bx,ly,S;
-  sN.length=0;sI.length=0;
+  var cn=0,ci=0,pp,isI;   /* diziler her karede sıfırlanmaz (length=0 belleği bırakıp yeniden büyütüyordu → GC takılmaları); sayaçla üzerine yazılır */
   for(j=0;j<ny-1;j++){y0=j*cs;y1=y0+cs;
     for(i=0;i<nx-1;i++){
       id=j*nx+i;a=g[id];b=g[id+1];cc=g[id+nx+1];d=g[id+nx];
@@ -14053,25 +14053,26 @@ Field.prototype.draw=function(c,lv,t,o){
       for(k=k0;k<=k1;k++){
         m=(a>k?1:0)|(b>k?2:0)|(cc>k?4:0)|(d>k?8:0);if(m===0||m===15)continue;
         tx=x0+cs*(k-a)/((b-a)||1e-6);ry=y0+cs*(k-b)/((cc-b)||1e-6);bx=x0+cs*(k-d)/((cc-d)||1e-6);ly=y0+cs*(k-a)/((d-a)||1e-6);
-        S=(((k%5)+5)%5===0)?sI:sN;
+        isI=(((k%5)+5)%5===0);S=isI?sI:sN;pp=isI?ci:cn;
         switch(m){
-          case 1:case 14:S.push(x0,ly,tx,y0);break;
-          case 2:case 13:S.push(tx,y0,x1,ry);break;
-          case 3:case 12:S.push(x0,ly,x1,ry);break;
-          case 4:case 11:S.push(x1,ry,bx,y1);break;
-          case 5:S.push(x0,ly,tx,y0,x1,ry,bx,y1);break;
-          case 6:case 9:S.push(tx,y0,bx,y1);break;
-          case 7:case 8:S.push(x0,ly,bx,y1);break;
-          case 10:S.push(tx,y0,x1,ry,x0,ly,bx,y1);break;
+          case 1:case 14:S[pp]=x0;S[pp+1]=ly;S[pp+2]=tx;S[pp+3]=y0;pp+=4;break;
+          case 2:case 13:S[pp]=tx;S[pp+1]=y0;S[pp+2]=x1;S[pp+3]=ry;pp+=4;break;
+          case 3:case 12:S[pp]=x0;S[pp+1]=ly;S[pp+2]=x1;S[pp+3]=ry;pp+=4;break;
+          case 4:case 11:S[pp]=x1;S[pp+1]=ry;S[pp+2]=bx;S[pp+3]=y1;pp+=4;break;
+          case 5:S[pp]=x0;S[pp+1]=ly;S[pp+2]=tx;S[pp+3]=y0;S[pp+4]=x1;S[pp+5]=ry;S[pp+6]=bx;S[pp+7]=y1;pp+=8;break;
+          case 6:case 9:S[pp]=tx;S[pp+1]=y0;S[pp+2]=bx;S[pp+3]=y1;pp+=4;break;
+          case 7:case 8:S[pp]=x0;S[pp+1]=ly;S[pp+2]=bx;S[pp+3]=y1;pp+=4;break;
+          case 10:S[pp]=tx;S[pp+1]=y0;S[pp+2]=x1;S[pp+3]=ry;S[pp+4]=x0;S[pp+5]=ly;S[pp+6]=bx;S[pp+7]=y1;pp+=8;break;
         }
+        if(isI)ci=pp;else cn=pp;
       }
     }
   }
   c.lineCap="butt";c.lineJoin="miter";c.strokeStyle=F;
   c.globalAlpha=Math.min(1,.24+.22*lv+.5*pl)*wt;c.lineWidth=1;c.beginPath();
-  for(i=0;i<sN.length;i+=4){c.moveTo(sN[i],sN[i+1]);c.lineTo(sN[i+2],sN[i+3])}c.stroke();
+  for(i=0;i<cn;i+=4){c.moveTo(sN[i],sN[i+1]);c.lineTo(sN[i+2],sN[i+3])}c.stroke();
   c.globalAlpha=Math.min(1,.5+.28*lv+.5*pl)*wt;c.lineWidth=1.5;c.beginPath();
-  for(i=0;i<sI.length;i+=4){c.moveTo(sI[i],sI[i+1]);c.lineTo(sI[i+2],sI[i+3])}c.stroke();
+  for(i=0;i<ci;i+=4){c.moveTo(sI[i],sI[i+1]);c.lineTo(sI[i+2],sI[i+3])}c.stroke();
   }
   /* daire çevresi sakin kalsın; başlık ve hafta şeridi çizgilerden ayrışsın.
      Maske bir kez ayrı tuvale çizilir, her karede tek drawImage ile uygulanır (eskiden her karede 3 tam ekran gradyan dolgusu vardı). */
@@ -14424,12 +14425,13 @@ function skDraw(t,dt){
 /* DÖNGÜ: tek zincir. Eskiden frame() başında raf=0 yapılıyordu; commit() → wake() çağrısı frame içinden
    yeni bir zincir başlatıyordu, her tamamlamada bir zincir daha eklenip animasyon katlanarak hızlanıyordu.
    Artık raf, frame bitene kadar dolu kalır ve wake() ikinci zincir açamaz. */
+var dwB=true,dwT=0;
 function frame(t){
   var dt=last?Math.max(0,Math.min(48,t-last)):16;
   if((STARS||CONT)&&last&&dt<30&&!busy()){raf=requestAnimationFrame(frame);return}   /* boştayken ~30 fps */
   var wb=busy();if(last)qWatch(dt,wb);
   last=t;
-  step(dt);if(!HZ){draw();ticks();drawFx(dt)}if(STARS||CONT)skDraw(t,dt);
+  step(dt);if(!HZ){if(wb||dwB||t-dwT>400){draw();dwT=t}dwB=wb;ticks();drawFx(dt)}if(STARS||CONT)skDraw(t,dt);   /* boştayken etiket tuvali her karede değil ~2.5 Hz yenilenir */
   var jt=(S.jx||S.jy)?"translate3d("+S.jx.toFixed(2)+"px,"+S.jy.toFixed(2)+"px,0)":"";
   if(jt!==jLast){jLast=jt;ring.style.transform=jt}
   st.classList.toggle("idle",!S.done&&!S.hold&&S.p===0);
