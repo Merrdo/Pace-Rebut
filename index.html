@@ -14236,6 +14236,7 @@ function size(){
     if(STARS){FIELD2=PaceStars.create();FIELD2.build(FW,FH,FW/2,FH/2,2)}else FIELD2=null}
   TTW=-1;fitTitle();
   draw();
+  if(STARS||CONT)skDraw(performance.now(),16);
 }
 
 /* ---- çizim: sıvı ---- */
@@ -14423,7 +14424,7 @@ function skDraw(t,dt){
    Artık raf, frame bitene kadar dolu kalır ve wake() ikinci zincir açamaz. */
 function frame(t){
   var dt=last?Math.max(0,Math.min(48,t-last)):16;
-  if((STARS||CONT)&&dt<30&&!busy()){raf=requestAnimationFrame(frame);return}   /* boştayken ~30 fps */
+  if((STARS||CONT)&&last&&dt<30&&!busy()){raf=requestAnimationFrame(frame);return}   /* boştayken ~30 fps */
   var wb=busy();if(last)qWatch(dt,wb);
   last=t;
   step(dt);if(!HZ){draw();ticks();drawFx(dt)}if(STARS||CONT)skDraw(t,dt);
@@ -14562,16 +14563,27 @@ function press(on){
 
 /* ---- giriş / çıkış ---- */
 function enter(){pg.classList.remove("go");void pg.offsetWidth;pg.classList.add("go");setTimeout(function(){pg.classList.remove("go")},2200)}
-function swap(){pg.classList.remove("hbsw","go");void pg.offsetWidth;pg.classList.add("hbsw")}
+var mdWant=null;
+function modeGo(t){
+  if(t===(mdWant===null?TODO:mdWant))return;
+  mdWant=t;press(false);pg.classList.remove("go");vib(6);snd("ui","nav");navUi(t);
+  var dir=t?1:-1;
+  hxTween(-dir*HXD,170,function(){
+    mdWant=null;bgSwap();
+    if(t!==TODO){setMode(t,true);hxSet(dir*HXD)}
+    wake(700);hxTween(0,460);
+  });
+}
+function navUi(t){$("hbmh").setAttribute("aria-pressed",String(!t));$("hbmt").setAttribute("aria-pressed",String(t))}
 function menu(on){hub.classList.toggle("on",on);scr.classList.toggle("on",on);hbb.setAttribute("aria-expanded",on?"true":"false")}
 function setMode(t,quiet){
   t=!!t;if(t===TODO)return;
   press(false);TODO=t;D=t?TDS:HDS;S.sel="";
   pg.setAttribute("data-mode",t?"todo":"habit");
-  $("hbmh").setAttribute("aria-pressed",String(!t));$("hbmt").setAttribute("aria-pressed",String(t));
+  mdWant=null;navUi(t);
   $("hbls").setAttribute("aria-label",t?"Tüm görevler":"Tüm alışkanlıklar");tlClose();
   hzReset();hsG=null;cancelAnimationFrame(hsRaf);hsRaf=0;hxSet(0);
-  snap();if(!quiet){swap();wake(600)}
+  snap();if(!quiet){enter();wake(600)}
 }
 function open(){
   if(TODO)setMode(false,true);
@@ -14587,8 +14599,8 @@ $("hbtt").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "
 $("hbem").onclick=function(){$("hbadd").onclick()};
 $("hbadd").onclick=function(){vib(6);snd("ui","add");try{document.dispatchEvent(new CustomEvent("pace-habit-add"))}catch(e){}};
 hbb.onclick=function(){press(false);vib(6);snd("ui","nav");try{document.dispatchEvent(new CustomEvent("pace-habit-settings"))}catch(e){}};
-$("hbmh").onclick=function(){if(TODO){vib(6);snd("ui","nav");setMode(false)}};
-$("hbmt").onclick=function(){if(!TODO){vib(6);snd("ui","nav");setMode(true)}};
+$("hbmh").onclick=function(){modeGo(false)};
+$("hbmt").onclick=function(){modeGo(true)};
 $("hbls").onclick=function(){press(false);vib(6);snd("ui","nav");if(TODO){tlOpen();return}try{document.dispatchEvent(new CustomEvent("pace-habit-list"))}catch(e){}};
 $("hsexit").onclick=function(){vib(6);snd("ui","exit");close()};
 
@@ -15690,16 +15702,13 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #kmhab .hbls svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 #kmhab .hbzn{bottom:calc(env(safe-area-inset-bottom,0px) + 68px)}
 #kmhab .hbpg2{bottom:calc(env(safe-area-inset-bottom,0px) + 170px)}
-/* mod değişimi: kısa, tek parça geçiş */
-#kmhab.hbsw .hbtx,#kmhab.hbsw .hbst,#kmhab.hbsw .hbzn{animation:hbsw .22s ease-out}
-@keyframes hbsw{from{opacity:0}}
 /* alt sayfalar: hızlı ve sade (kısa kayma + solma) */
-#kmd #kmhs,#kmd #kmht,#kmd #kmho,#kmd #kmhn,#kmd #kmhq,#kmd #kmhz{opacity:0;transform:translateX(28px);transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s}
-#kmd.hset #kmhs,#kmd.hthm #kmht,#kmd.hoth #kmho,#kmd.hsnd #kmhn,#kmd.hlq #kmhq,#kmd.hdq #kmhz{opacity:1;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s}
+#kmd section#kmhs,#kmd #kmht,#kmd #kmho,#kmd #kmhn,#kmd #kmhq,#kmd #kmhz{opacity:0;transform:translateX(28px);transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s}
+#kmd.hset section#kmhs,#kmd.hthm #kmht,#kmd.hoth #kmho,#kmd.hsnd #kmhn,#kmd.hlq #kmhq,#kmd.hdq #kmhz{opacity:1;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s}
 #kmd #kmhab #hbtl{transform:translateX(28px);transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s}
 #kmd #kmhab #hbtl.on{transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s}
 #kmd #hsexit{color:#d12f35}
-@media (prefers-reduced-motion:reduce){#kmhab.hbsw .hbtx,#kmhab.hbsw .hbst,#kmhab.hbsw .hbzn{animation:none}}
+@media (prefers-reduced-motion:reduce){}
 </style>
 <style id="habits-sound-css">
 /* HABITS SES: Ayarlar > Sesler sayfası (Habits'in üstünden açılır, #kmd.hsnd) */
