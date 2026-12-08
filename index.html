@@ -4925,6 +4925,27 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
     </div></div></div>
   </section>
   <!-- <<< HABITS LİSTE -->
+  <!-- HABITS DETAY2 >>> (Alışkanlıklar listesinden bir satıra dokununca açılan kişisel geçmiş + istatistik sayfası; silmek için bu bölümü ve "habits-stat-css/js" bloklarını kaldır) -->
+  <section class="kmpz" id="kmhz" aria-label="Alışkanlık istatistikleri" aria-hidden="true">
+    <div class="kmtop"></div>
+    <button class="kmbk" id="hzback" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="kmsc" id="hzsc"><div class="kmpi"><div class="kmpb">
+      <h2 class="kme" id="hztt" style="--i:0"></h2>
+      <p class="kme" id="hzsb" style="--i:1"></p>
+      <div class="hzhero" id="hzhero"><span>Güncel seri</span><b id="hzstk">0</b><small id="hzstu">gün</small></div>
+      <div class="hzgr" id="hzgr"></div>
+      <div class="kmlg">Takvim</div>
+      <div class="hzcard">
+        <div class="hzcm"><button class="hzcp" id="hzprev" type="button" aria-label="Önceki ay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="hzmn"><b id="hzmn"></b><small id="hzms"></small></div><button class="hzcp" id="hznext" type="button" aria-label="Sonraki ay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div class="hzcal" id="hzcal"></div>
+      </div>
+      <div class="kmlg">Son 12 hafta</div>
+      <div class="hzcard"><div class="hzbars" id="hzbars"></div></div>
+      <div class="kmlg">Son tamamlananlar</div>
+      <div class="hzcard hzhist" id="hzhist"></div>
+    </div></div></div>
+  </section>
+  <!-- <<< HABITS DETAY2 -->
   <!-- GİZLİ >>> (Takvim / Hatırlatıcı sayfalarını açıp kapatan panel; kaldırma notu #gz-js içinde) -->
   <section class="kmpz" id="kmgz" aria-label="Gizli" aria-hidden="true">
     <div class="kmtop"></div>
@@ -16032,11 +16053,153 @@ LS.addEventListener("click",function(e){
   var b=e.target.closest(".hqrow");if(!b)return;vib(6);snd("ui","nav");
   try{document.dispatchEvent(new CustomEvent("pace-habit-card",{detail:{id:b.dataset.id}}))}catch(_){}
 });
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&on("hlq"))close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&on("hlq")&&!on("hdq"))close()});
 document.addEventListener("pace-habit-change",function(){if(on("hlq"))render(false)});
 window.addEventListener("storage",function(){if(on("hlq"))render(false)});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&on("hlq"))render(false)});
 new MutationObserver(function(){if(!on("hab")&&on("hlq"))close()}).observe(root,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
+<style id="habits-stat-css">
+/* HABITS İSTATİSTİK: #kmd.hdq = tek alışkanlığın geçmişi ve istatistikleri (listenin üstünden açılır) */
+#kmd #kmhz{z-index:10}
+#kmd.hdq #kmhz{transform:none;visibility:visible;transition-delay:0s}
+#kmd #kmhz .kmpb p.hzsb{margin-bottom:18px}
+#kmd #kmhz .kmpb h2{overflow-wrap:anywhere;font-size:34px;line-height:1.04}
+#kmd #kmhz .kmlg{margin-top:26px}
+#kmd #kmhz .hzhero{position:relative;padding:20px 22px 18px;border-radius:28px;background:var(--hc,#ff90e8);color:#111;display:flex;flex-direction:column}
+#kmd #kmhz .hzhero span{font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+#kmd #kmhz .hzhero b{margin-top:10px;font:800 76px/.9 "Baloo 2",system-ui,sans-serif;letter-spacing:-.03em}
+#kmd #kmhz .hzhero small{margin-top:6px;font:600 15px/1.2 Inter,system-ui,sans-serif;opacity:.75}
+#kmd #kmhz .hzgr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#kmd #kmhz .hzt{padding:16px 16px 14px;border-radius:24px;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 10px 26px -16px rgba(17,17,17,.22)}
+html[data-theme=dark] #kmd #kmhz .hzt,html[data-theme=dark] #kmd #kmhz .hzcard{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+#kmd #kmhz .hzt b{display:block;font:800 32px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em}
+#kmd #kmhz .hzt small{display:block;margin-top:6px;font:500 13px/1.2 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmd #kmhz .hzcard{padding:16px;border-radius:26px;background:var(--surf);box-shadow:0 1px 0 rgba(17,17,17,.04),0 10px 26px -16px rgba(17,17,17,.22)}
+#kmd #kmhz .hzcm{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+#kmd #kmhz .hzmn{flex:1;text-align:center}
+#kmd #kmhz .hzmn b{display:block;font:800 19px/1.1 "Baloo 2",system-ui,sans-serif}
+#kmd #kmhz .hzmn small{display:block;margin-top:3px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmd #kmhz .hzcp{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--surf2);color:var(--fg);transition:transform .4s var(--sp),opacity .3s;-webkit-tap-highlight-color:transparent}
+#kmd #kmhz .hzcp:active{transform:scale(.88);transition-duration:.12s}
+#kmd #kmhz .hzcp:disabled{opacity:.3}
+#kmd #kmhz .hzcp svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#kmd #kmhz .hzcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 0;justify-items:center}
+#kmd #kmhz .hzcal em{font:700 11px/1 Inter,system-ui,sans-serif;font-style:normal;color:var(--dim);margin-bottom:4px}
+#kmd #kmhz .hzcal i{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font:600 13px/1 Inter,system-ui,sans-serif;font-style:normal;color:var(--fg);background:color-mix(in srgb,var(--fg) 8%,transparent)}
+#kmd #kmhz .hzcal i.of{background:none;color:var(--dim);opacity:.55}
+#kmd #kmhz .hzcal i.fu{background:none;color:var(--dim);opacity:.4}
+#kmd #kmhz .hzcal i.ok{background:var(--fg);color:var(--bg);font-weight:800}
+#kmd #kmhz .hzcal i.td{box-shadow:0 0 0 2px var(--surf),0 0 0 3.5px color-mix(in srgb,var(--fg) 45%,transparent)}
+#kmd #kmhz .hzbars{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:104px}
+#kmd #kmhz .hzbc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+#kmd #kmhz .hzbc i{width:100%;max-width:18px;border-radius:7px;background:var(--fg);min-height:4px;transform-origin:bottom}
+#kmd #kmhz .hzbc i.z{background:color-mix(in srgb,var(--fg) 14%,transparent)}
+#kmd #kmhz .hzbc small{font:600 10px/1 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmd #kmhz .hzbc.cur small{color:var(--fg)}
+#kmd #kmhz .hzhist{padding:6px 16px}
+#kmd #kmhz .hzhr{display:flex;align-items:center;justify-content:space-between;padding:12px 0;font:600 15px/1.2 Inter,system-ui,sans-serif}
+#kmd #kmhz .hzhr+.hzhr{border-top:1px solid color-mix(in srgb,var(--fg) 8%,transparent)}
+#kmd #kmhz .hzhr span{color:var(--dim);font-weight:500;font-size:13.5px}
+#kmd #kmhz .hzemp{padding:14px 0;text-align:center;color:var(--dim);font:500 14px/1.4 Inter,system-ui,sans-serif}
+@keyframes hzin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes hzbar{from{transform:scaleY(.05)}to{transform:none}}
+#kmd #kmhz.ani .hzhero,#kmd #kmhz.ani .hzt,#kmd #kmhz.ani .hzcard{animation:hzin .6s var(--ease) backwards;animation-delay:calc(.14s + var(--n,0)*.05s)}
+#kmd #kmhz.ani .hzbc i{animation:hzbar .8s var(--sp) backwards;animation-delay:calc(.3s + var(--n,0)*.03s)}
+@media (prefers-reduced-motion:reduce){#kmd #kmhz.ani *{animation:none!important}}
+</style>
+<script id="habits-stat-js">
+/* HABITS İSTATİSTİK: liste satırına dokununca ("pace-habit-card" {id}) o alışkanlığın geçmişi ve istatistikleri açılır.
+   Veri yalnızca okunur (PaceHabits.all()): done{"YYYY-AA-GG":1}, days[0..6 Pzt=0], color, id (oluşturulma zamanı için). */
+(function(){
+var $=function(i){return document.getElementById(i)},root=$("kmd"),pg=$("kmhz");
+if(!root||!pg)return;
+var MON=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],
+    DN=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],LONG=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],LET=["P","S","Ç","P","C","C","P"];
+var RM=false;try{RM=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function snd(m,a,b){try{window.PaceSound&&PaceSound[m](a,b)}catch(e){}}
+function on(c){return root.classList.contains(c)}
+function pad(n){return("0"+n).slice(-2)}
+function key(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(k){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(k);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wd(d){return(d.getDay()+6)%7}
+function sched(h,d){return!Array.isArray(h.days)||h.days.indexOf(wd(d))>-1}
+var H=null,VY=0,VM=0,MIN=null;
+function find(id){var L=window.PaceHabits&&PaceHabits.all?PaceHabits.all():[];for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
+function dkeys(h){return Object.keys(h.done||{}).filter(function(k){return h.done[k]&&parse(k)}).sort()}
+function stats(h){
+  var ks=dkeys(h),set={},i;ks.forEach(function(k){set[k]=1});
+  var t=new Date(),td=new Date(t.getFullYear(),t.getMonth(),t.getDate()),cur=0,d=new Date(td);
+  if(!set[key(d)])d.setDate(d.getDate()-1);
+  while(set[key(d)]){cur++;d.setDate(d.getDate()-1)}
+  var best=0,run=0,prev=null;
+  ks.forEach(function(k){var c=parse(k);if(prev&&Math.round((c-prev)/864e5)===1)run++;else run=1;if(run>best)best=run;prev=c});
+  var plan=0,did=0,st0=null,m0=/^h([0-9a-z]+)$/.exec(String(h.id||""));
+  if(m0){var ms0=parseInt(m0[1],36);if(ms0>1.4e12&&ms0<=Date.now())st0=new Date(ms0)}
+  if(ks.length){var f0=parse(ks[0]);if(!st0||f0<st0)st0=f0}
+  var span=st0?Math.min(30,Math.floor((td-new Date(st0.getFullYear(),st0.getMonth(),st0.getDate()))/864e5)+1):30;
+  for(i=0;i<span;i++){var x=new Date(td.getFullYear(),td.getMonth(),td.getDate()-i),ok=!!set[key(x)];if(sched(h,x)||ok){plan++;if(ok)did++}}
+  var st=null,m=/^h([0-9a-z]+)$/.exec(String(h.id||""));
+  if(m){var ms=parseInt(m[1],36);if(ms>1.4e12&&ms<=Date.now())st=new Date(ms)}
+  if(ks.length){var f=parse(ks[0]);if(!st||f<st)st=f}
+  return{cur:cur,best:best,total:ks.length,rate:plan?Math.round(did/plan*100):0,set:set,ks:ks,start:st,td:td}
+}
+function fmt(d){return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()}
+function paintCal(S){
+  var f=new Date(VY,VM,1),len=new Date(VY,VM+1,0).getDate(),off=wd(f),g="",i,did=0,plan=0;
+  DN.forEach(function(n,j){g+="<em>"+LET[j]+"</em>"});
+  for(i=0;i<off;i++)g+="<span></span>";
+  for(i=1;i<=len;i++){
+    var d=new Date(VY,VM,i),k=key(d),ok=!!S.set[k],fu=d>S.td,sc=sched(H,d),c=ok?"ok":fu?"fu":!sc?"of":"";
+    if(d<=S.td&&(sc||ok)){plan++;if(ok)did++}
+    if(k===key(S.td))c+=" td";
+    g+='<i class="'+c+'">'+i+"</i>";
+  }
+  $("hzcal").innerHTML=g;$("hzmn").textContent=MON[VM]+" "+VY;
+  $("hzms").textContent=plan?did+" / "+plan+" gün yapıldı":"Bu ay henüz plan yok";
+  var cm=new Date(S.td.getFullYear(),S.td.getMonth(),1),mn=MIN?new Date(MIN.getFullYear(),MIN.getMonth(),1):cm;
+  $("hznext").disabled=new Date(VY,VM,1)>=cm;$("hzprev").disabled=new Date(VY,VM,1)<=mn;
+}
+function render(ani){
+  var S=stats(H),i;
+  pg.style.setProperty("--hc",H.color||"#ff90e8");
+  $("hztt").textContent=H.name;
+  $("hzsb").className="kme hzsb";
+  $("hzsb").textContent=S.start?"Başlangıç: "+fmt(S.start)+" · "+(Math.floor((S.td-new Date(S.start.getFullYear(),S.start.getMonth(),S.start.getDate()))/864e5)+1)+". gün":"Henüz kayıt yok";
+  $("hzstk").textContent=S.cur;$("hzstu").textContent=S.cur?"gün üst üste":"Bugün yap, seriyi başlat";
+  $("hzgr").innerHTML=[[S.best,"En uzun seri"],[S.total,"Toplam tamamlama"],["%"+S.rate,"Son 30 gün oranı"],[S.ks.length?"%"+Math.round(S.total/Math.max(1,Math.floor((S.td-new Date(S.start.getFullYear(),S.start.getMonth(),S.start.getDate()))/864e5)+1)*100):"–","Başlangıçtan beri"]]
+    .map(function(a,n){return'<div class="hzt" style="--n:'+(n+1)+'"><b>'+a[0]+"</b><small>"+a[1]+"</small></div>"}).join("");
+  /* 12 hafta */
+  var mon=new Date(S.td.getFullYear(),S.td.getMonth(),S.td.getDate()-wd(S.td)),W=[],mx=1;
+  for(i=11;i>=0;i--){var ws=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()-i*7),c=0,j;
+    for(j=0;j<7;j++)if(S.set[key(new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+j))])c++;
+    W.push({c:c,d:ws,cur:i===0});if(c>mx)mx=c}
+  $("hzbars").innerHTML=W.map(function(w,n){var hh=w.c?Math.max(8,Math.round(w.c/Math.max(mx,7)*78)):4;
+    return'<div class="hzbc'+(w.cur?" cur":"")+'" style="--n:'+n+'" title="'+w.c+' gün"><i class="'+(w.c?"":"z")+'" style="height:'+hh+'px"></i><small>'+(w.d.getDate())+"</small></div>"}).join("");
+  /* son tamamlananlar */
+  var r=S.ks.slice(-8).reverse();
+  $("hzhist").innerHTML=r.length?r.map(function(k){var d=parse(k),df=Math.round((S.td-d)/864e5);
+    return'<div class="hzhr"><b>'+d.getDate()+" "+MON[d.getMonth()]+", "+LONG[d.getDay()]+"</b><span>"+(df===0?"Bugün":df===1?"Dün":df+" gün önce")+"</span></div>"}).join(""):'<div class="hzemp">Henüz tamamlanan gün yok.</div>';
+  MIN=S.start;paintCal(S);
+  pg.classList.toggle("ani",!!ani&&!RM);
+}
+function open(id){
+  var h=find(id);if(!h||!on("hlq"))return;H=h;var n=new Date();VY=n.getFullYear();VM=n.getMonth();
+  render(true);var s=$("hzsc");if(s)s.scrollTop=0;root.classList.add("hdq");pg.setAttribute("aria-hidden","false");
+}
+function close(){if(on("hdq"))root.classList.remove("hdq");pg.setAttribute("aria-hidden","true");H=null}
+document.addEventListener("pace-habit-card",function(e){open(e.detail&&e.detail.id)});
+$("hzback").onclick=function(){vib(6);snd("ui","back");close()};
+function mv(d){vib(5);snd("ui","nav");VM+=d;if(VM<0){VM=11;VY--}if(VM>11){VM=0;VY++}paintCal(stats(H))}
+$("hzprev").onclick=function(){mv(-1)};$("hznext").onclick=function(){mv(1)};
+function refresh(){if(!on("hdq")||!H)return;var h=find(H.id);if(!h)return close();H=h;render(false)}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&on("hdq"))close()});
+document.addEventListener("pace-habit-change",refresh);window.addEventListener("storage",refresh);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
+new MutationObserver(function(){if((!on("hab")||!on("hlq"))&&on("hdq"))close()}).observe(root,{attributes:true,attributeFilter:["class"]});
 })();
 </script>
 <style id="habits-set-css">
