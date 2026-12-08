@@ -14551,38 +14551,70 @@ wk.addEventListener("click",function(e){
   var b=e.target.closest(".hbd");if(!b||b.classList.contains("fu")||!b.dataset.k)return;
   pickDay(b.dataset.k,WK.indexOf(b));
 });
-/* hafta değiştirme: şeritte yatay kaydır (veya ←/→). Aynı gün adı korunur; alışkanlıkta gelecek haftalara geçilmez. */
-function wkSlide(dir){
-  if(RM||!dir)return;
-  WK.forEach(function(el,i){try{el.animate([{opacity:0,transform:"translateX("+dir*22+"px)"},{opacity:1,transform:"none"}],{duration:300,delay:i*14,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"})}catch(_){}});
+/* hafta değiştirme: şeritte yatay kaydır (parmağı izler, bırakınca yayla akar) veya ←/→. Aynı gün adı korunur; alışkanlıkta gelecek haftalara geçilmez. */
+var hwX=0,hwRaf=0,HWD=96,wsG=null;
+function hwSet(x){
+  hwX=x;var o=Math.max(0,1-Math.abs(x)/(HWD*1.15));
+  WK.forEach(function(el){el.style.translate=x?x.toFixed(1)+"px 0":"";el.style.opacity=x?o.toFixed(3):""});
 }
-function wkShift(n){
+function hwTween(to,ms,done){
+  cancelAnimationFrame(hwRaf);
+  if(RM){hwRaf=0;hwSet(to);if(done)done();return}
+  var from=hwX,t0=0;
+  hwRaf=requestAnimationFrame(function f(t){
+    if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);hwSet(from+(to-from)*e);
+    if(k<1)hwRaf=requestAnimationFrame(f);else{hwRaf=0;if(done)done()}
+  });
+}
+/* dir: +1 sonraki hafta, -1 önceki. Eski hafta akıp çıkar, yenisi karşı yönden yaylanarak gelir. */
+function hwRun(dir,act){
+  hwTween(-dir*HWD,150,function(){
+    if(act()===false){hwTween(0,320);return}
+    hwSet(dir*HWD);hwTween(0,440);
+  });
+}
+function wkTarget(n){
   var d=new Date(selKey()+"T12:00:00");d.setDate(d.getDate()+7*n);
   var nk=key(d),tk=key();
   if(!TODO&&nk>tk){
-    if(key(wkMon(d))!==key(wkMon(new Date()))){vib(8);return false}   /* alışkanlıkta ileri hafta yok */
+    if(key(wkMon(d))!==key(wkMon(new Date())))return null;   /* alışkanlıkta ileri hafta yok */
     nk=tk;d=new Date();
   }
-  if(!pickDay(nk,(d.getDay()+6)%7))return false;
-  wkSlide(n);return true;
+  return{k:nk,i:(d.getDay()+6)%7};
+}
+function wkShift(n){
+  var t=wkTarget(n);
+  if(!t){vib(8);hwTween(0,320);return false}
+  hwRun(n,function(){return pickDay(t.k,t.i)});return true;
 }
 WKT.addEventListener("click",function(){
   var d=new Date(selKey()+"T12:00:00"),t=new Date(),n=d<t?1:-1;
-  if(pickDay(key(),(t.getDay()+6)%7))wkSlide(n);
+  hwRun(n,function(){return pickDay(key(),(t.getDay()+6)%7)});
 });
-var wsG=null;
 wk.addEventListener("pointerdown",function(e){
   if(!e.isPrimary||(e.pointerType==="mouse"&&e.button>0))return;
-  wsG={id:e.pointerId,x:e.clientX,y:e.clientY};
+  cancelAnimationFrame(hwRaf);hwRaf=0;
+  wsG={id:e.pointerId,x:e.clientX,y:e.clientY,m:false,t:0,dx:0};
 });
-wk.addEventListener("pointerup",function(e){
-  var g=wsG;wsG=null;if(!g||e.pointerId!==g.id)return;
+wk.addEventListener("pointermove",function(e){
+  var g=wsG;if(!g||e.pointerId!==g.id)return;
   var dx=e.clientX-g.x,dy=e.clientY-g.y;
-  if(Math.abs(dx)<36||Math.abs(dx)<Math.abs(dy)*1.3)return;
-  hzSw=Date.now();                                  /* kaydırma sonrası gün seçilmesin */
-  wkShift(dx<0?1:-1);
+  if(!g.m){
+    if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){wsG=null;return}
+    if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.3)return;
+    g.m=true;g.x=e.clientX;g.t=performance.now();dx=0;
+    try{wk.setPointerCapture(e.pointerId)}catch(_){}
+  }
+  var edge=!wkTarget(dx<0?1:-1);                    /* ileri hafta yoksa lastik gibi direnç */
+  g.dx=dx;hwSet(Math.max(-HWD,Math.min(HWD,dx*(edge?.25:.8))));
 });
-wk.addEventListener("pointercancel",function(){wsG=null});
+function hwEnd(e){
+  var g=wsG;if(!g||e.pointerId!==g.id)return;wsG=null;if(!g.m)return;
+  hzSw=Date.now();                                  /* kaydırma sonrası gün seçilmesin */
+  var dx=g.dx||0,fast=Math.abs(dx)>24&&performance.now()-g.t<250;
+  if(e.type==="pointerup"&&(Math.abs(dx)>50||fast))wkShift(dx<0?1:-1);else hwTween(0,380);
+}
+wk.addEventListener("pointerup",hwEnd);wk.addEventListener("pointercancel",hwEnd);
 wk.addEventListener("keydown",function(e){
   if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();wkShift(e.key==="ArrowRight"?1:-1)}
 });
