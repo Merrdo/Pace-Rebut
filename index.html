@@ -4738,7 +4738,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
       <button class="hbb" id="hbb" type="button" aria-label="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
     <nav class="hbnav" id="hbnav" aria-label="Habits sayfaları">
-      <div class="hbseg"><i aria-hidden="true"></i><button type="button" id="hbmh" aria-pressed="true">Alışkanlık</button><button type="button" id="hbmt" aria-pressed="false">To-Do</button></div>
+      <div class="hbseg"><button type="button" id="hbmh" aria-pressed="true">Alışkanlık</button><button type="button" id="hbmt" aria-pressed="false">To-Do</button></div>
       <button class="hbls" id="hbls" type="button" aria-label="Tüm alışkanlıklar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/><circle cx="4.6" cy="6" r="1.1"/><circle cx="4.6" cy="12" r="1.1"/><circle cx="4.6" cy="18" r="1.1"/></svg></button>
     </nav>
     <div class="hbst idle" id="hbst">
@@ -15678,16 +15678,16 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 </style>
 <style id="habits-nav-css">
 /* Alt gezinme: Alışkanlık / To-Do tek dokunuş + liste */
-#kmhab .hbnav{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:3;display:flex;justify-content:center;gap:10px;pointer-events:none}
-#kmhab .hbseg,#kmhab .hbls{pointer-events:auto;height:52px;border-radius:26px;background:color-mix(in srgb,var(--fg) 10%,var(--bg))}
-#kmhab .hbseg{position:relative;display:grid;grid-template-columns:1fr 1fr;width:226px;padding:4px}
-#kmhab .hbseg i{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:22px;background:var(--fg);transition:transform .28s cubic-bezier(.3,1.1,.4,1)}
-#kmhab[data-mode=todo] .hbseg i{transform:translateX(100%)}
-#kmhab .hbseg button{position:relative;border:0;background:transparent;padding:0;color:var(--fg);font:700 15px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;transition:color .2s}
-#kmhab .hbseg button[aria-pressed=true]{color:var(--bg)}
-#kmhab .hbls{width:52px;display:grid;place-items:center;border:0;padding:0;color:var(--fg);transition:transform .2s}
-#kmhab .hbls:active{transform:scale(.9)}
-#kmhab .hbls svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#kmhab .hbnav{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);height:44px;z-index:3;pointer-events:none}
+/* kutu yok: üstteki ikonlar gibi çıplak; seçili olan beyaz ve altında nokta */
+#kmhab .hbseg{display:flex;justify-content:center;gap:12px;height:44px}
+#kmhab .hbseg button{pointer-events:auto;position:relative;height:44px;padding:0 10px;border:0;background:transparent;color:var(--fg);opacity:.4;font:800 18px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;transition:opacity .2s}
+#kmhab .hbseg button::after{content:"";position:absolute;left:calc(50% - 2.5px);bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--fg);transform:scale(0);transition:transform .2s}
+#kmhab .hbseg button[aria-pressed=true]{opacity:1}
+#kmhab .hbseg button[aria-pressed=true]::after{transform:none}
+#kmhab .hbls{pointer-events:auto;position:absolute;right:24px;top:0;width:44px;height:44px;display:grid;place-items:center;border:0;padding:0;background:transparent;color:var(--fg);transition:transform .2s}
+#kmhab .hbls:active{transform:scale(.88)}
+#kmhab .hbls svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 #kmhab .hbzn{bottom:calc(env(safe-area-inset-bottom,0px) + 68px)}
 #kmhab .hbpg2{bottom:calc(env(safe-area-inset-bottom,0px) + 170px)}
 /* mod değişimi: kısa, tek parça geçiş */
@@ -15699,7 +15699,7 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #kmd #kmhab #hbtl{transform:translateX(28px);transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s}
 #kmd #kmhab #hbtl.on{transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s}
 #kmd #hsexit{color:#d12f35}
-@media (prefers-reduced-motion:reduce){#kmhab .hbseg i{transition:none}#kmhab.hbsw .hbtx,#kmhab.hbsw .hbst,#kmhab.hbsw .hbzn{animation:none}}
+@media (prefers-reduced-motion:reduce){#kmhab.hbsw .hbtx,#kmhab.hbsw .hbst,#kmhab.hbsw .hbzn{animation:none}}
 </style>
 <style id="habits-sound-css">
 /* HABITS SES: Ayarlar > Sesler sayfası (Habits'in üstünden açılır, #kmd.hsnd) */
