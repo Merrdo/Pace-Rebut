@@ -14976,7 +14976,7 @@ function tlDraw(){
   tlSc.innerHTML=h?h+"</section>":'<p class="tlem">'+(toks.length?"Sonuç bulunamadı":"Henüz görev yok")+"</p>";
 }
 function tlSearch(on){
-  tlSr.classList.toggle("on",on);tlSb.setAttribute("aria-expanded",on?"true":"false");
+  tlSr.classList.toggle("on",on);TL.classList.toggle("sch",on);tlSb.setAttribute("aria-expanded",on?"true":"false");
   if(on)tlIn.focus({preventScroll:true});else{tlIn.blur();tlIn.value="";tlDraw()}
 }
 function tlOpen(){press(false);tlHis=false;TL.classList.remove("his");TL.classList.add("on");TL.setAttribute("aria-hidden","false");tlSc.scrollTop=0;tlDraw()}
@@ -15720,6 +15720,7 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #hbtl .tlsb .i-x{opacity:0;transform:rotate(-90deg) scale(.5)}
 #hbtl .tlsr.on .i-x{opacity:1;transform:none}
 #hbtl .tlsr.on .i-o{opacity:0}
+#hbtl.sch .tlbk{opacity:0;pointer-events:none}
 #hbtl .tlhb{position:absolute;top:max(56px,7lvh);right:74px;width:44px;height:44px;border-radius:22px;background:#222227;box-shadow:0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;border:0;padding:0;color:#fff;transition:opacity .3s var(--ease),transform .5s var(--sp)}
 #hbtl .tlhb:active{transform:scale(.92);transition-duration:.1s}
 #hbtl .tlhb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
