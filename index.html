@@ -14375,14 +14375,15 @@ function step(dt){
   if(S.hold&&!S.lock)snd("prog",S.p);
   if(RM)S.lv=S.p;
   else{
-    S.lv+=(S.p-S.lv)*(1-Math.exp(-dt/(S.hold?70:120)));
+    S.lv+=(S.p-S.lv)*(1-Math.exp(-dt/(S.hold?70:S.soft?450:120)));
     if(Math.abs(S.p-S.lv)<.0008)S.lv=S.p;
   }
   var moving=Math.abs(S.p-S.lv)>.003,aT=RM?0:((S.hold&&!S.lock)?W*.024:(moving?W*.018:0));
   S.amp+=(aT-S.amp)*(1-Math.exp(-dt/300));if(S.amp<.05&&!aT)S.amp=0;
   S.ph+=dt*(.0042+S.amp/Math.max(W,1)*.05);
-  var dT=S.done?1:0;S.dA+=(dT-S.dA)*(1-Math.exp(-dt/110));if(Math.abs(dT-S.dA)<.01)S.dA=dT;
-  if(S.done)S.ck=Math.min(1,S.ck+dt/(RM?60:520));else S.ck=Math.max(0,S.ck-dt/160);
+  var dT=S.done?1:0;S.dA+=(dT-S.dA)*(1-Math.exp(-dt/(S.soft?380:110)));if(Math.abs(dT-S.dA)<.01)S.dA=dT;
+  if(S.done)S.ck=Math.min(1,S.ck+dt/(RM?60:520));else S.ck=Math.max(0,S.ck-dt/(S.soft?650:160));
+  if(S.soft&&(S.hold||(S.lv<.003&&S.dA<.01&&S.ck<=0)))S.soft=false;
   /* SAHTE TİTREŞİM (iPhone Safari navigator.vibrate desteklemez): basılı tutarken ilerledikçe artan titreme,
      çeyrek eşiklerde küçük tık, tamamlanınca güçlü vuruş. Halka + yıldız gökyüzü birlikte oynar. */
   if(RM){S.jx=S.jy=0;S.kk=0}
@@ -14543,6 +14544,14 @@ function snap(){
   S.pt=9999;S.day=key();S.done=dn;S.p=S.lv=dn?1:0;S.dA=dn?1:0;S.ck=dn?1:0;S.amp=0;S.lock=false;S.hold=false;bub.length=0;parts.length=0;rings.length=0;
   ring.classList.remove("press");tN=-1;colors();ui();ticks();draw();
 }
+/* To-Do tamamlanıp silinince: durum bir anda sıfırlanmaz (tepe çöküyor, dolum ve onay işareti kesiliyordu).
+   Hedef 0 verilir; dolum, tepe, onay ve yazı yavaşça söner, arka plan desen düzelir. Dalga (S.pt) kesilmeden biter. */
+function softSnap(){
+  var h=cur();
+  if(h.done&&h.done[selKey()]){snap();return}
+  S.soft=true;S.day=key();S.done=false;S.p=0;S.lock=false;S.hold=false;
+  ring.classList.remove("press");tN=-1;colors();ui();ticks();draw();
+}
 function commit(on){
   var h=cur();S.lock=true;
   if(on){
@@ -14553,7 +14562,7 @@ function commit(on){
   }
   save();ui(on);
   try{document.dispatchEvent(new CustomEvent("pace-habit-change",{detail:{id:h.id,date:selKey(),on:!!on}}))}catch(e){}
-  if(on&&TODO)setTimeout(function(){todoDrop(h.id);if(TODO){snap();enter();wake(900)}},1300);
+  if(on&&TODO)setTimeout(function(){todoDrop(h.id);if(TODO){softSnap();enter();wake(2600)}},1300);
 }
 function press(on){
   if(on===S.hold)return;
