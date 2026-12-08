@@ -14159,12 +14159,21 @@ function loadT(){var v=null;try{v=JSON.parse(localStorage.getItem(TKEYD))}catch(
   if(!v||!Array.isArray(v.list))v={cur:"",list:[]};
   /* tamamlanmış (eski) görevler kalıcı olarak silinir */
   var gone=v.list.filter(isDone);
-  if(gone.length){v.list=v.list.filter(function(t){return!isDone(t)});tomb(gone);try{localStorage.setItem(TKEYD,JSON.stringify(v))}catch(e){}}
+  if(gone.length){histAdd(gone);v.list=v.list.filter(function(t){return!isDone(t)});tomb(gone);try{localStorage.setItem(TKEYD,JSON.stringify(v))}catch(e){}}
   return v}
+/* Tamamlanan görevler silinmeden önce geçmişe yazılır ("dd-todos-hist": [{id,name,color,date,time,at}]) */
+function histLoad(){try{var v=JSON.parse(localStorage.getItem("dd-todos-hist"));return Array.isArray(v)?v:[]}catch(e){return[]}}
+function histAdd(a){
+  var L=histLoad();
+  a.forEach(function(t){if(t&&t.id&&!L.some(function(x){return x.id===t.id}))L.push({id:t.id,name:t.name,color:t.color,date:t.date,time:t.time||"",at:Date.now()})});
+  if(L.length>1000)L=L.slice(-1000);
+  try{localStorage.setItem("dd-todos-hist",JSON.stringify(L))}catch(e){}
+}
 function isDone(t){return!!(t&&t.done&&Object.keys(t.done).length)}
 function tomb(a){try{var x=JSON.parse(localStorage.getItem("dd-habits-x"))||{};a.forEach(function(t){x[t.id]=Date.now()});localStorage.setItem("dd-habits-x",JSON.stringify(x))}catch(e){}}
 function todoDrop(id){
   var i=-1;TDS.list.forEach(function(t,j){if(t.id===id)i=j});if(i<0)return;
+  if(isDone(TDS.list[i]))histAdd([TDS.list[i]]);
   tomb([TDS.list[i]]);TDS.list.splice(i,1);if(TDS.cur===id)TDS.cur="";
   try{localStorage.setItem(TKEYD,JSON.stringify(TDS))}catch(e){}
   try{document.dispatchEvent(new CustomEvent("pace-habit-change",{detail:{id:id,date:key(),on:true}}))}catch(e){}
@@ -14914,10 +14923,13 @@ try{document.fonts&&document.fonts.ready.then(function(){draw()})}catch(e){}
 /* ---- To-Do > Görevler: tüm görevler tarihe göre gruplu, grup içinde saate göre; sağ üstte arama ---- */
 var TL=document.createElement("div");TL.id="hbtl";TL.setAttribute("role","dialog");TL.setAttribute("aria-label","Görevler");TL.setAttribute("aria-hidden","true");
 TL.innerHTML='<div class="tlsc"></div><div class="tlfade"></div>'
+ +'<div class="tlht">Geçmiş</div>'
  +'<button type="button" class="tlbk" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
  +'<div class="tlsr" role="search"><input type="text" placeholder="Görev veya tarih ara…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Görev ara" maxlength="60">'
- +'<button type="button" class="tlsb" aria-label="Ara" aria-expanded="false"><svg class="i-o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+ +'<button type="button" class="tlsb" aria-label="Ara" aria-expanded="false"><svg class="i-o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+ +'<button type="button" class="tlhb" aria-label="Geçmiş: tamamlanan görevler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 12a8.4 8.4 0 1 0 2.5-6M3.4 4.6v4.2h4.2M12 7.6V12l3 2"/></svg></button>';
 pg.appendChild(TL);
+var tlHis=false;
 var tlSc=TL.querySelector(".tlsc"),tlSr=TL.querySelector(".tlsr"),tlIn=tlSr.querySelector("input"),tlSb=tlSr.querySelector(".tlsb");
 ["selectstart","contextmenu"].forEach(function(ev){tlIn.addEventListener(ev,function(e){e.stopPropagation()})});
 function tlNz(t){return String(t).toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
@@ -14940,8 +14952,19 @@ function tlMatch(t,toks){
     return words.some(function(w){return w.indexOf(q)===0});
   });
 }
+/* geçmiş: tamamlanan görevler, tarihe göre (yeni üstte) */
+function histDraw(){
+  var L=histLoad().filter(function(t){return t.date}).sort(function(a,b){return b.date.localeCompare(a.date)||((b.at||0)-(a.at||0))}),h="",last="";
+  L.forEach(function(t){
+    if(t.date!==last){var hd=tlHead(t.date);h+=(last?"</section>":"")+'<section><h3>'+hd.b+"<small>"+hd.s+"</small></h3>";last=t.date}
+    h+='<div class="tlit h" style="--c:'+tlEsc(t.color||"#8fd3c4")+'"><div class="tlck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><span>'+tlEsc(t.name)+"</span>"+(t.time?"<time>"+tlEsc(t.time)+"</time>":"")+"</div>";
+  });
+  tlSc.innerHTML=h?h+"</section>":'<p class="tlem">Henüz tamamlanan görev yok</p>';
+}
+function tlHisSet(on){tlHis=on;TL.classList.toggle("his",on);if(tlSr.classList.contains("on"))tlSearch(false);tlSc.scrollTop=0;tlDraw()}
 function tlDraw(){
   if(!TL.classList.contains("on"))return;
+  if(tlHis){histDraw();return}
   var toks=tlNz(tlIn.value).split(/\s+/).filter(Boolean),
       L=TDS.list.filter(function(t){return t.date&&(!toks.length||tlMatch(t,toks))}).sort(function(a,b){
         return a.date.localeCompare(b.date)||byTime(a,b)}),
@@ -14956,12 +14979,13 @@ function tlSearch(on){
   tlSr.classList.toggle("on",on);tlSb.setAttribute("aria-expanded",on?"true":"false");
   if(on)tlIn.focus({preventScroll:true});else{tlIn.blur();tlIn.value="";tlDraw()}
 }
-function tlOpen(){press(false);TL.classList.add("on");TL.setAttribute("aria-hidden","false");tlSc.scrollTop=0;tlDraw()}
-function tlClose(){if(!TL.classList.contains("on"))return;tlSearch(false);TL.classList.remove("on");TL.setAttribute("aria-hidden","true");snap();wake(600)}
+function tlOpen(){press(false);tlHis=false;TL.classList.remove("his");TL.classList.add("on");TL.setAttribute("aria-hidden","false");tlSc.scrollTop=0;tlDraw()}
+function tlClose(){if(!TL.classList.contains("on"))return;tlHis=false;TL.classList.remove("his");tlSearch(false);TL.classList.remove("on");TL.setAttribute("aria-hidden","true");snap();wake(600)}
 tlSb.onclick=function(){vib(6);tlSearch(!tlSr.classList.contains("on"))};
 tlIn.addEventListener("input",function(){tlSc.scrollTop=0;tlDraw()});
 tlIn.addEventListener("keydown",function(e){if(e.key==="Enter")tlIn.blur()});
-TL.querySelector(".tlbk").onclick=function(){vib(6);snd("ui","close");tlClose()};
+TL.querySelector(".tlbk").onclick=function(){vib(6);snd("ui","close");if(tlHis)tlHisSet(false);else tlClose()};
+TL.querySelector(".tlhb").onclick=function(){vib(6);snd("ui","nav");tlHisSet(true)};
 tlSc.addEventListener("click",function(e){
   var b=e.target.closest(".tlck");if(!b)return;
   var row=b.parentNode,id=row.dataset.id;if(row.classList.contains("d"))return;
@@ -15696,6 +15720,16 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #hbtl .tlsb .i-x{opacity:0;transform:rotate(-90deg) scale(.5)}
 #hbtl .tlsr.on .i-x{opacity:1;transform:none}
 #hbtl .tlsr.on .i-o{opacity:0}
+#hbtl .tlhb{position:absolute;top:max(56px,7lvh);right:74px;width:44px;height:44px;border-radius:22px;background:#222227;box-shadow:0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;border:0;padding:0;color:#fff;transition:opacity .3s var(--ease),transform .5s var(--sp)}
+#hbtl .tlhb:active{transform:scale(.92);transition-duration:.1s}
+#hbtl .tlhb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#hbtl .tlsr.on~.tlhb{opacity:0;pointer-events:none}
+#hbtl .tlsr,#hbtl .tlhb{transition-property:width,opacity,transform}
+#hbtl.his .tlsr,#hbtl.his .tlhb{opacity:0;pointer-events:none;visibility:hidden}
+#hbtl .tlht{position:absolute;top:max(56px,7lvh);left:0;right:0;height:44px;text-align:center;font:800 22px/44px "Baloo 2",ui-rounded,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+#hbtl.his .tlht{opacity:1}
+#hbtl .tlit.h .tlck svg{background:var(--c);stroke:#111}
+#hbtl .tlit.h span{color:rgba(255,255,255,.78)}
 #kmhab #hbtl input{position:absolute;left:18px;right:46px;top:0;width:calc(100% - 64px);height:44px;margin:0;padding:0;border:0;outline:0;background:transparent;box-shadow:none;color:#fff;font:600 16px/44px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;-webkit-user-select:text;user-select:text}
 #kmhab #hbtl .tlsr.on input{opacity:1;pointer-events:auto}
 /* detay: To-Do'da alarm/bildirim yok, tarih var */
