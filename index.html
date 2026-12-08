@@ -14113,7 +14113,7 @@ function load(){var v=null;try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){
   return v}
 /* To-Do modu: aynı sayfa, ayrı kayıt ("dd-todos": {cur, list:[{id,name,color,date:"YYYY-AA-GG",done:{tarih:1}}]}).
    Görevler tek seferliktir ve bir tarihe bağlıdır; sayfada seçili günün görevleri listelenir. D, aktif kayıt olarak değişir. */
-var HDS=load(),TDS=loadT(),D=HDS,TODO=false,TKEYD="dd-todos";
+var TKEYD="dd-todos",HDS=load(),TDS=loadT(),D=HDS,TODO=false;
 function loadT(){var v=null;try{v=JSON.parse(localStorage.getItem(TKEYD))}catch(e){}
   if(!v||!Array.isArray(v.list))v={cur:"",list:[]};return v}
 function save(){try{localStorage.setItem(TODO?TKEYD:KEY,JSON.stringify(D))}catch(e){}}
