@@ -13717,15 +13717,17 @@ html[data-theme=dark] #kmhab .hbdisc{box-shadow:inset 0 0 0 1px rgba(255,255,255
 #kmhab .hbwk{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:1;display:flex;gap:6px}
 #kmhab .hbd{width:38px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;font:500 11.5px/1 Inter,system-ui,sans-serif;color:var(--dim);cursor:pointer;transition:color .3s var(--ease),transform .45s var(--sp)}
 #kmhab .hbd:active{transform:scale(.9);transition-duration:.1s}
-#kmhab .hbd i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:600 12.5px/1 Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:color-mix(in srgb,var(--fg) 72%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 17%,transparent);transition:background .5s var(--ease),box-shadow .5s var(--ease),color .4s var(--ease)}
+#kmhab .hbd i{display:grid;position:relative;place-items:center;width:28px;height:28px;border-radius:50%;font:600 12.5px/1 Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:color-mix(in srgb,var(--fg) 72%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 17%,transparent);transition:background .5s var(--ease),box-shadow .5s var(--ease),color .4s var(--ease)}
+#kmhab .hbd i::after{content:"";position:absolute;inset:-4.5px;border-radius:50%;border:1.5px solid var(--fg);opacity:0;transform:scale(.6);pointer-events:none;transition:transform .6s var(--sp),opacity .35s var(--ease)}
+#kmhab .hbd.sl i::after{opacity:1;transform:scale(1)}
 #kmhab .hbd.fu{pointer-events:none;cursor:default}
 #kmhab .hbd.fu i{box-shadow:none;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--dim)}
 #kmhab .hbd.td{color:var(--fg);font-weight:700}
 #kmhab .hbd.td i{box-shadow:inset 0 0 0 1.5px var(--fg);color:var(--fg)}
 #kmhab .hbd.ok i,#kmhab .hbd.td.ok i{background:var(--hc);box-shadow:none;color:var(--hk)}
 #kmhab .hbd.sl{color:var(--fg)}
-#kmhab .hbd.sl i{color:var(--fg);box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
-#kmhab .hbd.sl.ok i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--hc)}
+#kmhab .hbd.sl i{color:var(--fg);box-shadow:inset 0 0 0 0 transparent}
+#kmhab .hbd.sl.ok i{box-shadow:none}
 #kmhab .hbd.pop i{animation:hbpop .75s var(--sp)}
 #kmhab .hbtoday{position:absolute;left:50%;bottom:calc(100% + 4px);translate:-50% 8px;padding:7px 14px;border-radius:999px;font:700 12.5px/1 Inter,system-ui,sans-serif;color:var(--fg);background:color-mix(in srgb,var(--fg) 12%,transparent);opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .3s var(--ease),translate .45s var(--sp),scale .3s var(--sp)}
 #kmhab .hbtoday.on{opacity:1;pointer-events:auto;translate:-50% 0}
@@ -13945,8 +13947,8 @@ html[data-theme=dark] #kmd #kmhab[data-hth=contour]{--bg:#000;--fg:#fff;--dim:#9
 #kmd #kmhab[data-hth=contour] .hbx{color:var(--kx)}
 #kmd #kmhab[data-hth=contour] .hbx:active{background:rgba(228,138,142,.14)}
 #kmd #kmhab[data-hth=contour] .hbd.ok i,#kmd #kmhab[data-hth=contour] .hbd.td.ok i{background:var(--fg)!important;color:var(--bg)}
-#kmd #kmhab[data-hth=contour] .hbd.ok:not(.sl) i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.3px rgba(var(--k),.32)}
-#kmd #kmhab[data-hth=contour] .hbd.sl.ok i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
+#kmd #kmhab[data-hth=contour] .hbd.ok:not(.sl) i{box-shadow:none}
+#kmd #kmhab[data-hth=contour] .hbd.sl.ok i{box-shadow:none}
 #kmd #kmho .bgp .bgt[data-th=contour] .bgv,#kmd #kmht .bgp .bgt[data-th=contour] .bgv{background:var(--bg);box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
 html[data-theme=dark] #kmd #kmho .bgp .bgt[data-th=contour] .bgv,html[data-theme=dark] #kmd #kmht .bgp .bgt[data-th=contour] .bgv{box-shadow:none}
 </style>
@@ -14005,19 +14007,6 @@ Field.prototype.mask=function(c,edge,part){
   }
   this._mks[pk]=m;this._mkk[pk]=key;return m;
 };
-/* çizgi parçalarını merkeze uzaklığa göre 4 saydamlık kademesine ayırıp çizer (r0'dan itibaren reach boyunca söner) */
-function segs(c,S,cx,cy,r0,reach,al,lw,pf){
-  if(pf<=.003||reach<=0||!S.length)return;
-  var NB=4,P=[],b,i,mx,my,w;
-  for(b=0;b<NB;b++)P.push(new Path2D());
-  for(i=0;i<S.length;i+=4){
-    mx=(S[i]+S[i+2])*.5-cx;my=(S[i+1]+S[i+3])*.5-cy;
-    w=1-(Math.sqrt(mx*mx+my*my)-r0)/reach;if(w<=0)continue;if(w>1)w=1;
-    b=Math.min(NB-1,Math.floor(w*NB));P[b].moveTo(S[i],S[i+1]);P[b].lineTo(S[i+2],S[i+3]);
-  }
-  c.lineWidth=lw;
-  for(b=0;b<NB;b++){c.globalAlpha=al*pf*(b+1)/NB;c.stroke(P[b])}
-}
 Field.prototype.draw=function(c,lv,t,o){
   themeCols();
   o=o||{};if(!this.ok)return;
@@ -14043,7 +14032,7 @@ Field.prototype.draw=function(c,lv,t,o){
   /* 2. sayfaya geçiş: tepe ERİTİLMEZ (onlarca çizgi bir anda akıp gidiyordu). Tepeli ve düz desen yerinde durur, biri solarken diğeri belirir. */
   var pass,wt,tk;
   for(pass=0;pass<2;pass++){
-  wt=pass?hm*.4:hf;if(wt<=.003)continue;tk=pass?0:1;var near=!pass;
+  wt=pass?hm*.4:hf;if(wt<=.003)continue;tk=pass?0:1;
   for(j=0;j<ny;j++)this.rA[j]=Math.sin(j*cs*.007*ks+p0);
   for(i=0;i<nx;i++)this.cA[i]=Math.sin(i*cs*.006*ks-p0*1.3+1.1);
   for(j=0;j<ny;j++){y=j*cs;
@@ -14062,7 +14051,6 @@ Field.prototype.draw=function(c,lv,t,o){
       k0=Math.ceil(mn);k1=Math.floor(mx);if(k0>k1)continue;
       x0=i*cs;x1=x0+cs;
       for(k=k0;k<=k1;k++){
-        if(!near&&((k%5)+5)%5!==0)continue;   /* 2. sayfa: yalnız indeks çizgileri */
         m=(a>k?1:0)|(b>k?2:0)|(cc>k?4:0)|(d>k?8:0);if(m===0||m===15)continue;
         tx=x0+cs*(k-a)/((b-a)||1e-6);ry=y0+cs*(k-b)/((cc-b)||1e-6);bx=x0+cs*(k-d)/((cc-d)||1e-6);ly=y0+cs*(k-a)/((d-a)||1e-6);
         S=(((k%5)+5)%5===0)?sI:sN;
@@ -14080,12 +14068,10 @@ Field.prototype.draw=function(c,lv,t,o){
     }
   }
   c.lineCap="butt";c.lineJoin="miter";c.strokeStyle=F;
-  /* sadeleştirme: gri arka plan çizgileri yok. Çizgiler yalnızca ilerlemenin (dolumun) çevresinde görünür ve dışa doğru erir.
-     Boşta (lv=0) ekran temiz; ince çizgiler en yakın bölgede, indeks çizgileri biraz daha uzağa kadar. 2. sayfada yalnız indeks çizgileri. */
-  if(near){var pf=sm(0,.04,lv),r0=R*1.2;
-    segs(c,sN,this.cx,this.cy,r0,R*(.2+.9*lv),Math.min(1,.24+.22*lv+.5*pl)*wt,1,pf);
-    segs(c,sI,this.cx,this.cy,r0,R*(.3+1.9*lv),Math.min(1,.5+.28*lv+.5*pl)*wt,1.5,pf)}
-  else segs(c,sI,0,0,0,1e9,Math.min(1,.5+.28*lv+.5*pl)*wt,1.5,1);
+  c.globalAlpha=Math.min(1,.24+.22*lv+.5*pl)*wt;c.lineWidth=1;c.beginPath();
+  for(i=0;i<sN.length;i+=4){c.moveTo(sN[i],sN[i+1]);c.lineTo(sN[i+2],sN[i+3])}c.stroke();
+  c.globalAlpha=Math.min(1,.5+.28*lv+.5*pl)*wt;c.lineWidth=1.5;c.beginPath();
+  for(i=0;i<sI.length;i+=4){c.moveTo(sI[i],sI[i+1]);c.lineTo(sI[i+2],sI[i+3])}c.stroke();
   }
   /* daire çevresi sakin kalsın; başlık ve hafta şeridi çizgilerden ayrışsın.
      Maske bir kez ayrı tuvale çizilir, her karede tek drawImage ile uygulanır (eskiden her karede 3 tam ekran gradyan dolgusu vardı). */
@@ -15652,7 +15638,8 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #kmhab:not([data-hth=contour]):not([data-hth=stars]) .hbem{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 14%,transparent)}
 #kmhab .hbem b{font:800 28px/1.1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
 #kmhab .hbd.hs i{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 48%,transparent)}
-#kmhab .hbd.hs.sl i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
+#kmhab .hbd.hs.sl i{box-shadow:inset 0 0 0 0 transparent}
+#kmhab .hbd.ok.sl i{box-shadow:none}
 /* sihirbaz: tarih seçici */
 #kmhw .hwcal{display:none}
 #kmhw.td .hwcal{display:block}
