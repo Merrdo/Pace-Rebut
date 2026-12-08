@@ -14986,14 +14986,20 @@ function tlNum(){var a=tlSc.querySelectorAll("h3,.tlit,.tlem"),i;for(i=0;i<a.len
 function tlEnt(){tlSc.classList.add("ent");clearTimeout(tlET);tlET=setTimeout(function(){tlSc.classList.remove("ent")},1100)}
 function tlSwap(fn){
   if(tlSw)return;tlSw=true;tlSc.classList.add("out");
-  setTimeout(function(){fn();tlSc.classList.remove("out");tlEnt();tlSw=false},220);
+  setTimeout(function(){fn();tlSc.classList.remove("out");tlEnt();tlSw=false},150);
 }
 function tlSearch(on){
   tlSr.classList.toggle("on",on);TL.classList.toggle("sch",on);tlSb.setAttribute("aria-expanded",on?"true":"false");
   if(on)tlIn.focus({preventScroll:true});else{tlIn.blur();tlIn.value="";tlDraw()}
 }
 function tlOpen(){press(false);tlHis=false;tlSw=false;tlSc.classList.remove("out");TL.classList.remove("his");tlSc.scrollTop=0;tlDraw();tlEnt();TL.classList.add("on");TL.setAttribute("aria-hidden","false")}
-function tlClose(){if(!TL.classList.contains("on"))return;tlHis=false;TL.classList.remove("his");tlSearch(false);TL.classList.remove("on");TL.setAttribute("aria-hidden","true");snap();wake(600)}
+function tlClose(){
+  if(!TL.classList.contains("on"))return;
+  /* önce örtü sönmeye başlar; arama/geçmiş durumu ve sahne güncellemesi sönme bitince ya da arkada yapılır (anlık yeniden çizim takılma yapıyordu) */
+  TL.classList.remove("on");TL.setAttribute("aria-hidden","true");tlIn.blur();
+  setTimeout(function(){if(TL.classList.contains("on"))return;tlHis=false;TL.classList.remove("his");tlSr.classList.remove("on");TL.classList.remove("sch");tlSb.setAttribute("aria-expanded","false");tlIn.value=""},380);
+  setTimeout(function(){softSnap();wake(900)},90);
+}
 tlSb.onclick=function(){vib(6);tlSearch(!tlSr.classList.contains("on"))};
 tlIn.addEventListener("input",function(){tlSc.scrollTop=0;tlDraw()});
 tlIn.addEventListener("keydown",function(e){if(e.key==="Enter")tlIn.blur()});
@@ -15005,7 +15011,8 @@ function tlGo(id){
   vib(6);snd("ui","nav");
   D.cur=id;S.sel=t.date===key()?"":t.date;save();
   hzReset();hsG=null;cancelAnimationFrame(hsRaf);hsRaf=0;hxSet(0);
-  tlSearch(false);tlHis=false;TL.classList.remove("his");
+  tlIn.blur();
+  setTimeout(function(){if(TL.classList.contains("on"))return;tlHis=false;TL.classList.remove("his");tlSr.classList.remove("on");TL.classList.remove("sch");tlSb.setAttribute("aria-expanded","false");tlIn.value=""},380);
   snap();wake(1400);                    /* sayfa hâlâ örtülüyken hazırlanır */
   TL.classList.remove("on");TL.setAttribute("aria-hidden","true");
   setTimeout(enter,140);                /* örtü sönerken sahne girişi oynar */
@@ -15785,13 +15792,19 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 /* Görevler / Geçmiş: yalnızca opaklık (kaydırma alanı taşınmaz → içerik hemen görünür), öğeler sırayla süzülür */
 #kmd #kmhab #hbtl{transform:none;opacity:0;visibility:hidden;transition:opacity .34s var(--ease),visibility 0s .34s}
 #kmd #kmhab #hbtl.on{transform:none;opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s}
-@keyframes tlin{from{opacity:0;transform:translateY(14px)}}
-#hbtl .tlsc{transition:opacity .22s var(--ease)}
+@keyframes tlin{from{opacity:0;transform:translateY(10px)}}
+#hbtl .tlsc{transition:opacity .16s var(--ease)}
 #hbtl .tlsc.out{opacity:0}
-#hbtl .tlsc.ent h3,#hbtl .tlsc.ent .tlit,#hbtl .tlsc.ent .tlem{animation:tlin .55s var(--ease) calc(var(--n,0)*42ms) backwards}
+#hbtl .tlsc.ent h3,#hbtl .tlsc.ent .tlit,#hbtl .tlsc.ent .tlem{animation:tlin .45s var(--ease) calc(var(--n,0)*28ms) backwards}
 #hbtl.on .tlbk,#hbtl.on .tlsr,#hbtl.on .tlhb{animation:tlin .5s var(--ease) backwards}
 #hbtl.on .tlhb{animation-delay:.04s}#hbtl.on .tlsr{animation-delay:.08s}
 @media (prefers-reduced-motion:reduce){#hbtl .tlsc.ent h3,#hbtl .tlsc.ent .tlit,#hbtl .tlsc.ent .tlem,#hbtl.on .tlbk,#hbtl.on .tlsr,#hbtl.on .tlhb{animation:none}}
+#hbtl .tlsr{transition:width .6s var(--ease),opacity .28s var(--ease),visibility 0s}
+#hbtl .tlhb{transition:opacity .28s var(--ease),transform .5s var(--sp),visibility 0s}
+#hbtl.his .tlsr,#hbtl.his .tlhb{transition:opacity .22s var(--ease),visibility 0s .22s,width .6s var(--ease),transform .5s var(--sp)}
+#hbtl .tlsr.on~.tlhb{transition:opacity .2s var(--ease),transform .5s var(--sp),visibility 0s}
+#hbtl .tlht{transition:opacity .3s var(--ease) .06s}
+#hbtl .tlbk{transition:opacity .25s var(--ease),transform .5s var(--sp)}
 #hbtl .tlit:not(.h):not(.d){cursor:pointer}
 #hbtl .tlit:active{transform:scale(.985)}
 #hbtl .tlit{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
