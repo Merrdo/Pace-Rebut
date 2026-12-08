@@ -14475,7 +14475,7 @@ function commit(on){
     S.pt=9999;S.done=false;S.p=0;delete h.done[selKey()];S.amp=Math.max(S.amp,W*.03);vib(14);S.kk=4;wake(900);snd("undo");
   }
   save();ui(on);
-  if(!TODO)try{document.dispatchEvent(new CustomEvent("pace-habit-change",{detail:{id:h.id,date:selKey(),on:!!on}}))}catch(e){}
+  try{document.dispatchEvent(new CustomEvent("pace-habit-change",{detail:{id:h.id,date:selKey(),on:!!on}}))}catch(e){}
 }
 function press(on){
   if(on===S.hold)return;
@@ -14944,7 +14944,7 @@ function paintNotif(){
   else if(ST.perm==="ios")msg="iPhone'da bildirim için uygulamayı Paylaş menüsünden “Ana Ekrana Ekle” ile kurup oradan açmalısın.";
   else if(ST.perm==="error")msg="Bildirim açılamadı. Ayarlar > Bildirimler sayfasından durumu kontrol et.";
   else if(ST.perm==="login")msg="Bildirimler için hesabınla giriş yapmış olman gerekir.";
-  else if(on&&ST.mode==="local")msg=TD?"Görev bildirimleri şimdilik yalnızca uygulama açıkken gelir.":"Giriş yapmadığın için bu bildirim yalnızca uygulama açıkken gelir.";
+  else if(on&&ST.mode==="local")msg="Giriş yapmadığın için bu bildirim yalnızca uygulama açıkken gelir.";
   n.hidden=!msg;n.textContent=msg;
 }
 function paintSum(){
@@ -14988,7 +14988,7 @@ function toggleNotif(){
   if(ST.notify){ST.notify=false;snd("ui","off");vib(6);paintNotif();paintSum();return}
   busy=true;
   /* Oturum açıksa gerçek (sunucudan giden) push: izin penceresi dokunuşla aynı anda açılır. Oturum yoksa yalnızca yerel bildirim. */
-  var srv=!TD&&!!(window.PacePush&&PacePush.ensure&&hasSession());
+  var srv=!!(window.PacePush&&PacePush.ensure&&hasSession());
   var pr=srv?PacePush.ensure():askPerm().then(function(p){return p==="granted"?"local":p});
   pr.then(function(r){
     busy=false;
@@ -15023,7 +15023,7 @@ function create(){
   var name=ST.name.trim();if(!name)return;
   if(TD){
     var tm=ST.timeOn?timeStr():"",nf=!!(ST.timeOn&&ST.notify&&permState()==="granted");
-    PaceHabits.add(name,COL[PaceHabits.list().length%COL.length],{date:ST.date,time:tm,notify:nf});vib([10,40,18]);snd("done",0);close(true);return}
+    PaceHabits.add(name,COL[PaceHabits.list().length%COL.length],{date:ST.date,time:tm,notify:nf});poke();vib([10,40,18]);snd("done",0);close(true);return}
   var days=ST.days.slice().sort(function(a,b){return a-b});
   var time=ST.timeOn?timeStr():"",notify=!!(ST.timeOn&&ST.notify&&(ST.mode==="server"||permState()==="granted"));
   var color=COL[PaceHabits.list().length%COL.length];
@@ -15152,13 +15152,13 @@ $("hent").addEventListener("click",function(){
   var h=eh(),id=EID;if(!h||!h.time||EBUSY)return;ENOTE="";
   if(h.notify){eSave({notify:false});snd("ui","off");vib(6);ePaint();return}
   EBUSY=true;
-  var srv=!ETD&&!!(window.PacePush&&PacePush.ensure&&hasSession());
+  var srv=!!(window.PacePush&&PacePush.ensure&&hasSession());
   (srv?PacePush.ensure():askPerm().then(function(p){return p==="granted"?"local":p})).then(function(r){
     EBUSY=false;var ok=r==="ok"||r==="local";
     if(ok){if(PaceHabits.update(id,{notify:true}))poke()}
     snd("ui",ok?"on":"off");vib(ok?[8,30,8]:20);
     if(id!==EID)return;
-    ENOTE=r==="local"?(ETD?"Görev bildirimleri şimdilik yalnızca uygulama açıkken gelir.":"Giriş yapmadığın için bildirim yalnızca uygulama açıkken gelir."):ok?"":
+    ENOTE=r==="local"?"Giriş yapmadığın için bildirim yalnızca uygulama açıkken gelir.":ok?"":
       r==="denied"?"Bildirim izni kapalı. Telefon ya da tarayıcı ayarlarından Pace için bildirimi açman gerekiyor.":
       r==="unsupported"||r==="ios"?"iPhone'da bildirim için uygulamayı “Ana Ekrana Ekle” ile kurup oradan açmalısın.":
       r==="login"?"Bildirimler için hesabınla giriş yapmış olman gerekir.":"Bildirim açılamadı.";
@@ -15169,9 +15169,9 @@ $("hent").addEventListener("click",function(){
 $("hedel").addEventListener("click",function(){
   var b=this;
   if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Silmek için tekrar dokun";$("hedn").textContent=ETD?"Bu görev silinir, geri alınamaz.":"Tüm geçmişi de silinir, geri alınamaz.";vib(12);snd("ui","on");armT=setTimeout(eDisarm,3500);return}
-  var x=ETD?{}:J("dd-habits-x",{});
+  var x=J("dd-habits-x",{});
   if(!PaceHabits.remove(EID))return;
-  if(!ETD){x[EID]=Date.now();try{localStorage.setItem("dd-habits-x",JSON.stringify(x))}catch(e){}}
+  x[EID]=Date.now();try{localStorage.setItem("dd-habits-x",JSON.stringify(x))}catch(e){}
   poke();vib([10,40,18]);snd("undo");eClose();
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&root.classList.contains("hed")){e.preventDefault();e.stopPropagation();if(sIsOpen())sClose(false);else eClose()}},true);
@@ -15236,7 +15236,7 @@ function tick(){
   try{F=JSON.parse(localStorage.getItem(FK))||{}}catch(e){F={}}if(F.d!==today)F={d:today,k:{}};
   function due(h){var a=h.time.split(":"),m=+a[0]*60+ +a[1],key=h.id+h.time;
     if(!F.k[key]&&cur>=m&&cur-m<=5){F.k[key]=1;ch=1;fire(h)}}
-  /* alışkanlıklar: oturum açık ve sunucu bildirimi varsa telefona sunucu gönderir */
+  /* alışkanlıklar ve To-Do: oturum açık ve sunucu bildirimi varsa telefona sunucu gönderir; yoksa yalnızca uygulama açıkken yerelden */
   if(!serverOn()){
     try{D=JSON.parse(localStorage.getItem("dd-habits"))}catch(e){D=null}
     if(D&&Array.isArray(D.list))D.list.forEach(function(h){
@@ -15245,13 +15245,13 @@ function tick(){
       if(h.done&&h.done[today])return;
       due(h);
     });
+    /* To-Do: aynı şekilde; bugüne ait, tamamlanmamış, saati gelen görevler */
+    try{T=JSON.parse(localStorage.getItem("dd-todos"))}catch(e){T=null}
+    if(T&&Array.isArray(T.list))T.list.forEach(function(h){
+      if(!h.notify||!/^\d\d:\d\d$/.test(h.time||"")||h.date!==today||(h.done&&h.done[today]))return;
+      due(h);
+    });
   }
-  /* To-Do: yalnızca yerel (uygulama açıkken); bugüne ait, tamamlanmamış, saati gelen görevler */
-  try{T=JSON.parse(localStorage.getItem("dd-todos"))}catch(e){T=null}
-  if(T&&Array.isArray(T.list))T.list.forEach(function(h){
-    if(!h.notify||!/^\d\d:\d\d$/.test(h.time||"")||h.date!==today||(h.done&&h.done[today]))return;
-    due(h);
-  });
   if(ch)try{localStorage.setItem(FK,JSON.stringify(F))}catch(e){}
 }
 setInterval(tick,20000);
@@ -15276,13 +15276,18 @@ function localDoc(){
   if(D&&Array.isArray(D.list))D.list.forEach(function(x){if(!x||!x.id)return;
     var o={id:x.id,name:String(x.name||""),time:x.time||"",notify:!!x.notify,u:x.u||0};if(Array.isArray(x.days))o.days=x.days;h.push(o)});
   for(k in m)if(k>=lim)d[k]=m[k];
-  return{h:h,d:d,x:J("dd-habits-x",{})}}
+  /* To-Do: tek seferlik görevler (tarih, saat, bildirim). Tamamlanma/silinme alışkanlıklarla aynı d / x alanlarında tutulur. Sunucu (push-tick) "t"yi okur. */
+  var T=J("dd-todos",null),t=[];
+  if(T&&Array.isArray(T.list))T.list.forEach(function(x){if(!x||!x.id||!/^\d{4}-\d\d-\d\d$/.test(x.date||"")||x.date<lim)return;
+    t.push({id:x.id,name:String(x.name||""),date:x.date,time:x.time||"",notify:!!x.notify,u:x.u||0})});
+  return{h:h,t:t,d:d,x:J("dd-habits-x",{})}}
 function mergeDoc(a,b){
-  var map={},lim=keepFrom(),x={},d={},k,id;
+  var map={},tm={},lim=keepFrom(),x={},d={},k,id;
   (b.h||[]).concat(a.h||[]).forEach(function(it){if(!it||!it.id)return;var c=map[it.id];if(!c||(it.u||0)>=(c.u||0))map[it.id]=it});
+  (b.t||[]).concat(a.t||[]).forEach(function(it){if(!it||!it.id)return;var c=tm[it.id];if(!c||(it.u||0)>=(c.u||0))tm[it.id]=it});
   [b.x||{},a.x||{}].forEach(function(m){for(id in m)x[id]=Math.max(x[id]||0,m[id])});
   [b.d||{},a.d||{}].forEach(function(m){for(k in m){if(k<lim)continue;var o=d[k]||(d[k]={}),src=m[k];for(id in src)if(!(id in o)||Math.abs(src[id])>Math.abs(o[id]))o[id]=src[id]}});
-  return{h:Object.keys(map).sort().map(function(i){return map[i]}).filter(function(it){return!(x[it.id]>0&&x[it.id]>=(it.u||0))}),d:d,x:x}}
+  return{h:Object.keys(map).sort().map(function(i){return map[i]}).filter(function(it){return!(x[it.id]>0&&x[it.id]>=(it.u||0))}),t:Object.keys(tm).sort().map(function(i){return tm[i]}).filter(function(it){return it.date>=lim&&!(x[it.id]>0&&x[it.id]>=(it.u||0))}),d:d,x:x}}
 function hApi(method,qs,body){
   var s=sess();if(!s)return Promise.reject(new Error("oturum yok"));
   return fetch(SBc.url+"/rest/v1/pace_habits"+qs,{method:method,headers:{apikey:SBc.key,Authorization:"Bearer "+s.token,"Content-Type":"application/json",Prefer:"return=representation"},body:body?JSON.stringify(body):undefined})
