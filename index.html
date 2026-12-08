@@ -14968,7 +14968,7 @@ function histDraw(){
 }
 function tlHisSet(on){tlSwap(function(){tlHis=on;TL.classList.toggle("his",on);if(tlSr.classList.contains("on"))tlSearch(false);tlSc.scrollTop=0;tlDraw()})}
 function tlDraw(){
-  if(!TL.classList.contains("on"))return;
+  if(!TL.classList.contains("on")&&!TL.classList.contains("wm"))return;
   if(tlHis){histDraw();return}
   var toks=tlNz(tlIn.value).split(/\s+/).filter(Boolean),
       L=TDS.list.filter(function(t){return t.date&&(!toks.length||tlMatch(t,toks))}).sort(function(a,b){
@@ -14982,7 +14982,7 @@ function tlDraw(){
   tlNum();
 }
 /* giriş animasyonu: öğeler sırayla, hafifçe yukarı süzülerek belirir */
-function tlNum(){var a=tlSc.querySelectorAll("h3,.tlit,.tlem"),i;for(i=0;i<a.length;i++){if(i<12)a[i].style.setProperty("--n",Math.min(i,8));a[i].classList.toggle("nx",i>=12)}}
+function tlNum(){var a=tlSc.querySelectorAll("h3,.tlit,.tlem"),i;for(i=0;i<a.length;i++){if(i<12)a[i].style.setProperty("--n",Math.min(i,5));a[i].classList.toggle("nx",i>=12)}}
 function tlEnt(){tlSc.classList.add("ent");clearTimeout(tlET);tlET=setTimeout(function(){tlSc.classList.remove("ent")},1500)}
 function tlSwap(fn){
   if(tlSw)return;tlSw=true;tlSc.classList.add("out");
@@ -14994,6 +14994,16 @@ function tlSearch(on){
 }
 function tlOpen(){tlSc.classList.remove("lv");press(false);tlHis=false;tlSw=false;tlSc.classList.remove("out");TL.classList.remove("his");tlSc.scrollTop=0;tlDraw();tlEnt();TL.classList.add("on");TL.setAttribute("aria-hidden","false");clearTimeout(tlCT);tlCT=setTimeout(function(){tlCov=true},320)}
 function tlClose(){if(!TL.classList.contains("on"))return;tlSc.classList.add("lv");tlHis=false;TL.classList.remove("his");tlSearch(false);TL.classList.remove("on");TL.setAttribute("aria-hidden","true");clearTimeout(tlCT);tlCov=false;if(tlDirty){tlDirty=false;requestAnimationFrame(function(){snap();wake(600)})}else wake(600)}
+/* ilk açılışta gecikme olmasın: sayfa görünmez şekilde bir kez çizilir, yazı tipi yüklenir */
+var tlWT=0;
+function tlWarm(){
+  if(TL.classList.contains("on")||tlHis||TL.classList.contains("wm"))return;
+  try{document.fonts&&(document.fonts.load('800 32px "Baloo 2"'),document.fonts.load('600 16px Inter'))}catch(e){}
+  TL.classList.add("wm");tlDraw();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){TL.classList.remove("wm")})})});
+}
+hb.addEventListener("click",function(){clearTimeout(tlWT);tlWT=setTimeout(tlWarm,700)});
+document.addEventListener("pace-habit-theme",function(){});
 tlSb.onclick=function(){vib(6);tlSearch(!tlSr.classList.contains("on"))};
 tlIn.addEventListener("input",function(){tlSc.scrollTop=0;tlDraw()});
 tlIn.addEventListener("keydown",function(e){if(e.key==="Enter")tlIn.blur()});
@@ -15804,16 +15814,17 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #hbtl .tlit:active{transform:scale(.985)}
 #hbtl .tlit{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
 /* ===== AKICI GEÇİŞ: örtü hızlı, içerik boşluk bırakmadan sırayla belirir, düğmeler ani kaybolmaz ===== */
+#kmd #kmhab #hbtl.wm{visibility:visible;opacity:.01;pointer-events:none;transition:none}
 #kmd #kmhab #hbtl{transition:opacity .42s ease,visibility 0s .42s;will-change:opacity;contain:layout paint style}
-#kmd #kmhab #hbtl.on{transition:opacity .42s ease,visibility 0s}
-@keyframes tlin{from{opacity:0;transform:translateY(18px)}}
+#kmd #kmhab #hbtl.on{transition:opacity .3s ease,visibility 0s}
+@keyframes tlin{0%{opacity:0;transform:translateY(14px)}55%{opacity:1}}
 #hbtl .tlsc{transition:opacity .17s ease,transform .17s ease;will-change:opacity}
 #hbtl .tlsc.out{transform:translateY(-6px)}
 #hbtl .tlsc.lv{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .4s cubic-bezier(.22,1,.36,1)}
-#hbtl .tlsc.ent h3,#hbtl .tlsc.ent .tlit,#hbtl .tlsc.ent .tlem{animation:tlin .7s cubic-bezier(.22,1,.36,1) calc(.06s + var(--n,0)*55ms) backwards}
+#hbtl .tlsc.ent h3,#hbtl .tlsc.ent .tlit,#hbtl .tlsc.ent .tlem{animation:tlin .55s cubic-bezier(.22,1,.36,1) calc(var(--n,0)*30ms) backwards}
 #hbtl .tlsc.ent .nx{animation:none}
-#hbtl.on .tlbk,#hbtl.on .tlsr,#hbtl.on .tlhb{animation:tlin .6s cubic-bezier(.22,1,.36,1) backwards}
-#hbtl.on .tlhb{animation-delay:.05s}#hbtl.on .tlsr{animation-delay:.1s}
+#hbtl.on .tlbk,#hbtl.on .tlsr,#hbtl.on .tlhb{animation:tlin .45s cubic-bezier(.22,1,.36,1) backwards}
+#hbtl.on .tlhb{animation-delay:.03s}#hbtl.on .tlsr{animation-delay:.06s}
 #kmd #kmhab #hbtl .tlsr{transition:width .5s var(--ease),opacity .3s ease,visibility 0s}
 #kmd #kmhab #hbtl .tlhb{transition:opacity .3s ease,transform .45s var(--sp),visibility 0s}
 #kmd #kmhab #hbtl.his .tlsr{transition:width .5s var(--ease),opacity .3s ease,visibility 0s .3s}
