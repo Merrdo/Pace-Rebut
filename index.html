@@ -4837,7 +4837,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
       </div>
       <div class="heal" id="hebox"><div>
         <div class="hecs" id="hecs"></div>
-        <button class="headd" id="headd" type="button">+ Alarm ekle</button>
+        <button class="headd" id="headd" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i><span>Alarm ekle</span></button>
       </div></div>
       <div class="herow" id="henr">
         <div><b>Bildirim</b><small id="hens"></small></div>
@@ -14346,7 +14346,7 @@ function wkTodayUi(d){
 function selKey(){return S.sel||key()}
 
 /* ---- durum ---- */
-var S={p:0,lv:0,hold:false,done:false,lock:false,amp:0,ph:0,dA:0,ck:0,day:"",sel:"",bk:0,until:0,pt:9999,jx:0,jy:0,kk:0,kt:0};
+var S={p:0,lv:0,t:0,hold:false,done:false,lock:false,amp:0,ph:0,dA:0,ck:0,day:"",sel:"",bk:0,until:0,pt:9999,jx:0,jy:0,kk:0,kt:0};
 /* tema: "liquid" ya da "stars" (Ayarlar > Temalar, anahtar dd-habits-theme) */
 var STARS=false,FIELD=null,FIELD2=null,skd=1,jLast="";
 var CONT=false,SK=0;
@@ -14419,6 +14419,8 @@ function label(col,hA,dA,ck){
   }
   cx.globalAlpha=1;
 }
+/* parçalı görev: dolum seviyesi (hedef) = tamamlanan parça/hedef + tutma ilerlemesi/hedef. Tek parçalıda S.p ile aynı. */
+function tgtOf(){var h=cur(),g=goalOf(h);if(g<2)return S.p;var base=S.done?(g-1)/g:cntOf(h,selKey())/g;return Math.min(1,base+S.p/g)}
 function level(){var a=S.amp;return(W+a+3)-S.lv*(W+a*2+6)}
 function draw(){
   if(!W)return;
@@ -14517,12 +14519,13 @@ function step(dt){
   }
   if(S.hold&&!S.lock&&!S.done){var b=Math.floor(S.p*4);if(b>S.bk&&b<4){S.bk=b;vib(5);S.kk=Math.max(S.kk,1.7)}}
   if(S.hold&&!S.lock)snd("prog",S.p);
-  if(RM)S.lv=S.p;
+  S.t=tgtOf();
+  if(RM)S.lv=S.t;
   else{
-    S.lv+=(S.p-S.lv)*(1-Math.exp(-dt/(S.hold?70:S.soft?450:120)));
-    if(Math.abs(S.p-S.lv)<.0008)S.lv=S.p;
+    S.lv+=(S.t-S.lv)*(1-Math.exp(-dt/(S.hold?70:S.soft?450:120)));
+    if(Math.abs(S.t-S.lv)<.0008)S.lv=S.t;
   }
-  var moving=Math.abs(S.p-S.lv)>.003,aT=RM?0:((S.hold&&!S.lock)?W*.024:(moving?W*.018:0));
+  var moving=Math.abs(S.t-S.lv)>.003,aT=RM?0:((S.hold&&!S.lock)?W*.024:(moving?W*.018:0));
   S.amp+=(aT-S.amp)*(1-Math.exp(-dt/300));if(S.amp<.05&&!aT)S.amp=0;
   S.ph+=dt*(.0042+S.amp/Math.max(W,1)*.05);
   var dT=S.done?1:0;S.dA+=(dT-S.dA)*(1-Math.exp(-dt/(S.soft?380:110)));if(Math.abs(dT-S.dA)<.01)S.dA=dT;
@@ -14545,7 +14548,7 @@ function step(dt){
   }else bub.length=0;
 }
 function busy(){
-  return S.hold||hzM!==hzHP||S.lv!==S.p||S.amp>.05||bub.length||parts.length||rings.length||
+  return S.hold||hzM!==hzHP||S.lv!==tgtOf()||S.amp>.05||bub.length||parts.length||rings.length||
     Math.abs((S.done?1:0)-S.dA)>.001||(S.done&&S.ck<1)||(!S.done&&S.ck>0)||S.pt<1500||S.kk>0||performance.now()<S.until;
 }
 var covered=false,coverT=0,tlCov=false,tlCT=0,tlDirty=false;
@@ -14605,6 +14608,7 @@ function fitTitle(){
   TTW=w;TTN=el.textContent;
   var f=28;el.style.fontSize=f+"px";
   while(f>15&&el.scrollHeight>Math.ceil(f*1.08*2)+1){f-=1;el.style.fontSize=f+"px"}
+  var tx=el.parentNode;if(tx&&tx.classList)tx.classList.toggle("ml",el.scrollHeight>f*1.08*1.5);
 }
 window.addEventListener("resize",function(){TTW=-1;fitTitle()});
 try{document.fonts&&document.fonts.ready.then(function(){TTW=-1;fitTitle()})}catch(e){}
@@ -14689,7 +14693,7 @@ function monthDraw(){
 }
 function snap(){
   var h=cur(),dn=!!h.done[selKey()];
-  S.pt=9999;S.day=key();S.done=dn;S.p=S.lv=dn?1:0;S.dA=dn?1:0;S.ck=dn?1:0;S.amp=0;S.lock=false;S.hold=false;bub.length=0;parts.length=0;rings.length=0;
+  S.pt=9999;S.day=key();S.done=dn;S.p=dn?1:0;S.lv=S.t=tgtOf();S.dA=dn?1:0;S.ck=dn?1:0;S.amp=0;S.lock=false;S.hold=false;bub.length=0;parts.length=0;rings.length=0;
   ring.classList.remove("press");tN=-1;colors();ui();ticks();draw();
 }
 /* To-Do tamamlanıp silinince: durum bir anda sıfırlanmaz (tepe çöküyor, dolum ve onay işareti kesiliyordu).
@@ -14706,7 +14710,7 @@ function commit(on){
     var g0=goalOf(h),sk0=selKey(),c0=cntOf(h,sk0)+1;
     if(g0>1&&c0<g0){
       /* ara tur: dolum bir parça sayılır, onay işareti yok; bırakınca daire boşalır, sıradaki tur için hazır */
-      if(!h.cnt)h.cnt={};h.cnt[sk0]=c0;
+      if(!h.cnt)h.cnt={};h.cnt[sk0]=c0;S.p=0;
       S.pt=0;S.amp=Math.max(S.amp,W*.04);burst();popTicks();vib([8,34,12]);S.kk=Math.max(S.kk,4);wake(1400);snd("ui","on");
       save();ui();return}
     if(h.cnt)delete h.cnt[sk0];
@@ -15652,7 +15656,7 @@ function ePaint(){
   $("heal").setAttribute("aria-checked",on?"true":"false");$("hebox").classList.toggle("on",on);
   $("heas").textContent=on?(al.length>1?al.length+" alarm · "+al.join(", "):(ETD?"Saat ":"Her planlı günde ")+al[0]):"Saat belirlenmedi";
   EAI=Math.max(0,Math.min(EAI,al.length-1));
-  var hs="";al.forEach(function(t,i){hs+='<div class="hecard'+(i===EAI?" on":"")+'"><button class="hebig" type="button" data-i="'+i+'" aria-haspopup="dialog" aria-label="Alarm saatini ayarla: '+t+'">'+t+'</button>'+(al.length>1?'<button class="hex" type="button" data-x="'+i+'" aria-label="Alarmı sil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>':"")+"</div>"});
+  var hs="";al.forEach(function(t,i){hs+='<div class="hecard'+(i===EAI?" on":"")+'"><i class="hef" aria-hidden="true"></i><button class="hebig" type="button" data-i="'+i+'" aria-haspopup="dialog" aria-label="Alarm saatini ayarla: '+t+'">'+t+'</button>'+'</div>'});if(al.length>1)hs+='<p class="hehint">Silmek için alarma basılı tut</p>';
   $("hecs").innerHTML=hs;$("hecs").classList.toggle("m",al.length>1);$("headd").hidden=!on||al.length>=6;
   $("hent").disabled=!on;$("henr").classList.toggle("off",!on);$("hent").setAttribute("aria-checked",nt?"true":"false");
   $("hens").textContent=!on?"Önce alarmı aç":nt?(al.length>1?"Her alarm saatinde telefona bildirim gelir":"Saat gelince telefona bildirim gelir"):"Kapalı";
@@ -15687,7 +15691,23 @@ $("heal").addEventListener("click",function(){
 });
 (function(){var a="",b="",i;for(i=0;i<24;i++)a+="<div>"+p2(i)+"</div>";for(i=0;i<60;i++)b+="<div>"+p2(i)+"</div>";$("heh").innerHTML=a;$("hem").innerHTML=b})();
 eBind($("heh"),0);eBind($("hem"),1);
+/* alarm kartına basılı tut → soldan sağa kırmızı dolar → silinir */
+var HLP=0;
+function alDel(i){var h=eh();if(!h)return;var al=alarmsOf(h).slice();if(al.length<2||i<0||i>=al.length)return;al.splice(i,1);eSave(alPatch(al));EAI=Math.max(0,Math.min(EAI,al.length-1));snd("ui","off");vib([10,30,14]);ePaint()}
+(function(){
+  var box=$("hecs"),t=0,cd=null,x0=0,y0=0,HT=700;
+  function clr(){if(t){clearTimeout(t);t=0}if(cd)cd.classList.remove("hold");cd=null}
+  box.addEventListener("pointerdown",function(e){
+    var c=e.target.closest(".hecard");if(!c||!box.contains(c)||(e.pointerType==="mouse"&&e.button>0))return;
+    var h=eh();if(!h||alarmsOf(h).length<2)return;
+    clr();cd=c;x0=e.clientX;y0=e.clientY;c.classList.add("hold");vib(4);
+    t=setTimeout(function(){t=0;var c2=cd;cd=null;if(!c2)return;HLP=Date.now();var b=c2.querySelector(".hebig");alDel(b?+b.dataset.i:-1)},HT)});
+  box.addEventListener("pointermove",function(e){if(cd&&Math.hypot(e.clientX-x0,e.clientY-y0)>10)clr()});
+  box.addEventListener("pointerup",clr);box.addEventListener("pointercancel",clr);
+  box.addEventListener("contextmenu",function(e){if(e.target.closest(".hecard"))e.preventDefault()});
+})();
 $("hecs").addEventListener("click",function(e){
+  if(Date.now()-HLP<900)return;
   var b=e.target.closest("button");if(!b)return;var h=eh();if(!h)return;
   if(b.dataset.x!==undefined){
     var al=alarmsOf(h).slice();if(al.length<2)return;
@@ -17449,5 +17469,34 @@ var q=document.getElementById("kmhq");wire(q,q&&q.querySelector(".kmsc"));
 var t=document.getElementById("hbtl");wire(t,t&&t.querySelector(".tlsc"));
 })();
 </script>
+<style id="habits-fix3-css">
+/* ana daire: parçalı dolum iç kısımda gösterilir; dış halka kaldırıldı */
+#kmhab .hbst.multi .hbsg{display:none!important}
+/* çok satırlı başlık ile alt yazı arasında boşluk */
+#kmhab .hbtx.ml .hbsub{margin-top:10px}
+/* alarm kartı: basılı tut → kırmızı dolum */
+#kmhe .hecard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+#kmhe .hecard .hef{position:absolute;inset:0;background:#d12f35;transform:scaleX(0);transform-origin:left center;transition:transform .22s var(--ease);pointer-events:none}
+#kmhe .hecard.hold .hef{transform:scaleX(1);transition:transform .7s linear}
+#kmhe .hecard .hebig{z-index:1;transition:transform .4s var(--sp),opacity .2s,color .3s}
+#kmhe .hecard.hold .hebig{color:#fff;transition-delay:.1s}
+#kmhe .hehint{margin:4px 0 0;text-align:center;font:500 12.5px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+/* Alarm ekle */
+#kmhe .headd{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:58px;margin-top:10px;border:0;border-radius:29px;background:rgba(var(--k),.07);color:var(--fg);font:700 16px/1 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .4s var(--sp),background .25s}
+#kmhe .headd i{width:28px;height:28px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;transition:transform .5s var(--sp)}
+#kmhe .headd i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round}
+#kmhe .headd:active{transform:scale(.97);background:rgba(var(--k),.12)}
+#kmhe .headd:active i{transform:rotate(90deg)}
+#kmhe .headd[hidden]{display:none}
+/* Günlük hedef: tek parça stepper */
+#kmhe .herow>div.hegc{gap:2px;padding:4px;border-radius:32px;background:rgba(var(--k),.07)}
+#kmhe .hegb{width:46px;height:46px;border:0;background:transparent;color:var(--fg)}
+#kmhe .hegb:active{background:rgba(var(--k),.1)}
+#kmhe #hegp{background:var(--fg);color:var(--bg)}
+#kmhe #hegp:active{background:var(--fg);opacity:.85}
+#kmhe #hegp:disabled{opacity:.28}
+#kmhe .hegc b{min-width:40px;font-size:27px}
+@media (prefers-reduced-motion:reduce){#kmhe .hecard.hold .hef{transition:none}}
+</style>
 </body>
 </html>
