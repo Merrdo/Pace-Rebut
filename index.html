@@ -4748,7 +4748,6 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
         <div class="hbdisc"><canvas id="hbcv" aria-hidden="true"></canvas></div>
       </div>
       <svg class="hbsg" id="hbseg" viewBox="0 0 400 400" aria-hidden="true"></svg>
-      <button class="hbcn" id="hbcn" type="button" hidden>Bir sayıyı geri al</button>
       <button class="hbem" id="hbem" type="button"><b id="hbemt"></b><i aria-hidden="true">+</i></button>
       <p class="hbhint" id="hbhint">Geri almak için basılı tut</p>
     </div>
@@ -14122,8 +14121,9 @@ Field.prototype.draw=function(c,lv,t,o){
   }
   /* kıyı halkası: ilerleme saat yönünde ince bir kıyı çizgisi olarak çizilir, ucunda küçük bir ışık */
   var rr=R*1.17,pa=PI2*(lv>.992?1:clamp(lv));
-  c.lineCap="round";c.lineJoin="round";c.strokeStyle=F;c.globalAlpha=(.17+.12*pl)*hc;c.lineWidth=1.2;this.ringPath(c,rr,tt,0,PI2,96);c.stroke();
-  if(pa>.01){
+  c.lineCap="round";c.lineJoin="round";c.strokeStyle=F;
+  if(!o.noRing){c.globalAlpha=(.17+.12*pl)*hc;c.lineWidth=1.2;this.ringPath(c,rr,tt,0,PI2,96);c.stroke()}
+  if(pa>.01&&!o.noRing){
     /* ilerleme yayı ve uçtaki nokta 0'a yakınken ve dolmaya yakınken yumuşakça solar (eskiden bir süre bekleyip aniden kayboluyordu) */
     var ta=sm(.0,.05,lv),tf=ta*(1-sm(.93,.992,lv));
     c.globalAlpha=hc*ta;c.lineWidth=2.2+1.6*pl;this.ringPath(c,rr,tt,0,pa,96);c.stroke();
@@ -14311,9 +14311,8 @@ var SEGN=0,SEGK="",SEGC=-1,SEGS=[];
 /* hedef > 1: halka hedef kadar parçaya bölünür; tamamlanan her tur bir parçayı yakar. */
 function segDraw(){
   var svg=$("hbseg");if(!svg)return;
-  var h=cur(),g=goalOf(h),sk=selKey(),dn=!!(h.done&&h.done[sk]),c=cntOf(h,sk),cn=$("hbcn");
+  var h=cur(),g=goalOf(h),sk=selKey(),c=cntOf(h,sk);
   st.classList.toggle("multi",g>1);
-  if(cn)cn.hidden=!(g>1&&!dn&&c>0);
   if(g<2){if(SEGN){svg.textContent="";SEGN=0;SEGS=[]}SEGC=-1;return}
   if(SEGN!==g){SEGS=PaceSeg.build(svg,200,200,206,g);SEGN=g;SEGC=-1}
   var kk=h.id+"|"+sk;if(kk!==SEGK){SEGK=kk;SEGC=-1}
@@ -14632,6 +14631,7 @@ function bgEase(dt){
   var k=1-Math.exp(-dt/170);hzM1+=(hzHP-hzM1)*k;hzM+=(hzM1-hzM)*k;
   if(Math.abs(hzHP-hzM)<.002&&Math.abs(hzHP-hzM1)<.002)hzM=hzM1=hzHP;
 }
+function pzOn2(){var h=cur();return!!h.id&&goalOf(h)>1}
 function skDraw(t,dt){
   bgEase(dt);
   /* yıldız teması: iki ayrı alan var, ortada solarak değişir */
@@ -14639,7 +14639,7 @@ function skDraw(t,dt){
   var FD=STARS&&hzM>.5&&FIELD2&&FIELD2.ok?FIELD2:FIELD;
   if(!FD||!FD.ok||!FW)return;
   skc.setTransform(skd,0,0,skd,0,0);skc.clearRect(-30,-30,FW+60,FH+60);skc.translate(S.jx,S.jy);
-  FD.draw(skc,S.lv,t,{dt:dt,pulse:pulse(),col:HC,rm:RM,hold:S.hold&&!S.lock,pt:S.pt,streak:SK,kick:S.kk,hp:hzM,hc:(1-sm(0,.45,hzHP))*hxo*entK(),hx:hx});
+  FD.draw(skc,S.lv,t,{noRing:pzOn2(),dt:dt,pulse:pulse(),col:HC,rm:RM,hold:S.hold&&!S.lock,pt:S.pt,streak:SK,kick:S.kk,hp:hzM,hc:(1-sm(0,.45,hzHP))*hxo*entK(),hx:hx});
 }
 /* DÖNGÜ: tek zincir. Eskiden frame() başında raf=0 yapılıyordu; commit() → wake() çağrısı frame içinden
    yeni bir zincir başlatıyordu, her tamamlamada bir zincir daha eklenip animasyon katlanarak hızlanıyordu.
@@ -14691,16 +14691,16 @@ function dayLb(sk,isT,sd){
 function tdSub(h,sk,isT,dn,sd){
   var lb=dayLb(sk,isT,sd);
   if(!h.id)return lb+" için görev yok";
-  var g=goalOf(h),ct=!dn&&g>1?cntOf(h,sk)+" / "+g+" · ":"";
-  return dn?"Tamamlandı":ct+lb+(h.time?" · "+h.time:"");
+  var g=goalOf(h),ct=!dn&&g>1?" · "+cntOf(h,sk)+" / "+g:"";
+  return dn?"Tamamlandı":lb+(h.time?" · "+h.time:"")+ct;
 }
 /* Alışkanlık alt başlığı: seri/tamamlandı bilgisi varsa o, yoksa görevdeki gibi tarih · saat */
 function habSub(h,sk,isT,dn,n,sd){
   var g=goalOf(h),c=!dn&&g>1?cntOf(h,sk):0;
   if(isT&&dn)return n>1?n+" gün üst üste":"Bugün tamam";
-  if(c>0)return c+" / "+g+" yapıldı"+(isT&&n>0?" · "+n+" gün seri":"");
+  if(g>1)return dayLb(sk,isT,sd)+(h.id&&/^\d\d:\d\d$/.test(h.time||"")?" · "+h.time:"")+" · "+c+" / "+g;
   if(isT&&n>0)return n+" gündür sürüyor";
-  return dayLb(sk,isT,sd)+(h.id&&/^\d\d:\d\d$/.test(h.time||"")?" · "+h.time:"")+(g>1?" · 0 / "+g:"");
+  return dayLb(sk,isT,sd)+(h.id&&/^\d\d:\d\d$/.test(h.time||"")?" · "+h.time:"");
 }
 function ui(pop){
   var h=cur(),tk=key(),sk=selKey(),n=TODO?0:streak(h),dn=!!h.done[sk],isT=sk===tk,sd=new Date(sk+"T12:00:00");SK=n;
@@ -14853,9 +14853,6 @@ hbb.onclick=function(){press(false);vib(6);snd("ui","nav");try{document.dispatch
 $("hbmh").onclick=function(){modeGo(false)};
 $("hbmt").onclick=function(){modeGo(true)};
 /* sağ alttaki liste simgesi: To-Do modunda Görevler sayfasını açar */
-/* parçalı görev: yapılan son turu geri al (tamamlanmamışken) */
-$("hbcn").onclick=function(){var h=cur(),k=selKey(),c=cntOf(h,k);if(!h.id||c<1||(h.done&&h.done[k]))return;
-  if(c>1)h.cnt[k]=c-1;else delete h.cnt[k];save();vib(8);snd("undo");ui();wake(600)};
 $("hbls").onclick=function(){if(TODO)tlOpen();else{press(false);menu(false);vib(6);snd("ui","nav");try{document.dispatchEvent(new CustomEvent("pace-habit-list"))}catch(e){}}};
 $("hsexit").onclick=function(){vib(6);snd("ui","exit");close()};
 
@@ -16206,11 +16203,12 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #kmhab .hbsg .sgt{fill:none;stroke:color-mix(in srgb,var(--fg) 14%,transparent);stroke-width:5}
 #kmhab .hbsg .sgp{fill:none;stroke:var(--hc);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;transition:stroke-dashoffset .9s var(--ease),opacity .3s}
 #kmd #kmhab[data-hth=contour] .hbsg .sgp,#kmd #kmhab[data-hth=stars] .hbsg .sgp{stroke:var(--fg)}
-#kmhab .hbsg .sg{fill:none;stroke:color-mix(in srgb,var(--fg) 16%,transparent);stroke-width:6;stroke-linecap:round;transition:stroke .45s var(--ease)}
+#kmhab .hbsg .sg{fill:none;stroke:color-mix(in srgb,var(--fg) 16%,transparent);stroke-width:4.5;stroke-linecap:round;transition:stroke .45s var(--ease)}
 #kmhab .hbsg .sg.on{stroke:var(--hc)}
 #kmd #kmhab[data-hth=contour] .hbsg .sg.on,#kmd #kmhab[data-hth=stars] .hbsg .sg.on{stroke:var(--fg)}
 #kmhab .hbsg .sg.nw{animation:hbsgpop .75s var(--sp)}
-@keyframes hbsgpop{0%{stroke-width:6}32%{stroke-width:14}100%{stroke-width:6}}
+@keyframes hbsgpop{0%{stroke-width:4.5}32%{stroke-width:11}100%{stroke-width:4.5}}
+#kmhab .hbst.multi .hbtk{display:none}
 #kmhab .hbcn{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;padding:9px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:transparent;color:var(--dim);font:600 13px/1 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .4s var(--sp),opacity .25s}
 #kmhab .hbcn:active{transform:translateX(-50%) scale(.94)}
 #kmhab .hbcn[hidden]{display:none}
