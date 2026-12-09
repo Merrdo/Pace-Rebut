@@ -15368,7 +15368,16 @@ window.PaceHabits={
     if(TODO){h.date=/^\d{4}-\d\d-\d\d$/.test(o.date||"")?o.date:key();S.sel=""}
     D.list.push(h);D.cur=id;save();if(root.classList.contains("hab")){snap();wake()}return id},
   update:function(id,o){for(var i=0;i<D.list.length;i++){var h=D.list[i];if(h.id!==id)continue;
-    for(var k in o)h[k]=o[k];h.u=Date.now();save();ui();return true}return false},
+    /* hedef değişince bugünün (ve görevin kendi gününün) durumu yeni hedefe göre yeniden hesaplanır:
+       hedef artarsa tamamlanmış gün, eski hedef kadar parçası yapılmış açık gün olur; geçmiş günlere dokunulmaz */
+    if(o&&o.goal!==undefined){var og=goalOf(h),ng=goalOf({goal:o.goal}),ds=[key(),selKey()];if(h.date)ds.push(h.date);
+      if(!h.done)h.done={};
+      ds.forEach(function(d,j){if(ds.indexOf(d)!==j)return;
+        if(ng>og&&h.done[d]){delete h.done[d];if(!h.cnt)h.cnt={};h.cnt[d]=og}
+        else if(ng<=og&&!h.done[d]&&h.cnt&&Math.floor(+h.cnt[d])>=ng){delete h.cnt[d];h.done[d]=1}})}
+    for(var k in o)h[k]=o[k];h.u=Date.now();save();ui();
+    if(root.classList.contains("hab")){try{snap();wake(600)}catch(e){}}
+    return true}return false},
   remove:function(id){
     for(var i=0;i<D.list.length;i++){if(D.list[i].id!==id)continue;
       D.list.splice(i,1);if(D.cur===id)D.cur=D.list.length?D.list[Math.min(i,D.list.length-1)].id:"";save();if(!TODO)S.sel="";snap();wake(600);return true}return false},
@@ -16142,8 +16151,8 @@ window.addEventListener("online",function(){hSync()});
 #kmd #kmhe{z-index:11;--bg:#f4f2ee;--fg:#111;--dim:#8a8782;--k:17,17,17;--red:#d12f35;background:var(--bg);color:var(--fg)}
 html[data-theme=dark] #kmd #kmhe{--bg:#000;--fg:#fff;--dim:#9d9d9d;--k:255,255,255;--red:#ff7b81}
 #kmd.hed #kmhe{transform:none;visibility:visible;transition-delay:0s}
-#kmhe .hebk{position:absolute;z-index:2;left:24px;top:max(56px,7lvh);width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--k),.18);display:grid;place-items:center;color:var(--fg);transition:transform .5s var(--sp)}
-#kmhe .hebk:active{transform:scale(.88)}
+#kmhe .hebk{position:absolute;z-index:2;left:24px;top:max(56px,7lvh);width:44px;height:44px;border-radius:50%;border:0;background:var(--surf,rgba(var(--k),.08));box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.25);display:grid;place-items:center;color:var(--fg);-webkit-tap-highlight-color:transparent;transition:transform .5s var(--sp)}
+#kmhe .hebk:active{transform:scale(.9);transition-duration:.12s}
 #kmhe .hebk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #kmhe .hesc{position:absolute;left:0;right:0;top:calc(max(56px,7lvh) + 62px);bottom:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:18px 28px calc(env(safe-area-inset-bottom,0px) + 40px);display:flex;flex-direction:column}
 #kmhe .hesc>*{flex:none}
