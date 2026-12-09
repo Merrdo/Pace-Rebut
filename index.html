@@ -4739,7 +4739,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
     </div>
     <nav class="hbnav" id="hbnav" aria-label="Habits sayfaları">
       <div class="hbseg"><button type="button" id="hbmh" aria-pressed="true">Alışkanlık</button><button type="button" id="hbmt" aria-pressed="false">To-Do</button></div>
-      <button class="hbls" id="hbls" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/><circle cx="4.6" cy="6" r="1.1"/><circle cx="4.6" cy="12" r="1.1"/><circle cx="4.6" cy="18" r="1.1"/></svg></button>
+      <button class="hbls" id="hbls" type="button" tabindex="0" aria-label="Alışkanlıklar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/><circle cx="4.6" cy="6" r="1.1"/><circle cx="4.6" cy="12" r="1.1"/><circle cx="4.6" cy="18" r="1.1"/></svg></button>
     </nav>
     <div class="hbst idle" id="hbst">
       <div class="hbring" id="hbring" role="button" tabindex="0" aria-label="Görevi tamamlamak için basılı tut">
@@ -14600,7 +14600,7 @@ function modeGo(t){
     wake(700);hxTween(0,460);
   });
 }
-function navUi(t){$("hbmh").setAttribute("aria-pressed",String(!t));$("hbmt").setAttribute("aria-pressed",String(t));var l=$("hbls");if(l){l.tabIndex=t?0:-1;l.setAttribute("aria-hidden",t?"false":"true");l.setAttribute("aria-label","Görevler")}}
+function navUi(t){$("hbmh").setAttribute("aria-pressed",String(!t));$("hbmt").setAttribute("aria-pressed",String(t));var l=$("hbls");if(l){l.tabIndex=0;l.setAttribute("aria-hidden","false");l.setAttribute("aria-label",t?"Görevler":"Alışkanlıklar")}}
 function menu(on){hub.classList.toggle("on",on);scr.classList.toggle("on",on);hbb.setAttribute("aria-expanded",on?"true":"false")}
 function setMode(t,quiet){
   t=!!t;if(t===TODO)return;
@@ -14628,7 +14628,7 @@ hbb.onclick=function(){press(false);vib(6);snd("ui","nav");try{document.dispatch
 $("hbmh").onclick=function(){modeGo(false)};
 $("hbmt").onclick=function(){modeGo(true)};
 /* sağ alttaki liste simgesi: To-Do modunda Görevler sayfasını açar */
-$("hbls").onclick=function(){if(TODO)tlOpen()};
+$("hbls").onclick=function(){if(TODO)tlOpen();else{press(false);menu(false);vib(6);snd("ui","nav");try{document.dispatchEvent(new CustomEvent("pace-habit-list"))}catch(e){}}};
 $("hsexit").onclick=function(){vib(6);snd("ui","exit");close()};
 
 /* gün seçimi */
@@ -15845,8 +15845,8 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 <style id="habits-tl-css">
 /* GÖREVLER SAYFASI (To-Do > sağ alttaki liste simgesi): sağ alttan yayılan yumuşak açılış, tarih başlıklı liste, esneyen arama */
 #kmhab .hbls{transition:transform .5s var(--sp)}
-#kmhab[data-mode=todo] .hbls{pointer-events:auto;cursor:pointer}
-#kmhab[data-mode=todo] .hbls:active{transform:scale(.86);transition-duration:.12s}
+#kmhab .hbls{pointer-events:auto;cursor:pointer}
+#kmhab .hbls:active{transform:scale(.86);transition-duration:.12s}
 #kmd #kmhab #hbtl{background:var(--bg);color:var(--fg);opacity:0;visibility:hidden;clip-path:circle(0px at calc(100% - 46px) calc(100% - 40px));
   transition:clip-path .62s cubic-bezier(.5,0,.75,0),opacity .34s ease .2s,visibility 0s .64s}
 #kmd #kmhab #hbtl.on{opacity:1;visibility:visible;clip-path:circle(150% at calc(100% - 46px) calc(100% - 40px));
