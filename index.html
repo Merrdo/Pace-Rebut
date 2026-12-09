@@ -4929,6 +4929,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
   <section class="kmpz" id="kmhz" aria-label="Alışkanlık istatistikleri" aria-hidden="true">
     <div class="kmtop"></div>
     <button class="kmbk" id="hzback" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="hzdel" id="hzdel" type="button" aria-label="Alışkanlığı sil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.2h8.8L17.2 7M10 11v5M14 11v5"/></svg><span>Silmek için tekrar dokun</span></button>
     <div class="kmsc" id="hzsc"><div class="kmpi"><div class="kmpb">
       <h2 class="kme" id="hztt" style="--i:0"></h2>
       <p class="kme" id="hzsb" style="--i:1"></p>
@@ -15684,6 +15685,7 @@ document.addEventListener("pace-habit-change",function(e){
   (m[d.date]||(m[d.date]={}))[d.id]=(d.on?1:-1)*Date.now();
   try{localStorage.setItem(DMK,JSON.stringify(m))}catch(_){}
   poke()});
+document.addEventListener("pace-habit-poke",function(){poke()});
 setTimeout(hSync,3500);
 setInterval(function(){if(!document.hidden)hSync()},60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)hSync()});
@@ -16590,10 +16592,23 @@ function render(ani){
   pg.classList.toggle("ani",!!ani&&!RM);
 }
 function open(id){
-  var h=find(id);if(!h||!on("hlq"))return;H=h;var n=new Date();VY=n.getFullYear();VM=n.getMonth();
+  var h=find(id);if(!h||!on("hlq"))return;hzDisarm();H=h;var n=new Date();VY=n.getFullYear();VM=n.getMonth();
   render(true);var s=$("hzsc");if(s)s.scrollTop=0;root.classList.add("hdq");pg.setAttribute("aria-hidden","false");
 }
-function close(){if(on("hdq"))root.classList.remove("hdq");pg.setAttribute("aria-hidden","true");H=null}
+function close(){hzDisarm();if(on("hdq"))root.classList.remove("hdq");pg.setAttribute("aria-hidden","true");H=null}
+/* silme: iki dokunuş (ilk dokunuşta kırmızı onay, 3,5 sn içinde ikinci dokunuş siler) */
+var DB=$("hzdel"),dT=0;
+function hzDisarm(){clearTimeout(dT);DB.classList.remove("arm");DB.setAttribute("aria-label","Alışkanlığı sil")}
+DB.onclick=function(){
+  if(!H)return;
+  if(!DB.classList.contains("arm")){DB.classList.add("arm");DB.setAttribute("aria-label","Silmek için tekrar dokun");vib(12);snd("ui","on");dT=setTimeout(hzDisarm,3500);return}
+  var id=H.id,x={};try{x=JSON.parse(localStorage.getItem("dd-habits-x"))||{}}catch(e){}
+  hzDisarm();
+  if(!window.PaceHabits||!PaceHabits.remove(id))return;
+  x[id]=Date.now();try{localStorage.setItem("dd-habits-x",JSON.stringify(x))}catch(e){}
+  vib([10,40,18]);snd("undo");close();
+  try{document.dispatchEvent(new CustomEvent("pace-habit-change",{detail:{}}));document.dispatchEvent(new Event("pace-habit-poke"))}catch(e){}
+};
 document.addEventListener("pace-habit-card",function(e){open(e.detail&&e.detail.id)});
 $("hzback").onclick=function(){vib(6);snd("ui","back");close()};
 function mv(d){vib(5);snd("ui","nav");VM+=d;if(VM<0){VM=11;VY--}if(VM>11){VM=0;VY++}paintCal(stats(H))}
@@ -16970,6 +16985,38 @@ html[data-theme=dark] #kmd #kmhab #hbtl .tlit,html[data-theme=dark] #kmd #kmhq .
 #kmd #kmhab .hbd span{position:relative;padding:2px 5px;border-radius:8px;background:color-mix(in srgb,var(--bg) 78%,transparent)}
 #kmd #kmhab .hbhint,#kmd #kmhab .hbsub{text-shadow:0 0 4px var(--bg),0 0 9px var(--bg),0 0 14px var(--bg)}
 #kmd #kmhab .hbd.fu span{color:color-mix(in srgb,var(--fg) 66%,transparent)}
+</style>
+<style id="habits-stat-match-css">
+/* Alışkanlık sayfası = Görevler / Alışkanlıklar sayfalarıyla aynı dil: aynı açılış-kapanış, aynı başlık, aynı kartlar */
+#kmd #kmhz{clip-path:none;opacity:0;visibility:hidden;transform:translate3d(0,14px,0);backface-visibility:hidden;will-change:opacity,transform;
+  transition:opacity .2s cubic-bezier(.4,0,1,1),transform .24s cubic-bezier(.4,0,.6,1),visibility 0s .24s}
+#kmd.hdq #kmhz{clip-path:none;opacity:1;visibility:visible;transform:translate3d(0,0,0);
+  transition:opacity .28s cubic-bezier(0,0,.2,1),transform .4s cubic-bezier(.22,1,.36,1),visibility 0s}
+#kmd #kmhz .kmsc{scroll-behavior:auto}
+#kmd #kmhz .kmpi{padding:calc(max(56px,7lvh) + 68px) 24px calc(env(safe-area-inset-bottom,0px) + 40px)}
+#kmd #kmhz .kmbk{left:24px;top:max(56px,7lvh);transition:transform .2s ease}
+#kmd #kmhz .kmpb h2{font:800 32px/1.1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+#kmd #kmhz .kmpb p.hzsb{margin:2px 0 22px;font:500 13px/1.3 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmd #kmhz .kmlg{margin:34px 0 12px;font:800 26px/1.1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--fg)}
+#kmd #kmhz .hzhero{border-radius:24px}
+#kmd #kmhz .hzt,#kmd #kmhz .hzcard{border-radius:24px;box-shadow:none}
+html[data-theme=dark] #kmd #kmhz .hzt,html[data-theme=dark] #kmd #kmhz .hzcard{box-shadow:none}
+#kmd #kmhz .hzcal i{background:color-mix(in srgb,var(--fg) 12%,transparent)}
+#kmd #kmhz .hzcal i.of{background:none}
+#kmd #kmhz .hzcal i.fu{background:none}
+#kmd #kmhz .hzcal i.ok{background:var(--fg)}
+/* yenilenme / sıralı giriş efekti yok: her şey sayfayla birlikte anında gelir */
+#kmd #kmhz.ani .hzhero,#kmd #kmhz.ani .hzt,#kmd #kmhz.ani .hzcard,#kmd #kmhz.ani .hzbc i{animation:none}
+/* sağ üst: sil düğmesi (geri düğmesiyle aynı daire; ilk dokunuşta kırmızı pill) */
+#kmd #kmhz .hzdel{position:absolute;z-index:3;right:24px;top:max(56px,7lvh);height:44px;min-width:44px;padding:0;display:flex;align-items:center;justify-content:center;gap:0;border:0;border-radius:22px;overflow:hidden;
+  background:var(--surf);color:var(--red,#d12f35);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.25);-webkit-tap-highlight-color:transparent;
+  transition:background .3s ease,color .3s ease,transform .2s ease}
+#kmd #kmhz .hzdel:active{transform:scale(.92)}
+#kmd #kmhz .hzdel svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#kmd #kmhz .hzdel span{max-width:0;opacity:0;white-space:nowrap;font:700 14px/1 Inter,system-ui,sans-serif;transition:max-width .42s cubic-bezier(.32,.72,0,1),opacity .25s ease,margin .42s cubic-bezier(.32,.72,0,1)}
+#kmd #kmhz .hzdel.arm{background:#d12f35;color:#fff;padding:0 16px}
+#kmd #kmhz .hzdel.arm span{max-width:220px;opacity:1;margin-left:8px}
+@media (prefers-reduced-motion:reduce){#kmd #kmhz,#kmd.hdq #kmhz{transform:none;transition:opacity .15s ease,visibility 0s}}
 </style>
 </body>
 </html>
