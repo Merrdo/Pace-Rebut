@@ -14501,7 +14501,7 @@ function ui(pop){
   $("hbsub").textContent=TODO?tdSub(h,sk,isT,dn,sd):habSub(h,sk,isT,dn,n,sd);
   ring.setAttribute("aria-label",(dn?"Geri almak için basılı tut: ":"Tamamlamak için basılı tut: ")+h.name);
   st.classList.toggle("done",S.done);
-  var d=new Date(sk+"T12:00:00"),off=(d.getDay()+6)%7,tdk=key();
+  var d=TODO?new Date(sk+"T12:00:00"):new Date(tk+"T12:00:00"),off=(d.getDay()+6)%7,tdk=key();
   wkTodayUi(d);
   WK.forEach(function(el,i){
     var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off+i),dk=key(x);
@@ -14686,6 +14686,7 @@ WKT.addEventListener("click",function(){
   hwRun(n,function(){return pickDay(key(),(t.getDay()+6)%7)});
 });
 wk.addEventListener("pointerdown",function(e){
+  if(!TODO)return;   /* alışkanlıkta hafta sabit: yalnızca bulunulan hafta */
   if(!e.isPrimary||(e.pointerType==="mouse"&&e.button>0))return;
   cancelAnimationFrame(hwRaf);hwRaf=0;
   wsG={id:e.pointerId,x:e.clientX,y:e.clientY,m:false,t:0,dx:0};
@@ -14710,7 +14711,7 @@ function hwEnd(e){
 }
 wk.addEventListener("pointerup",hwEnd);wk.addEventListener("pointercancel",hwEnd);
 wk.addEventListener("keydown",function(e){
-  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();wkShift(e.key==="ArrowRight"?1:-1)}
+  if(TODO&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();wkShift(e.key==="ArrowRight"?1:-1)}
 });
 
 /* alt bölge sayfaları: parmağı izleyen, yaylı (spring) ve uçlarda iOS gibi esneyen dikey geçiş.
@@ -15028,6 +15029,14 @@ function tlDone(el){
   if(!t.done)t.done={};t.done[t.date]=1;t.u=Date.now();
   try{localStorage.setItem(TKEYD,JSON.stringify(TDS))}catch(e){}
   el.classList.add("fin");
+  var sec=el.closest("section");
+  if(sec){
+    var left=sec.querySelectorAll(".tlit:not(.fin)").length,hh=sec.querySelector("h3");
+    if(hh){
+      if(left<1)hh.classList.add("fin");
+      else{var sm=hh.querySelector("small");if(sm)sm.textContent=sm.textContent.replace(/(\d+) görev/,left+" görev")}
+    }
+  }
   setTimeout(function(){delete TLFIN[id];todoDrop(id);try{snap()}catch(e){}},RM?60:430);
 }
 function tlSearch(on){
@@ -16925,6 +16934,24 @@ html[data-theme=dark] #kmd #kmhab #hbtl .tlit,html[data-theme=dark] #kmd #kmhq .
 #kmd #kmhq input::placeholder{color:var(--dim);opacity:1}
 #kmd #kmhq .hqsr.on input{opacity:1;pointer-events:auto}
 #kmd #kmhq .hqsr:not(.on) input{transition-delay:0s}
+</style>
+<style id="habits-week-css">
+/* Hafta şeridi: daha net ve belirgin daireler ve yazılar */
+#kmd #kmhab .hbd{width:40px;gap:9px;font:700 12.5px/1 Inter,system-ui,sans-serif;color:color-mix(in srgb,var(--fg) 78%,transparent)}
+#kmd #kmhab .hbd i{width:34px;height:34px;font:700 14.5px/1 Inter,system-ui,sans-serif;color:var(--fg);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--fg) 62%,transparent)}
+#kmd #kmhab .hbd.fu{color:color-mix(in srgb,var(--fg) 52%,transparent)}
+#kmd #kmhab .hbd.fu i{box-shadow:none;background:color-mix(in srgb,var(--fg) 12%,transparent);color:color-mix(in srgb,var(--fg) 62%,transparent)}
+#kmd #kmhab .hbd.td{color:var(--fg);font-weight:800}
+#kmd #kmhab .hbd.td i{box-shadow:inset 0 0 0 2.5px var(--fg)}
+#kmd #kmhab .hbd.sl{color:var(--fg);font-weight:800}
+#kmd #kmhab .hbd.ok i,#kmd #kmhab .hbd.td.ok i{background:var(--hc);box-shadow:none;color:var(--hk)}
+#kmd #kmhab .hbd.hs i{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--fg) 80%,transparent)}
+#kmd #kmhab .hbd.sl i{box-shadow:inset 0 0 0 0 transparent}
+#kmd #kmhab .hbd.sl.ok i{box-shadow:none}
+#kmd #kmhab .hbd i::after{border-width:2px;inset:-5.5px}
+#kmd #kmhab .hbwk{gap:4px}
+/* Görevler sayfası: günün son görevi bitince tarih başlığı da görevle birlikte solar */
+#kmd #kmhab #hbtl h3.fin{opacity:0;transform:translateX(22px);transition:opacity .26s ease .15s,transform .3s cubic-bezier(.4,0,.2,1) .15s}
 </style>
 </body>
 </html>
