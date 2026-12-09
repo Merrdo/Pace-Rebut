@@ -15370,7 +15370,7 @@ function thHtml(){
     h+='<section>'+tlHead(k,g[k].length).replace(" · Geçmiş","");
     g[k].forEach(function(t){
       var tm=tlTime(t);
-      h+='<div class="tlit h" data-id="'+tlEsc(t.id)+'" style="--c:'+tlEsc(t.color||"#8fd3c4")+';--n:'+Math.min(n++,14)+'"><i class="tlck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>'+tlEsc(t.name)+'</span>'+(tm?'<time>'+tm+'</time>':"")+'</div>';
+      h+='<div class="tlit h" style="--c:'+tlEsc(t.color||"#8fd3c4")+';--n:'+Math.min(n++,14)+'"><i class="tlck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>'+tlEsc(t.name)+'</span>'+(tm?'<time>'+tm+'</time>':"")+'</div>';
     });
     h+='</section>';
   });
@@ -15405,50 +15405,6 @@ THI.addEventListener("keydown",function(e){
   if(e.key==="Escape"){e.stopPropagation();thSearch(false)}
   else if(e.key==="Enter"){e.preventDefault();THI.blur()}
 });
-
-/* ---- Basılı tutarak silme ----
-   Görevler sayfası: görev doğrudan silinir (tamamlanmış sayılmaz, geçmişe GİTMEZ).
-   Geçmiş sayfası: kayıt geçmişten kalkar. Basılı tutma süresi LPMS; kaydırırsan ya da bırakırsan iptal olur. */
-var LPMS=650;
-function lpBind(box,onDel,skipCk){
-  var tm=0,it=null,x0=0,y0=0,fired=false;
-  function stop(){if(tm){clearTimeout(tm);tm=0}if(it&&!fired)it.classList.remove("lp");it=null}
-  box.addEventListener("pointerdown",function(e){
-    if(e.pointerType==="mouse"&&e.button>0)return;
-    fired=false;stop();
-    var el=e.target.closest(".tlit");
-    if(!el||el.classList.contains("fin")||el.classList.contains("del")||(skipCk&&e.target.closest(".tlck")))return;
-    it=el;x0=e.clientX;y0=e.clientY;el.classList.add("lp");
-    tm=setTimeout(function(){
-      tm=0;fired=true;var d=it;if(!d)return;
-      d.classList.remove("lp");d.classList.add("del");vib([10,40,20]);snd("ui","off");
-      setTimeout(function(){onDel(d)},RM?0:300);
-    },LPMS);
-  });
-  box.addEventListener("pointermove",function(e){if(tm&&(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10))stop()});
-  ["pointerup","pointercancel","pointerleave"].forEach(function(n){box.addEventListener(n,function(){if(!fired)stop()})});
-  /* basılı tutma bittikten sonra gelen tıklama (görevi açma) yutulur */
-  box.addEventListener("click",function(e){if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true);
-  box.addEventListener("contextmenu",function(e){if(e.target.closest(".tlit"))e.preventDefault()});
-}
-function tlRemove(el){
-  var id=el.getAttribute("data-id"),i=-1;
-  TDS.list.forEach(function(t,j){if(t.id===id)i=j});
-  if(i>-1){
-    tomb([TDS.list[i]]);TDS.list.splice(i,1);if(TDS.cur===id)TDS.cur="";
-    try{localStorage.setItem(TKEYD,JSON.stringify(TDS))}catch(e){}
-    try{document.dispatchEvent(new CustomEvent("pace-habit-change",{detail:{id:id,date:key(),on:true}}))}catch(e){}
-    try{snap()}catch(e){}
-  }
-  tlDraw();
-}
-function thRemove(el){
-  var id=el.getAttribute("data-id");
-  try{localStorage.setItem("dd-todos-hist",JSON.stringify(histLoad().filter(function(t){return t.id!==id})))}catch(e){}
-  thDraw();
-}
-lpBind(TLB,tlRemove,true);
-lpBind(THB,thRemove,false);
 document.addEventListener("pace-habit-change",function(){tlDraw()});
 
 window.PaceHabits={
@@ -16623,9 +16579,6 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #hbtl .hth.sch .tlbk{opacity:0;pointer-events:none}
 #hbtl .hth .tlsc{padding-left:24px;padding-right:24px}
 #hbtl .hth .tlit{cursor:default}
-#hbtl .tlit{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-#hbtl .tlit.lp{transform:scale(.965);background:#2b1416;transition:transform .65s cubic-bezier(.3,0,.5,1),background .65s ease}
-#hbtl .tlit.del{opacity:0;transform:translateX(-36px) scale(.96);background:#3a181b;transition:opacity .3s ease,transform .3s cubic-bezier(.4,0,1,1),background .15s ease}
 @media (prefers-reduced-motion:reduce){#hbtl .hth,#hbtl .hth.on{transition:opacity .15s ease,visibility 0s;transform:none}}
 </style>
 <style id="habits-tl-css">
