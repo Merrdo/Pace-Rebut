@@ -4917,10 +4917,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
     <div class="kmtop"></div>
     <button class="kmbk" id="hqback" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="kmsc"><div class="kmpi"><div class="kmpb">
-      <h2 class="kme" style="--i:0">Alışkanlıklar</h2>
-      <p class="kme" id="hqsub" style="--i:1"></p>
-      <div class="hqhd" id="hqhd" aria-hidden="true"></div>
-      <div class="hqls" id="hqls"></div>
+      <!-- boş: içerik baştan yapılacak -->
     </div></div></div>
   </section>
   <!-- <<< HABITS LİSTE -->
@@ -16268,71 +16265,23 @@ paint();
 })();
 </script>
 <style id="habits-list-css">
-/* HABITS LİSTE: Habits'in üstünden açılan sayfa. #kmd.hlq = Alışkanlıklar. Dolu nokta = o gün yapıldı. */
+/* HABITS LİSTE: sayfa kabuğu (içerik silindi, baştan yapılacak). #kmd.hlq = açık. */
 #kmd #kmhq{z-index:9}
 #kmd.hlq #kmhq{transform:none;visibility:visible;transition-delay:0s}
-#kmd #kmhq .kmpb p.hqsub{margin-bottom:18px}
-#kmd #kmhq .hqhd{display:flex;justify-content:flex-end;gap:6px;margin:0 18px 8px 0}
-#kmd #kmhq .hqhd i{width:12px;text-align:center;font:700 10px/1 Inter,system-ui,sans-serif;font-style:normal;color:var(--dim);opacity:.8}
-#kmd #kmhq .hqhd i.td{color:var(--fg);opacity:1}
-#kmd #kmhq .hqls{display:flex;flex-direction:column;gap:10px}
-#kmd #kmhq .hqrow{display:flex;align-items:center;gap:14px;width:100%;padding:15px 18px 15px 18px;border:0;border-radius:24px;background:var(--surf);color:var(--fg);text-align:left;box-shadow:0 1px 0 rgba(17,17,17,.04),0 10px 26px -16px rgba(17,17,17,.22);transition:transform .45s var(--sp);-webkit-tap-highlight-color:transparent}
-html[data-theme=dark] #kmd #kmhq .hqrow{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-#kmd #kmhq .hqrow:active{transform:scale(.975);transition-duration:.12s}
-#kmd #kmhq .hqt{flex:1;min-width:0}
-#kmd #kmhq .hqt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:800 19px/1.1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
-#kmd #kmhq .hqt small{display:block;margin-top:4px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--dim)}
-#kmd #kmhq .hqd{flex:none;display:flex;gap:6px}
-#kmd #kmhq .hqd i{display:block;width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--fg) 15%,transparent);transition:background .4s var(--ease),transform .5s var(--sp)}
-#kmd #kmhq .hqd i.of{background:color-mix(in srgb,var(--fg) 6%,transparent)}
-#kmd #kmhq .hqd i.ok{background:var(--fg)}
-#kmd #kmhq .hqd i.td{box-shadow:0 0 0 2px var(--surf),0 0 0 3.5px color-mix(in srgb,var(--fg) 45%,transparent)}
-#kmd #kmhq .hqe{padding:34px 12px;text-align:center;color:var(--dim);font:500 15px/1.4 Inter,system-ui,sans-serif}
-@keyframes hqin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#kmd #kmhq .hqls.ani .hqrow{animation:hqin .6s var(--ease) backwards;animation-delay:calc(.12s + var(--n)*.05s)}
-@media (prefers-reduced-motion:reduce){#kmd #kmhq .hqls.ani .hqrow{animation:none}}
 </style>
 <script id="habits-list-js">
-/* HABITS LİSTE: Habits > Hub > Alışkanlıklar. Her alışkanlık bir satır; sağda son 7 günün noktaları (en eski solda, bugün en sağda).
-   Veri PaceHabits.all() ile gelir (HDS: {id,name,color,days:[0..6 Pzt=0],done:{"YYYY-AA-GG":1}}).
-   Satıra dokunma: şimdilik yalnızca "pace-habit-card" olayı yayar ({id}); alışkanlık detay/istatistik sayfası sonra bağlanacak. */
+/* HABITS LİSTE: yalnızca aç/kapa kabuğu. Sağ alttaki liste simgesi "pace-habit-list" olayını yayar. İçerik sonra yeniden yapılacak. */
 (function(){
 var $=function(i){return document.getElementById(i)},root=$("kmd"),pg=$("kmhq");
 if(!root||!pg)return;
-var LS=$("hqls"),HD=$("hqhd"),SUB=$("hqsub");SUB.className="kme hqsub";
-var LET=["P","S","Ç","P","C","C","P"],RM=false;try{RM=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function snd(m,a,b){try{window.PaceSound&&PaceSound[m](a,b)}catch(e){}}
 function on(c){return root.classList.contains(c)}
-function key(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function streak(h){var d=new Date(),n=0;if(!h.done[key(d)])d.setDate(d.getDate()-1);while(h.done[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
-function days7(){var o=[],t=new Date(),i,d;for(i=6;i>=0;i--){d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);o.push({k:key(d),wd:(d.getDay()+6)%7,td:i===0})}return o}
-function render(ani){
-  var L=window.PaceHabits&&PaceHabits.all?PaceHabits.all():[],D=days7(),h="",i;
-  HD.innerHTML=D.map(function(d){return'<i class="'+(d.td?"td":"")+'">'+LET[d.wd]+"</i>"}).join("");
-  SUB.textContent=L.length?L.length+" alışkanlık · son 7 gün":"";
-  HD.style.display=L.length?"":"none";
-  if(!L.length){LS.innerHTML='<div class="hqe">Henüz alışkanlık yok. Habits sayfasındaki + ile ekleyebilirsin.</div>';LS.classList.remove("ani");return}
-  L.forEach(function(x,n){
-    var dn=x.done||{},sk=streak({done:dn}),dots=D.map(function(d){
-      var ok=!!dn[d.k],sc=!Array.isArray(x.days)||x.days.indexOf(d.wd)>-1;
-      return'<i class="'+(ok?"ok":!sc?"of":"")+(d.td?" td":"")+'"></i>'}).join("");
-    h+='<button class="hqrow" type="button" data-id="'+esc(x.id)+'" style="--n:'+n+'"><span class="hqt"><b>'+esc(x.name)+'</b><small>'+(sk?sk+" gün seri":"Seri yok")+'</small></span><span class="hqd" role="img" aria-label="Son 7 gün: '+D.filter(function(d){return dn[d.k]}).length+' gün yapıldı">'+dots+"</span></button>"});
-  LS.classList.toggle("ani",!!ani&&!RM);LS.innerHTML=h;
-}
-function open(){if(!on("hab")||on("hlq"))return;render(true);var s=pg.querySelector(".kmsc");if(s)s.scrollTop=0;root.classList.add("hlq");pg.setAttribute("aria-hidden","false")}
+function open(){if(!on("hab")||on("hlq"))return;root.classList.add("hlq");pg.setAttribute("aria-hidden","false")}
 function close(){if(on("hlq"))root.classList.remove("hlq");pg.setAttribute("aria-hidden","true")}
 document.addEventListener("pace-habit-list",function(){vib(8);open()});
 $("hqback").onclick=function(){vib(6);snd("ui","back");close()};
-LS.addEventListener("click",function(e){
-  var b=e.target.closest(".hqrow");if(!b)return;vib(6);snd("ui","nav");
-  try{document.dispatchEvent(new CustomEvent("pace-habit-card",{detail:{id:b.dataset.id}}))}catch(_){}
-});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&on("hlq")&&!on("hdq"))close()});
-document.addEventListener("pace-habit-change",function(){if(on("hlq"))render(false)});
-window.addEventListener("storage",function(){if(on("hlq"))render(false)});
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&on("hlq"))render(false)});
 new MutationObserver(function(){if(!on("hab")&&on("hlq"))close()}).observe(root,{attributes:true,attributeFilter:["class"]});
 })();
 </script>
