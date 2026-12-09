@@ -4748,6 +4748,7 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
         <div class="hbdisc"><canvas id="hbcv" aria-hidden="true"></canvas></div>
       </div>
       <svg class="hbsg" id="hbseg" viewBox="0 0 400 400" aria-hidden="true"></svg>
+      <button class="hbcn" id="hbcn" type="button" hidden>Bir sayıyı geri al</button>
       <button class="hbem" id="hbem" type="button"><b id="hbemt"></b><i aria-hidden="true">+</i></button>
       <p class="hbhint" id="hbhint">Geri almak için basılı tut</p>
     </div>
@@ -14306,20 +14307,19 @@ window.PaceSeg={build:function(svg,cx,cy,r,n){
   for(i=0;i<n;i++){e=document.createElementNS(NS,"path");e.setAttribute("class","sg");
     e.setAttribute("d",segPath(cx,cy,r,-Math.PI/2+i*step+gap/2,-Math.PI/2+(i+1)*step-gap/2));svg.appendChild(e);out.push(e)}
   return out}};
-var SEGK="",SEGP=null;
-/* hedef > 1: kesintisiz tek halka; her tamamlanan tur halkanın 1/hedef kadarını (üstten saat yönünde) doldurur. Bölme çizgisi yok. */
+var SEGN=0,SEGK="",SEGC=-1,SEGS=[];
+/* hedef > 1: halka hedef kadar parçaya bölünür; tamamlanan her tur bir parçayı yakar. */
 function segDraw(){
   var svg=$("hbseg");if(!svg)return;
-  var h=cur(),g=goalOf(h),sk=selKey(),c=cntOf(h,sk);
+  var h=cur(),g=goalOf(h),sk=selKey(),dn=!!(h.done&&h.done[sk]),c=cntOf(h,sk),cn=$("hbcn");
   st.classList.toggle("multi",g>1);
-  if(g<2)return;
-  if(!SEGP||!svg.contains(SEGP)){
-    svg.innerHTML='<circle class="sgt" cx="200" cy="200" r="206"/><circle class="sgp" cx="200" cy="200" r="206" pathLength="1" transform="rotate(-90 200 200)"/>';
-    SEGP=svg.querySelector(".sgp");SEGK=""}
-  var kk=h.id+"|"+sk+"|"+g,fresh=kk!==SEGK||RM;SEGK=kk;
-  if(fresh)SEGP.style.transition="none";
-  SEGP.style.strokeDashoffset=String(1-c/g);SEGP.style.opacity=c>0?"1":"0";
-  if(fresh){void SEGP.getBoundingClientRect();SEGP.style.transition=""}
+  if(cn)cn.hidden=!(g>1&&!dn&&c>0);
+  if(g<2){if(SEGN){svg.textContent="";SEGN=0;SEGS=[]}SEGC=-1;return}
+  if(SEGN!==g){SEGS=PaceSeg.build(svg,200,200,206,g);SEGN=g;SEGC=-1}
+  var kk=h.id+"|"+sk;if(kk!==SEGK){SEGK=kk;SEGC=-1}
+  SEGS.forEach(function(e,i){var on=i<c,was=e.classList.contains("on");e.classList.toggle("on",on);
+    if(on&&!was&&SEGC>=0&&!RM){e.classList.remove("nw");void e.getBoundingClientRect();e.classList.add("nw")}});
+  SEGC=c;
 }
 
 /* ---- DOM ---- */
@@ -14423,9 +14423,9 @@ function label(col,hA,dA,ck){
 /* parçalı görev: tema dolumu (lv) tamamlanana kadar 0 kalır; dolumu dilimler çizer (pzDraw). */
 /* Her tutuş tek seferlik görev gibi daireyi tamamen doldurur. Ara turda dolum geri oynar (S.back); tamamlanan turların dilimleri dolu kalır (wdBack). */
 function tgtOf(){return S.p}
-var BACKMS=850;
+var BACKMS=850,WEDGE=false;   /* WEDGE=true: tamamlanan turların dilimleri dolu kalır (kapalı) */
 function wdPath(){
-  var h=cur(),g=goalOf(h);if(g<2||!h.id||S.done)return 0;
+  var h=cur(),g=goalOf(h);if(!WEDGE||g<2||!h.id||S.done)return 0;
   var c=cntOf(h,selKey());if(c<1)return 0;
   var R=W/2,st=Math.PI*2/g,a0=-Math.PI/2,i;cx.beginPath();
   for(i=0;i<c;i++){cx.moveTo(R,R);cx.arc(R,R,R*1.02,a0+i*st-.004,a0+(i+1)*st+.004);cx.closePath()}
@@ -14440,8 +14440,8 @@ function wdBack(){
     cx.stroke();cx.globalCompositeOperation="source-over"}}
 function wdInk(hA,ck){
   if(!wdPath())return;cx.save();cx.clip();pzLabel(true,hA,ck);cx.restore()}
-/* geri alma şimdilik kapalı (true yapınca basılı tutarak geri alma yeniden açılır) */
-var UNDO_ON=false;
+/* basılı tutarak geri alma açık */
+var UNDO_ON=true;
 var PIZZA=false;   /* true: görünür dilimli çizim (kapalı). Kapalıyken dolum tek parça, sadece hedefin payı kadar ilerler */
 function pzOn(){var h=cur();return PIZZA&&!!h.id&&goalOf(h)>1}
 /* genel ilerleme (0..1): dilimler + o an dolan dilim */
@@ -14708,7 +14708,7 @@ function ui(pop){
   $("hbtt").textContent=h.name;fitTitle();
   $("hbemt").textContent=h.name;$("hbem").setAttribute("aria-label",h.name+(TODO?". Yeni görev ekle":". Yeni alışkanlık ekle"));
   $("hbsub").textContent=TODO?tdSub(h,sk,isT,dn,sd):habSub(h,sk,isT,dn,n,sd);
-  ring.setAttribute("aria-label",(dn?"Tamamlandı: ":"Tamamlamak için basılı tut: ")+h.name);
+  ring.setAttribute("aria-label",(dn?"Geri almak için basılı tut: ":"Tamamlamak için basılı tut: ")+h.name);
   st.classList.toggle("done",S.done);
   var d=TODO?new Date(sk+"T12:00:00"):new Date(tk+"T12:00:00"),off=(d.getDay()+6)%7,tdk=key();
   wkTodayUi(d);
@@ -14781,7 +14781,7 @@ function commit(on){
     var g0=goalOf(h),sk0=selKey(),c0=cntOf(h,sk0)+1;
     if(g0>1&&c0<g0){
       /* ara tur: dolum bir parça sayılır, onay işareti yok; bırakınca daire boşalır, sıradaki tur için hazır */
-      if(!h.cnt)h.cnt={};h.cnt[sk0]=c0;S.p=1;S.back=true;
+      if(!h.cnt)h.cnt={};h.cnt[sk0]=c0;
       S.pt=0;S.amp=Math.max(S.amp,W*.04);burst();popTicks();vib([8,34,12]);S.kk=Math.max(S.kk,4);wake(1400);snd("ui","on");
       save();ui();return}
     if(h.cnt)delete h.cnt[sk0];
@@ -14853,6 +14853,9 @@ hbb.onclick=function(){press(false);vib(6);snd("ui","nav");try{document.dispatch
 $("hbmh").onclick=function(){modeGo(false)};
 $("hbmt").onclick=function(){modeGo(true)};
 /* sağ alttaki liste simgesi: To-Do modunda Görevler sayfasını açar */
+/* parçalı görev: yapılan son turu geri al (tamamlanmamışken) */
+$("hbcn").onclick=function(){var h=cur(),k=selKey(),c=cntOf(h,k);if(!h.id||c<1||(h.done&&h.done[k]))return;
+  if(c>1)h.cnt[k]=c-1;else delete h.cnt[k];save();vib(8);snd("undo");ui();wake(600)};
 $("hbls").onclick=function(){if(TODO)tlOpen();else{press(false);menu(false);vib(6);snd("ui","nav");try{document.dispatchEvent(new CustomEvent("pace-habit-list"))}catch(e){}}};
 $("hsexit").onclick=function(){vib(6);snd("ui","exit");close()};
 
@@ -16203,7 +16206,16 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #kmhab .hbsg .sgt{fill:none;stroke:color-mix(in srgb,var(--fg) 14%,transparent);stroke-width:5}
 #kmhab .hbsg .sgp{fill:none;stroke:var(--hc);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;transition:stroke-dashoffset .9s var(--ease),opacity .3s}
 #kmd #kmhab[data-hth=contour] .hbsg .sgp,#kmd #kmhab[data-hth=stars] .hbsg .sgp{stroke:var(--fg)}
-#kmhab .hbst.multi .hbhint{top:calc(100% + 16px)}
+#kmhab .hbsg .sg{fill:none;stroke:color-mix(in srgb,var(--fg) 16%,transparent);stroke-width:6;stroke-linecap:round;transition:stroke .45s var(--ease)}
+#kmhab .hbsg .sg.on{stroke:var(--hc)}
+#kmd #kmhab[data-hth=contour] .hbsg .sg.on,#kmd #kmhab[data-hth=stars] .hbsg .sg.on{stroke:var(--fg)}
+#kmhab .hbsg .sg.nw{animation:hbsgpop .75s var(--sp)}
+@keyframes hbsgpop{0%{stroke-width:6}32%{stroke-width:14}100%{stroke-width:6}}
+#kmhab .hbcn{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;padding:9px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:transparent;color:var(--dim);font:600 13px/1 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .4s var(--sp),opacity .25s}
+#kmhab .hbcn:active{transform:translateX(-50%) scale(.94)}
+#kmhab .hbcn[hidden]{display:none}
+#kmhab .hbst.multi .hbhint,#kmhab .hbst.multi .hbcn{top:calc(100% + 16px)}
+@media (prefers-reduced-motion:reduce){#kmhab .hbsg .sg.nw{animation:none}}
 /* sihirbaz: sayı alanı, dokununca yerinde açılan dikey çark */
 #kmhw .hwp[data-i="2"]{overflow:hidden}
 #kmhw .hwgl{width:min(236px,62vw,31dvh);margin-top:30px;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -17556,7 +17568,7 @@ var t=document.getElementById("hbtl");wire(t,t&&t.querySelector(".tlsc"));
 </script>
 <style id="habits-fix3-css">
 /* ana daire: parçalı dolum iç kısımda gösterilir; dış halka kaldırıldı */
-#kmhab .hbst.multi .hbsg{display:none!important}
+/* dış halka geri açıldı */
 /* çok satırlı başlık ile alt yazı arasında boşluk */
 #kmhab .hbtx.ml .hbsub{margin-top:10px}
 /* alarm kartı: basılı tut → kırmızı dolum */
@@ -17588,8 +17600,8 @@ var t=document.getElementById("hbtl");wire(t,t&&t.querySelector(".tlsc"));
 #kmhe .headd{width:fit-content;height:42px;margin:12px auto 14px;padding:0 18px 0 7px;gap:8px;border-radius:21px;font-size:14.5px}
 #kmhe .headd i{width:28px;height:28px}
 /* parçalı görev: dilimler daireyi gösterir; dış halka ve geri alma ipucu kapalı */
-#kmhab .hbst.multi .hbsg{display:none!important}
-#kmhab .hbst.done .hbhint{opacity:0!important;visibility:hidden}
+/* dış halka geri açıldı */
+
 </style>
 </body>
 </html>
