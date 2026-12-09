@@ -16791,5 +16791,31 @@ paint();
 })();
 </script>
 
+<style id="habits-motion-css">
+/* ALIŞKANLIKLAR + GÖREVLER SAYFALARI: tek tip, akıcı açılış/kapanış.
+   Yalnızca opacity + transform (GPU); içerik sayfayla birlikte gelir (gecikme/sıralı animasyon yok), yay/taşma (zıplama) yok. */
+#kmd #kmhq,#kmd #kmhab #hbtl{
+  clip-path:none;opacity:0;visibility:hidden;transform:translate3d(0,14px,0);
+  backface-visibility:hidden;will-change:opacity,transform;
+  transition:opacity .2s cubic-bezier(.4,0,1,1),transform .24s cubic-bezier(.4,0,.6,1),visibility 0s .24s}
+#kmd.hlq #kmhq,#kmd #kmhab #hbtl.on{
+  clip-path:none;opacity:1;visibility:visible;transform:translate3d(0,0,0);
+  transition:opacity .28s cubic-bezier(0,0,.2,1),transform .4s cubic-bezier(.22,1,.36,1),visibility 0s}
+#kmd #kmhab #hbtl.wm{visibility:visible;opacity:.01;pointer-events:none;transition:none}
+/* içerik: sıralı süzülme ve gecikme kalktı */
+#kmd #kmhq .hqls.ani .hqrow{animation:none}
+#kmd #kmhab #hbtl .tlsc.ent h3,#kmd #kmhab #hbtl .tlsc.ent .tlit,#kmd #kmhab #hbtl .tlsc.ent .tlem,
+#kmd #kmhab #hbtl.on .tlbk,#kmd #kmhab #hbtl.on .tlsr,#kmd #kmhab #hbtl.on .tlhb{animation:none}
+/* açılışta kaydırma konumu animasyonla sıfırlanmasın (kayma/zıplama olmasın) */
+#kmd #kmhq .kmsc,#kmd #kmhab #hbtl .tlsc{scroll-behavior:auto}
+/* taşan (yaylı) geçişler yumuşatıldı */
+#kmd #kmhab #hbtl .tlsr{transition:width .42s cubic-bezier(.32,.72,0,1),background .3s ease,box-shadow .3s ease}
+#kmd #kmhab #hbtl .tlbk,#kmd #kmhab #hbtl .tlsb,#kmd #kmhab #hbtl .tlhb{transition:opacity .25s ease,transform .2s ease}
+#hbtl .tlsb .i-o{transition:opacity .2s ease,transform .3s cubic-bezier(.32,.72,0,1)}
+#kmd #kmhab #hbtl .tlit{transition:transform .2s ease,background .25s ease}
+#kmd #kmhq .hqrow{transition:transform .2s ease,background .25s ease}
+#kmhab .hbls{transition:transform .2s ease}
+@media (prefers-reduced-motion:reduce){#kmd #kmhq,#kmd #kmhab #hbtl,#kmd.hlq #kmhq,#kmd #kmhab #hbtl.on{transform:none;transition:opacity .15s ease,visibility 0s}}
+</style>
 </body>
 </html>
