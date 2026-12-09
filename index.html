@@ -14421,10 +14421,11 @@ function label(col,hA,dA,ck){
 }
 /* parçalı görev: dolum seviyesi (hedef) = tamamlanan parça/hedef + tutma ilerlemesi/hedef. Tek parçalıda S.p ile aynı. */
 /* parçalı görev: tema dolumu (lv) tamamlanana kadar 0 kalır; dolumu dilimler çizer (pzDraw). */
-function tgtOf(){var h=cur(),g=goalOf(h);if(g<2||!h.id)return S.p;return S.done?1:0}
+function tgtOf(){var h=cur(),g=goalOf(h);if(g<2||!h.id)return S.p;var base=S.done?(g-1)/g:cntOf(h,selKey())/g;return Math.min(1,base+S.p/g)}
 /* geri alma şimdilik kapalı (true yapınca basılı tutarak geri alma yeniden açılır) */
 var UNDO_ON=false;
-function pzOn(){var h=cur();return!!h.id&&goalOf(h)>1}
+var PIZZA=false;   /* true: görünür dilimli çizim (kapalı). Kapalıyken dolum tek parça, sadece hedefin payı kadar ilerler */
+function pzOn(){var h=cur();return PIZZA&&!!h.id&&goalOf(h)>1}
 /* genel ilerleme (0..1): dilimler + o an dolan dilim */
 function prog(){var h=cur(),g=goalOf(h);if(g<2||!h.id||S.done)return S.lv;return Math.min(1,(cntOf(h,selKey())+S.p)/g)}
 /* PİZZA: daire hedef kadar dilime bölünür. Tamamlanan dilimler dolu kalır, basılı tutulan dilim merkezden kenara dolar. */
