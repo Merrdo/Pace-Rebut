@@ -15162,7 +15162,7 @@ ring.addEventListener("blur",function(){press(false)});
 
 document.addEventListener("keydown",function(e){
   if(e.key!=="Escape"||!root.classList.contains("hab")||root.classList.contains("st")||root.classList.contains("hset")||root.classList.contains("hlq")||root.classList.contains("hnew")||root.classList.contains("hed"))return;
-  if(TL.classList.contains("on"))tlClose();else if(hub.classList.contains("on"))menu(false);else close();
+  if(TL.classList.contains("on")){if(HT.classList.contains("on")){if(THR.classList.contains("on"))thSearch(false);else thClose()}else tlClose()}else if(hub.classList.contains("on"))menu(false);else close();
 });
 /* Ayarlar Habits'in üstünden açılır; kapanırken Habits'in altında kalmaması için ayarlar katmanı yükseltilir */
 var uT=0;
@@ -15190,7 +15190,8 @@ TL.id="hbtl";TL.setAttribute("aria-hidden","true");try{TL.inert=true}catch(e){}
 TL.innerHTML='<div class="tlsc" id="tlsc"></div><div class="tlfade"></div>'
   +'<button class="tlbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
   +'<div class="tlsr" id="tlsr"><input id="tlin" type="text" inputmode="search" enterkeyhint="search" placeholder="Görevlerde ara" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Görevlerde ara" tabindex="-1">'
-  +'<button class="tlsb" type="button" aria-label="Ara"><svg class="i-o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  +'<button class="tlsb" type="button" aria-label="Ara"><svg class="i-o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+  +'<button class="tlhb" id="tlhb" type="button" aria-label="Geçmiş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8"/><path d="M12 7.8V12l2.9 1.8"/></svg></button>';
 pg.appendChild(TL);
 var TLFIN={},TLB=TL.querySelector(".tlsc"),TLR=TL.querySelector(".tlsr"),TLI=$("tlin");
 function tlEsc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
@@ -15308,6 +15309,7 @@ function tlOpen(){
 }
 function tlClose(){
   if(!TL.classList.contains("on"))return;
+  try{thClose()}catch(e){}
   try{TLI.blur()}catch(e){}
   TL.classList.remove("on","sch");TLR.classList.remove("on");TLQ="";TLI.value="";
   TL.setAttribute("aria-hidden","true");try{TL.inert=true}catch(e){}
@@ -15344,6 +15346,65 @@ if(window.PaceParts)PaceParts.hold(TLB,".tlck",function(ck){var el=ck.closest(".
   function(ck){var el=ck.closest(".tlit"),t=tlItem(el);if(!t)return;var id=t.id;
     PaceParts.confirmAll(t.name,goalOf(t)-cntOf(t,t.date),function(){var e2=TLB.querySelector('.tlit[data-id="'+id+'"]')||el;tlDone(e2)})});
 TLB.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("tlit")){e.preventDefault();tlPick(e.target)}});
+
+/* ---- Geçmiş sayfası (Görevler sayfasında aramanın solundaki saat simgesi) ----
+   Tamamlanan görevler silinmek yerine "dd-todos-hist" kaydına taşınır; burada Görevler sayfasıyla aynı düzende tarihe göre gruplanıp gösterilir.
+   Sol üstte yalnızca çarpı, sağ üstte esneyen arama. TL'nin içinde tam ekran katman olduğundan #hbtl stillerini devralır. */
+var HT=document.createElement("div"),THQ="";
+HT.className="hth";HT.id="hbth";HT.setAttribute("aria-hidden","true");HT.setAttribute("role","dialog");HT.setAttribute("aria-label","Geçmiş");try{HT.inert=true}catch(e){}
+HT.innerHTML='<div class="tlsc" id="thsc"></div><div class="tlfade"></div><div class="tlht">Geçmiş</div>'
+  +'<button class="tlbk" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+  +'<div class="tlsr" id="thsr"><input id="thin" type="text" inputmode="search" enterkeyhint="search" placeholder="Geçmişte ara" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Geçmişte ara" tabindex="-1">'
+  +'<button class="tlsb" type="button" aria-label="Ara"><svg class="i-o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+TL.appendChild(HT);
+var THB=HT.querySelector(".tlsc"),THR=HT.querySelector(".tlsr"),THI=HT.querySelector("input");
+function thHtml(){
+  var q=tlLow(THQ).trim(),dq=q?tlDateQ(q):null,g={},ks=[],h="",n=0,tot=0;
+  histLoad().filter(function(t){
+    return t&&/^\d{4}-\d\d-\d\d$/.test(t.date||"")&&(!q||tlNameHit(t.name,q)||(dq&&dq(t.date)))
+  }).sort(function(a,b){
+    return a.date<b.date?1:a.date>b.date?-1:tlTime(a).localeCompare(tlTime(b))||(a.at||0)-(b.at||0)
+  }).forEach(function(t){if(!g[t.date]){g[t.date]=[];ks.push(t.date)}g[t.date].push(t);tot++});
+  if(!ks.length)return'<div class="tlem" style="--n:0">'+(q?"Sonuç bulunamadı":"Henüz tamamlanan görev yok")+'</div>';
+  ks.forEach(function(k){
+    h+='<section>'+tlHead(k,g[k].length).replace(" · Geçmiş","");
+    g[k].forEach(function(t){
+      var tm=tlTime(t);
+      h+='<div class="tlit h" style="--c:'+tlEsc(t.color||"#8fd3c4")+';--n:'+Math.min(n++,14)+'"><i class="tlck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>'+tlEsc(t.name)+'</span>'+(tm?'<time>'+tm+'</time>':"")+'</div>';
+    });
+    h+='</section>';
+  });
+  return h;
+}
+function thDraw(){THB.innerHTML=thHtml()}
+function thSearch(on){
+  on=!!on;if(on===THR.classList.contains("on"))return;
+  THR.classList.toggle("on",on);HT.classList.toggle("sch",on);THI.tabIndex=on?0:-1;vib(6);
+  if(on){try{THI.focus({preventScroll:true})}catch(e){THI.focus()}}
+  else{THI.blur();THI.value="";if(THQ){THQ="";thDraw();THB.scrollTop=0}}
+}
+function thOpen(){
+  if(!TL.classList.contains("on")||HT.classList.contains("on"))return;
+  vib(8);snd("ui","nav");
+  THQ="";THI.value="";THR.classList.remove("on");HT.classList.remove("sch");
+  thDraw();THB.scrollTop=0;
+  try{HT.inert=false}catch(e){}HT.setAttribute("aria-hidden","false");
+  void HT.offsetWidth;HT.classList.add("on");
+}
+function thClose(){
+  if(!HT.classList.contains("on"))return;
+  try{THI.blur()}catch(e){}
+  HT.classList.remove("on","sch");THR.classList.remove("on");THQ="";THI.value="";
+  HT.setAttribute("aria-hidden","true");try{HT.inert=true}catch(e){}
+}
+TL.querySelector(".tlhb").onclick=thOpen;
+HT.querySelector(".tlbk").onclick=function(){vib(6);snd("ui","back");thClose()};
+HT.querySelector(".tlsb").onclick=function(){thSearch(!THR.classList.contains("on"))};
+THI.addEventListener("input",function(){THQ=THI.value;thDraw();THB.scrollTop=0});
+THI.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){e.stopPropagation();thSearch(false)}
+  else if(e.key==="Enter"){e.preventDefault();THI.blur()}
+});
 document.addEventListener("pace-habit-change",function(){tlDraw()});
 
 window.PaceHabits={
@@ -16507,6 +16568,18 @@ html[data-theme=dark] #kmd #kmhe{--shb:#1c1c1e;--shs:rgba(255,255,255,.1);--shg:
 #hbtl .tlit{will-change:auto}
 #kmd #hsexit{color:#d12f35}
 @media (prefers-reduced-motion:reduce){}
+</style>
+<style id="habits-th-css">
+/* GEÇMİŞ SAYFASI (Görevler > saat simgesi): Görevler sayfasının içinde tam ekran katman; #hbtl altında olduğu için liste/başlık/arama stillerini devralır */
+#hbtl .hth{position:absolute;inset:0;z-index:6;background:var(--bg);color:var(--fg);opacity:0;visibility:hidden;transform:translateY(20px);
+  transition:opacity .28s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
+#hbtl .hth.on{opacity:1;visibility:visible;transform:none;transition:opacity .28s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s}
+#hbtl .hth .tlht{opacity:1}
+#hbtl .hth.sch .tlht{opacity:0}
+#hbtl .hth.sch .tlbk{opacity:0;pointer-events:none}
+#hbtl .hth .tlsc{padding-left:24px;padding-right:24px}
+#hbtl .hth .tlit{cursor:default}
+@media (prefers-reduced-motion:reduce){#hbtl .hth,#hbtl .hth.on{transition:opacity .15s ease,visibility 0s;transform:none}}
 </style>
 <style id="habits-tl-css">
 /* GÖREVLER SAYFASI (To-Do > sağ alttaki liste simgesi): sağ alttan yayılan yumuşak açılış, tarih başlıklı liste, esneyen arama */
