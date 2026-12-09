@@ -4929,7 +4929,8 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
   <section class="kmpz" id="kmhz" aria-label="Alışkanlık istatistikleri" aria-hidden="true">
     <div class="kmtop"></div>
     <button class="kmbk" id="hzback" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="hzdel" id="hzdel" type="button" aria-label="Alışkanlığı sil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.2h8.8L17.2 7M10 11v5M14 11v5"/></svg><span>Silmek için tekrar dokun</span></button>
+    <button class="hzdel" id="hzdel" type="button" aria-label="Alışkanlığı sil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.2h8.8L17.2 7M10 11v5M14 11v5"/></svg><span>Sil</span></button>
+    <div class="hzsh" id="hzsh" aria-hidden="true"><div class="hzscr" id="hzscr"></div><div class="hzsd" role="dialog" aria-modal="true" aria-labelledby="hzshn"><b id="hzshn">Alışkanlık silinsin mi?</b><p>Tüm geçmişi de silinir. Bu işlem geri alınamaz.</p><button class="hzy" id="hzshy" type="button">Sil</button><button class="hzc" id="hzshc" type="button">Vazgeç</button></div></div>
     <div class="kmsc" id="hzsc"><div class="kmpi"><div class="kmpb">
       <h2 class="kme" id="hztt" style="--i:0"></h2>
       <p class="kme" id="hzsb" style="--i:1"></p>
@@ -16597,11 +16598,18 @@ function open(id){
 }
 function close(){hzDisarm();if(on("hdq"))root.classList.remove("hdq");pg.setAttribute("aria-hidden","true");H=null}
 /* silme: iki dokunuş (ilk dokunuşta kırmızı onay, 3,5 sn içinde ikinci dokunuş siler) */
-var DB=$("hzdel"),dT=0;
-function hzDisarm(){clearTimeout(dT);DB.classList.remove("arm");DB.setAttribute("aria-label","Alışkanlığı sil")}
+var DB=$("hzdel"),SH=$("hzsh");
+function hzDisarm(){SH.classList.remove("on");SH.setAttribute("aria-hidden","true")}
 DB.onclick=function(){
   if(!H)return;
-  if(!DB.classList.contains("arm")){DB.classList.add("arm");DB.setAttribute("aria-label","Silmek için tekrar dokun");vib(12);snd("ui","on");dT=setTimeout(hzDisarm,3500);return}
+  $("hzshn").textContent="“"+H.name+"” silinsin mi?";
+  SH.setAttribute("aria-hidden","false");void SH.offsetWidth;SH.classList.add("on");vib(10);snd("ui","on");
+};
+$("hzshc").onclick=function(){vib(6);snd("ui","back");hzDisarm()};
+$("hzscr").onclick=function(){hzDisarm()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&SH.classList.contains("on")){e.stopImmediatePropagation();hzDisarm()}},true);
+$("hzshy").onclick=function(){
+  if(!H)return;
   var id=H.id,x={};try{x=JSON.parse(localStorage.getItem("dd-habits-x"))||{}}catch(e){}
   hzDisarm();
   if(!window.PaceHabits||!PaceHabits.remove(id))return;
@@ -17017,6 +17025,32 @@ html[data-theme=dark] #kmd #kmhz .hzt,html[data-theme=dark] #kmd #kmhz .hzcard{b
 #kmd #kmhz .hzdel.arm{background:#d12f35;color:#fff;padding:0 16px}
 #kmd #kmhz .hzdel.arm span{max-width:220px;opacity:1;margin-left:8px}
 @media (prefers-reduced-motion:reduce){#kmd #kmhz,#kmd.hdq #kmhz{transform:none;transition:opacity .15s ease,visibility 0s}}
+</style>
+<style id="habits-stat-polish-css">
+/* Üst alan: kartlar altından kayarken keskin renk geçişi yok; bulanık ve yumuşakça kaybolan cam bir şerit */
+#kmd #kmhz .kmtop,#kmd #kmhq .kmtop,#kmd #kmhab #hbtl .tlfade{height:calc(max(56px,7lvh) + 64px);
+  background:linear-gradient(color-mix(in srgb,var(--bg) 94%,transparent) 0,color-mix(in srgb,var(--bg) 86%,transparent) 60%,color-mix(in srgb,var(--bg) 60%,transparent) 100%);
+  -webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);
+  -webkit-mask-image:linear-gradient(#000 0,#000 58%,transparent 100%);mask-image:linear-gradient(#000 0,#000 58%,transparent 100%)}
+/* Sil düğmesi: geri düğmesiyle aynı sakin daire; onay alt sayfada */
+#kmd #kmhz .hzdel{width:44px;min-width:44px;padding:0;color:var(--fg);background:var(--surf)}
+#kmd #kmhz .hzdel span{display:none}
+#kmd #kmhz .hzdel svg{width:21px;height:21px;stroke-width:2}
+#kmd #kmhz .hzdel:active{transform:scale(.9)}
+#kmd #kmhz .hzsh{position:absolute;inset:0;z-index:6;visibility:hidden;pointer-events:none;transition:visibility 0s .35s}
+#kmd #kmhz .hzsh.on{visibility:visible;pointer-events:auto;transition:visibility 0s}
+#kmd #kmhz .hzscr{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .3s ease;-webkit-tap-highlight-color:transparent}
+#kmd #kmhz .hzsh.on .hzscr{opacity:1}
+#kmd #kmhz .hzsd{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);padding:26px 20px 20px;border-radius:32px;background:var(--surf);color:var(--fg);text-align:center;
+  box-shadow:0 -1px 0 rgba(255,255,255,.04),0 24px 60px -20px rgba(0,0,0,.6);transform:translate3d(0,calc(100% + 40px),0);transition:transform .32s cubic-bezier(.4,0,.6,1)}
+#kmd #kmhz .hzsh.on .hzsd{transform:translate3d(0,0,0);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#kmd #kmhz .hzsd b{display:block;font:800 24px/1.15 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+#kmd #kmhz .hzsd p{margin:8px 8px 22px;font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--dim)}
+#kmd #kmhz .hzsd button{display:block;width:100%;height:56px;border:0;border-radius:28px;font:700 16px/1 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}
+#kmd #kmhz .hzsd button:active{transform:scale(.97)}
+#kmd #kmhz .hzy{background:#d12f35;color:#fff}
+#kmd #kmhz .hzc{margin-top:10px;background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg)}
+@media (prefers-reduced-motion:reduce){#kmd #kmhz .hzsd,#kmd #kmhz .hzsh.on .hzsd{transition:opacity .15s ease}}
 </style>
 </body>
 </html>
