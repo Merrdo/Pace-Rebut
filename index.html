@@ -14421,7 +14421,25 @@ function label(col,hA,dA,ck){
 }
 /* parçalı görev: dolum seviyesi (hedef) = tamamlanan parça/hedef + tutma ilerlemesi/hedef. Tek parçalıda S.p ile aynı. */
 /* parçalı görev: tema dolumu (lv) tamamlanana kadar 0 kalır; dolumu dilimler çizer (pzDraw). */
-function tgtOf(){var h=cur(),g=goalOf(h);if(g<2||!h.id)return S.p;var base=S.done?(g-1)/g:cntOf(h,selKey())/g;return Math.min(1,base+S.p/g)}
+/* Her tutuş tek seferlik görev gibi daireyi tamamen doldurur. Ara turda dolum geri oynar (S.back); tamamlanan turların dilimleri dolu kalır (wdBack). */
+function tgtOf(){return S.p}
+var BACKMS=850;
+function wdPath(){
+  var h=cur(),g=goalOf(h);if(g<2||!h.id||S.done)return 0;
+  var c=cntOf(h,selKey());if(c<1)return 0;
+  var R=W/2,st=Math.PI*2/g,a0=-Math.PI/2,i;cx.beginPath();
+  for(i=0;i<c;i++){cx.moveTo(R,R);cx.arc(R,R,R*1.02,a0+i*st-.004,a0+(i+1)*st+.004);cx.closePath()}
+  return c}
+function wdBack(){
+  var c=wdPath();if(!c)return;
+  cx.fillStyle=pzCols().f;cx.fill();
+  var gw=Math.max(.8,W*.006)*2.2*(1-sm(.05,.3,S.lv));
+  if(c>1&&gw>.05){var R=W/2,st=Math.PI*2/goalOf(cur()),a0=-Math.PI/2,i;
+    cx.globalCompositeOperation="destination-out";cx.lineWidth=gw;cx.beginPath();
+    for(i=1;i<c;i++){var a=a0+i*st;cx.moveTo(R,R);cx.lineTo(R+Math.cos(a)*R*1.05,R+Math.sin(a)*R*1.05)}
+    cx.stroke();cx.globalCompositeOperation="source-over"}}
+function wdInk(hA,ck){
+  if(!wdPath())return;cx.save();cx.clip();pzLabel(true,hA,ck);cx.restore()}
 /* geri alma şimdilik kapalı (true yapınca basılı tutarak geri alma yeniden açılır) */
 var UNDO_ON=false;
 var PIZZA=false;   /* true: görünür dilimli çizim (kapalı). Kapalıyken dolum tek parça, sadece hedefin payı kadar ilerler */
@@ -14476,12 +14494,15 @@ function draw(){
     var sA=(1-sm(.5,.92,S.lv))*(1-S.dA);
     cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,W);
     cx.save();cx.beginPath();cx.arc(W/2,W/2,W/2,0,7);cx.clip();
+    wdBack();
     (CONT?PaceContour:PaceStars).label(cx,W,sA,S.dA,1-Math.pow(1-S.ck,3),FIELD&&FIELD.ok?FIELD.front(S.lv,pulse()):0);
+    wdInk(sA,1-Math.pow(1-S.ck,3));
     cx.restore();tint.style.opacity=0;return;
   }
   var lv=S.lv,amp=S.amp,hA=(1-sm(.5,.92,lv))*(1-S.dA),ckE=1-Math.pow(1-S.ck,3);
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,W);
   cx.save();cx.beginPath();cx.arc(W/2,W/2,W/2,0,7);cx.clip();
+  wdBack();
   label(FG,hA,S.dA,ckE);
   if(lv>.001){
     var yb=level(),k1=6.2832/(W*.95),k2=6.2832/(W*.62);
@@ -14495,6 +14516,7 @@ function draw(){
     label(INK,hA,S.dA,ckE);
     cx.restore();
   }
+  wdInk(hA,ckE);
   cx.restore();
   tint.style.opacity=(lv*TINT).toFixed(3);
 }
@@ -14557,7 +14579,8 @@ function popTicks(){
 /* ---- döngü ---- */
 function step(dt){
   var p0=S.p;if(S.pt<9999)S.pt+=dt;
-  if(S.hold){
+  if(S.back){S.p=Math.max(0,S.p-dt/BACKMS);if(S.p<=0){S.p=0;S.back=false}}
+  else if(S.hold){
     if(!S.lock){
       if(!S.done){S.p=Math.min(1,S.p+dt/(S.fm||FILL));if(S.p>=1)commit(true)}
       else if(UNDO_ON){S.p=Math.max(0,S.p-dt/UNDO);if(S.p<=0)commit(false)}
@@ -14741,7 +14764,7 @@ function monthDraw(){
 }
 function snap(){
   var h=cur(),dn=!!h.done[selKey()];
-  S.pt=9999;S.day=key();S.done=dn;S.p=dn?1:0;S.lv=S.t=tgtOf();S.dA=dn?1:0;S.ck=dn?1:0;S.amp=0;S.lock=false;S.hold=false;bub.length=0;parts.length=0;rings.length=0;
+  S.back=false;S.pt=9999;S.day=key();S.done=dn;S.p=dn?1:0;S.lv=S.t=tgtOf();S.dA=dn?1:0;S.ck=dn?1:0;S.amp=0;S.lock=false;S.hold=false;bub.length=0;parts.length=0;rings.length=0;
   ring.classList.remove("press");tN=-1;colors();ui();ticks();draw();
 }
 /* To-Do tamamlanıp silinince: durum bir anda sıfırlanmaz (tepe çöküyor, dolum ve onay işareti kesiliyordu).
@@ -14758,7 +14781,7 @@ function commit(on){
     var g0=goalOf(h),sk0=selKey(),c0=cntOf(h,sk0)+1;
     if(g0>1&&c0<g0){
       /* ara tur: dolum bir parça sayılır, onay işareti yok; bırakınca daire boşalır, sıradaki tur için hazır */
-      if(!h.cnt)h.cnt={};h.cnt[sk0]=c0;S.p=0;
+      if(!h.cnt)h.cnt={};h.cnt[sk0]=c0;S.p=1;S.back=true;
       S.pt=0;S.amp=Math.max(S.amp,W*.04);burst();popTicks();vib([8,34,12]);S.kk=Math.max(S.kk,4);wake(1400);snd("ui","on");
       save();ui();return}
     if(h.cnt)delete h.cnt[sk0];
