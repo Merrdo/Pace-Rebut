@@ -17052,5 +17052,27 @@ html[data-theme=dark] #kmd #kmhz .hzt,html[data-theme=dark] #kmd #kmhz .hzcard{b
 #kmd #kmhz .hzc{margin-top:10px;background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg)}
 @media (prefers-reduced-motion:reduce){#kmd #kmhz .hzsd,#kmd #kmhz .hzsh.on .hzsd{transition:opacity .15s ease}}
 </style>
+<style id="habits-topbar-css">
+/* Üst alan: mat, düz bir şerit (butonlar burada durur). Kenar yalnızca içerik altından kayarken çok hafif bir gölgeyle belirir. */
+#kmd #kmhz .kmtop,#kmd #kmhq .kmtop,#kmd #kmhab #hbtl .tlfade{height:calc(max(56px,7lvh) + 58px);background:var(--bg);
+  -webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none;overflow:visible}
+#kmd #kmhz .kmtop::after,#kmd #kmhq .kmtop::after,#kmd #kmhab #hbtl .tlfade::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;opacity:0;transition:opacity .25s ease;
+  background:linear-gradient(rgba(17,17,17,.10),rgba(17,17,17,.04) 45%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--fg) 7%,transparent)}
+html[data-theme=dark] #kmd #kmhz .kmtop::after,html[data-theme=dark] #kmd #kmhq .kmtop::after,html[data-theme=dark] #kmd #kmhab #hbtl .tlfade::after{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.2) 45%,transparent)}
+#kmd #kmhz.sc .kmtop::after,#kmd #kmhq.sc .kmtop::after,#kmd #kmhab #hbtl.sc .tlfade::after{opacity:1}
+</style>
+<script id="habits-topbar-js">
+/* Üst şeridin ince gölgesi yalnızca içerik kaydırılınca görünür */
+(function(){
+function wire(page,scr){
+  if(!page||!scr)return;
+  function f(){page.classList.toggle("sc",scr.scrollTop>2)}
+  scr.addEventListener("scroll",f,{passive:true});f();
+}
+wire(document.getElementById("kmhz"),document.getElementById("hzsc"));
+var q=document.getElementById("kmhq");wire(q,q&&q.querySelector(".kmsc"));
+var t=document.getElementById("hbtl");wire(t,t&&t.querySelector(".tlsc"));
+})();
+</script>
 </body>
 </html>
