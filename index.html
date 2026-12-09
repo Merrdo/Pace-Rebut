@@ -14576,7 +14576,14 @@ function commit(on){
   }
   save();ui(on);
   try{document.dispatchEvent(new CustomEvent("pace-habit-change",{detail:{id:h.id,date:selKey(),on:!!on}}))}catch(e){}
-  if(on&&TODO)setTimeout(function(){todoDrop(h.id);if(TODO){softSnap();enter();wake(2600)}},1300);
+  /* To-Do: onay işaretini görecek kadar bekle, sonra görev yana kayıp solar; sıradaki görev karşı yönden akıcı şekilde gelir (yeniden giriş animasyonu yok) */
+  if(on&&TODO)setTimeout(function(){
+    if(!TODO||!root.classList.contains("hab")||S.hold){todoDrop(h.id);if(TODO){snap();hxSet(0)}return}
+    hxTween(-HXD,220,function(){
+      bgSwap();todoDrop(h.id);
+      if(TODO){snap();hxSet(HXD);hxTween(0,460);wake(900)}else hxSet(0);
+    });
+  },1000);
 }
 function press(on){
   if(on===S.hold)return;
