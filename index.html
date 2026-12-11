@@ -48,6 +48,12 @@ window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJI
   };
 })();
 </script>
+<script>
+/* Telefon algısı en başta: gövde çizilmeden html.kmd sınıfı konur, tablet arayüzü bir an bile görünüp zıplama yapmaz. */
+(function(){var H=document.documentElement,mq=window.matchMedia("(max-width:767px)");
+function ph(){var s=Math.min(screen.width||9999,screen.height||9999),c=false;try{c=matchMedia("(pointer:coarse)").matches}catch(e){}return mq.matches||(s<600&&c)}
+H.classList.toggle("kmd",ph())})();
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3473,7 +3479,7 @@ html.kmd.sure .mn.on .mnw{transition-delay:0s}
 @media (orientation:landscape) and (max-height:520px){#kmd{--kqt:18px}}
 #kmd .kmqp{scrollbar-width:none}
 #kmd .kmqp::-webkit-scrollbar{display:none}
-#kmd .kmqp .kmpi{display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--kqt) + 44px + 30px) max(10px,env(safe-area-inset-right)) calc(max(env(safe-area-inset-bottom,0px),14px) + 98px) max(10px,env(safe-area-inset-left))}
+#kmd .kmqp .kmpi{display:flex;flex-direction:column;justify-content:flex-start;padding:calc(var(--kqt) + 44px + 30px) max(10px,env(safe-area-inset-right)) calc(max(env(safe-area-inset-bottom,0px),14px) + 98px) max(10px,env(safe-area-inset-left))}
 #kmd .kmqp.qfl .kmpi{justify-content:flex-start}
 #kmd .kmqp .kmpi:has(.kmqe){justify-content:center}
 #kmd .kmqt{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
@@ -15466,19 +15472,46 @@ function lpShow(el,kind,x,y){
   LPM.style.left=left+"px";LPM.style.top=Math.max(12,top)+"px";
   vib(10);snd("ui","nav");
 }
+/* Geçmişten silme: yenileme yok. Satır önce solar, sonra yüksekliği yumuşakça kapanır; alttaki içerik aynı anda akıcı şekilde yukarı hizalanır.
+   Bölümde başka görev kalmadıysa başlıkla birlikte tüm bölüm kapanır; kalanlarda başlıktaki görev sayısı güncellenir. */
+function thRemove(el){
+  var sec=el.closest("section"),box=THB,target=el,left=0;
+  el.classList.add("gone");
+  if(sec){
+    left=sec.querySelectorAll(".tlit:not(.gone)").length;
+    if(left<1)target=sec;
+    else{var hh=sec.querySelector("h3"),sm=hh&&hh.querySelector("small");if(sm)sm.textContent=sm.textContent.replace(/(\d+) görev/,left+" görev")}
+  }
+  var done=0;
+  function fin(){
+    if(done)return;done=1;
+    if(target.parentNode)target.parentNode.removeChild(target);
+    if(!box.querySelector(".tlit"))box.innerHTML=thHtml();
+  }
+  if(RM||!target.animate){fin();return}
+  var cs=getComputedStyle(target),h=cs.height,mb=cs.marginBottom,pt=cs.paddingTop,pb=cs.paddingBottom,mh=cs.minHeight==="auto"?"0px":cs.minHeight,a;
+  target.style.overflow="hidden";target.style.pointerEvents="none";
+  try{
+    a=target.animate([
+      {offset:0,easing:"cubic-bezier(.4,0,.6,1)",opacity:1,transform:"none",height:h,minHeight:mh,marginBottom:mb,paddingTop:pt,paddingBottom:pb},
+      {offset:.34,easing:"cubic-bezier(.22,1,.36,1)",opacity:0,transform:"translateX(-26px) scale(.96)",height:h,minHeight:mh,marginBottom:mb,paddingTop:pt,paddingBottom:pb},
+      {offset:1,opacity:0,transform:"translateX(-26px) scale(.96)",height:"0px",minHeight:"0px",marginBottom:"0px",paddingTop:"0px",paddingBottom:"0px"}
+    ],{duration:620,fill:"forwards"});
+    a.onfinish=fin;a.oncancel=fin;
+    setTimeout(fin,900);
+  }catch(e){fin()}
+}
 function lpDelete(){
   var k=LPK,el=LPE;lpClose();if(!k)return;
   vib([8,30,14]);
+  if(k.kind==="h"){
+    var L=histLoad().filter(function(x){return x.id!==k.id});
+    try{localStorage.setItem("dd-todos-hist",JSON.stringify(L))}catch(e){}
+    if(el&&el.isConnected&&!el.classList.contains("gone"))thRemove(el);else thDraw();
+    return;
+  }
   if(el)el.classList.add("rm");
-  setTimeout(function(){
-    if(k.kind==="h"){
-      var L=histLoad().filter(function(x){return x.id!==k.id});
-      try{localStorage.setItem("dd-todos-hist",JSON.stringify(L))}catch(e){}
-      thDraw();
-    }else{
-      todoDrop(k.id);try{snap()}catch(e){}
-    }
-  },RM?40:230);
+  setTimeout(function(){todoDrop(k.id);try{snap()}catch(e){}},RM?40:230);
 }
 function lpBind(box,kind){
   box.addEventListener("pointerdown",function(e){
