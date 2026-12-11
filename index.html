@@ -3152,6 +3152,11 @@ try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo
 #kmd .kmsre b{font:800 22px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--fg)}
 #kmd .kmsrf{margin:16px 6px 0;color:var(--dim);font:600 13px/1.3 Inter,system-ui,sans-serif;text-align:center}
 #kmd #kmsr .kmpb p{margin-bottom:22px}
+#kmd .tzfs{grid-column:1/-1;width:100%;justify-self:stretch}
+#kmd .tzfk{margin:16px 0 2px;padding:0 12px;font:700 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);opacity:0;transform:translateY(-8px);transition:opacity .25s var(--ease),transform .4s var(--ease)}
+#kmd .kmqfm.on .tzfk{opacity:1;transform:none;transition:opacity .45s var(--ease) calc(var(--k,0)*28ms + 140ms),transform .6s var(--sp) calc(var(--k,0)*28ms + 140ms)}
+#kmd .tzfs .tzfd{padding-left:12px;--c:var(--fg)}
+#kmd .tzfs .tzfd.on{color:var(--fg)}
 @media (prefers-reduced-motion:reduce){#kmd .kmsrb{transition-duration:.01s!important}}
 </style>
 <style id="kmd-sure-css">
@@ -11166,7 +11171,7 @@ function qRender(items,opt){
   });
 }
 /* --- Arşiv: canlı tarih, arama (ders / tarih), ders filtresi --- */
-var QS={q:"",fg:{},fd:{}},QK={},qAll=[];
+var QS={q:"",fg:{},fd:{},fb:{}},QK={},QB={},qAll=[];
 var qtop=$("kmqtop"),qsi=$("kmqsi"),qsb=$("kmqsb"),qfm=$("kmqfm"),qfbt=$("kmqfb"),qfp=$("kmqfp"),qfc=$("kmqfc"),qfn=$("kmqfn"),qfd=$("kmqfbd"),qdb=$("kmqdb"),qds=$("kmqds"),qdt=$("kmqdt");
 var QTICK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function qesc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
@@ -11199,12 +11204,14 @@ function qDt(ts,t){
 }
 function qTok(it,t){return qHay(it).indexOf(" "+t)>-1||qDt(it.ts||0,t)}
 function qfOn(){return Object.keys(QS.fg).length+Object.keys(QS.fd).length>0}
-function qFiltering(){return!!QS.q.trim()||qfOn()}
+function qfbN(){return Object.keys(QS.fb).length}
+function qFiltering(){return!!QS.q.trim()||qfOn()||qfbN()>0}
 function qFilter(a){
-  var toks=qToks(QS.q),on=qfOn();
-  if(!toks.length&&!on)return a;
+  var toks=qToks(QS.q),on=qfOn(),bn=qfbN()>0;
+  if(!toks.length&&!on&&!bn)return a;
   return a.filter(function(it){
     if(on&&!QS.fg[it.g||""]&&!QS.fd[(it.g||"")+"|"+(it.ders||"")])return false;
+    if(bn&&!QS.fb[qnz(it.book)])return false;
     for(var i=0;i<toks.length;i++)if(!qTok(it,toks[i]))return false;
     return true;
   });
@@ -11223,6 +11230,13 @@ function qfBuild(){
     var tot=ks.reduce(function(a,k){return a+ds[k].n},0);
     return'<section class="tzfc" data-g="'+qesc(g)+'"><button type="button" class="tzfg" data-g="'+qesc(g)+'" style="--k:'+Math.min(kk++,14)+'"'+(tot?"":" disabled")+'><b>'+(g||"Diğer")+'</b><small>'+(tot?tot+" soru":"Soru yok")+'</small><span class="ck">'+QTICK+'</span></button>'+ks.map(function(k){return'<button type="button" class="tzfd" data-d="'+qesc(k)+'" style="--c:'+ds[k].c+(ds[k].ct?";--ct:"+ds[k].ct:"")+';--k:'+Math.min(kk++,14)+'"><i></i><span>'+qesc(ds[k].lab)+'</span><em>'+ds[k].n+'</em></button>'}).join("")+'</section>';
   }).join("");
+  /* Kaynaklar: ders filtresinin altında, kitap adına göre süzme */
+  var bs={},bl=[];
+  qAll.forEach(function(it){var k=qnz(it.book);if(!k)return;var o=bs[k];if(!o){o=bs[k]={name:String(it.book).replace(/\s+/g," ").trim(),n:0};bl.push(k)}o.n++});
+  bl.sort(function(x,y){return bs[y].n-bs[x].n||bs[x].name.localeCompare(bs[y].name,"tr")});
+  QB=bs;
+  if(bl.length)qfp.innerHTML+='<section class="tzfc tzfs"><div class="tzfk" style="--k:'+Math.min(kk++,14)+'">Kaynaklar</div>'+bl.map(function(k){return'<button type="button" class="tzfd" data-b="'+qesc(k)+'" style="--k:'+Math.min(kk++,14)+'"><i></i><span>'+qesc(bs[k].name)+'</span><em>'+bs[k].n+'</em></button>'}).join("")+'</section>';
+  Object.keys(QS.fb).forEach(function(k){if(!bs[k])delete QS.fb[k]});
   /* silinen soruların yüzünden artık var olmayan seçimleri bırak */
   Object.keys(QS.fd).forEach(function(k){if(!ds[k])delete QS.fd[k]});
   Object.keys(QS.fg).forEach(function(g){if(!Object.keys(ds).some(function(k){return ds[k].g===g}))delete QS.fg[g]});
@@ -11232,13 +11246,15 @@ qfd.addEventListener("click",function(){qfbt.click()});
 function qfUi(){
   [].forEach.call(qfp.querySelectorAll(".tzfg"),function(b){b.classList.toggle("on",!!QS.fg[b.dataset.g])});
   [].forEach.call(qfp.querySelectorAll("[data-d]"),function(b){var k=b.dataset.d,g=QK[k]?QK[k].g:"";b.classList.toggle("on",!!QS.fd[k]);b.classList.toggle("cov",!!QS.fg[g])});
-  var n=Object.keys(QS.fg).length+Object.keys(QS.fd).length;
+  [].forEach.call(qfp.querySelectorAll("[data-b]"),function(b){b.classList.toggle("on",!!QS.fb[b.dataset.b])});
+  var n=Object.keys(QS.fg).length+Object.keys(QS.fd).length+qfbN();
   qfn.hidden=!n;qfd.hidden=!n;if(n){qfn.textContent=n;qfd.textContent=n}
   qfm.classList.toggle("act",n>0);qfm.classList.toggle("has",n>0);
 }
 qfp.addEventListener("click",function(e){
-  var cb=e.target.closest(".tzfg"),db=e.target.closest("[data-d]");
-  if(cb){
+  var cb=e.target.closest(".tzfg"),db=e.target.closest("[data-d]"),bb=e.target.closest("[data-b]");
+  if(bb){var bk=bb.dataset.b;if(QS.fb[bk])delete QS.fb[bk];else QS.fb[bk]=1}
+  else if(cb){
     var g=cb.dataset.g;
     if(QS.fg[g])delete QS.fg[g];
     else{QS.fg[g]=1;Object.keys(QS.fd).forEach(function(k){if(QK[k]&&QK[k].g===g)delete QS.fd[k]})}
@@ -11254,7 +11270,7 @@ qfp.addEventListener("click",function(e){
   try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
   qfUi();qApply({bottom:true});
 });
-qfc.onclick=function(){QS.fg={};QS.fd={};qfUi();qApply({bottom:true})};
+qfc.onclick=function(){QS.fg={};QS.fd={};QS.fb={};qfUi();qApply({bottom:true})};
 function qFilt(on){
   if(on===undefined)on=!qfm.classList.contains("on");
   if(on){var W=Math.max(220,Math.min(560,window.innerWidth-18-14));qfm.style.setProperty("--w1",W+"px");qfp.classList.toggle("one",W<420);qsi.blur()}
@@ -11281,7 +11297,7 @@ function qEsc(){
 }
 function qReset(){
   qFilt(false);qtop.classList.remove("so");qsb.setAttribute("aria-expanded","false");qsi.blur();qsi.value="";
-  QS.q="";QS.fg={};QS.fd={};qfUi();
+  QS.q="";QS.fg={};QS.fd={};QS.fb={};qfUi();
 }
 
 /* Sol üstteki tarih: ekranın üstünde o an hangi günün soruları varsa onu gösterir */
@@ -11415,8 +11431,7 @@ window.KMArc={
   },function(){return{list:[],total:0,missing:0}})},
   open:function(q){
     if(root.classList.contains("qp")||qpOpening)return;
-    QS.fg={};QS.fd={};qfUi();QS.q=q;qsi.value=q;
-    qtop.classList.add("so");qsb.setAttribute("aria-expanded","true");
+    QS.fg={};QS.fd={};QS.q="";qsi.value="";QS.fb={};QS.fb[qnz(q)]=1;qfUi();
     qpSet(true);
   }
 };
