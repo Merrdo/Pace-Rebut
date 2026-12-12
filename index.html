@@ -4051,7 +4051,7 @@ html.kmd:not(.sure) body>#vzp{display:none!important}
 #vzp .vzcl b{color:var(--fg)}
 #vzp .vzcl .vzplay{position:absolute;left:50%;bottom:16px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--fg);display:grid;place-items:center}
 #vzp .vzcl .vzplay svg{width:14px;height:14px;fill:var(--bg);stroke:var(--bg);stroke-width:2;stroke-linejoin:round}
-html[data-theme=dark] html[data-theme=dark] #vzp .vzt{display:flex;align-items:center;gap:12px;padding:14px 8px 0 10px}
+#vzp .vzt{display:flex;align-items:center;gap:12px;padding:14px 8px 0 10px}
 #vzp .vzt>div{flex:1;min-width:0}
 #vzp .vzt b{display:block;font:800 20px/1.15 "Baloo 2",ui-rounded,system-ui,sans-serif}
 #vzp .vzt small{display:block;margin-top:3px;color:var(--dim);font:500 14px/1.35 "Baloo 2",ui-rounded,"Avenir Next",system-ui,sans-serif}
@@ -4064,6 +4064,22 @@ html[data-theme=dark] html[data-theme=dark] #vzp .vzt{display:flex;align-items:c
 @media (min-width:700px){#vzp .vzin{max-width:880px}#vzp .vzl{grid-template-columns:repeat(2,minmax(0,1fr))}#vzp .vzpv{height:230px}}
 @media (orientation:landscape) and (max-height:520px){#vzp .vzbk{top:18px}#vzp .vztop{height:74px}#vzp .vzsc{padding-top:92px}#vzp .vzpv{height:140px}}
 @media (prefers-reduced-motion:reduce){#vzp{transition-duration:.01s!important;transition-delay:0s!important}#vzp.on .vzhd,#vzp.on .vzg,#vzp.on .vzc,#vzp.on .vzft{animation:none}}
+
+/* ===== Nokta teması: sayaç rakamları nokta matris (5x7). Arka plana dokunulmaz. ===== */
+html.vz-nokta .clk b,html.vz-nokta .clk i,html.vz-nokta .clk .gh{display:none!important}
+.dmx{display:block;flex:none;overflow:visible;fill:currentColor}
+.dmx circle{opacity:.11;transform:scale(.5);transform-box:fill-box;transform-origin:center;transition:transform .55s var(--sp),opacity .4s var(--ease)}
+.dmx circle.on{opacity:1;transform:none}
+.dmx.dmf circle{transition:none}
+.dmx.dmc{margin-left:.24em}
+.dmx.dmc circle:not(.on){opacity:0}
+.dmx.dmn{animation:dmi .6s var(--ease) backwards}
+@keyframes dmi{from{opacity:0;transform:scale(.96)}}
+html.vz-nokta .clk.run .dmx .co{animation:dmb 2.4s ease-in-out infinite}
+@keyframes dmb{50%{opacity:.3}}
+#vzp .vzdt{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--surf2);font-size:70px}
+#vzp .vzdp{display:flex;color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.dmx circle{transition-duration:.01s!important;transition-delay:0s!important}html.vz-nokta .clk.run .dmx .co{animation:none}.dmx.dmn{animation:none}}
 </style>
 <style id="dm-css">
 /* ===== Veri yönetimi: tablet listesi + panel, telefon sayfası + alt panel (ortak içerik: .dmx-*) ===== */
@@ -5462,6 +5478,10 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
         <div class="vzpv vzcl"><b>25:00</b><span class="vzplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
         <div class="vzt"><div><b>Klasik</b><small>Sade zemin, büyük ve net rakamlar.</small></div><i class="vzk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
       </button>
+      <button class="vzc" type="button" role="radio" aria-checked="false" data-v="nokta" style="--i:3">
+        <div class="vzpv vzdt"><div class="vzdp" id="vzdp"></div></div>
+        <div class="vzt"><div><b>Nokta</b><small>Rakamlar küçük noktalardan oluşur; her değişimde noktalar dalga gibi yanıp söner.</small></div><i class="vzk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+      </button>
     </div>
   </div></div>
 </section>
@@ -6206,6 +6226,7 @@ function paint(){
     if(str!==LT[m]||LT[m+"h"]!==wh)clkSet(k,m,hp,rp,wh,str);
     var c=(cd||!SS.c)?"":"."+p2(Math.floor(ms%1000/10));
     if(c!==LT[m+"c"]){LT[m+"c"]=c;k.i.textContent=c}
+    if(VZD)VZD(m,hp,rp,c);
   });
   ppSync(ST.pm);
   if(!TB)return;
@@ -6740,15 +6761,68 @@ if(ST.pm.run&&el(ST.pm)>=ST.pm.cd)pfin(ST.pm,true);
 wk();sync();paint();ctlPoke();setInterval(tick,40);
 
 /* ===== Süre > Hub > Görünüm: sayaç görünümü seçme sayfası =====
-   Şimdilik yalnızca "Klasik" var. Yeni görünüm eklemek için #vzl içine data-v="ad" olan bir .vzc kartı ekle;
-   seçilince <html> öğesine "vz-ad" sınıfı verilir ve seçim "dd-vz" anahtarında saklanır. */
+   Görünümler: "classic" (eski) ve "nokta" (nokta matris rakamlar). Yeni görünüm eklemek için #vzl içine data-v="ad" olan bir .vzc kartı ekle;
+   seçilince <html> öğesine "vz-ad" sınıfı verilir, seçim "dd-vz" anahtarında saklanır. */
+var VZD;
 (function(){
-var KEY="dd-vz",HT=document.documentElement,CUR="classic";
+var KEY="dd-vz",HT=document.documentElement,CUR="classic",DS={};
+/* 5x7 nokta matris rakamları */
+var G={"0":["01110","10001","10011","10101","11001","10001","01110"],"1":["00100","01100","00100","00100","00100","00100","01110"],"2":["01110","10001","00001","00010","00100","01000","11111"],"3":["11110","00001","00001","01110","00001","00001","11110"],"4":["00010","00110","01010","10010","11111","00010","00010"],"5":["11111","10000","11110","00001","00001","10001","01110"],"6":["00110","01000","10000","11110","10001","10001","01110"],"7":["11111","00001","00010","00100","01000","01000","01000"],"8":["01110","10001","10001","01110","10001","10001","01110"],"9":["01110","10001","10001","01111","00001","00010","01100"]};
+function cir(x,y,c){return'<circle class="'+c+'" cx="'+x+'" cy="'+y+'" r=".38"/>'}
+/* str: "12:34" gibi; hEm: yüksekliğin em cinsinden değeri. Dönen nesne: svg + hücre bilgisi */
+function dmEl(str,hEm){
+  var x=0,cells=[],h="",n=0,i,ch,w,r,c,g,d;
+  for(i=0;i<str.length;i++){
+    ch=str.charAt(i);w=(ch===":"||ch===".")?1:5;cells.push({ch:ch,i0:n});
+    if(ch===":"){h+=cir(x+.5,2.5,"co on")+cir(x+.5,4.5,"co on");n+=2}
+    else if(ch==="."){h+=cir(x+.5,6.5,"on");n+=1}
+    else{g=G[ch]||G["0"];for(r=0;r<7;r++)for(c=0;c<5;c++){h+=cir(x+c+.5,r+.5,g[r].charAt(c)==="1"?"on":"");n++}}
+    x+=w+1.5;
+  }
+  x=Math.max(1,x-1.5);
+  d=document.createElement("div");
+  d.innerHTML='<svg class="dmx" viewBox="0 0 '+x+' 7" style="width:'+(x*hEm/7).toFixed(4)+'em;height:'+hEm+'em" aria-hidden="true">'+h+'</svg>';
+  return{svg:d.firstChild,cells:cells,str:str,shape:str.replace(/\d/g,"0")};
+}
+/* Aynı biçimli metin: yalnızca değişen rakamların noktaları yanar/söner (köşegen dalga) */
+function dmUpd(o,str,fast){
+  var kids=o.svg.childNodes,i,ch,g,r,c,on,e;
+  for(i=0;i<o.cells.length;i++){
+    ch=str.charAt(i);if(ch===o.cells[i].ch)continue;
+    o.cells[i].ch=ch;g=G[ch];if(!g)continue;
+    for(r=0;r<7;r++)for(c=0;c<5;c++){
+      on=g[r].charAt(c)==="1";e=kids[o.cells[i].i0+r*5+c];
+      if(e.classList.contains("on")!==on){if(!fast)e.style.transitionDelay=((r+c)*18)+"ms";e.classList.toggle("on",on)}
+    }
+  }
+  o.str=str;
+}
+function dmSync(o,key,k,str,hEm,fast,cls){
+  var cur=o[key],n;
+  if(!str){if(cur){cur.svg.remove();o[key]=null}return}
+  if(cur&&cur.str===str)return;
+  if(cur&&cur.shape===str.replace(/\d/g,"0")){dmUpd(cur,str,fast);return}
+  n=dmEl(str,hEm);if(fast)n.svg.classList.add("dmf");if(cls)n.svg.classList.add(cls);if(!fast)n.svg.classList.add("dmn");
+  if(cur)cur.svg.replaceWith(n.svg);else k.appendChild(n.svg);
+  o[key]=n;
+}
+function dmOn(m,hp,rp,c){
+  var o=DS[m]||(DS[m]={}),k=TK[m].c;
+  dmSync(o,"a",k,(hp+rp).replace(/<u><\/u>/g,":"),.76,false,"");
+  dmSync(o,"b",k,c,.38,true,"dmc");
+}
+function dmOff(){
+  VZD=null;
+  for(var m in DS){if(DS[m].a)DS[m].a.svg.remove();if(DS[m].b)DS[m].b.svg.remove()}
+  DS={};
+}
 function vzGet(){try{var v=localStorage.getItem(KEY);return v&&$('#vzl .vzc[data-v="'+v+'"]')?v:"classic"}catch(e){return"classic"}}
 function vzSet(v,quiet){
   HT.classList.remove("vz-"+CUR);CUR=v;try{localStorage.setItem(KEY,v)}catch(e){}
   if(v!=="classic")HT.classList.add("vz-"+v);
   $$("#vzl .vzc").forEach(function(c){var o=c.dataset.v===CUR;c.classList.toggle("on",o);c.setAttribute("aria-checked",o?"true":"false")});
+  dmOff();
+  if(v==="nokta"){VZD=dmOn;paint()}
   if(!quiet){try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}
 }
 function vzOpen(){mnSet(false);var g=$("#vzp");$("#vzsc").scrollTop=0;g.classList.add("on");g.setAttribute("aria-hidden","false")}
@@ -6757,6 +6831,10 @@ function vzClose(){
   try{var b=$("#mnb");if(b&&b.offsetParent)b.focus({preventScroll:true})}catch(e){}
 }
 window.VzPage={open:vzOpen,close:vzClose};
+/* Kart önizlemesi: 24:36 */
+(function(){var p=$("#vzdp");if(p){var o=dmEl("24:36",.76);o.svg.classList.add("dmf");p.appendChild(o.svg);
+  /* önizleme her açılışta küçük bir dalga yapsın */
+  var t=0;setInterval(function(){if(!$("#vzp").classList.contains("on"))return;t++;dmUpd(o,t%2?"24:37":"24:36",false)},1800)}})();
 $("#vzm").onclick=vzOpen;$("#vzbk").onclick=vzClose;
 $("#vzl").addEventListener("click",function(e){var c=e.target.closest(".vzc");if(c)vzSet(c.dataset.v)});
 window.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#vzp").classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();vzClose()}},true);
