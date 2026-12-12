@@ -54,6 +54,11 @@ window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJI
 function ph(){var s=Math.min(screen.width||9999,screen.height||9999),c=false;try{c=matchMedia("(pointer:coarse)").matches}catch(e){}return mq.matches||(s<600&&c)}
 H.classList.toggle("kmd",ph())})();
 </script>
+<style id="kmd-gate-css">
+/* Açılış kapısı: dosyanın sonundaki stiller ve betikler yerleşene kadar telefon arayüzü gizli kalır, giriş animasyonları da bekler (stilsiz "Not/Kapat" paneli ve başlık kayması görünmez). */
+html.kmd:not(.kmr) #kmd{visibility:hidden!important}
+html.kmd:not(.kmr) #kmd *{animation-play-state:paused!important}
+</style>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3124,41 +3129,6 @@ html.kmd #kmd{display:block}
 <script>/* Yazı tipleri açılışta yüklensin: Yıl görünümüne girince yazılar yer değiştirmesin */
 try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo 2\"")});["400","500","600"].forEach(function(w){document.fonts.load(w+" 16px Inter")});}catch(e){}
 </script>
-<style id="kmd-calm-css">
-/* Telefon açılışı: sıçrama yok. Öğeler yerinde belirir (kayma ve yay efekti kaldırıldı), daire yumuşakça oturur. */
-@keyframes kmcalm{from{opacity:0}}
-@keyframes kmcalmw{from{opacity:0;transform:scale(.96)}}
-#kmd .kmh,#kmd .kmt1,#kmd .kmt2,#kmd .kmalt,#kmd .kmf2,#kmd .kmhub,#kmd .kmsrb{animation:kmcalm .55s var(--ease) .08s backwards}
-#kmd .kmw{animation:kmcalmw .7s var(--ease) .04s backwards}
-/* Kaynaklarım düğmesi: sağ altta, soru sayacı kartıyla aynı satırda */
-#kmd{--kfh:76px}
-#kmd .kmf2{right:calc(24px + var(--kfh) + 12px)}
-#kmd .kmsrb{position:absolute;right:24px;bottom:max(44px,5lvh);z-index:1;width:var(--kfh);height:var(--kfh);display:grid;place-items:center;padding:0;border:0;border-radius:28px;background:var(--surf);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 0 rgba(17,17,17,.04),0 14px 34px -16px rgba(17,17,17,.28);transition:transform .62s cubic-bezier(.32,.72,0,1),opacity .45s ease}
-#kmd .kmsrb:active{transform:scale(.94);transition-duration:.12s}
-#kmd .kmsrb svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-:where(html[data-theme=dark]) #kmd .kmsrb{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px -16px rgba(0,0,0,.9)}
-#kmd.qp .kmsrb,#kmd.pg .kmsrb{transform:scale(.97);opacity:.5}
-@media (max-height:700px){#kmd{--kfh:60px}}
-@media (orientation:landscape) and (max-height:520px){#kmd .kmf2{right:24px}#kmd .kmsrb{width:52px;height:52px;right:24px;bottom:18px;border-radius:20px}}
-/* Kaynaklarım sayfası */
-#kmd #kmsr{z-index:5}
-#kmd.sr #kmsr{transform:none;visibility:visible;transition-delay:0s}
-#kmd.sr .kmsb,#kmd.sr .kmhub{opacity:0;pointer-events:none}
-#kmd #kmsr .kmrt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#kmd .kmsrc{flex:none;text-align:right;padding-left:6px}
-#kmd .kmsrc b{display:block;font:800 22px/1 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-#kmd .kmsrc small{display:block;margin-top:3px;font:600 12px/1 Inter,system-ui,sans-serif;color:var(--dim)}
-#kmd .kmsre{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 12px;text-align:center;color:var(--dim);font:500 15px/1.4 Inter,system-ui,sans-serif}
-#kmd .kmsre b{font:800 22px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--fg)}
-#kmd .kmsrf{margin:16px 6px 0;color:var(--dim);font:600 13px/1.3 Inter,system-ui,sans-serif;text-align:center}
-#kmd #kmsr .kmpb p{margin-bottom:22px}
-#kmd .tzfs{grid-column:1/-1;width:100%;justify-self:stretch}
-#kmd .tzfk{margin:16px 0 2px;padding:0 12px;font:700 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);opacity:0;transform:translateY(-8px);transition:opacity .25s var(--ease),transform .4s var(--ease)}
-#kmd .kmqfm.on .tzfk{opacity:1;transform:none;transition:opacity .45s var(--ease) calc(var(--k,0)*28ms + 140ms),transform .6s var(--sp) calc(var(--k,0)*28ms + 140ms)}
-#kmd .tzfs .tzfd{padding-left:12px;--c:var(--fg)}
-#kmd .tzfs .tzfd.on{color:var(--fg)}
-@media (prefers-reduced-motion:reduce){#kmd .kmsrb{transition-duration:.01s!important}}
-</style>
 <style id="kmd-sure-css">
 /* ===== Yakala > Hub > Süre (telefon) =====
    Süre sayfası tablettekiyle aynı mantığı kullanır; telefon yerleşimi referans dosyadan alındı.
@@ -4470,6 +4440,29 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
 .pnx .pnbt{display:block;width:100%;margin-top:8px;padding:16px;border:0;border-radius:22px;background:var(--fg);color:var(--bg);font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
 .pnx .pnbt:disabled{opacity:.6}
 </style>
+<style id="kmq-src-css">
+#kmd .kmqcl.kmqsc{left:auto;margin:0;right:max(env(safe-area-inset-right,0px),18px)}
+#kmd .kmqcl.kmqsc svg{width:23px;height:23px;stroke-width:2}
+#kmd .kmqks{position:absolute;inset:0;z-index:45;visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
+#kmd .kmqks.on{visibility:visible;pointer-events:auto;transition-delay:0s}
+#kmd .kmqkb{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .4s}
+#kmd .kmqks.on .kmqkb{opacity:1}
+#kmd .kmqkp{position:absolute;left:0;right:0;bottom:0;max-height:78%;display:flex;flex-direction:column;background:var(--surf);color:var(--fg);border-radius:30px 30px 0 0;padding:0 18px calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateY(105%);transition:transform .5s cubic-bezier(.32,.72,0,1)}
+:where(html[data-theme=dark]) #kmd .kmqkp{background:#161616;box-shadow:0 -1px 0 rgba(255,255,255,.08)}
+#kmd .kmqks.on .kmqkp{transform:none}
+#kmd .kmqkg{flex:none;padding:10px 6px 12px;touch-action:none}
+#kmd .kmqkg i{display:block;width:40px;height:5px;border-radius:3px;margin:0 auto 16px;background:var(--dim);opacity:.45}
+#kmd .kmqkg b{display:block;font:800 22px/1.15 "Baloo 2",ui-rounded,system-ui,sans-serif}
+#kmd .kmqkg small{display:block;margin-top:4px;color:var(--dim);font:500 13.5px/1.2 Inter,system-ui,sans-serif}
+#kmd .kmqkl{flex:0 1 auto;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:6px}
+#kmd .kmqkr{width:100%;display:flex;align-items:center;gap:12px;padding:12px 8px;border:0;border-radius:18px;background:transparent;color:inherit;text-align:left;-webkit-tap-highlight-color:transparent;transition:background .25s,transform .4s cubic-bezier(.34,1.4,.5,1)}
+#kmd .kmqkr:active{background:color-mix(in srgb,var(--fg) 8%,transparent);transform:scale(.98);transition-duration:.1s}
+#kmd .kmqkr svg{flex:none;width:36px;height:36px;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--fg) 8%,transparent);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#kmd .kmqkr span{flex:1;min-width:0;font:700 15.5px/1.25 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+#kmd .kmqkr em{flex:none;font:600 13px/1 Inter,system-ui,sans-serif;font-style:normal;color:var(--dim)}
+#kmd .kmqke{padding:26px 10px 30px;text-align:center;color:var(--dim);font:500 14.5px/1.45 Inter,system-ui,sans-serif}
+#kmd .kmqke b{display:block;margin-bottom:6px;color:var(--fg);font:800 18px/1.2 "Baloo 2",system-ui,sans-serif}
+</style>
 </head>
 
 <body>
@@ -4707,16 +4700,6 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
     <button class="kmalt" id="kmalt" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-4.5-4.5-8.5 8.5"/></svg>Galeriden / dosyadan ekle</button>
   </div>
   <div class="kmf2" id="kmf2" role="button" tabindex="0" aria-label="Eklenen soruları göster"><div class="kmcn"><b class="kmv" id="kmv">0</b><span class="kml">soru<br>bugün eklendi</span></div><div class="kmth" id="kmth"></div></div>
-  <button class="kmsrb" id="kmsrb" type="button" aria-label="Kaynaklarım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg></button>
-  <section class="kmpz" id="kmsr" aria-label="Kaynaklarım" aria-hidden="true">
-    <div class="kmtop"></div>
-    <button class="kmbk" id="kmsrx" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="kmsc" id="kmsrsc"><div class="kmpi"><div class="kmpb">
-      <h2 class="kme" style="--i:0">Kaynaklarım</h2>
-      <p class="kme" id="kmsrn" style="--i:1"></p>
-      <div id="kmsrl"></div>
-    </div></div></div>
-  </section>
   <section class="kmpg" id="kmpg2" aria-label="Görünüm" aria-hidden="true">
     <div class="kmpi">
       <button class="kmbk" id="kmbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -5133,6 +5116,8 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
     </div>
     <i class="kmqfbd" id="kmqfbd" hidden aria-hidden="true"></i>
   </div>
+  <button class="kmqcl kmqsc" id="kmqsc" type="button" aria-label="Kaynaklarım"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg></button>
+  <div class="kmqks" id="kmqks" aria-hidden="true"><div class="kmqkb" id="kmqkb"></div><div class="kmqkp" role="dialog" aria-modal="true" aria-label="Kaynaklarım"><div class="kmqkg"><i></i><b>Kaynaklarım</b><small id="kmqkn"></small></div><div class="kmqkl" id="kmqkl"></div></div></div>
   <button class="kmqcl" id="kmqcl" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="kmqv" id="kmqv" role="dialog" aria-modal="true" aria-label="Soru" aria-hidden="true">
     <div class="kmqs" id="kmqs"><img id="kmqim" alt="Soru" draggable="false"></div>
@@ -11171,7 +11156,7 @@ function qRender(items,opt){
   });
 }
 /* --- Arşiv: canlı tarih, arama (ders / tarih), ders filtresi --- */
-var QS={q:"",fg:{},fd:{},fb:{}},QK={},QB={},qAll=[];
+var QS={q:"",fg:{},fd:{}},QK={},qAll=[];
 var qtop=$("kmqtop"),qsi=$("kmqsi"),qsb=$("kmqsb"),qfm=$("kmqfm"),qfbt=$("kmqfb"),qfp=$("kmqfp"),qfc=$("kmqfc"),qfn=$("kmqfn"),qfd=$("kmqfbd"),qdb=$("kmqdb"),qds=$("kmqds"),qdt=$("kmqdt");
 var QTICK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function qesc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
@@ -11204,14 +11189,12 @@ function qDt(ts,t){
 }
 function qTok(it,t){return qHay(it).indexOf(" "+t)>-1||qDt(it.ts||0,t)}
 function qfOn(){return Object.keys(QS.fg).length+Object.keys(QS.fd).length>0}
-function qfbN(){return Object.keys(QS.fb).length}
-function qFiltering(){return!!QS.q.trim()||qfOn()||qfbN()>0}
+function qFiltering(){return!!QS.q.trim()||qfOn()}
 function qFilter(a){
-  var toks=qToks(QS.q),on=qfOn(),bn=qfbN()>0;
-  if(!toks.length&&!on&&!bn)return a;
+  var toks=qToks(QS.q),on=qfOn();
+  if(!toks.length&&!on)return a;
   return a.filter(function(it){
     if(on&&!QS.fg[it.g||""]&&!QS.fd[(it.g||"")+"|"+(it.ders||"")])return false;
-    if(bn&&!QS.fb[qnz(it.book)])return false;
     for(var i=0;i<toks.length;i++)if(!qTok(it,toks[i]))return false;
     return true;
   });
@@ -11230,13 +11213,6 @@ function qfBuild(){
     var tot=ks.reduce(function(a,k){return a+ds[k].n},0);
     return'<section class="tzfc" data-g="'+qesc(g)+'"><button type="button" class="tzfg" data-g="'+qesc(g)+'" style="--k:'+Math.min(kk++,14)+'"'+(tot?"":" disabled")+'><b>'+(g||"Diğer")+'</b><small>'+(tot?tot+" soru":"Soru yok")+'</small><span class="ck">'+QTICK+'</span></button>'+ks.map(function(k){return'<button type="button" class="tzfd" data-d="'+qesc(k)+'" style="--c:'+ds[k].c+(ds[k].ct?";--ct:"+ds[k].ct:"")+';--k:'+Math.min(kk++,14)+'"><i></i><span>'+qesc(ds[k].lab)+'</span><em>'+ds[k].n+'</em></button>'}).join("")+'</section>';
   }).join("");
-  /* Kaynaklar: ders filtresinin altında, kitap adına göre süzme */
-  var bs={},bl=[];
-  qAll.forEach(function(it){var k=qnz(it.book);if(!k)return;var o=bs[k];if(!o){o=bs[k]={name:String(it.book).replace(/\s+/g," ").trim(),n:0};bl.push(k)}o.n++});
-  bl.sort(function(x,y){return bs[y].n-bs[x].n||bs[x].name.localeCompare(bs[y].name,"tr")});
-  QB=bs;
-  if(bl.length)qfp.innerHTML+='<section class="tzfc tzfs"><div class="tzfk" style="--k:'+Math.min(kk++,14)+'">Kaynaklar</div>'+bl.map(function(k){return'<button type="button" class="tzfd" data-b="'+qesc(k)+'" style="--k:'+Math.min(kk++,14)+'"><i></i><span>'+qesc(bs[k].name)+'</span><em>'+bs[k].n+'</em></button>'}).join("")+'</section>';
-  Object.keys(QS.fb).forEach(function(k){if(!bs[k])delete QS.fb[k]});
   /* silinen soruların yüzünden artık var olmayan seçimleri bırak */
   Object.keys(QS.fd).forEach(function(k){if(!ds[k])delete QS.fd[k]});
   Object.keys(QS.fg).forEach(function(g){if(!Object.keys(ds).some(function(k){return ds[k].g===g}))delete QS.fg[g]});
@@ -11246,15 +11222,13 @@ qfd.addEventListener("click",function(){qfbt.click()});
 function qfUi(){
   [].forEach.call(qfp.querySelectorAll(".tzfg"),function(b){b.classList.toggle("on",!!QS.fg[b.dataset.g])});
   [].forEach.call(qfp.querySelectorAll("[data-d]"),function(b){var k=b.dataset.d,g=QK[k]?QK[k].g:"";b.classList.toggle("on",!!QS.fd[k]);b.classList.toggle("cov",!!QS.fg[g])});
-  [].forEach.call(qfp.querySelectorAll("[data-b]"),function(b){b.classList.toggle("on",!!QS.fb[b.dataset.b])});
-  var n=Object.keys(QS.fg).length+Object.keys(QS.fd).length+qfbN();
+  var n=Object.keys(QS.fg).length+Object.keys(QS.fd).length;
   qfn.hidden=!n;qfd.hidden=!n;if(n){qfn.textContent=n;qfd.textContent=n}
   qfm.classList.toggle("act",n>0);qfm.classList.toggle("has",n>0);
 }
 qfp.addEventListener("click",function(e){
-  var cb=e.target.closest(".tzfg"),db=e.target.closest("[data-d]"),bb=e.target.closest("[data-b]");
-  if(bb){var bk=bb.dataset.b;if(QS.fb[bk])delete QS.fb[bk];else QS.fb[bk]=1}
-  else if(cb){
+  var cb=e.target.closest(".tzfg"),db=e.target.closest("[data-d]");
+  if(cb){
     var g=cb.dataset.g;
     if(QS.fg[g])delete QS.fg[g];
     else{QS.fg[g]=1;Object.keys(QS.fd).forEach(function(k){if(QK[k]&&QK[k].g===g)delete QS.fd[k]})}
@@ -11270,7 +11244,7 @@ qfp.addEventListener("click",function(e){
   try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
   qfUi();qApply({bottom:true});
 });
-qfc.onclick=function(){QS.fg={};QS.fd={};QS.fb={};qfUi();qApply({bottom:true})};
+qfc.onclick=function(){QS.fg={};QS.fd={};qfUi();qApply({bottom:true})};
 function qFilt(on){
   if(on===undefined)on=!qfm.classList.contains("on");
   if(on){var W=Math.max(220,Math.min(560,window.innerWidth-18-14));qfm.style.setProperty("--w1",W+"px");qfp.classList.toggle("one",W<420);qsi.blur()}
@@ -11290,14 +11264,44 @@ var qIr=0;
 qsi.addEventListener("input",function(){QS.q=qsi.value;if(qIr)return;qIr=requestAnimationFrame(function(){qIr=0;qApply({bottom:true})})});
 qsi.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();qsi.blur()}});
 qsb.onclick=function(){qSearch()};
+/* Kaynaklarım (telefon): kitap adlarını sayılarıyla listeler, birine dokununca arşivi o kaynağa göre süzer */
+var qks=$("kmqks"),qkl=$("kmqkl"),qkn=$("kmqkn");
+function qkFill(){
+  var m={},a=[],tot=0;
+  qAll.forEach(function(it){var b=String(it.book||"").replace(/\s+/g," ").trim();if(!b)return;var k=qnz(b),o=m[k];if(!o){o=m[k]={name:b,n:0};a.push(o)}o.n++;tot++});
+  a.sort(function(x,y){return y.n-x.n||x.name.localeCompare(y.name,"tr")});
+  qkl.innerHTML="";
+  a.forEach(function(o){
+    var r=document.createElement("button"),sp=document.createElement("span"),em=document.createElement("em");
+    r.type="button";r.className="kmqkr";r.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg>';
+    sp.textContent=o.name;em.textContent=o.n+" soru";r.appendChild(sp);r.appendChild(em);
+    r.onclick=function(){qKs(false);QS.q=o.name;qsi.value=o.name;qtop.classList.add("so");qsb.setAttribute("aria-expanded","true");qApply({bottom:true})};
+    qkl.appendChild(r);
+  });
+  if(!a.length){var e=document.createElement("div");e.className="kmqke";e.innerHTML="<b>Henüz kaynak yok</b>Soru eklerken kitap adını yazarsan burada listelenir.";qkl.appendChild(e)}
+  qkn.textContent=a.length?a.length+" kaynak · "+tot+" soru":"Kaynak listesi boş";
+}
+function qKs(on){
+  if(on===undefined)on=!qks.classList.contains("on");
+  if(on){qFilt(false);qsi.blur();qkFill()}
+  qks.classList.toggle("on",!!on);qks.setAttribute("aria-hidden",on?"false":"true");
+}
+$("kmqsc").onclick=function(){qKs(true)};
+$("kmqkb").onclick=function(){qKs(false)};
+(function(){var g=document.querySelector("#kmqks .kmqkg"),pn=document.querySelector("#kmqks .kmqkp"),y0=0,dy=0,t0=0,on=false;
+g.addEventListener("pointerdown",function(e){on=true;y0=e.clientY;dy=0;t0=Date.now();pn.style.transition="none";try{g.setPointerCapture(e.pointerId)}catch(_){}});
+g.addEventListener("pointermove",function(e){if(!on)return;dy=Math.max(0,e.clientY-y0);pn.style.transform="translateY("+dy+"px)"});
+function end(){if(!on)return;on=false;pn.style.transition="";pn.style.transform="";if(dy>90||(dy>35&&dy/Math.max(1,Date.now()-t0)>.6))qKs(false)}
+g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end)})();
 function qEsc(){
+  if(qks.classList.contains("on")){qKs(false);return true}
   if(qfm.classList.contains("on")){qFilt(false);return true}
   if(qtop.classList.contains("so")){qSearch(false);return true}
   return false;
 }
 function qReset(){
-  qFilt(false);qtop.classList.remove("so");qsb.setAttribute("aria-expanded","false");qsi.blur();qsi.value="";
-  QS.q="";QS.fg={};QS.fd={};QS.fb={};qfUi();
+  qFilt(false);qks.classList.remove("on");qks.setAttribute("aria-hidden","true");qtop.classList.remove("so");qsb.setAttribute("aria-expanded","false");qsi.blur();qsi.value="";
+  QS.q="";QS.fg={};QS.fd={};qfUi();
 }
 
 /* Sol üstteki tarih: ekranın üstünde o an hangi günün soruları varsa onu gösterir */
@@ -11416,25 +11420,6 @@ function qpSet(on){
   });
 }
 $("kmqcl").onclick=function(){qpSet(false)};
-/* Kaynaklarım sayfası için: kaynakları say, seçilen kaynağın sorularını arşivde aç */
-window.KMArc={
-  sources:function(){return all().then(function(a){
-    var m={},r=[],tot=0,miss=0;
-    (a||[]).forEach(function(it){
-      if(!it||!it.thumb)return;
-      var b=String(it.book||"").replace(/\s+/g," ").trim();if(!b){miss++;return}
-      var k=qnz(b),o=m[k];if(!o){o=m[k]={name:b,n:0,d:{},c:""};r.push(o)}
-      o.n++;tot++;if(it.ders)o.d[it.ders]=1;if(!o.c&&it.c&&it.ders)o.c=it.c;
-    });
-    r.sort(function(x,y){return y.n-x.n||x.name.localeCompare(y.name,"tr")});
-    return{list:r,total:tot,missing:miss};
-  },function(){return{list:[],total:0,missing:0}})},
-  open:function(q){
-    if(root.classList.contains("qp")||qpOpening)return;
-    QS.fg={};QS.fd={};QS.q="";qsi.value="";QS.fb={};QS.fb[qnz(q)]=1;qfUi();
-    qpSet(true);
-  }
-};
 var stk=$("kmf2");
 stk.onclick=function(){qpSet(true)};
 stk.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();qpSet(true)}});
@@ -11480,50 +11465,6 @@ window.DDKumanda={
   status:function(s,t){if(!chip||!chipT)return;chip.dataset.s=s==="ok"?"ok":"off";chipT.textContent=t||(s==="ok"?"Tablete bağlı":"Eşitleme kapalı")},
   refresh:function(){restoreStack();if(root.classList.contains("qp"))all().then(function(a){a=a.filter(function(x){return x&&x.thumb});a.sort(function(x,y){return(x.ts||0)-(y.ts||0)});qSet(a,{keep:qpg.scrollHeight-qpg.scrollTop})},function(){})}
 };
-})();
-</script>
-<script id="kmsrc-js">
-/* Yakala > Kaynaklarım: sağ alttaki düğme, kaynak listesini açar; bir kaynağa dokununca o kaynağın soruları arşivde süzülür. */
-(function(){
-var $=function(i){return document.getElementById(i)},root=$("kmd"),pg=$("kmsr"),bt=$("kmsrb"),L=$("kmsrl"),N=$("kmsrn");
-if(!root||!pg||!bt||!L||!N)return;
-var BOOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg>',busy=false;
-function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function paint(r){
-  var list=r.list;L.innerHTML="";
-  N.textContent=list.length?list.length+" kaynak · "+r.total+" soru":"Kaynak listesi boş";
-  if(!list.length){
-    var e=mk("div","kmsre");e.appendChild(mk("b","","Henüz kaynak yok"));
-    e.appendChild(mk("span","","Tablette soruya kitap adı girdiğinde burada listelenir."));
-    L.appendChild(e);return;
-  }
-  var wrap=mk("div","kmrl");
-  list.forEach(function(o){
-    var row=mk("button","kmrow"),ic=mk("span","kmri"),t=mk("span","kmrt"),c=mk("span","kmsrc"),ds=Object.keys(o.d);
-    row.type="button";ic.style.setProperty("--c",o.c||"#c6f36b");ic.innerHTML=BOOK;
-    t.appendChild(mk("b","",o.name));
-    if(ds.length)t.appendChild(mk("small","",ds.slice(0,3).join(" · ")+(ds.length>3?" +"+(ds.length-3):"")));
-    c.appendChild(mk("b","",o.n));c.appendChild(mk("small","","soru"));
-    row.appendChild(ic);row.appendChild(t);row.appendChild(c);
-    row.onclick=function(){vib(8);if(window.KMArc)KMArc.open(o.name);setTimeout(close,140)};
-    wrap.appendChild(row);
-  });
-  L.appendChild(wrap);
-  if(r.missing)L.appendChild(mk("p","kmsrf","Kaynağı girilmemiş "+r.missing+" soru daha var"));
-}
-function open(){
-  if(busy||!window.KMArc||root.classList.contains("sr")||root.classList.contains("qp"))return;
-  busy=true;
-  /* Liste hazır olunca sayfa kayar: içerik açılırken yer değiştirmez */
-  KMArc.sources().then(function(r){
-    paint(r);var s=pg.querySelector(".kmsc");if(s)s.scrollTop=0;
-    root.classList.add("sr");pg.setAttribute("aria-hidden","false");vib(6);
-  }).then(function(){busy=false},function(){busy=false});
-}
-function close(){root.classList.remove("sr");pg.setAttribute("aria-hidden","true")}
-bt.onclick=open;$("kmsrx").onclick=close;
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&root.classList.contains("sr"))close()});
 })();
 </script>
 <script id="kmset">
@@ -18362,6 +18303,18 @@ g.addEventListener("pointerdown",function(e){on=true;y0=e.clientY;dy=0;t0=Date.n
 g.addEventListener("pointermove",function(e){if(!on)return;dy=Math.max(0,e.clientY-y0);pn.style.transform="translateY("+dy+"px)"});
 function end(){if(!on)return;on=false;pn.style.transition="";if(dy>110||(dy>40&&dy/Math.max(1,Date.now()-t0)>.6))close();else pn.style.transform=""}
 g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end);
+})();
+</script>
+<script id="kmd-gate-js">
+(function(){var H=document.documentElement,d=false;
+function go(){if(d)return;d=true;requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.add("kmr")})})}
+function after(){
+  var f=document.fonts,p=[];
+  try{if(f&&f.load){p.push(f.load('800 26px "Baloo 2"'));p.push(f.load('600 13px Inter'))}}catch(e){}
+  Promise.race([Promise.all(p),new Promise(function(r){setTimeout(r,700)})]).then(go,go);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",after);else after();
+setTimeout(go,2500);
 })();
 </script>
 </body>
