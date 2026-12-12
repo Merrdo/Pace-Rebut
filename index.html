@@ -1009,7 +1009,20 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 .qfi{display:block;width:100%;margin:0;padding:13px 16px;border:0;border-radius:16px;background:var(--surf);color:var(--fg);font:500 16px Inter,system-ui,sans-serif;-webkit-user-select:text;user-select:text;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .3s}
 .qfi:focus{outline:0;box-shadow:inset 0 0 0 2px var(--fg)}
 textarea.qfi{height:140px;resize:none}
-.qrw{display:grid;grid-template-columns:1fr 150px;gap:12px}
+.qrw{display:grid;grid-template-columns:1fr 150px;gap:12px;position:relative}
+/* Kitap önerileri: yazdıkça daha önce eklenen kaynaklar açılır liste olarak çıkar (sayfa akışını itmez, kitap+sayfa satırının tam genişliğini kullanır) */
+.qsg{position:absolute;left:0;right:0;z-index:6;margin-top:8px;max-height:min(272px,44vh);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:22px;background:var(--surf);box-shadow:0 20px 44px -14px rgba(17,17,17,.4),0 0 0 1px rgba(17,17,17,.07);transform-origin:50% 0;animation:qsgin .32s var(--sp)}
+.qsg[hidden]{display:none}
+@keyframes qsgin{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.qsgh{padding:8px 12px 6px;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#8a8782}
+.qsgr{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:16px;background:transparent;color:var(--fg);text-align:left;transition:background .15s,transform .3s var(--sp)}
+.qsgr.on,.qsgr:hover{background:var(--bg)}
+.qsgr:active{transform:scale(.98)}
+.qsgi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e9e6e0}
+.qsgi svg{width:19px;height:19px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qsgt{flex:1;min-width:0;font:500 16px/1.25 Inter,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qsgt b{font-weight:800}
+.qsgc{flex:none;font:600 13px/1 Inter,system-ui,sans-serif;color:#8a8782;font-variant-numeric:tabular-nums}
 .qrw .qlb{margin-top:26px}
 /* Sorular: galeri */
 .qi{position:relative;display:block;width:100%;aspect-ratio:4/3;margin:0;padding:0;border-radius:18px;overflow:hidden;background:var(--surf2);box-shadow:0 6px 16px -8px rgba(17,17,17,.14);transition:transform .4s var(--sp)}
@@ -5311,7 +5324,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       </div></div>
       <div class="qpn"><div class="qpb">
         <h2 class="qh2">Detaylar<em>İsteğe bağlı</em></h2><p>İstersen boş geç, doğrudan Kaydet'e basabilirsin.</p>
-        <div class="qrw"><div><div class="qlb">Kitap</div><input class="qfi" id="qbook" type="text" placeholder="Örn. Çap Yayınları TYT Matematik" maxlength="120" autocomplete="off"></div><div><div class="qlb">Sayfa</div><input class="qfi" id="qpage" type="text" inputmode="numeric" placeholder="Örn. 124" maxlength="6" autocomplete="off"></div></div>
+        <div class="qrw"><div><div class="qlb">Kitap</div><input class="qfi" id="qbook" type="text" placeholder="Örn. Çap Yayınları TYT Matematik" maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qsg"><div class="qsg" id="qsg" role="listbox" aria-label="Kayıtlı kaynaklar" hidden></div></div><div><div class="qlb">Sayfa</div><input class="qfi" id="qpage" type="text" inputmode="numeric" placeholder="Örn. 124" maxlength="6" autocomplete="off"></div></div>
         <div class="qlb">Açıklama</div><textarea class="qfi" id="qnote" placeholder="Not ya da çözüm açıklaması" maxlength="2000"></textarea>
       </div></div>
     </div>
@@ -9193,6 +9206,63 @@ function wzStart(i,n){
   [["#qtx","text"],["#qbook","book"],["#qpage","page"],["#qnote","note"]].forEach(function(r){
     $(r[0]).addEventListener("input",function(){if(!Wz)return;if(r[1]==="page")this.value=this.value.replace(/[^\d]/g,"");Wz[r[1]]=this.value;wzRefresh()});
   });
+
+  /* Kitap önerileri: önceden eklenen kaynaklar yazdıkça listelenir; dokununca alan tamamen dolar */
+  (function(){
+    var inp=$("#qbook"),box=$("#qsg"),sel=-1,list=[],BK='<svg viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg>';
+    function words(t){return norm(t).split(/[^a-z0-9]+/).filter(Boolean)}
+    function find(v){
+      var all=sources(),q=norm(v).replace(/\s+/g," ").trim();
+      if(!q)return{head:"Kayıtlı kaynaklar",rows:all.slice(0,5)};
+      var qt=q.split(" "),out=[];
+      all.forEach(function(o){
+        var nm=norm(o.name).replace(/\s+/g," ").trim();if(nm===q)return;
+        var w=words(o.name),sc=nm.indexOf(q)===0?0:qt.every(function(t){return w.some(function(x){return x.indexOf(t)===0})})?1:q.length>2&&nm.indexOf(q)>-1?2:-1;
+        if(sc>=0)out.push({o:o,sc:sc});
+      });
+      out.sort(function(a,b){return a.sc-b.sc||b.o.n-a.o.n});
+      return{head:"",rows:out.slice(0,6).map(function(x){return x.o}),q:q};
+    }
+    function hl(name,q){
+      var t=el("span","qsgt");
+      if(q){for(var k=1;k<=name.length;k++){if(norm(name.slice(0,k)).replace(/\s+/g," ").trim()===q){var b=document.createElement("b");b.textContent=name.slice(0,k);t.appendChild(b);t.appendChild(document.createTextNode(name.slice(k)));return t}}}
+      t.textContent=name;return t;
+    }
+    function hide(){box.hidden=true;sel=-1;inp.setAttribute("aria-expanded","false")}
+    function pick(o){
+      inp.value=o.name;if(Wz){Wz.book=o.name;wzRefresh()}
+      hide();var pg=$("#qpage");if(pg)pg.focus();
+    }
+    function show(){
+      var r=find(inp.value);list=r.rows;box.innerHTML="";sel=-1;
+      if(!list.length){hide();return}
+      if(r.head)box.appendChild(el("div","qsgh",r.head));
+      list.forEach(function(o,i){
+        var b=el("button","qsgr"),ic=el("span","qsgi");b.type="button";b.setAttribute("role","option");
+        ic.innerHTML=BK;var cl=PaceSrcColor(ITEMS,o.name);if(cl){ic.style.background=cl;ic.firstChild.style.stroke=PaceInk(cl)||"#111"}
+        b.appendChild(ic);b.appendChild(hl(o.name,r.q));b.appendChild(el("span","qsgc",o.n+" soru"));
+        b.onclick=function(){pick(o)};
+        box.appendChild(b);
+      });
+      box.hidden=false;inp.setAttribute("aria-expanded","true");
+    }
+    function mark(i){
+      var rs=box.querySelectorAll(".qsgr");sel=i;
+      [].forEach.call(rs,function(r,k){r.classList.toggle("on",k===i)});
+      if(rs[i])rs[i].scrollIntoView({block:"nearest"});
+    }
+    box.addEventListener("pointerdown",function(e){e.preventDefault()});
+    inp.addEventListener("focus",show);
+    inp.addEventListener("input",show);
+    inp.addEventListener("blur",hide);
+    inp.addEventListener("keydown",function(e){
+      if(box.hidden)return;
+      if(e.key==="ArrowDown"){e.preventDefault();mark(Math.min(list.length-1,sel+1))}
+      else if(e.key==="ArrowUp"){e.preventDefault();mark(Math.max(0,sel-1))}
+      else if(e.key==="Enter"&&sel>=0){e.preventDefault();pick(list[sel])}
+      else if(e.key==="Escape"){e.stopPropagation();hide()}
+    });
+  })();
   $("#qbk").onclick=function(){if(Wz)wzGo(Wz.step-1)};
 })();
 /* Bir fotoğraf için tüm aşamalar: {blob,thumb,g,ders,...} | "skip" | null (hepsini iptal) */
