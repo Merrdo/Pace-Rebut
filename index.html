@@ -4455,6 +4455,13 @@ window.PaceInk=function(hex){
 };
 </script>
 <style id="kmq-src-css">
+/* Arşiv kapanışı: açılıştaki hızlı-başlayan eğri kapanışta "pat" diye bitiyordu; kapanış daha uzun ve yumuşak başlayıp yavaşça oturur. */
+#kmd:not(.qp) .kmqp{transition:transform .9s cubic-bezier(.45,.02,.2,1),visibility 0s .9s}
+#kmd:not(.qp) .kmqbl{transition:transform .9s cubic-bezier(.45,.02,.2,1)}
+#kmd:not(.qp) .kmqtop{transition:visibility 0s .9s}
+#kmd:not(.qp) .kmqtop>:where(:not(.kmqbl)){animation-duration:.5s}
+#kmd:not(.qp):not(.pg) .kmc,#kmd:not(.qp):not(.pg) .kmf2{transition:transform .9s cubic-bezier(.45,.02,.2,1),opacity .7s ease}
+#kmd:not(.qp) .kmqcl{transition:opacity .5s var(--ease),transform .7s var(--ease),visibility 0s .7s}
 #kmd .kmqcl.kmqsc{left:auto;margin:0;right:max(env(safe-area-inset-right,0px),18px)}
 #kmd .kmqcl.kmqsc svg{width:23px;height:23px;stroke-width:2}
 #kmd .kmqks{position:absolute;inset:0;z-index:45;visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
@@ -11419,7 +11426,7 @@ function qpSet(on){
   if(!on){
     selOff();popClose();qpOpening=false;
     root.classList.remove("qp");qpg.setAttribute("aria-hidden","true");qReset();
-    clearTimeout(clearT);clearT=setTimeout(function(){if(!root.classList.contains("qp")){qRevoke();qgr.innerHTML=""}},900);
+    clearTimeout(clearT);clearT=setTimeout(function(){if(!root.classList.contains("qp")){qRevoke();qgr.innerHTML=""}},1300);
     return;
   }
   if(root.classList.contains("qp")||qpOpening)return;
