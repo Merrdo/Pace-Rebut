@@ -4634,20 +4634,39 @@ window.PaceInk=function(hex){
 .dsb:active{transform:scale(.92)}
 .dsb.off,.app.fs .dsb,.mn.on~.dsb,.app:has(.mn.on) .dsb{opacity:0;visibility:hidden;pointer-events:none}
 @media (max-width:600px){.dsb{max-width:calc(100% - 200px)}.app.dsn .stb{font-size:0;gap:0;padding:0 12px}}
-.dsp{position:absolute;z-index:9;top:28px;right:24px;width:min(330px,calc(100% - 32px));max-height:min(540px,calc(100% - 120px));overflow:auto;overscroll-behavior:contain;padding:14px;border-radius:28px;background:var(--surf);visibility:hidden;opacity:0;clip-path:inset(0 var(--dx,0px) calc(100% - 46px) calc(100% - var(--dx,0px) - 46px) round 23px);transition:clip-path .55s var(--ease),opacity .25s,visibility 0s .55s}
+.dsp{position:absolute;z-index:9;top:28px;right:24px;width:min(330px,calc(100% - 32px));height:min(520px,calc(100% - 120px));display:flex;flex-direction:column;overflow:hidden;padding:14px;border-radius:28px;background:var(--surf);visibility:hidden;opacity:0;clip-path:inset(0 var(--dx,0px) calc(100% - 46px) calc(100% - var(--dx,0px) - 46px) round 23px);transition:clip-path .55s var(--ease),opacity .25s,visibility 0s .55s}
 .dsp.on{visibility:visible;opacity:1;clip-path:inset(0 0 0 0 round 28px);box-shadow:0 0 0 100vmax rgba(0,0,0,.28);transition:clip-path .55s var(--ease),opacity .2s}
-.dsp h3{margin:2px 6px 10px;font:800 19px/1.3 "Baloo 2",system-ui,sans-serif}
-.dst{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--surf2);margin-bottom:8px}
-.dst button{height:36px;border-radius:999px;font-weight:800}.dst button.on{background:var(--fg);color:var(--bg)}
-.dsr{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border-radius:16px;text-align:left;font-weight:700}
-.dsr i{width:14px;height:14px;border-radius:50%;background:var(--c,var(--dim));flex:none}.dsr b{flex:1}.dsr small{color:var(--dim)}
-.dsr.on{background:color-mix(in srgb,var(--c,var(--fg)) 24%,transparent)}
-.dsf{position:absolute;z-index:2;top:28px;left:50%;display:flex;align-items:center;gap:10px;height:46px;max-width:calc(100% - 150px);padding:0 20px;border-radius:999px;background:color-mix(in srgb,var(--dc) 14%,transparent);font:800 19px/1.3 "Baloo 2",system-ui,sans-serif;white-space:nowrap;opacity:0;visibility:hidden;transform:translate(-50%,-10px);transition:opacity .4s,transform .5s var(--ease),visibility 0s .5s}
-.dsf i{width:10px;height:10px;border-radius:50%;background:var(--dc);flex:none}.dsf b{overflow:hidden;text-overflow:ellipsis}
-.app.fs.dsh .dsf{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:.2s,.2s,0s}
+.dsp>*{flex:none}
+.dsh3{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px 6px}
+.dsh3 h3{margin:0;font:800 19px/1.3 "Baloo 2",system-ui,sans-serif}
+.dsx{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--surf2);transition:background .35s,color .35s,transform .5s var(--sp)}
+.dsx svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dsx.on{background:var(--fg);color:var(--bg)}.dsx:active,.dsr:active,.dst button:active{transform:scale(.94)}
+.dst{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--surf2);margin-bottom:8px}
+.dst s{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;background:var(--fg);transition:transform .55s var(--sp)}
+.dst button{position:relative;height:36px;font-weight:800;transition:color .35s,transform .4s var(--sp)}.dst button.on{color:var(--bg)}
+.dsp[data-g=AYT] .dst s,.dsp[data-g=AYT] .dsw2{transform:translateX(100%)}
+.dsp[data-g=AYT] .dsw2{transform:translateX(-50%)}
+.dsp>.dsv{flex:1;min-height:0;overflow:hidden}
+.dsw2{display:flex;width:200%;height:100%;transition:transform .6s var(--ease)}
+.dsl{width:50%;height:100%;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:scale(.94);transition:opacity .4s,transform .6s var(--ease)}
+.dsl.on{opacity:1;transform:none}
+.dsr{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border-radius:16px;text-align:left;font-weight:700;transition:background .35s,transform .4s var(--sp)}
+.dsr i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;transition:transform .5s var(--sp),box-shadow .35s}.dsr b{flex:1}.dsr small{color:var(--dim)}
+.dsr.on{background:color-mix(in srgb,var(--c) 24%,transparent)}.dsr.on i{transform:scale(1.3);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent)}
+.dsp.on .dsl.on .dsr{animation:dsgel .5s var(--ease) backwards;animation-delay:calc(var(--n)*28ms + 60ms)}
+@keyframes dsgel{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.dsp *,.dsf,.dsf *{animation:none!important;transition-duration:.01s!important}}
+.dsf{display:grid;grid-template-rows:0fr;width:100%;opacity:0;transition:grid-template-rows .8s var(--ease),opacity .3s}
+.dsf>div{overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:center;transform:translateY(16px);transition:transform .8s var(--ease)}
+.dsf b{max-width:90%;padding-top:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 clamp(30px,6vmin,58px)/1.25 "Baloo 2",system-ui,sans-serif}
+.dsf i{width:44px;height:6px;margin:6px 0 10px;flex:none;border-radius:9px;background:var(--dc);transition:width .8s var(--ease)}
+.dsf small{font-size:15px;font-weight:700;color:var(--dim);min-height:20px}
+.clk.run~.dsf i{animation:dsnefes 2.8s ease-in-out infinite}@keyframes dsnefes{50%{width:120px;opacity:.55}}
+.app.fs.dsh .dsf{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .8s var(--ease),opacity .6s .25s}.app.fs.dsh .dsf>div{transform:none}
 .app.dcl .clk[data-m=sw],.app.dcl .clk[data-m=sw] b{color:var(--dc)}.app.dcl .clk[data-m=sw] i{color:color-mix(in srgb,var(--dc) 60%,transparent)}
-html.kmd.sure .dsb{top:var(--top);right:126px}html.kmd.sure .dsf,html.kmd.sure .dsp{top:var(--top)}html.kmd.sure .dsp{right:16px}
-@media (orientation:landscape) and (max-height:520px){html.kmd.sure .dsb{right:140px;max-width:220px}html.kmd.sure .dsp{right:28px;max-height:calc(100% - var(--top) - 12px)}}
+html.kmd.sure .dsb{top:var(--top);right:126px}html.kmd.sure .dsp{top:var(--top)}html.kmd.sure .dsp{right:16px}
+@media (orientation:landscape) and (max-height:520px){html.kmd.sure .dsb{right:140px;max-width:220px}html.kmd.sure .dsp{right:28px;height:calc(100% - var(--top) - 12px)}}
 .dsed{width:100%;text-align:left;font-weight:700}
 html.dls #kmd{display:block;z-index:250;background:transparent}html.dls #kmd>:not(#kmls){visibility:hidden!important;transition:none!important}
 </style>
@@ -5265,7 +5284,6 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       <button class="stb" id="stb" aria-label="İstatistikler"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>İstatistikler</button>
       <button class="dsb off" id="dsb" type="button" aria-label="Ders seç" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.6 4 5v13.5c3-.4 6 0 8 1.5 2-1.500 5-1.900 8-1.500V5c-3-.4-6 0-8 1.500zM12 6.500V20"/></svg><span></span></button>
       <div class="dsp" id="dsp" role="dialog" aria-label="Ders seç"></div>
-      <div class="dsf" id="dsf" aria-live="polite"><i></i><b></b></div>
       <div class="mn" id="mn">
         <button class="mnb" id="mnb" aria-label="Araçlar" aria-haspopup="true" aria-expanded="false" aria-controls="mnl"><svg class="i-o" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><svg class="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <span class="mnh" aria-hidden="true">Hub</span>
@@ -5275,7 +5293,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
         </div></div>
       </div>
       <div class="tw">
-        <div class="tswt" id="tswt"><section class="swt-page" data-title="Kronometre"><div class="clk" data-m="sw"><b></b><i></i></div><div class="ts"></div></section><section class="swt-page" data-title="Geri sayım"><div class="clk" data-m="cd"><b></b><i></i></div><div class="ts"></div><div class="fold" id="pw"><div><div class="pre" id="pre"></div></div></div></section><section class="swt-page pmp" data-title="Pomodoro"><div class="clk" data-m="pm"><b></b><i></i></div><div class="ts"></div></section></div>
+        <div class="tswt" id="tswt"><section class="swt-page" data-title="Kronometre"><div class="clk" data-m="sw"><b></b><i></i></div><div class="dsf" id="dsf"><div><b></b><i></i><small></small></div></div><div class="ts"></div></section><section class="swt-page" data-title="Geri sayım"><div class="clk" data-m="cd"><b></b><i></i></div><div class="ts"></div><div class="fold" id="pw"><div><div class="pre" id="pre"></div></div></div></section><section class="swt-page pmp" data-title="Pomodoro"><div class="clk" data-m="pm"><b></b><i></i></div><div class="ts"></div></section></div>
         <div class="tctl">
           <button class="cb sec" id="trs" aria-label="Sıfırla"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button>
           <button class="cb main" id="tgo" aria-label="Başlat / Duraklat"><svg class="i-g" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-p" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg></button>
@@ -6314,26 +6332,33 @@ function dUi(){
   b.classList.toggle("off",!sw);b.classList.toggle("has",!!d);app.classList.toggle("dsn",sw);
   b.lastChild.textContent=d?d.n:"";b.setAttribute("aria-label",d?"Seçili ders: "+d.n:"Ders seç");
   if(d){app.style.setProperty("--dcl",d.c);app.style.setProperty("--dct",d.ct)}else{app.style.removeProperty("--dcl");app.style.removeProperty("--dct")}
-  $("#dsf b").textContent=d?d.n:"";
+  $("#dsf b").textContent=d?d.n:"";dTot();
   app.classList.toggle("dsh",sw&&!!d&&S.dfs!==false);app.classList.toggle("dcl",!!d&&!!S.dcol);
   $$("#sup [data-dk]").forEach(function(t){var o=t.dataset.dk==="dfs"?S.dfs!==false:!!S.dcol;t.classList.toggle("on",o);t.setAttribute("aria-checked",o)});
 }
+function dTot(){var d=dCur(),v=d&&((S.studyL||{})[dk(new Date())]||{})[d.id]||0,e=$("#dsf small"),t=v>=60?"Bugün "+ft(v):"";if(e&&e.textContent!==t)e.textContent=t}
 function dList(g){
   var d=dCur(),T0=(S.studyL||{})[dk(new Date())]||{};
-  $("#dsp").innerHTML='<h3>Ders seç</h3><div class="dst">'+["TYT","AYT"].map(function(x){return'<button type="button" data-g="'+x+'"'+(x===g?' class="on"':'')+'>'+x+'</button>'}).join("")+'</div>'+
-  vis().filter(function(x){return x.g===g}).map(function(x){return'<button type="button" class="dsr'+(d===x?" on":"")+'" data-id="'+x.id+'" style="--c:'+x.c+'"><i></i><b>'+esc(x.n)+'</b><small>'+(T0[x.id]>=60?ft(T0[x.id]):"")+'</small></button>'}).join("")+
-  '<button type="button" class="dsr'+(d?"":" on")+'" data-id=""><i></i><b>Derssiz</b></button>';
+  $("#dsp").innerHTML='<div class="dsh3"><h3>Ders seç</h3><button type="button" class="dsx'+(d?"":" on")+'" data-id="" aria-label="Derssiz" title="Derssiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M4.5 19.5l15-15"/></svg></button></div>'+
+  '<div class="dst"><s></s><button type="button" data-g="TYT">TYT</button><button type="button" data-g="AYT">AYT</button></div><div class="dsv"><div class="dsw2">'+
+  ["TYT","AYT"].map(function(q){return'<div class="dsl">'+vis().filter(function(x){return x.g===q}).map(function(x,n){return'<button type="button" class="dsr'+(d===x?" on":"")+'" data-id="'+x.id+'" style="--c:'+x.c+';--n:'+Math.min(n,10)+'"><i></i><b>'+esc(x.n)+'</b><small>'+(T0[x.id]>=60?ft(T0[x.id]):"")+'</small></button>'}).join("")+'</div>'}).join("")+'</div></div>';
+  dTab(g);
+}
+function dTab(g){
+  var p=$("#dsp");p.dataset.g=g;
+  $$("#dsp [data-g]").forEach(function(b){b.classList.toggle("on",b.dataset.g===g)});
+  $$("#dsp .dsl").forEach(function(l,i){var on=i===(g==="AYT"?1:0);l.classList.toggle("on",on);l.inert=!on});
 }
 function dShow(on){
   var p=$("#dsp"),b=$("#dsb");
-  if(on){stTrack();var d=dCur();dList(d?d.g:"TYT");p.style.setProperty("--dx",Math.max(0,p.getBoundingClientRect().right-b.getBoundingClientRect().right)+"px")}
+  if(on){stTrack();var d=dCur();dList(d?d.g:"TYT");p.scrollTop=0;$$("#dsp .dsl").forEach(function(l){l.scrollTop=0});p.style.setProperty("--dx",Math.max(0,p.getBoundingClientRect().right-b.getBoundingClientRect().right)+"px")}
   p.classList.toggle("on",on);b.setAttribute("aria-expanded",on);
 }
 $("#dsb").onclick=function(){dShow(true)};
 $("#dsp").onclick=function(e){
   e.stopPropagation();var t=e.target.closest("button");if(!t)return;
-  if(t.dataset.g){dList(t.dataset.g);return}
-  stTrack();S.dsel=t.dataset.id===""?null:+t.dataset.id;save();dShow(false);dUi();
+  if(t.dataset.g){dTab(t.dataset.g);return}
+  stTrack();S.dsel=t.dataset.id===""?null:+t.dataset.id;save();$$("#dsp [data-id]").forEach(function(x){x.classList.toggle("on",x===t)});dUi();setTimeout(function(){dShow(false)},220);
 };
 document.addEventListener("pointerdown",function(e){if($("#dsp").classList.contains("on")&&!e.target.closest("#dsp")){e.preventDefault();e.stopPropagation();dShow(false)}},true);
 $("#sup").addEventListener("click",function(e){var t=e.target.closest("[data-dk]");if(!t)return;var k=t.dataset.dk;S[k]=k==="dfs"?S.dfs===false:!S.dcol;save();dUi()});
@@ -6349,7 +6374,7 @@ function stTrack(u){
   var n=u||Date.now(),d=SL?n-SL:0,k,o;SL=n;
   if(d<=0||d>432e5||!(ST.sw.run||ST.cd.run||(ST.pm.run&&ST.pm.ph===0)))return;
   if(!S.study||typeof S.study!=="object")S.study={};
-  o=S.study;k=dk(new Date(n));o[k]=(o[k]||0)+d/1000;dAdd(k,d/1000);
+  o=S.study;k=dk(new Date(n));o[k]=(o[k]||0)+d/1000;dAdd(k,d/1000);dTot();
   if(n-SLS>15000)stFlush();
 }
 document.addEventListener("visibilitychange",function(){if(document.hidden){stTrack();stFlush()}});
