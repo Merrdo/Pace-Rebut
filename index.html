@@ -1011,6 +1011,13 @@ html[data-theme=dark] .c1{--ln:color-mix(in srgb,var(--fg) 9%,var(--bg));--nl:#5
 textarea.qfi{height:140px;resize:none}
 .qrw{display:grid;grid-template-columns:1fr 150px;gap:12px}
 .qrw .qlb{margin-top:26px}
+.qbw{position:relative}
+.qbw .qfi{padding-right:60px}
+.qbs{position:absolute;right:6px;top:0;bottom:0;margin:auto 0;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--bg);color:var(--fg);box-shadow:0 4px 10px -6px rgba(17,17,17,.3);transition:transform .4s var(--sp)}
+.qbs:active{transform:scale(.9)}
+.qbs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qk.pk{z-index:14}
+.qkr.cur{box-shadow:inset 0 0 0 2.5px var(--fg)}
 /* Sorular: galeri */
 .qi{position:relative;display:block;width:100%;aspect-ratio:4/3;margin:0;padding:0;border-radius:18px;overflow:hidden;background:var(--surf2);box-shadow:0 6px 16px -8px rgba(17,17,17,.14);transition:transform .4s var(--sp)}
 .qi:active{transform:scale(.97)}
@@ -5311,7 +5318,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       </div></div>
       <div class="qpn"><div class="qpb">
         <h2 class="qh2">Detaylar<em>İsteğe bağlı</em></h2><p>İstersen boş geç, doğrudan Kaydet'e basabilirsin.</p>
-        <div class="qrw"><div><div class="qlb">Kitap</div><input class="qfi" id="qbook" type="text" placeholder="Örn. Çap Yayınları TYT Matematik" maxlength="120" autocomplete="off"></div><div><div class="qlb">Sayfa</div><input class="qfi" id="qpage" type="text" inputmode="numeric" placeholder="Örn. 124" maxlength="6" autocomplete="off"></div></div>
+        <div class="qrw"><div><div class="qlb">Kitap</div><div class="qbw"><input class="qfi" id="qbook" type="text" placeholder="Örn. Çap Yayınları TYT Matematik" maxlength="120" autocomplete="off"><button class="qbs" id="qbsrc" type="button" aria-label="Kaynaklarımdan seç"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg></button></div></div><div><div class="qlb">Sayfa</div><input class="qfi" id="qpage" type="text" inputmode="numeric" placeholder="Örn. 124" maxlength="6" autocomplete="off"></div></div>
         <div class="qlb">Açıklama</div><textarea class="qfi" id="qnote" placeholder="Not ya da çözüm açıklaması" maxlength="2000"></textarea>
       </div></div>
     </div>
@@ -8862,7 +8869,7 @@ function applyFilter(){
   $("#qcnt").textContent=ITEMS.length?(QT.length||UNS?n+" / "+ITEMS.length:ITEMS.length):"";
 }
 /* Kaynaklarım */
-var qkOn=false;
+var qkOn=false,qkPick=null,qkCur="";
 function sources(){
   var m={},a=[];
   ITEMS.forEach(function(it){
@@ -8875,6 +8882,7 @@ function sources(){
 }
 function qkFill(){
   var a=sources(),l=$("#qkl"),tot=0;l.innerHTML="";
+  $("#qk .qkh h2").textContent=qkPick?"Kaynak seç":"Kaynaklarım";
   a.forEach(function(o){
     tot+=o.n;
     var r=el("button","qkr"),i=el("span","qki"),t=el("div","qkt"),c=el("div","qkc"),ds=Object.keys(o.d);
@@ -8884,14 +8892,15 @@ function qkFill(){
     if(ds.length)t.appendChild(el("small","",ds.slice(0,3).join(" · ")+(ds.length>3?" +"+(ds.length-3):"")));
     c.appendChild(el("b","",o.n));c.appendChild(el("small","","soru"));
     r.appendChild(i);r.appendChild(t);r.appendChild(c);
-    r.onclick=function(){qk(false);$("#qsi").value=o.name;applyFilter();$("#v-questions").scrollTop=0};
+    if(qkPick&&qkCur&&norm(o.name)===qkCur)r.classList.add("cur");
+    r.onclick=function(){var f=qkPick;qk(false);if(f){f(o.name);return}$("#qsi").value=o.name;applyFilter();$("#v-questions").scrollTop=0};
     l.appendChild(r);
   });
-  if(!a.length){var e=el("div","qke");e.appendChild(el("b","","Henüz kaynak yok"));e.appendChild(el("span","","Soru eklerken kitap adını yazarsan burada listelenir."));l.appendChild(e)}
-  else if(ITEMS.length>tot)l.appendChild(el("div","qkf","Kaynağı girilmemiş "+(ITEMS.length-tot)+" soru daha var"));
+  if(!a.length){var e=el("div","qke");e.appendChild(el("b","","Henüz kaynak yok"));e.appendChild(el("span","",qkPick?"Kitap adını yazman yeterli; soruyu kaydedince burada listelenir.":"Soru eklerken kitap adını yazarsan burada listelenir."));l.appendChild(e)}
+  else if(!qkPick&&ITEMS.length>tot)l.appendChild(el("div","qkf","Kaynağı girilmemiş "+(ITEMS.length-tot)+" soru daha var"));
   $("#qkn").textContent=a.length?a.length+" kaynak · "+tot+" soru":"Kaynak listesi boş";
 }
-function qk(on){qkOn=!!on;if(qkOn)qkFill();$("#qk").classList.toggle("on",qkOn)}
+function qk(on,pick,cur){qkOn=!!on;var q=$("#qk");if(qkOn){qkPick=typeof pick==="function"?pick:null;qkCur=qkPick&&cur?norm(String(cur).replace(/\s+/g," ").trim()):"";q.classList.toggle("pk",!!qkPick);qkFill()}q.classList.toggle("on",qkOn)}
 
 function render(){
   selPrune();
@@ -9194,6 +9203,11 @@ function wzStart(i,n){
     $(r[0]).addEventListener("input",function(){if(!Wz)return;if(r[1]==="page")this.value=this.value.replace(/[^\d]/g,"");Wz[r[1]]=this.value;wzRefresh()});
   });
   $("#qbk").onclick=function(){if(Wz)wzGo(Wz.step-1)};
+  $("#qbsrc").onclick=function(){
+    if(!Wz)return;
+    try{document.activeElement&&document.activeElement.blur()}catch(e){}
+    qk(true,function(name){var b=$("#qbook");b.value=name;if(Wz)Wz.book=name;wzRefresh()},Wz.book);
+  };
 })();
 /* Bir fotoğraf için tüm aşamalar: {blob,thumb,g,ders,...} | "skip" | null (hepsini iptal) */
 function runWizard(file,i,n){return new Promise(function(res){
@@ -9203,6 +9217,7 @@ function runWizard(file,i,n){return new Promise(function(res){
     function end(v){pvSet(false);C=null;PT={};pinch=null;Wz=null;
       ["#qgo","#qcx","#qcs2"].forEach(function(q){$(q).onclick=null});document.removeEventListener("keydown",key,true);res(v)}
     function key(e){
+      if(qkOn)return;
       var a=document.activeElement,t=a&&a.tagName,inp=t==="INPUT"&&a.type!=="range"||t==="TEXTAREA";
       if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();if(pvOn)pvSet(false);else if(inp)a.blur();else end(null);return}
       if(inp)return;
