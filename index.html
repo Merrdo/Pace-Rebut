@@ -19071,5 +19071,29 @@ $("kmpdshare").onclick=function(){if(S.res&&S.res.file)navigator.share({files:[S
 })();
 </script>
 
+<style>
+/* Tablet: düğmeler gizlenince süre ekranın ortasına kayar */
+html:not(.kmd) #v-timer .clk,html:not(.kmd) #v-timer .ts{translate:0 var(--cy,0px)}
+html:not(.kmd) #v-timer .clk{transition:font-size .85s var(--ease),translate .7s var(--ease)}
+html:not(.kmd) #v-timer .ts{transition:color 1.2s var(--ease),translate .7s var(--ease)}
+html:not(.kmd) .app.fzx #v-timer .clk{transition:translate .7s var(--ease)}
+</style>
+<script>
+(function(){
+var v=document.getElementById("v-timer"),c=v&&v.querySelector(".tctl");if(!c)return;
+function top(e){var y=0;while(e&&e!==v){y+=e.offsetTop;e=e.offsetParent}return y}
+function center(){
+  var on=c.classList.contains("hid")&&!document.documentElement.classList.contains("kmd");
+  v.querySelectorAll(".swt-page").forEach(function(p){
+    var k=p.querySelector(".clk"),s=p.querySelector(".ts"),dy=0;
+    if(on&&k){var a=top(k),z=s&&s.textContent.trim()?top(s)+s.offsetHeight:a+k.offsetHeight;dy=Math.round(v.clientHeight/2-(a+z)/2)}
+    p.style.setProperty("--cy",dy+"px");
+  });
+}
+new MutationObserver(center).observe(c,{attributes:true,attributeFilter:["class"]});
+if(window.ResizeObserver){var r=new ResizeObserver(center);r.observe(v);v.querySelectorAll(".clk").forEach(function(k){r.observe(k)})}
+v.addEventListener("transitionend",function(e){if(e.propertyName!=="translate")center()});
+})();
+</script>
 </body>
 </html>
