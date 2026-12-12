@@ -4457,14 +4457,23 @@ window.PaceInk=function(hex){
 <script id="src-edit-js">
 /* Kaynak düzenleme: uzun basış + ad değiştirme kartı (tablet ve telefon ortak) */
 window.PaceLongPress=function(el,cb,ms){
-  ms=ms||480;var t=0,sx=0,sy=0,fired=0;
+  /* Dokunmatikte touch olayları, fare/kalemde pointer olayları: iOS uzun basışta pointercancel gönderip sayacı öldürüyordu. */
+  ms=ms||480;var t=0,sx=0,sy=0,fired=0,dn=0;
   function stop(){clearTimeout(t);t=0;el.classList.remove("lph")}
-  el.addEventListener("pointerdown",function(e){if(e.button>0)return;sx=e.clientX;sy=e.clientY;el.classList.add("lph");clearTimeout(t);
-    t=setTimeout(function(){t=0;el.classList.remove("lph");fired=Date.now();try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}cb(el)},ms)});
-  el.addEventListener("pointermove",function(e){if(t&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))stop()});
-  ["pointerup","pointercancel","pointerleave"].forEach(function(n){el.addEventListener(n,stop)});
-  el.addEventListener("click",function(e){if(fired&&Date.now()-fired<700){e.preventDefault();e.stopImmediatePropagation();fired=0}},true);
-  el.addEventListener("contextmenu",function(e){e.preventDefault()});
+  function fire(){if(!t&&!el.classList.contains("lph"))return;stop();fired=Date.now();try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}cb(el)}
+  function start(x,y){sx=x;sy=y;dn=Date.now();el.classList.add("lph");clearTimeout(t);t=setTimeout(fire,ms)}
+  function move(x,y){if(t&&(Math.abs(x-sx)>10||Math.abs(y-sy)>10))stop()}
+  el.addEventListener("touchstart",function(e){if(e.touches.length!==1){stop();return}start(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+  el.addEventListener("touchmove",function(e){if(e.touches[0])move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+  ["touchend","touchcancel"].forEach(function(n){el.addEventListener(n,stop,{passive:true})});
+  el.addEventListener("pointerdown",function(e){if(e.pointerType==="touch"||e.button>0)return;start(e.clientX,e.clientY)});
+  el.addEventListener("pointermove",function(e){if(e.pointerType!=="touch")move(e.clientX,e.clientY)});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(n){el.addEventListener(n,function(e){if(e.pointerType!=="touch")stop()})});
+  el.addEventListener("click",function(e){
+    if(fired&&Date.now()-fired<800){e.preventDefault();e.stopImmediatePropagation();fired=0;dn=0;return}
+    /* basılı tutma başlatılıp erken bırakıldıysa (kısa dokunuştan uzun) tık sayılmaz: işlem iptal */
+    if(dn&&Date.now()-dn>220){dn=0;e.preventDefault();e.stopImmediatePropagation();return}dn=0},true);
+  el.addEventListener("contextmenu",function(e){e.preventDefault();if(!fired||Date.now()-fired>800){fired=Date.now();cb(el)}});
 };
 window.PaceSrcEdit=function(host,o){
   var ov=document.createElement("div"),closed=false;ov.className="srced";
@@ -8908,7 +8917,7 @@ function qkFill(){
       var k0=norm(o.name),others=a.map(function(x){return norm(x.name)}).filter(function(x){return x!==k0});
       PaceSrcEdit($("#qk"),{name:o.name,count:o.n,color:cl,key:norm,others:others,onSave:function(nn){
         var ch=[];ITEMS.forEach(function(it){if(norm(String(it.book||"").replace(/\s+/g," ").trim())===k0){it.book=nn;delete it._h;ch.push(it)}});
-        return tx("readwrite",function(st){ch.forEach(function(it){st.put(it)})}).then(function(){var si=$("#qsi");if(si&&norm(si.value)===k0)si.value=nn;qkFill();applyFilter();render();toast("Kaynak güncellendi")},function(){toast("Kaydedilemedi")});
+        return tx("readwrite",function(st){ch.forEach(function(it){st.put(it)})}).then(loadAll).then(function(){var si=$("#qsi");if(si&&norm(si.value)===k0)si.value=nn;qkFill();render();applyFilter();toast("Kaynak güncellendi")},function(){toast("Kaydedilemedi")});
       }});
     });
     r.onclick=function(){qk(false);$("#qsi").value=o.name;applyFilter();$("#v-questions").scrollTop=0};
@@ -11374,7 +11383,11 @@ function qkFill(){
       var k0=qnz(o.name),others=a.map(function(x){return qnz(x.name)}).filter(function(x){return x!==k0});
       PaceSrcEdit(root,{name:o.name,count:o.n,color:cl,key:qnz,others:others,onSave:function(nn){
         var ch=[];qAll.forEach(function(it){if(qnz(String(it.book||"").replace(/\s+/g," ").trim())===k0){it.book=nn;delete it._h;ch.push(it)}});
-        return Promise.all(ch.map(put)).then(function(){if(QS.q&&qnz(QS.q)===k0){QS.q=nn;qsi.value=nn}qkFill();qApply({});toast("Kaynak güncellendi")},function(){toast("Kaydedilemedi")});
+        return Promise.all(ch.map(put)).then(function(){
+          if(QS.q&&qnz(QS.q)===k0){QS.q=nn;qsi.value=nn}
+          var keep=qpg.scrollHeight-qpg.scrollTop;
+          return all().then(function(a){a=a.filter(function(x){return x&&x.thumb});a.sort(function(x,y){return(x.ts||0)-(y.ts||0)});qSet(a,{keep:keep});qkFill();toast("Kaynak güncellendi")});
+        },function(){toast("Kaydedilemedi")});
       }});
     });
     r.onclick=function(){qKs(false);QS.q=o.name;qsi.value=o.name;qtop.classList.add("so");qsb.setAttribute("aria-expanded","true");qApply({bottom:true})};
