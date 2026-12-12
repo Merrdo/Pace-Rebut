@@ -4088,37 +4088,36 @@ html.vz-nokta .tswt .swt-page{overflow:visible}
 /* ===== Mürekkep görünümü: zemin mürekkeple dolar / boşalır, rakamlar sıvının sınırında ters renge döner (mix-blend-mode:difference) ===== */
 html.vz-sivi{--vzi:#15171c;--vzp:#f4f2ee}
 html[data-theme=dark].vz-sivi{--vzi:#efece4;--vzp:#000}
-html.vz-sivi .pmp[data-ph="1"]{--vzi:#0c3f46}
-html.vz-sivi .pmp[data-ph="2"]{--vzi:#2d2160}
-html[data-theme=dark].vz-sivi .pmp[data-ph="1"]{--vzi:#c3e8de}
-html[data-theme=dark].vz-sivi .pmp[data-ph="2"]{--vzi:#d9d0f7}
+html.vz-sivi .pmp[data-ph="1"]{--vzi:#1e3a2b}
+html.vz-sivi .pmp[data-ph="2"]{--vzi:#46202b}
+html[data-theme=dark].vz-sivi .pmp[data-ph="1"]{--vzi:#cfe4d2}
+html[data-theme=dark].vz-sivi .pmp[data-ph="2"]{--vzi:#f1d2d6}
 .vzink{display:none}
 html.vz-sivi .vzink{display:block;position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
 html.vz-sivi .vzink .vzb{fill:var(--bg)}
 html.vz-sivi .vzink path{fill:var(--vzi);transition:fill 1.2s var(--ease)}
-html.vz-sivi .vzink .vzw2{opacity:.34}
+html.vz-sivi .vzink .vzw2{fill:var(--vzi);opacity:.5}
+@supports (color:color-mix(in srgb,red,blue)){html.vz-sivi .vzink .vzw2{opacity:1;fill:color-mix(in srgb,var(--vzi) 80%,var(--bg))}}
 html.vz-sivi .tswt{overflow-x:clip;overflow-y:visible;--swt-ink:#fff;--swt-accent:#fff}
 html.vz-sivi .tswt .swt-page{position:relative;overflow:visible}
 html.vz-sivi .tswt .swt-nav{mix-blend-mode:difference}
 html.vz-sivi .tswt .swt-nav button{color:#fff}
-html.vz-sivi .swt-page>.clk,html.vz-sivi .swt-page>.ts,html.vz-sivi .swt-page>.fold{mix-blend-mode:difference;color:#fff}
+html.vz-sivi .swt-page>.clk,html.vz-sivi .swt-page>.ts{mix-blend-mode:difference;color:#fff}
 html.vz-sivi .clk i{color:#fff;opacity:.6}
 html.vz-sivi .ts,html.vz-sivi .pmp .ts{color:#fff}
 html.vz-sivi .pdots i{background:rgba(255,255,255,.28)}
 html.vz-sivi .pdots i.on,html.vz-sivi .pdots i.cur{background:#fff}
-html.vz-sivi .chip{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
-html.vz-sivi .chip.on{background:#fff;color:#000;box-shadow:none}
-html.vz-sivi .tctl{mix-blend-mode:difference}
-html.vz-sivi .cb,html.vz-sivi .cb.main{background:#fff;color:#000}
-html.vz-sivi .cb.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
-html.vz-sivi .cb.main svg{stroke:#000}
-html.vz-sivi .cb.main .i-g{fill:#000}
+html.vz-sivi .chip{background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+html.vz-sivi .chip.on{background:var(--fg);color:var(--bg)}
+html.vz-sivi .cb,html.vz-sivi .cb.sec{background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg)}
+html.vz-sivi .cb.main{background:var(--fg);color:var(--bg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg)}
 /* Seçim kartı önizlemesi */
 #vzp .vzsv{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--surf2);--vzi:#15171c}
 html[data-theme=dark] #vzp .vzsv{--vzi:#efece4}
 #vzp .vzsv svg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden}
 #vzp .vzsv svg path{fill:var(--vzi)}
-#vzp .vzsv svg .vzw2{opacity:.34}
+#vzp .vzsv svg .vzw2{opacity:.5}
+@supports (color:color-mix(in srgb,red,blue)){#vzp .vzsv svg .vzw2{opacity:1;fill:color-mix(in srgb,var(--vzi) 80%,var(--bg))}}
 #vzp .vzsv b{z-index:2;color:#fff;mix-blend-mode:difference}
 </style>
 <style id="dm-css">
@@ -6861,51 +6860,60 @@ function dmOff(){
   DS={};
 }
 /* ---- Mürekkep görünümü: her sayfada tam ekran bir sıvı katmanı; seviye sayaçtan, yüzey yaylı fizikten ve telefonun eğiminden gelir ---- */
-var SV={on:0,raf:0,pg:[],lv:{sw:.04,cd:.93,pm:.93},vel:{sw:0,cd:0,pm:0},en:0,ph:0,tl:0,tt:0,lt:0,ori:0};
+var SV={on:0,raf:0,pg:[],lv:{sw:.04,cd:.04,pm:.04},vel:{sw:0,cd:0,pm:0},en:0,enT:0,ph:0,spd:.8,A:3,tl:0,tt:0,lt:0,fr:0};
+/* Seviye üç sayaçta da aynı yönde: aşağıdan yukarı dolar (kronometre dakikada bir, geri sayım ve Pomodoro süre bitince tam dolar) */
 function svTarget(m){
-  var t=ST[m],e,r;
+  var t=ST[m],e;
   if(m==="sw"){e=el(t)/1000;return .04+.9*((e%60)/60)}
-  if(t.done)return .0;
-  r=Math.max(0,Math.min(1,(t.cd-el(t))/t.cd));return .93*r;
+  if(t.done)return .94;
+  return .04+.9*Math.max(0,Math.min(1,el(t)/t.cd));
 }
-function svWave(p,i,w,h,base,A,ph,tl,k){
-  var s=[],x,y,n=Math.max(8,Math.ceil(w/18)),st=w/n,j;
-  for(j=0;j<=n;j++){
-    x=j*st;
-    y=base+A*Math.sin(x/w*6.2832*1.35+ph*k)+A*.45*Math.sin(x/w*6.2832*2.9-ph*1.7*k+1.3)+tl*(x-w/2);
-    s.push((j?"L":"M")+x.toFixed(1)+" "+y.toFixed(1));
+function svWave(w,h,base,A,ph,tl,k){
+  var s="M0 "+(base+A*Math.sin(ph*k)+A*.4*Math.sin(1.3-ph*1.7*k)-tl*w/2).toFixed(1),x,y,n=Math.max(6,Math.ceil(w/34)),st=w/n,j,u;
+  for(j=1;j<=n;j++){
+    x=j*st;u=x/w*6.2832;
+    y=base+A*Math.sin(u*1.35+ph*k)+A*.4*Math.sin(u*2.9-ph*1.7*k+1.3)+tl*(x-w/2);
+    s+="L"+x.toFixed(1)+" "+y.toFixed(1);
   }
-  return s.join("")+"L"+w+" "+(h+4)+"L0 "+(h+4)+"Z";
+  return s+"L"+w+" "+(h+4)+"L0 "+(h+4)+"Z";
 }
 function svFrame(now){
-  var vw,vr,dt,m,i,t,pgR,lt,tg,a,calm,pg,nm=[],A,r;
+  var vw,vr,dt,i,pg,r,rm=false,run,calm;
   SV.raf=0;if(!SV.on)return;
   SV.raf=requestAnimationFrame(svFrame);
   vw=$("#v-timer");if(!vw||!vw.classList.contains("on"))return;
-  dt=Math.min(.05,(now-(SV.lt||now))/1000);SV.lt=now;if(dt<=0)return;
-  vr=vw.getBoundingClientRect();if(vr.width<2)return;
-  var rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-  var run=ST.sw.run||ST.cd.run||ST.pm.run;
-  SV.ph+=dt*(rm?0:(run?2.2:1));
+  if(!SV.lt)SV.lt=now-16;
+  run=ST.sw.run||ST.cd.run||ST.pm.run;
+  calm=!run&&SV.en<.3&&Math.abs(SV.tt-SV.tl)<.002;
+  SV.fr++;if(calm&&SV.fr%2)return;          /* sakinken yarı hızda çiz: pil ve akıcılık */
+  dt=Math.max(.001,Math.min(.05,(now-SV.lt)/1000));SV.lt=now;
+  try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  /* hız ve genlik hedefe yumuşakça gider: başlat/durdur dalgada sıçrama yapmaz */
+  SV.spd+=((rm?0:(run?1.7:.7))-SV.spd)*Math.min(1,dt*2.2);
+  SV.ph+=dt*SV.spd;
   SV.tl+=(SV.tt-SV.tl)*Math.min(1,dt*6);
-  SV.en*=Math.pow(.18,dt);
-  MS.forEach(function(m,q){
-    var tg=svTarget(m),v=SV.vel[m],l=SV.lv[m],sp=m==="sw"&&Math.abs(tg-l)>.3;
-    /* yaylı yaklaşım: dakika dönünce (kronometre) sıvı sallanarak boşalır */
+  SV.enT*=Math.pow(.35,dt);SV.en+=(SV.enT-SV.en)*Math.min(1,dt*5);
+  var vm=0;
+  MS.forEach(function(m){
+    var tg=svTarget(m),v=SV.vel[m],l=SV.lv[m],sp=Math.abs(tg-l)>.3;
     v+=((tg-l)*(sp?55:90)-v*(sp?9:16))*dt;l+=v*dt;
-    if(Math.abs(v)>.25)SV.en=Math.min(26,SV.en+Math.abs(v)*dt*40);
-    SV.vel[m]=v;SV.lv[m]=l;
+    SV.vel[m]=v;SV.lv[m]=l;vm=Math.max(vm,Math.abs(v));
   });
-  pg=SV.pg;
-  for(i=0;i<pg.length;i++){
-    r=pg[i].page.getBoundingClientRect();
-    if(r.right<-40||r.left>innerWidth+40)continue;
-    var w=r.width,h=vr.height,top=vr.top-r.top,s=pg[i].svg,m=MS[i];
-    s.style.top=top+"px";s.style.height=h+"px";
-    var base=h*(1-SV.lv[m]),A=(rm?1.5:(run?4.5:3))+SV.en*.9+Math.min(14,Math.abs(SV.vel[m])*40);
-    pg[i].rc.setAttribute("width",w);pg[i].rc.setAttribute("height",h);
-    pg[i].w1.setAttribute("d",svWave(0,i,w,h,base,A,SV.ph+i,SV.tl,1));
-    pg[i].w2.setAttribute("d",svWave(0,i,w,h,base-7,A*1.25,SV.ph*.8+i+2,SV.tl*.9,-1));
+  if(vm>.25)SV.enT=Math.min(18,SV.enT+vm*dt*30);
+  var AT=(rm?1.5:(run?4.2:3))+SV.en*.8;
+  SV.A+=(AT-SV.A)*Math.min(1,dt*3);
+  if(SV.fr%6===0||!SV.vr){
+    vr=vw.getBoundingClientRect();SV.vr={t:vr.top,h:vr.height};
+    for(i=0;i<SV.pg.length;i++){pg=SV.pg[i];r=pg.page.getBoundingClientRect();
+      pg.vis=!(r.right<-40||r.left>innerWidth+40);pg.w=r.width;pg.top=SV.vr.t-r.top}
+  }
+  for(i=0;i<SV.pg.length;i++){
+    pg=SV.pg[i];if(!pg.vis||pg.w<2)continue;
+    var h=SV.vr.h,base=h*(1-SV.lv[MS[i]]);
+    if(pg.sw!==pg.w||pg.sh!==h){pg.sw=pg.w;pg.sh=h;pg.rc.setAttribute("width",pg.w);pg.rc.setAttribute("height",h);pg.svg.style.top=pg.top+"px";pg.svg.style.height=h+"px"}
+    else if(pg.st!==pg.top){pg.st=pg.top;pg.svg.style.top=pg.top+"px"}
+    pg.w1.setAttribute("d",svWave(pg.w,h,base,SV.A,SV.ph+i,SV.tl,1));
+    pg.w2.setAttribute("d",svWave(pg.w,h,base-9,SV.A*1.3,SV.ph*.8+i+2,SV.tl*.9,-1));
   }
 }
 function svTilt(e){
@@ -6926,11 +6934,11 @@ function svFit(){
 }
 var SVFT=0;
 function svFitR(){if(SVFT)return;SVFT=setTimeout(function(){SVFT=0;if(!SV.on)return;var t=$("#tswt"),w=$(".tw"),x=parseFloat(getComputedStyle(w).paddingLeft)||0,c=parseFloat(t.style.marginLeft)||0;if(Math.abs(-c-x)>.5){svFit()}},120)}
-function svKick(){SV.en=Math.min(26,SV.en+12)}
+function svKick(){SV.enT=Math.min(18,SV.enT+5)}
 function siviSw(on){
   var NS="http://www.w3.org/2000/svg";
   if(on&&!SV.on){
-    SV.on=1;SV.pg=[];SV.lt=0;
+    SV.on=1;SV.pg=[];SV.lt=0;SV.vr=null;
     $$("#tswt .swt-page").forEach(function(pg){
       var s=document.createElementNS(NS,"svg"),rc,w1,w2;
       s.setAttribute("class","vzink");s.setAttribute("aria-hidden","true");
