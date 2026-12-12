@@ -1024,6 +1024,13 @@ textarea.qfi{height:140px;resize:none}
 .qsgt b{font-weight:800}
 .qsgc{flex:none;font:600 13px/1 Inter,system-ui,sans-serif;color:#8a8782;font-variant-numeric:tabular-nums}
 .qrw .qlb{margin-top:26px}
+/* Kitap alanı: Kaynaklarım panelini seçim modunda açan düğme */
+.qbw{position:relative}
+.qbw .qfi{padding-right:60px}
+.qbs{position:absolute;right:6px;top:50%;margin-top:-20px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--fg);color:var(--bg);transition:transform .35s var(--sp)}
+.qbs:active{transform:scale(.9)}
+.qbs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qk.pk{z-index:14}
 /* Sorular: galeri */
 .qi{position:relative;display:block;width:100%;aspect-ratio:4/3;margin:0;padding:0;border-radius:18px;overflow:hidden;background:var(--surf2);box-shadow:0 6px 16px -8px rgba(17,17,17,.14);transition:transform .4s var(--sp)}
 .qi:active{transform:scale(.97)}
@@ -5324,7 +5331,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       </div></div>
       <div class="qpn"><div class="qpb">
         <h2 class="qh2">Detaylar<em>İsteğe bağlı</em></h2><p>İstersen boş geç, doğrudan Kaydet'e basabilirsin.</p>
-        <div class="qrw"><div><div class="qlb">Kitap</div><input class="qfi" id="qbook" type="text" placeholder="Örn. Çap Yayınları TYT Matematik" maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qsg"><div class="qsg" id="qsg" role="listbox" aria-label="Kayıtlı kaynaklar" hidden></div></div><div><div class="qlb">Sayfa</div><input class="qfi" id="qpage" type="text" inputmode="numeric" placeholder="Örn. 124" maxlength="6" autocomplete="off"></div></div>
+        <div class="qrw"><div><div class="qlb">Kitap</div><div class="qbw"><input class="qfi" id="qbook" type="text" placeholder="Örn. Çap Yayınları TYT Matematik" maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qsg"><button class="qbs" id="qbs" type="button" aria-label="Kaynaklarımdan seç" title="Kaynaklarımdan seç"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg></button></div><div class="qsg" id="qsg" role="listbox" aria-label="Kayıtlı kaynaklar" hidden></div></div><div><div class="qlb">Sayfa</div><input class="qfi" id="qpage" type="text" inputmode="numeric" placeholder="Örn. 124" maxlength="6" autocomplete="off"></div></div>
         <div class="qlb">Açıklama</div><textarea class="qfi" id="qnote" placeholder="Not ya da çözüm açıklaması" maxlength="2000"></textarea>
       </div></div>
     </div>
@@ -5335,7 +5342,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
   <div class="qk" id="qk" role="dialog" aria-modal="true" aria-label="Kaynaklarım">
     <div class="qkb" id="qkb"></div>
     <div class="qkp">
-      <div class="qkh"><div><h2>Kaynaklarım</h2><p id="qkn"></p></div><button class="qkx" id="qkx" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="qkh"><div><h2 id="qkh2">Kaynaklarım</h2><p id="qkn"></p></div><button class="qkx" id="qkx" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="qkl" id="qkl"></div>
     </div>
   </div>
@@ -8875,7 +8882,7 @@ function applyFilter(){
   $("#qcnt").textContent=ITEMS.length?(QT.length||UNS?n+" / "+ITEMS.length:ITEMS.length):"";
 }
 /* Kaynaklarım */
-var qkOn=false;
+var qkOn=false,qkPickOn=false;
 function sources(){
   var m={},a=[];
   ITEMS.forEach(function(it){
@@ -8897,14 +8904,23 @@ function qkFill(){
     if(ds.length)t.appendChild(el("small","",ds.slice(0,3).join(" · ")+(ds.length>3?" +"+(ds.length-3):"")));
     c.appendChild(el("b","",o.n));c.appendChild(el("small","","soru"));
     r.appendChild(i);r.appendChild(t);r.appendChild(c);
-    r.onclick=function(){qk(false);$("#qsi").value=o.name;applyFilter();$("#v-questions").scrollTop=0};
+    r.onclick=function(){
+      if(qkPickOn){ /* soru eklerken: seçilen kaynağın adı Kitap alanına yazılır */
+        var bi=$("#qbook");bi.value=o.name;if(Wz){Wz.book=o.name;wzRefresh()}
+        qk(false);var pg=$("#qpage");if(pg)setTimeout(function(){pg.focus()},120);return;
+      }
+      qk(false);$("#qsi").value=o.name;applyFilter();$("#v-questions").scrollTop=0};
     l.appendChild(r);
   });
   if(!a.length){var e=el("div","qke");e.appendChild(el("b","","Henüz kaynak yok"));e.appendChild(el("span","","Soru eklerken kitap adını yazarsan burada listelenir."));l.appendChild(e)}
   else if(ITEMS.length>tot)l.appendChild(el("div","qkf","Kaynağı girilmemiş "+(ITEMS.length-tot)+" soru daha var"));
   $("#qkn").textContent=a.length?a.length+" kaynak · "+tot+" soru":"Kaynak listesi boş";
 }
-function qk(on){qkOn=!!on;if(qkOn)qkFill();$("#qk").classList.toggle("on",qkOn)}
+function qk(on,pick){
+  qkOn=!!on;
+  if(qkOn){qkPickOn=!!pick;$("#qk").classList.toggle("pk",qkPickOn);$("#qkh2").textContent=qkPickOn?"Kaynak seç":"Kaynaklarım";qkFill()}
+  $("#qk").classList.toggle("on",qkOn);
+}
 
 function render(){
   selPrune();
@@ -9911,7 +9927,7 @@ $("#qsort").onclick=function(){
     a.onfinish=a.oncancel=function(){c.style.zIndex=""};n++;
   });
 };
-$("#qsrc").onclick=function(){qk(true)};$("#qkx").onclick=$("#qkb").onclick=function(){qk(false)};
+$("#qsrc").onclick=function(){qk(true)};$("#qbs").onclick=function(){var bi=$("#qbook");if(bi)bi.blur();qk(true,true)};$("#qkx").onclick=$("#qkb").onclick=function(){qk(false)};
 document.addEventListener("keydown",function(e){if(qkOn&&e.key==="Escape"){qk(false);e.preventDefault();e.stopImmediatePropagation()}},true);
 
 /* İndirme: tek soru -> resim dosyası, birden çok soru -> tek ZIP (sıkıştırmasız; harici kütüphane gerekmez). Telefon ve tablet aynı işlevi kullanır. */
