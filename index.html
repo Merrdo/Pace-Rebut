@@ -5214,6 +5214,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
     <section class="view" id="v-questions"><div class="qw">
       <div class="qh"><h1>Sorular<em id="qcnt"></em></h1>
         <div class="qa">
+          <button class="qb" id="qpdf" type="button"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 14h6M9 17.5h4"/></svg>PDF</button>
           <button class="qb" id="qtz" type="button"><svg viewBox="0 0 24 24"><path d="M12 3.5l8 4.2-8 4.2-8-4.2 8-4.2zM4 12l8 4.2 8-4.2M4 16.3l8 4.2 8-4.2"/></svg>Test</button>
           <button class="qb" id="qcam" type="button"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg>Fotoğraf çek</button>
           <button class="qb pr" id="qadd" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yükle</button>
@@ -18342,5 +18343,358 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 setTimeout(go,2500);
 })();
 </script>
+<style id="pdfcss">
+/* ===== PDF oluştur (tablet, tam ekran) ===== */
+.pdfp{position:fixed;inset:0;z-index:13;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(20px) scale(.985);transition:opacity .35s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+.pdfp.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.pdfp:not(.on){pointer-events:none}
+.pdh{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:calc(22px + env(safe-area-inset-top,0px)) 28px 14px}
+.pdh h1{font:800 46px/1.1 "Baloo 2",ui-rounded,system-ui,sans-serif;letter-spacing:-1px}
+.pdh p{margin-top:2px;font:600 15px Inter,system-ui,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+.pdb{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;padding:0 28px calc(22px + env(safe-area-inset-bottom,0px))}
+.pdl{min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px}
+.pdtl{flex:none;display:flex;align-items:center;gap:10px}
+.pdsr{flex:1;min-width:0;position:relative;display:flex;align-items:center;height:48px;border-radius:999px;background:var(--surf);box-shadow:0 6px 16px -8px rgba(17,17,17,.14)}
+.pdsr svg{position:absolute;left:16px;width:20px;height:20px;fill:none;stroke:var(--dim);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.pdsr input{width:100%;height:100%;padding:0 18px 0 44px;border:0;background:none;color:var(--fg);font:600 16px Inter,system-ui,sans-serif;outline:0;-webkit-user-select:text;user-select:text}
+.pdsb{flex:none;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:var(--surf);font:700 15px Inter,system-ui,sans-serif;box-shadow:0 6px 16px -8px rgba(17,17,17,.14);transition:transform .5s var(--sp),background .3s,color .3s}
+.pdsb:active{transform:scale(.95)}
+.pdsb.on{background:var(--fg);color:var(--bg)}
+.pdcr{flex:none;display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.pdcr::-webkit-scrollbar{display:none}
+.pdc{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:999px;background:var(--surf);font:700 14px Inter,system-ui,sans-serif;white-space:nowrap;transition:background .3s,color .3s,transform .4s var(--sp)}
+.pdc:active{transform:scale(.95)}
+.pdc i{width:9px;height:9px;border-radius:50%;background:var(--c,#cfcbc4)}
+.pdc.on{background:var(--fg);color:var(--bg)}
+.pdgw{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.pdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.pdg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pdi{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border-radius:16px;overflow:hidden;background:var(--surf2);box-shadow:0 6px 16px -8px rgba(17,17,17,.14);transition:transform .4s var(--sp);-webkit-user-select:none;user-select:none;touch-action:manipulation;content-visibility:auto;contain-intrinsic-size:auto 200px;-webkit-tap-highlight-color:transparent}
+.pdi[hidden]{display:none}
+.pdi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pdi::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 4px var(--fg);background:rgba(17,17,17,.1);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.pdi.sel{transform:scale(.94)}
+.pdi.sel::after{opacity:1}
+.pdd{position:absolute;left:8px;top:8px;z-index:1;max-width:calc(100% - 52px);height:22px;padding:0 9px;border-radius:11px;background:var(--c,#e9e6e0);color:#111;font:700 11px/22px Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdn{position:absolute;right:8px;top:8px;z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:inset 0 0 0 2px #111;color:#fff;font:800 13px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;transition:background .25s,transform .35s var(--sp)}
+.pdi.sel .pdn{background:#111;transform:scale(1.08)}
+.pdi:not(.sel) .pdn{font-size:0}
+.pdno{display:grid;place-items:center;gap:6px;padding:70px 20px;text-align:center;color:var(--dim)}
+.pdno b{font:800 20px "Baloo 2",system-ui,sans-serif;color:var(--fg)}
+.pdno[hidden]{display:none}
+.pdr{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:2px 2px 4px}
+.pdrc{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:0 0 4px}
+.pdk{flex:none;padding:12px 16px;border-radius:22px;background:var(--surf);box-shadow:0 6px 16px -8px rgba(17,17,17,.1)}
+.pdk h2{margin-bottom:8px;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.pdti{display:block;width:100%;height:42px;padding:0 16px;border:0;border-radius:14px;background:var(--surf2);color:var(--fg);font:700 16px Inter,system-ui,sans-serif;outline:0;-webkit-user-select:text;user-select:text}
+.pdti:focus{box-shadow:inset 0 0 0 2px var(--fg)}
+.pdsg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pdsg.two{grid-template-columns:repeat(2,1fr)}
+.pdo{display:grid;justify-items:center;align-content:center;gap:6px;padding:9px 6px 8px;border-radius:16px;background:var(--surf2);font:700 13px Inter,system-ui,sans-serif;transition:background .3s,color .3s,transform .4s var(--sp)}
+.pdo:active{transform:scale(.95)}
+.pdo.on{background:var(--fg);color:var(--bg)}
+.pdo svg{width:28px;height:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.pdo.tx{padding:12px 6px}
+.pdrw{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px}
+.pdrw+.pdrw{border-top:1px solid color-mix(in srgb,var(--fg) 8%,transparent)}
+.pdrw b{display:block;font:700 15px Inter,system-ui,sans-serif}
+.pdrw small{display:block;margin-top:2px;font:500 12.5px Inter,system-ui,sans-serif;color:var(--dim)}
+.pdsw{flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:var(--surf2);transition:background .3s}
+.pdsw i{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--fg);transition:transform .45s var(--sp),background .3s}
+.pdsw.on{background:var(--fg)}
+.pdsw.on i{transform:translateX(20px);background:var(--bg)}
+.pdf{flex:none;padding:14px 16px 16px;border-radius:22px;background:var(--surf);box-shadow:0 10px 30px -12px rgba(17,17,17,.25)}
+.pdsm{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pdsm b{font:800 24px/1 "Baloo 2",system-ui,sans-serif}
+.pdsm span{font:600 13px Inter,system-ui,sans-serif;color:var(--dim);text-align:right}
+.pdgo{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:999px;background:var(--fg);color:var(--bg);font:800 17px Inter,system-ui,sans-serif;overflow:hidden;isolation:isolate;transition:transform .5s var(--sp),opacity .3s}
+.pdgo:active{transform:scale(.97)}
+.pdgo:disabled{opacity:.35;pointer-events:none}
+.pdgo::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(127,127,127,.45);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .3s var(--ease)}
+.pdgo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pdrs{display:none;margin-top:12px;padding:12px;border-radius:16px;background:var(--surf2)}
+.pdrs.on{display:block}
+.pdrs p{margin-bottom:10px;font:700 14px Inter,system-ui,sans-serif;word-break:break-all}
+.pdrs p small{display:block;margin-top:2px;font-weight:500;color:var(--dim)}
+.pdra{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.pdra button{height:42px;border-radius:999px;background:var(--surf);font:700 14px Inter,system-ui,sans-serif;transition:transform .4s var(--sp)}
+.pdra button:active{transform:scale(.95)}
+.pdra button.pr{background:var(--fg);color:var(--bg)}
+.pdra button[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.pdfp{transition-duration:.01s!important}}
+</style>
+<div class="pdfp" id="pdfp" role="dialog" aria-modal="true" aria-label="PDF oluştur" aria-hidden="true">
+  <header class="pdh"><div><h1>PDF oluştur</h1><p id="pdsub"></p></div><button class="qb" id="pdclose" type="button">Kapat</button></header>
+  <div class="pdb">
+    <section class="pdl">
+      <div class="pdtl">
+        <label class="pdsr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="pdq" type="text" placeholder="Kaynak veya ders ara…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Soru ara" maxlength="80"></label>
+        <button class="pdsb" id="pdun" type="button" aria-pressed="false">Çözülmeyenler</button>
+        <button class="pdsb" id="pdall" type="button">Görünenleri seç</button>
+      </div>
+      <div class="pdcr" id="pdcr" role="toolbar" aria-label="Ders filtresi"></div>
+      <div class="pdgw" id="pdgw"><div class="pdg" id="pdg"></div><div class="pdno" id="pdno" hidden><b>Eşleşen soru yok</b><span>Başka bir kaynak veya ders adı dene.</span></div></div>
+    </section>
+    <aside class="pdr" aria-label="PDF ayarları">
+      <div class="pdrc">
+      <div class="pdk"><h2>Başlık</h2><input class="pdti" id="pdti" type="text" maxlength="60" placeholder="Sorular" autocomplete="off" aria-label="PDF başlığı"></div>
+      <div class="pdk"><h2>Sayfa başına soru</h2><div class="pdsg" id="pdper">
+        <button type="button" class="pdo" data-v="1"><svg viewBox="0 0 34 44"><rect x="3" y="3" width="28" height="38" rx="3"/><rect x="8" y="11" width="18" height="24" rx="1.5"/></svg>1 soru</button>
+        <button type="button" class="pdo" data-v="2"><svg viewBox="0 0 34 44"><rect x="3" y="3" width="28" height="38" rx="3"/><rect x="8" y="9" width="18" height="12" rx="1.5"/><rect x="8" y="24" width="18" height="12" rx="1.5"/></svg>2 soru</button>
+        <button type="button" class="pdo" data-v="4"><svg viewBox="0 0 34 44"><rect x="3" y="3" width="28" height="38" rx="3"/><rect x="7" y="9" width="9" height="12" rx="1.5"/><rect x="18" y="9" width="9" height="12" rx="1.5"/><rect x="7" y="24" width="9" height="12" rx="1.5"/><rect x="18" y="24" width="9" height="12" rx="1.5"/></svg>4 soru</button>
+      </div></div>
+      <div class="pdk"><h2>İçerik</h2>
+        <div class="pdrw"><div><b>Soru numarası</b></div><button type="button" class="pdsw" data-t="num" role="switch" aria-label="Soru numarası"><i></i></button></div>
+        <div class="pdrw"><div><b>Ders ve kaynak etiketi</b><small>Ders, kitap ve sayfa bilgisi</small></div><button type="button" class="pdsw" data-t="lab" role="switch" aria-label="Ders ve kaynak etiketi"><i></i></button></div>
+        <div class="pdrw"><div><b>Cevap anahtarı</b><small>Son sayfada, cevabı girilmiş sorular</small></div><button type="button" class="pdsw" data-t="ans" role="switch" aria-label="Cevap anahtarı"><i></i></button></div>
+      </div>
+      <div class="pdk"><h2>Sıralama</h2><div class="pdsg two" id="pdord">
+        <button type="button" class="pdo tx" data-v="pick">Seçtiğim sıra</button>
+        <button type="button" class="pdo tx" data-v="date">Eklenme tarihi</button>
+      </div></div>
+      </div>
+      <div class="pdf">
+        <div class="pdsm"><b id="pdn">0 soru</b><span id="pdpg"></span></div>
+        <button class="pdgo" id="pdgo" type="button" disabled><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 14h6M9 17.5h4"/></svg><span id="pdgot">PDF oluştur</span></button>
+        <div class="pdrs" id="pdrs"><p id="pdrn"></p><div class="pdra"><button type="button" id="pdopen">Aç</button><button type="button" id="pdshare" hidden>Paylaş</button><button type="button" class="pr" id="pddl">İndir</button></div></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script id="pdfx">
+/* PDF oluştur: eklenen sorulardan seçilenleri A4 PDF'e dönüştürür. Tamamen cihazda çalışır (dış kütüphane yok).
+   Her sayfa tuvalde çizilip JPEG olarak PDF'e gömülür; Türkçe karakterler ve cevap metinleri bu sayede sorunsuz görünür. */
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var pg=$("#pdfp");if(!pg)return;
+var S={sel:[],q:"",ders:"",uns:false,per:2,num:true,lab:true,ans:true,order:"pick",title:"Sorular",gen:0,busy:false,res:null};
+try{var sv=JSON.parse(localStorage.getItem("dd-pdf")||"{}");
+  if([1,2,4].indexOf(sv.per)>=0)S.per=sv.per;
+  ["num","lab","ans"].forEach(function(k){if(typeof sv[k]==="boolean")S[k]=sv[k]});
+  if(sv.order==="date")S.order="date";
+  if(typeof sv.title==="string")S.title=sv.title.slice(0,60)}catch(e){}
+function save(){try{localStorage.setItem("dd-pdf",JSON.stringify({per:S.per,num:S.num,lab:S.lab,ans:S.ans,order:S.order,title:S.title}))}catch(e){}}
+function norm(t){return String(t==null?"":t).toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim()}
+function items(){return window.ddQ&&ddQ.items?ddQ.items():[]}
+function byId(id){return items().filter(function(x){return x.id===id})[0]}
+function dersKey(it){return it.ders?(it.g?it.g+" · ":"")+it.ders:""}
+function plural(n){return n+" soru"}
+
+var URLS=[],TILES={};
+function build(){
+  URLS.forEach(function(u){URL.revokeObjectURL(u)});URLS=[];TILES={};
+  var g=$("#pdg");g.innerHTML="";
+  var all=items(),seen={},chips=[];
+  all.forEach(function(it){
+    var u=URL.createObjectURL(it.thumb||it.blob);URLS.push(u);
+    var b=document.createElement("button");b.type="button";b.className="pdi";b.dataset.id=it.id;b.setAttribute("aria-label","Soru");
+    var im=document.createElement("img");im.src=u;im.alt="";im.decoding="async";im.draggable=false;b.appendChild(im);
+    var k=dersKey(it);
+    if(k){var d=document.createElement("span");d.className="pdd";d.style.setProperty("--c",ddQ.lcol(it));d.textContent=k;b.appendChild(d);
+      if(!seen[k]){seen[k]=1;chips.push({k:k,c:ddQ.lcol(it)})}}
+    var n=document.createElement("span");n.className="pdn";b.appendChild(n);
+    b.onclick=function(){toggle(it.id)};
+    g.appendChild(b);TILES[it.id]=b;
+  });
+  chips.sort(function(a,b){return a.k.localeCompare(b.k,"tr")});
+  var h='<button type="button" class="pdc on" data-k="">Tümü</button>';
+  chips.forEach(function(c){h+='<button type="button" class="pdc" data-k="'+c.k.replace(/"/g,"&quot;")+'"><i style="--c:'+c.c+'"></i>'+c.k.replace(/</g,"&lt;")+'</button>'});
+  $("#pdcr").innerHTML=h;$("#pdcr").style.display=chips.length?"":"none";
+}
+function visible(it){
+  if(S.uns&&it.solved)return false;
+  if(S.ders&&dersKey(it)!==S.ders)return false;
+  if(S.q){var h=norm([it.g,it.ders,it.book,it.page?"sayfa "+it.page:"",it.note].join(" "));var t=norm(S.q).split(" ");for(var i=0;i<t.length;i++)if(h.indexOf(t[i])<0)return false}
+  return true;
+}
+function toggle(id){var i=S.sel.indexOf(id);if(i>=0)S.sel.splice(i,1);else S.sel.push(id);ui();clearRes()}
+function filt(){
+  var vis=0;
+  items().forEach(function(it){var t=TILES[it.id];if(!t)return;var v=visible(it);t.hidden=!v;if(v)vis++});
+  $("#pdno").hidden=vis>0||!items().length;
+  var all=visibleIds();$("#pdall").textContent=all.length&&all.every(function(id){return S.sel.indexOf(id)>=0})?"Görünenleri bırak":"Görünenleri seç";
+}
+function visibleIds(){return items().filter(visible).map(function(x){return x.id})}
+function ordered(){
+  var l=S.sel.map(byId).filter(Boolean);
+  if(S.order==="date")l.sort(function(a,b){return(a.ts||0)-(b.ts||0)});
+  return l;
+}
+function pages(n){return Math.ceil(n/S.per)}
+function ui(){
+  S.sel=S.sel.filter(function(id){return!!byId(id)});
+  var n=S.sel.length;
+  S.sel.forEach(function(id,i){var t=TILES[id];if(t){t.classList.add("sel");t.querySelector(".pdn").textContent=S.order==="pick"?i+1:"✓"}});
+  items().forEach(function(it){if(S.sel.indexOf(it.id)<0){var t=TILES[it.id];if(t){t.classList.remove("sel");t.querySelector(".pdn").textContent=""}}});
+  $("#pdn").textContent=plural(n);
+  var ex=S.ans&&ordered().some(function(x){return x.ans})?" + cevap anahtarı":"";
+  $("#pdpg").textContent=n?pages(n)+" sayfa"+ex:"Soru seçilmedi";
+  $("#pdsub").textContent=items().length?items().length+" soru arasından seç":"Henüz soru yok";
+  $("#pdgo").disabled=!n||S.busy;
+  [].forEach.call(document.querySelectorAll("#pdper .pdo"),function(b){b.classList.toggle("on",+b.dataset.v===S.per)});
+  [].forEach.call(document.querySelectorAll("#pdord .pdo"),function(b){b.classList.toggle("on",b.dataset.v===S.order)});
+  [].forEach.call(document.querySelectorAll(".pdsw"),function(b){var on=!!S[b.dataset.t];b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});
+  filt();
+}
+function clearRes(){if(S.res){S.res=null;$("#pdrs").classList.remove("on")}}
+
+/* Açma / kapama */
+function openP(){
+  if(!items().length){try{ddQ.toast("Henüz soru yok")}catch(e){}return}
+  S.sel=[];S.q="";S.ders="";S.uns=false;S.res=null;$("#pdq").value="";$("#pdti").value=S.title;
+  $("#pdun").classList.remove("on");$("#pdun").setAttribute("aria-pressed","false");
+  $("#pdrs").classList.remove("on");setGo(0,"PDF oluştur");
+  build();ui();$("#pdgw").scrollTop=0;
+  pg.classList.add("on");pg.setAttribute("aria-hidden","false");
+}
+function closeP(){
+  S.gen++;S.busy=false;pg.classList.remove("on");pg.setAttribute("aria-hidden","true");
+  setTimeout(function(){if(!pg.classList.contains("on")){URLS.forEach(function(u){URL.revokeObjectURL(u)});URLS=[];TILES={};$("#pdg").innerHTML="";if(S.res&&S.res.url){URL.revokeObjectURL(S.res.url)}S.res=null}},700);
+}
+function setGo(p,t){var b=$("#pdgo");b.style.setProperty("--p",p);$("#pdgot").textContent=t}
+
+$("#qpdf").onclick=openP;
+$("#pdclose").onclick=closeP;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&pg.classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();closeP()}},true);
+$("#pdq").addEventListener("input",function(){S.q=this.value;filt()});
+$("#pdun").onclick=function(){S.uns=!S.uns;this.classList.toggle("on",S.uns);this.setAttribute("aria-pressed",S.uns);filt()};
+$("#pdall").onclick=function(){
+  var v=visibleIds(),all=v.length&&v.every(function(id){return S.sel.indexOf(id)>=0});
+  if(all)S.sel=S.sel.filter(function(id){return v.indexOf(id)<0});
+  else v.forEach(function(id){if(S.sel.indexOf(id)<0)S.sel.push(id)});
+  ui();clearRes();
+};
+$("#pdcr").addEventListener("click",function(e){var b=e.target.closest(".pdc");if(!b)return;S.ders=b.dataset.k;[].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)});filt()});
+$("#pdper").addEventListener("click",function(e){var b=e.target.closest(".pdo");if(!b)return;S.per=+b.dataset.v;save();ui();clearRes()});
+$("#pdord").addEventListener("click",function(e){var b=e.target.closest(".pdo");if(!b)return;S.order=b.dataset.v;save();ui();clearRes()});
+document.querySelector(".pdr").addEventListener("click",function(e){var b=e.target.closest(".pdsw");if(!b)return;S[b.dataset.t]=!S[b.dataset.t];save();ui();clearRes()});
+$("#pdti").addEventListener("input",function(){S.title=this.value;save();clearRes()});
+
+/* ===== Sayfa çizimi (A4, 200 dpi) ===== */
+var PW=1654,PH=2339,M=110,HY=150;
+function mk(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function ell(ctx,t,w){t=String(t);if(ctx.measureText(t).width<=w)return t;while(t.length>1&&ctx.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"}
+function loadImg(it){return new Promise(function(res){
+  var b=it.blob||it.thumb,u=URL.createObjectURL(b),im=new Image();
+  im.onload=function(){URL.revokeObjectURL(u);res(im)};im.onerror=function(){URL.revokeObjectURL(u);res(null)};im.src=u;
+})}
+function header(ctx,title,no,total){
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,PW,PH);
+  ctx.textBaseline="alphabetic";ctx.fillStyle="#111";ctx.font='800 42px "Baloo 2",Inter,system-ui,sans-serif';ctx.textAlign="left";
+  ctx.fillText(ell(ctx,title,PW-2*M-200),M,92);
+  ctx.fillStyle="#8a8782";ctx.font='600 26px Inter,system-ui,sans-serif';ctx.textAlign="right";ctx.fillText(no+" / "+total,PW-M,90);
+  ctx.strokeStyle="#e4e1db";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(M,118);ctx.lineTo(PW-M,118);ctx.stroke();
+  ctx.textAlign="left";
+}
+function labelOf(it){
+  var p=[];if(it.ders)p.push(dersKey(it));if(it.book)p.push(it.book);if(it.page)p.push("Sayfa "+it.page);
+  return p.join("  ·  ");
+}
+function drawQuestions(ctx,list,start,title,no,total){
+  header(ctx,title,no,total);
+  var per=S.per,cols=per===4?2:1,rows=per===1?1:2,gap=64,ax=M,ay=HY,aw=PW-2*M,ah=PH-ay-M;
+  var cw=(aw-gap*(cols-1))/cols,ch=(ah-gap*(rows-1))/rows,LH=(S.num||S.lab)?64:0,fs=per===4?24:28;
+  return Promise.all(list.slice(start,start+per).map(loadImg)).then(function(ims){
+    ims.forEach(function(im,k){
+      var it=list[start+k],c=k%cols,r=Math.floor(k/cols),x=ax+c*(cw+gap),y=ay+r*(ch+gap),tx=x;
+      if(S.num){
+        ctx.fillStyle="#111";ctx.beginPath();ctx.arc(x+24,y+26,24,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle="#fff";ctx.font='800 '+(start+k+1>99?20:26)+'px Inter,system-ui,sans-serif';ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(start+k+1),x+24,y+27);
+        tx=x+64;
+      }
+      if(S.lab){
+        var t=labelOf(it);
+        if(t){ctx.fillStyle="#55524d";ctx.font='700 '+fs+'px Inter,system-ui,sans-serif';ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(ell(ctx,t,x+cw-tx),tx,y+27)}
+      }
+      ctx.textBaseline="alphabetic";ctx.textAlign="left";
+      if(!im)return;
+      var bx=x,by=y+LH,bw=cw,bh=ch-LH,s=Math.min(bw/im.naturalWidth,bh/im.naturalHeight,2),w=im.naturalWidth*s,h=im.naturalHeight*s,ix=bx+(bw-w)/2,iy=by;
+      ctx.imageSmoothingQuality="high";ctx.drawImage(im,ix,iy,w,h);
+      ctx.strokeStyle="#e4e1db";ctx.lineWidth=2;ctx.strokeRect(ix,iy,w,h);
+    });
+  });
+}
+function drawAnswers(ctx,list,start,rowsPer,no,total){
+  header(ctx,"Cevap anahtarı",no,total);
+  var cols=3,cw=(PW-2*M)/cols,RH=70,y0=HY+10;
+  list.slice(start,start+rowsPer*cols).forEach(function(it,k){
+    var c=Math.floor(k/rowsPer),r=k%rowsPer,x=M+c*cw,y=y0+r*RH+RH/2,n=start+k+1;
+    ctx.textBaseline="middle";ctx.textAlign="left";
+    ctx.fillStyle="#8a8782";ctx.font='700 26px Inter,system-ui,sans-serif';ctx.fillText(String(n),x,y);
+    ctx.fillStyle=it.ans?"#111":"#c4c0b8";ctx.font='800 30px Inter,system-ui,sans-serif';ctx.fillText(ell(ctx,it.ans?String(it.ans):"—",cw-120),x+70,y);
+    ctx.strokeStyle="#eeece7";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y+RH/2);ctx.lineTo(x+cw-36,y+RH/2);ctx.stroke();
+  });
+  ctx.textBaseline="alphabetic";
+}
+function jpeg(cv){return new Promise(function(res,rej){cv.toBlob(function(b){if(!b){rej(new Error("jpeg"));return}b.arrayBuffer().then(function(a){res(new Uint8Array(a))},rej)},"image/jpeg",.9)})}
+
+/* ===== PDF yazıcı ===== */
+function buildPdf(jpgs,title){
+  var enc=new TextEncoder(),chunks=[],len=0,offs=[],n=jpgs.length;
+  function w(x){var b=typeof x==="string"?enc.encode(x):x;chunks.push(b);len+=b.length}
+  function ob(id,head,stream){offs[id]=len;w(id+" 0 obj\n"+head);if(stream){w("\nstream\n");w(stream);w("\nendstream")}w("\nendobj\n")}
+  var MW=595.28,MH=841.89,kids=[];
+  w(new Uint8Array([37,80,68,70,45,49,46,52,10,37,226,227,207,211,10]));
+  var hex="FEFF";for(var i=0;i<title.length;i++)hex+=("000"+title.charCodeAt(i).toString(16)).slice(-4);
+  ob(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  for(i=0;i<n;i++)kids.push((4+3*i)+" 0 R");
+  ob(2,"<< /Type /Pages /Count "+n+" /Kids ["+kids.join(" ")+"] >>");
+  ob(3,"<< /Title <"+hex+"> /Producer (Pace) >>");
+  for(i=0;i<n;i++){
+    var p=4+3*i,cs="q "+MW+" 0 0 "+MH+" 0 0 cm /Im0 Do Q";
+    ob(p,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+MW+" "+MH+"] /Resources << /XObject << /Im0 "+(p+2)+" 0 R >> >> /Contents "+(p+1)+" 0 R >>");
+    ob(p+1,"<< /Length "+cs.length+" >>",cs);
+    ob(p+2,"<< /Type /XObject /Subtype /Image /Width "+PW+" /Height "+PH+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpgs[i].length+" >>",jpgs[i]);
+  }
+  var xo=len,tot=4+3*n;
+  var x="xref\n0 "+tot+"\n0000000000 65535 f \n";
+  for(i=1;i<tot;i++)x+=("0000000000"+offs[i]).slice(-10)+" 00000 n \n";
+  w(x+"trailer\n<< /Size "+tot+" /Root 1 0 R /Info 3 0 R >>\nstartxref\n"+xo+"\n%%EOF\n");
+  return new Blob(chunks,{type:"application/pdf"});
+}
+function slug(t){return norm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"sorular"}
+function fsize(b){return b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB"}
+
+$("#pdgo").onclick=function(){
+  if(S.busy||!S.sel.length)return;
+  var list=ordered(),title=(S.title||"").trim(),tk=++S.gen,nq=pages(list.length);
+  var hasAns=S.ans&&list.some(function(x){return x.ans}),rowsPer=Math.floor((PH-HY-10-M)/70),na=hasAns?Math.ceil(list.length/(rowsPer*3)):0,total=nq+na;
+  S.busy=true;clearRes();ui();setGo(0,"Hazırlanıyor…");
+  try{document.fonts&&document.fonts.load&&Promise.all([document.fonts.load('800 42px "Baloo 2"'),document.fonts.load('700 26px Inter'),document.fonts.load('800 30px Inter')]).catch(function(){})}catch(e){}
+  var cv=mk(PW,PH),ctx=cv.getContext("2d"),jp=[],i=0;
+  function step(){
+    if(tk!==S.gen)return Promise.reject("iptal");
+    if(i>=total)return Promise.resolve();
+    var draw=i<nq?drawQuestions(ctx,list,i*S.per,title,i+1,total):Promise.resolve(drawAnswers(ctx,list,(i-nq)*rowsPer*3,rowsPer,i+1,total));
+    return draw.then(function(){return jpeg(cv)}).then(function(b){
+      jp.push(b);i++;setGo(i/total*.9,"Sayfa "+i+" / "+total);
+      return new Promise(function(r){setTimeout(r,0)}).then(step);
+    });
+  }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).catch(function(){}).then(step).then(function(){
+    var blob=buildPdf(jp,title||"Sorular"),name=slug(title||"Sorular")+"-"+new Date().toISOString().slice(0,10)+".pdf";
+    S.busy=false;setGo(0,"PDF oluştur");
+    var url=URL.createObjectURL(blob),file=null;
+    try{file=new File([blob],name,{type:"application/pdf"})}catch(e){}
+    S.res={url:url,name:name,blob:blob,file:file};
+    $("#pdrn").innerHTML=name.replace(/</g,"&lt;")+"<small>"+total+" sayfa · "+fsize(blob.size)+"</small>";
+    $("#pdshare").hidden=!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+    $("#pdrs").classList.add("on");ui();
+  },function(err){
+    S.busy=false;setGo(0,"PDF oluştur");ui();
+    if(err!=="iptal"){try{ddQ.toast("PDF oluşturulamadı")}catch(e){}}
+  });
+};
+function dl(){
+  var r=S.res;if(!r)return;
+  var a=document.createElement("a");a.href=r.url;a.download=r.name;document.body.appendChild(a);a.click();a.remove();
+}
+$("#pddl").onclick=dl;
+$("#pdopen").onclick=function(){if(S.res)window.open(S.res.url,"_blank")};
+$("#pdshare").onclick=function(){if(S.res&&S.res.file)navigator.share({files:[S.res.file],title:S.res.name}).catch(function(){})};
+})();
+</script>
+
 </body>
 </html>
