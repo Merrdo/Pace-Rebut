@@ -4084,6 +4084,43 @@ html.vz-nokta .tswt .swt-page{overflow:visible}
 #vzp .vzdp{display:flex;color:var(--fg)}
 @media (prefers-reduced-motion:reduce){.dmx circle{transition-duration:.01s!important;transition-delay:0s!important}.dmx.dmn{animation:none}}
 </style>
+<style id="vzi-css">
+/* ===== Mürekkep görünümü: zemin mürekkeple dolar / boşalır, rakamlar sıvının sınırında ters renge döner (mix-blend-mode:difference) ===== */
+html.vz-sivi{--vzi:#15171c;--vzp:#f4f2ee}
+html[data-theme=dark].vz-sivi{--vzi:#efece4;--vzp:#000}
+html.vz-sivi .pmp[data-ph="1"]{--vzi:#0c3f46}
+html.vz-sivi .pmp[data-ph="2"]{--vzi:#2d2160}
+html[data-theme=dark].vz-sivi .pmp[data-ph="1"]{--vzi:#c3e8de}
+html[data-theme=dark].vz-sivi .pmp[data-ph="2"]{--vzi:#d9d0f7}
+.vzink{display:none}
+html.vz-sivi .vzink{display:block;position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+html.vz-sivi .vzink .vzb{fill:var(--bg)}
+html.vz-sivi .vzink path{fill:var(--vzi);transition:fill 1.2s var(--ease)}
+html.vz-sivi .vzink .vzw2{opacity:.34}
+html.vz-sivi .tswt{overflow-x:clip;overflow-y:visible;--swt-ink:#fff;--swt-accent:#fff}
+html.vz-sivi .tswt .swt-page{position:relative;overflow:visible}
+html.vz-sivi .tswt .swt-nav{mix-blend-mode:difference}
+html.vz-sivi .tswt .swt-nav button{color:#fff}
+html.vz-sivi .swt-page>.clk,html.vz-sivi .swt-page>.ts,html.vz-sivi .swt-page>.fold{mix-blend-mode:difference;color:#fff}
+html.vz-sivi .clk i{color:#fff;opacity:.6}
+html.vz-sivi .ts,html.vz-sivi .pmp .ts{color:#fff}
+html.vz-sivi .pdots i{background:rgba(255,255,255,.28)}
+html.vz-sivi .pdots i.on,html.vz-sivi .pdots i.cur{background:#fff}
+html.vz-sivi .chip{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+html.vz-sivi .chip.on{background:#fff;color:#000;box-shadow:none}
+html.vz-sivi .tctl{mix-blend-mode:difference}
+html.vz-sivi .cb,html.vz-sivi .cb.main{background:#fff;color:#000}
+html.vz-sivi .cb.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+html.vz-sivi .cb.main svg{stroke:#000}
+html.vz-sivi .cb.main .i-g{fill:#000}
+/* Seçim kartı önizlemesi */
+#vzp .vzsv{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--surf2);--vzi:#15171c}
+html[data-theme=dark] #vzp .vzsv{--vzi:#efece4}
+#vzp .vzsv svg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden}
+#vzp .vzsv svg path{fill:var(--vzi)}
+#vzp .vzsv svg .vzw2{opacity:.34}
+#vzp .vzsv b{z-index:2;color:#fff;mix-blend-mode:difference}
+</style>
 <style id="dm-css">
 /* ===== Veri yönetimi: tablet listesi + panel, telefon sayfası + alt panel (ortak içerik: .dmx-*) ===== */
 /* Tablet: Ayarlar > Veri yönetimi tek, sade bir liste */
@@ -5485,6 +5522,10 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
         <div class="vzpv vzdt"><div class="vzdp" id="vzdp"></div></div>
         <div class="vzt"><div><b>Nokta</b><small>Rakamlar küçük noktalardan oluşur; her değişimde noktalar dalga gibi yanıp söner.</small></div><i class="vzk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
       </button>
+      <button class="vzc" type="button" role="radio" aria-checked="false" data-v="sivi" style="--i:4">
+        <div class="vzpv vzsv"><svg id="vzsvs" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true"></svg><b>24:36</b></div>
+        <div class="vzt"><div><b>Mürekkep</b><small>Zemin mürekkeple dolar ya da boşalır; rakamlar sıvının sınırını geçtikçe ters renge döner. Telefonu eğince yüzey de eğilir.</small></div><i class="vzk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+      </button>
     </div>
   </div></div>
 </section>
@@ -6764,7 +6805,7 @@ if(ST.pm.run&&el(ST.pm)>=ST.pm.cd)pfin(ST.pm,true);
 wk();sync();paint();ctlPoke();setInterval(tick,40);
 
 /* ===== Süre > Hub > Görünüm: sayaç görünümü seçme sayfası =====
-   Görünümler: "classic" (eski) ve "nokta" (nokta matris rakamlar). Yeni görünüm eklemek için #vzl içine data-v="ad" olan bir .vzc kartı ekle;
+   Görünümler: "classic" (eski), "nokta" (nokta matris rakamlar) ve "sivi" (mürekkep). Yeni görünüm eklemek için #vzl içine data-v="ad" olan bir .vzc kartı ekle;
    seçilince <html> öğesine "vz-ad" sınıfı verilir, seçim "dd-vz" anahtarında saklanır. */
 var VZD;
 (function(){
@@ -6819,6 +6860,107 @@ function dmOff(){
   for(var m in DS){if(DS[m].a)DS[m].a.svg.remove();if(DS[m].b)DS[m].b.svg.remove()}
   DS={};
 }
+/* ---- Mürekkep görünümü: her sayfada tam ekran bir sıvı katmanı; seviye sayaçtan, yüzey yaylı fizikten ve telefonun eğiminden gelir ---- */
+var SV={on:0,raf:0,pg:[],lv:{sw:.04,cd:.93,pm:.93},vel:{sw:0,cd:0,pm:0},en:0,ph:0,tl:0,tt:0,lt:0,ori:0};
+function svTarget(m){
+  var t=ST[m],e,r;
+  if(m==="sw"){e=el(t)/1000;return .04+.9*((e%60)/60)}
+  if(t.done)return .0;
+  r=Math.max(0,Math.min(1,(t.cd-el(t))/t.cd));return .93*r;
+}
+function svWave(p,i,w,h,base,A,ph,tl,k){
+  var s=[],x,y,n=Math.max(8,Math.ceil(w/18)),st=w/n,j;
+  for(j=0;j<=n;j++){
+    x=j*st;
+    y=base+A*Math.sin(x/w*6.2832*1.35+ph*k)+A*.45*Math.sin(x/w*6.2832*2.9-ph*1.7*k+1.3)+tl*(x-w/2);
+    s.push((j?"L":"M")+x.toFixed(1)+" "+y.toFixed(1));
+  }
+  return s.join("")+"L"+w+" "+(h+4)+"L0 "+(h+4)+"Z";
+}
+function svFrame(now){
+  var vw,vr,dt,m,i,t,pgR,lt,tg,a,calm,pg,nm=[],A,r;
+  SV.raf=0;if(!SV.on)return;
+  SV.raf=requestAnimationFrame(svFrame);
+  vw=$("#v-timer");if(!vw||!vw.classList.contains("on"))return;
+  dt=Math.min(.05,(now-(SV.lt||now))/1000);SV.lt=now;if(dt<=0)return;
+  vr=vw.getBoundingClientRect();if(vr.width<2)return;
+  var rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  var run=ST.sw.run||ST.cd.run||ST.pm.run;
+  SV.ph+=dt*(rm?0:(run?2.2:1));
+  SV.tl+=(SV.tt-SV.tl)*Math.min(1,dt*6);
+  SV.en*=Math.pow(.18,dt);
+  MS.forEach(function(m,q){
+    var tg=svTarget(m),v=SV.vel[m],l=SV.lv[m],sp=m==="sw"&&Math.abs(tg-l)>.3;
+    /* yaylı yaklaşım: dakika dönünce (kronometre) sıvı sallanarak boşalır */
+    v+=((tg-l)*(sp?55:90)-v*(sp?9:16))*dt;l+=v*dt;
+    if(Math.abs(v)>.25)SV.en=Math.min(26,SV.en+Math.abs(v)*dt*40);
+    SV.vel[m]=v;SV.lv[m]=l;
+  });
+  pg=SV.pg;
+  for(i=0;i<pg.length;i++){
+    r=pg[i].page.getBoundingClientRect();
+    if(r.right<-40||r.left>innerWidth+40)continue;
+    var w=r.width,h=vr.height,top=vr.top-r.top,s=pg[i].svg,m=MS[i];
+    s.style.top=top+"px";s.style.height=h+"px";
+    var base=h*(1-SV.lv[m]),A=(rm?1.5:(run?4.5:3))+SV.en*.9+Math.min(14,Math.abs(SV.vel[m])*40);
+    pg[i].rc.setAttribute("width",w);pg[i].rc.setAttribute("height",h);
+    pg[i].w1.setAttribute("d",svWave(0,i,w,h,base,A,SV.ph+i,SV.tl,1));
+    pg[i].w2.setAttribute("d",svWave(0,i,w,h,base-7,A*1.25,SV.ph*.8+i+2,SV.tl*.9,-1));
+  }
+}
+function svTilt(e){
+  var a=0,g=e.gamma,b=e.beta,t;
+  try{a=(screen.orientation&&screen.orientation.angle)||window.orientation||0}catch(x){}
+  a=((a%360)+360)%360;
+  t=a===90?-b:a===270?b:a===180?-g:g;
+  if(typeof t!=="number"||isNaN(t))return;
+  SV.tt=Math.max(-1,Math.min(1,t/40))*.16;
+}
+/* .tw'nin yan boşluğu kadar genişlet: sıvı kenardan kenara dolsun (sayfa içeriği yine ortada kalır) */
+function svFit(){
+  var t=$("#tswt"),w=$(".tw"),x;if(!SV.on||!t||!w)return;
+  t.style.margin="";t.style.width="";x=parseFloat(getComputedStyle(w).paddingLeft)||0;
+  if(x>0){t.style.marginLeft=t.style.marginRight="-"+x+"px";t.style.width="calc(100% + "+(2*x)+"px)"}
+  else{t.style.marginLeft=t.style.marginRight="";t.style.width=""}
+  try{window.dispatchEvent(new Event("resize"))}catch(e){}
+}
+var SVFT=0;
+function svFitR(){if(SVFT)return;SVFT=setTimeout(function(){SVFT=0;if(!SV.on)return;var t=$("#tswt"),w=$(".tw"),x=parseFloat(getComputedStyle(w).paddingLeft)||0,c=parseFloat(t.style.marginLeft)||0;if(Math.abs(-c-x)>.5){svFit()}},120)}
+function svKick(){SV.en=Math.min(26,SV.en+12)}
+function siviSw(on){
+  var NS="http://www.w3.org/2000/svg";
+  if(on&&!SV.on){
+    SV.on=1;SV.pg=[];SV.lt=0;
+    $$("#tswt .swt-page").forEach(function(pg){
+      var s=document.createElementNS(NS,"svg"),rc,w1,w2;
+      s.setAttribute("class","vzink");s.setAttribute("aria-hidden","true");
+      s.innerHTML='<rect class="vzb" x="0" y="0" width="10" height="10"/><path class="vzw2" d=""/><path class="vzw1" d=""/>';
+      pg.insertBefore(s,pg.firstChild);
+      SV.pg.push({page:pg,svg:s,rc:s.firstChild,w2:s.childNodes[1],w1:s.childNodes[2]});
+    });
+    ["sw","cd","pm"].forEach(function(m){SV.lv[m]=svTarget(m);SV.vel[m]=0});
+    try{window.addEventListener("deviceorientation",svTilt,true);
+      if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&event&&event.isTrusted)DeviceOrientationEvent.requestPermission().catch(function(){})}catch(e){}
+    $("#tgo").addEventListener("click",svKick);$("#trs").addEventListener("click",svKick);
+    svFit();window.addEventListener("resize",svFitR);
+    SV.raf=requestAnimationFrame(svFrame);
+  }else if(!on&&SV.on){
+    SV.on=0;cancelAnimationFrame(SV.raf);SV.raf=0;
+    SV.pg.forEach(function(o){o.svg.remove()});SV.pg=[];
+    window.removeEventListener("resize",svFitR);
+    var tt=$("#tswt");if(tt){tt.style.marginLeft=tt.style.marginRight=tt.style.width="";try{window.dispatchEvent(new Event("resize"))}catch(e){}}
+    try{window.removeEventListener("deviceorientation",svTilt,true)}catch(e){}
+    $("#tgo").removeEventListener("click",svKick);$("#trs").removeEventListener("click",svKick);
+  }
+}
+/* Kart önizlemesi: dalgalanan, kabaran ve çekilen sıvı; "24:36" sınırdan geçerken renk değiştirir */
+(function(){
+  var s=$("#vzsvs");if(!s)return;
+  function wv(y0,A,ph){var d="M0 "+y0,x;for(x=0;x<=800;x+=10)d+="L"+x+" "+(y0+A*Math.sin(x/400*6.2832+ph)+A*.4*Math.sin(x/400*6.2832*2.3-ph)).toFixed(1);return d+"L800 330L0 330Z"}
+  s.innerHTML='<g><animateTransform attributeName="transform" type="translate" values="0 40;0 -34;0 40" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>'+
+    '<path class="vzw2" d="'+wv(112,8,1.4)+'"><animateTransform attributeName="transform" type="translate" values="0 0;-400 0" dur="6s" repeatCount="indefinite" additive="sum"/></path>'+
+    '<path class="vzw1" d="'+wv(118,7,0)+'"><animateTransform attributeName="transform" type="translate" values="0 0;-400 0" dur="4.2s" repeatCount="indefinite" additive="sum"/></path></g>';
+})();
 function vzGet(){try{var v=localStorage.getItem(KEY);return v&&$('#vzl .vzc[data-v="'+v+'"]')?v:"classic"}catch(e){return"classic"}}
 function vzSet(v,quiet){
   HT.classList.remove("vz-"+CUR);CUR=v;try{localStorage.setItem(KEY,v)}catch(e){}
@@ -6826,6 +6968,7 @@ function vzSet(v,quiet){
   $$("#vzl .vzc").forEach(function(c){var o=c.dataset.v===CUR;c.classList.toggle("on",o);c.setAttribute("aria-checked",o?"true":"false")});
   dmOff();
   if(v==="nokta"){VZD=dmOn;paint()}
+  siviSw(v==="sivi");
   if(!quiet){try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}
 }
 function vzOpen(){mnSet(false);var g=$("#vzp");$("#vzsc").scrollTop=0;g.classList.add("on");g.setAttribute("aria-hidden","false")}
