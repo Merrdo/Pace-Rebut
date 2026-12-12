@@ -11386,8 +11386,7 @@ function qkFill(){
         return Promise.all(ch.map(put)).then(function(){
           if(QS.q&&qnz(QS.q)===k0){QS.q=nn;qsi.value=nn}
           var keep=qpg.scrollHeight-qpg.scrollTop;
-          /* Kayıt üzerine yazılınca eski Blob'lar (özellikle iOS'ta) okunamaz hale gelir; soru görüntüleyicinin kullandığı listeyi de tazele */
-          return Promise.resolve(window.ddQRefresh&&ddQRefresh()).catch(function(){}).then(function(){return all()}).then(function(a){a=a.filter(function(x){return x&&x.thumb});a.sort(function(x,y){return(x.ts||0)-(y.ts||0)});qSet(a,{keep:keep});qkFill();toast("Kaynak güncellendi")});
+          return all().then(function(a){a=a.filter(function(x){return x&&x.thumb});a.sort(function(x,y){return(x.ts||0)-(y.ts||0)});qSet(a,{keep:keep});qkFill();toast("Kaynak güncellendi")});
         },function(){toast("Kaydedilemedi")});
       }});
     });
