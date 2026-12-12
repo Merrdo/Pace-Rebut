@@ -1015,11 +1015,8 @@ textarea.qfi{height:140px;resize:none}
 .qbw .qfi{flex:1;min-width:0}
 .qbs{flex:none;display:grid;place-items:center;width:48px;border-radius:16px;background:var(--surf);color:var(--fg);touch-action:manipulation;transition:transform .4s var(--sp)}
 @media (max-width:520px){.qrw{grid-template-columns:minmax(0,1fr) 92px}}
-/* klavye açıkken: ekran görünür alana sığar, alt/üst sabit parçalar yazıya yer açar */
-.qc.qckb{bottom:auto}
-.qc.qckb .qnv,.qc.qckb #qsp,.qc.qckb .qpv{display:none}
-.qc.qckb .qpb{padding-bottom:16px}
-.qc.qckb textarea.qfi{height:110px}
+/* klavye açıkken alttaki Geri/Kaydet yazının üstüne binmesin */
+@media (pointer:coarse){.qc:has(input:focus,textarea:focus) .qnv{display:none}}
 .qbs:active{transform:scale(.9)}
 .qbs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .qk.pk{z-index:14}
@@ -8906,7 +8903,7 @@ function qkFill(){
   else if(!qkPick&&ITEMS.length>tot)l.appendChild(el("div","qkf","Kaynağı girilmemiş "+(ITEMS.length-tot)+" soru daha var"));
   $("#qkn").textContent=a.length?a.length+" kaynak · "+tot+" soru":"Kaynak listesi boş";
 }
-function qk(on,pick,cur){qkOn=!!on;var q=$("#qk");if(qkOn){qkPick=typeof pick==="function"?pick:null;qkCur=qkPick&&cur?norm(String(cur).replace(/\s+/g," ").trim()):"";q.classList.toggle("pk",!!qkPick);qkFill()}q.classList.toggle("on",qkOn)}
+function qk(on,pick,cur){qkOn=!!on;var q=$("#qk");if(qkOn){qkPick=typeof pick==="function"?pick:null;qkCur=qkPick&&cur?norm(String(cur).replace(/\s+/g," ").trim()):"";q.classList.toggle("pk",!!qkPick);qkFill();var h=qkPick?$("#qc").parentNode:$(".app");if(q.parentNode!==h){h.appendChild(q);void q.offsetWidth}}q.classList.toggle("on",qkOn)}
 
 function render(){
   selPrune();
@@ -19074,29 +19071,5 @@ $("kmpdshare").onclick=function(){if(S.res&&S.res.file)navigator.share({files:[S
 })();
 </script>
 
-<script id="qc-kb-js">
-(function(){
-var q=document.getElementById("qc"),vv=window.visualViewport,t=0;
-if(!q||!vv)return;
-try{if(!matchMedia("(pointer:coarse)").matches)return}catch(e){return}
-function field(){var a=document.activeElement;return a&&q.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=="range"&&a.type!=="file"?a:null}
-function fit(){
-  var f=field();q.classList.toggle("qckb",!!f);
-  if(!f){q.style.top=q.style.height="";return}
-  q.style.top=vv.offsetTop+"px";q.style.height=vv.height+"px";
-}
-function show(){
-  fit();var f=field(),p=f&&f.closest(".qpn");if(!p)return;
-  var r=f.getBoundingClientRect(),b=p.getBoundingClientRect();
-  if(r.bottom>b.bottom-12)p.scrollTop+=r.bottom-b.bottom+12;
-  else if(r.top<b.top+40)p.scrollTop-=b.top+40-r.top;
-}
-function later(){fit();clearTimeout(t);t=setTimeout(show,320)}
-q.addEventListener("focusin",later);
-q.addEventListener("focusout",function(){setTimeout(fit,60)});
-vv.addEventListener("resize",later);
-vv.addEventListener("scroll",fit);
-})();
-</script>
 </body>
 </html>
