@@ -4488,7 +4488,7 @@ window.PaceSrcEdit=function(host,o){
     nt.textContent=dup?"Bu adla başka bir kaynak var; ikisi birleşir.":(v&&v!==o.name?"":"");
     nt.classList.toggle("on",!!dup);
   }
-  function close(){if(closed)return;closed=true;document.removeEventListener("keydown",kd,true);ov.classList.remove("on");inp.blur();setTimeout(function(){ov.remove()},420)}
+  function close(){if(closed)return;closed=true;try{arm(false)}catch(_){}document.removeEventListener("keydown",kd,true);ov.classList.remove("on");inp.blur();setTimeout(function(){ov.remove()},420)}
   function kd(e){if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();close()}}
   function go(){if(sv.disabled)return;sv.disabled=true;var v=inp.value.replace(/\s+/g," ").trim();Promise.resolve(o.onSave(v)).then(close,close)}
   inp.addEventListener("input",chk);
@@ -4497,7 +4497,16 @@ window.PaceSrcEdit=function(host,o){
   document.addEventListener("keydown",kd,true);
   host.appendChild(ov);chk();
   requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add("on")})});
-  setTimeout(function(){try{inp.focus({preventScroll:true});inp.select()}catch(_){}},330);
+  /* iOS, zamanlayıcıyla (uzun basış sayacı) tetiklenen focus()'u klavye açmadan yok sayar; parmak kalkınca gelen ilk gerçek dokunuş olayında odakla */
+  var ev=["touchend","pointerup","mouseup","click"];
+  function arm(on){ev.forEach(function(n){document[on?"addEventListener":"removeEventListener"](n,tf,true)})}
+  function tf(e){
+    if(e&&e.target&&e.target.closest&&e.target.closest(".srk button"))return;
+    arm(false);if(closed||document.activeElement===inp)return;
+    try{inp.focus({preventScroll:true});inp.select()}catch(_){}
+  }
+  arm(true);setTimeout(function(){arm(false)},6000);
+  setTimeout(function(){if(closed)return;try{inp.focus({preventScroll:true});inp.select()}catch(_){}},330);
 };
 </script>
 <style id="kmq-src-css">
