@@ -1024,11 +1024,6 @@ textarea.qfi{height:140px;resize:none}
 .qsgt b{font-weight:800}
 .qsgc{flex:none;font:600 13px/1 Inter,system-ui,sans-serif;color:#8a8782;font-variant-numeric:tabular-nums}
 .qrw .qlb{margin-top:26px}
-.qlb.qlr{display:flex;align-items:center;justify-content:space-between;gap:8px;height:calc(17px*1.2)}
-.qks{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;margin:-8px 0;padding:0 14px 0 11px;border-radius:999px;background:var(--surf);color:var(--fg);font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:0;box-shadow:0 4px 12px -6px rgba(17,17,17,.25);transition:transform .35s var(--sp)}
-.qks:active{transform:scale(.94)}
-.qks svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.qk.pk{z-index:14}
 /* Sorular: galeri */
 .qi{position:relative;display:block;width:100%;aspect-ratio:4/3;margin:0;padding:0;border-radius:18px;overflow:hidden;background:var(--surf2);box-shadow:0 6px 16px -8px rgba(17,17,17,.14);transition:transform .4s var(--sp)}
 .qi:active{transform:scale(.97)}
@@ -5329,7 +5324,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       </div></div>
       <div class="qpn"><div class="qpb">
         <h2 class="qh2">Detaylar<em>İsteğe bağlı</em></h2><p>İstersen boş geç, doğrudan Kaydet'e basabilirsin.</p>
-        <div class="qrw"><div><div class="qlb qlr">Kitap<button class="qks" id="qbks" type="button" aria-label="Kayıtlı kaynaklardan seç"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg>Kaynaklarım</button></div><input class="qfi" id="qbook" type="text" placeholder="Örn. Çap Yayınları TYT Matematik" maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qsg"><div class="qsg" id="qsg" role="listbox" aria-label="Kayıtlı kaynaklar" hidden></div></div><div><div class="qlb">Sayfa</div><input class="qfi" id="qpage" type="text" inputmode="numeric" placeholder="Örn. 124" maxlength="6" autocomplete="off"></div></div>
+        <div class="qrw"><div><div class="qlb">Kitap</div><input class="qfi" id="qbook" type="text" placeholder="Örn. Çap Yayınları TYT Matematik" maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qsg"><div class="qsg" id="qsg" role="listbox" aria-label="Kayıtlı kaynaklar" hidden></div></div><div><div class="qlb">Sayfa</div><input class="qfi" id="qpage" type="text" inputmode="numeric" placeholder="Örn. 124" maxlength="6" autocomplete="off"></div></div>
         <div class="qlb">Açıklama</div><textarea class="qfi" id="qnote" placeholder="Not ya da çözüm açıklaması" maxlength="2000"></textarea>
       </div></div>
     </div>
@@ -8880,7 +8875,7 @@ function applyFilter(){
   $("#qcnt").textContent=ITEMS.length?(QT.length||UNS?n+" / "+ITEMS.length:ITEMS.length):"";
 }
 /* Kaynaklarım */
-var qkOn=false,qkPick=null;
+var qkOn=false;
 function sources(){
   var m={},a=[];
   ITEMS.forEach(function(it){
@@ -8902,14 +8897,14 @@ function qkFill(){
     if(ds.length)t.appendChild(el("small","",ds.slice(0,3).join(" · ")+(ds.length>3?" +"+(ds.length-3):"")));
     c.appendChild(el("b","",o.n));c.appendChild(el("small","","soru"));
     r.appendChild(i);r.appendChild(t);r.appendChild(c);
-    r.onclick=function(){if(qkPick){var f=qkPick;qk(false);f(o);return}qk(false);$("#qsi").value=o.name;applyFilter();$("#v-questions").scrollTop=0};
+    r.onclick=function(){qk(false);$("#qsi").value=o.name;applyFilter();$("#v-questions").scrollTop=0};
     l.appendChild(r);
   });
   if(!a.length){var e=el("div","qke");e.appendChild(el("b","","Henüz kaynak yok"));e.appendChild(el("span","","Soru eklerken kitap adını yazarsan burada listelenir."));l.appendChild(e)}
   else if(ITEMS.length>tot)l.appendChild(el("div","qkf","Kaynağı girilmemiş "+(ITEMS.length-tot)+" soru daha var"));
-  $("#qkn").textContent=qkPick?(a.length?"Sorunun ekleneceği kaynağı seç":"Henüz seçilecek kaynak yok"):a.length?a.length+" kaynak · "+tot+" soru":"Kaynak listesi boş";
+  $("#qkn").textContent=a.length?a.length+" kaynak · "+tot+" soru":"Kaynak listesi boş";
 }
-function qk(on){qkOn=!!on;if(qkOn){qkFill();$("#qk").classList.toggle("pk",!!qkPick)}else qkPick=null;$("#qk").classList.toggle("on",qkOn)}
+function qk(on){qkOn=!!on;if(qkOn)qkFill();$("#qk").classList.toggle("on",qkOn)}
 
 function render(){
   selPrune();
@@ -9257,15 +9252,9 @@ function wzStart(i,n){
       if(rs[i])rs[i].scrollIntoView({block:"nearest"});
     }
     box.addEventListener("pointerdown",function(e){e.preventDefault()});
-    inp.addEventListener("focus",function(){if(inp.value.trim())show()});
+    inp.addEventListener("focus",show);
     inp.addEventListener("input",show);
     inp.addEventListener("blur",hide);
-    var kbtn=$("#qbks");
-    if(kbtn)kbtn.onclick=function(){
-      hide();if(document.activeElement===inp)inp.blur();
-      qkPick=function(o){inp.value=o.name;if(Wz){Wz.book=o.name;wzRefresh()}};
-      qk(true);
-    };
     inp.addEventListener("keydown",function(e){
       if(box.hidden)return;
       if(e.key==="ArrowDown"){e.preventDefault();mark(Math.min(list.length-1,sel+1))}
@@ -9922,22 +9911,7 @@ $("#qsort").onclick=function(){
     a.onfinish=a.oncancel=function(){c.style.zIndex=""};n++;
   });
 };
-$("#qsrc").onclick=function(){qkPick=null;qk(true)};
-/* Ekleme sihirbazı: klavye açılınca iOS görünür alanı kaydırıyor, sabit üst/alt çubuklar yarım kalıyordu. Sihirbazı görünür alana (visualViewport) oturtuyoruz; klavye kapanınca eski haline döner. */
-(function(){
-  var vv=window.visualViewport,qc=$("#qc");if(!vv||!qc)return;
-  function fit(){
-    var kb=qc.classList.contains("on")&&window.innerHeight-vv.height>120;
-    if(kb){qc.style.top=vv.offsetTop+"px";qc.style.bottom="auto";qc.style.height=vv.height+"px"}
-    else{qc.style.top=qc.style.bottom=qc.style.height=""}
-  }
-  vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit);
-  qc.addEventListener("focusin",function(e){
-    var t=e.target;if(!t||!/^(INPUT|TEXTAREA)$/.test(t.tagName))return;
-    setTimeout(function(){fit();window.scrollTo(0,0);try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(_){}},320);
-  });
-  qc.addEventListener("focusout",function(){setTimeout(function(){fit();window.scrollTo(0,0)},120)});
-})();$("#qkx").onclick=$("#qkb").onclick=function(){qk(false)};
+$("#qsrc").onclick=function(){qk(true)};$("#qkx").onclick=$("#qkb").onclick=function(){qk(false)};
 document.addEventListener("keydown",function(e){if(qkOn&&e.key==="Escape"){qk(false);e.preventDefault();e.stopImmediatePropagation()}},true);
 
 /* İndirme: tek soru -> resim dosyası, birden çok soru -> tek ZIP (sıkıştırmasız; harici kütüphane gerekmez). Telefon ve tablet aynı işlevi kullanır. */
