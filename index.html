@@ -9886,6 +9886,15 @@ window.ddQ={items:function(){return ITEMS},lcol:lcol,toast:toast,open:qvOpenList
 }};
 /* Bulut eşitleme: dışarıdan gelen değişiklikler sonrası listeyi yeniler */
 window.ddQRefresh=function(){return DB?loadAll().then(render):Promise.resolve()};
+function qvFresh(){
+  var qv=$("#qv"),im=$("#qvi");
+  if(qv&&qv.classList.contains("on")&&im&&im.complete&&!im.naturalWidth){var it=ITEMS.filter(function(x){return x.id===qvCur})[0];if(it)qvSetImg(it)}
+}
+window.addEventListener("pq-rewritten",function(){if(!DB)return;loadAll().then(function(){render();qvFresh()})});
+(function(){var im=$("#qvi");if(!im)return;var tried="";
+  im.addEventListener("error",function(){if(!DB||tried===qvCur)return;tried=qvCur;loadAll().then(function(){render();qvFresh()})});
+  im.addEventListener("load",function(){tried=""});
+})();
 open().then(function(d){DB=d;return loadAll()}).then(render,function(){
   $("#qbody").innerHTML='<div class="qe"><b>Depolama açılamadı</b><span>Tarayıcı bu cihazda fotoğraf saklamaya izin vermiyor (özel gezinti açık olabilir).</span></div>';
   $("#qadd").disabled=$("#qcam").disabled=true;
@@ -11415,6 +11424,11 @@ function qEsc(){
   if(qtop.classList.contains("so")){qSearch(false);return true}
   return false;
 }
+window.addEventListener("pq-rewritten",function(){
+  if(!root.classList.contains("qp")||selOn)return;
+  var keep=qpg.scrollHeight-qpg.scrollTop;
+  all().then(function(a){a=a.filter(function(x){return x&&x.thumb});a.sort(function(x,y){return(x.ts||0)-(y.ts||0)});qSet(a,{keep:keep});if(window.KMV&&KMV.fresh)KMV.fresh(a)});
+});
 function qReset(){
   qFilt(false);qks.classList.remove("on");qks.setAttribute("aria-hidden","true");qtop.classList.remove("so");qsb.setAttribute("aria-expanded","false");qsi.blur();qsi.value="";
   QS.q="";QS.fg={};QS.fd={};qfUi();
@@ -11955,6 +11969,7 @@ function zoomAt(ns,cx,cy,a){
   if(ns===1){Z.x=0;Z.y=0}else clamp();app(a);
 }
 function setImg(it){if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(it.blob||it.thumb);im.src=url}
+function fresh(a){var m={};a.forEach(function(x){m[x.id]=x});L=L.map(function(x){return m[x.id]||x});if(L[I]&&im.complete&&!im.naturalWidth)setImg(L[I])}
 function info(){
   var it=L[I],bits=[];
   qv.style.setProperty("--c",it.ders?(it.c||"#bdb8af"):"#bdb8af");
@@ -11994,7 +12009,7 @@ function close(){
   qv.classList.remove("on");qv.setAttribute("aria-hidden","true");var t=++tok;
   setTimeout(function(){if(t!==tok||qv.classList.contains("on"))return;busy=false;reset0();if(url){URL.revokeObjectURL(url);url=null}im.removeAttribute("src")},660);
 }
-window.KMV={open:open,close:close};
+window.KMV={open:open,close:close,fresh:fresh};
 ab.onclick=function(){var o=!ab.classList.contains("open");ab.classList.toggle("open",o);$("kmqat").textContent=o?"Cevap":"Cevabı gör";$("kmqaa").textContent=o?ab._a:"";ab.setAttribute("aria-label",o?"Cevabı gizle":"Cevabı göster")};
 $("kmqzr").onclick=function(){reset0(true)};
 st.addEventListener("pointerdown",function(e){
@@ -12345,10 +12360,12 @@ function dirtyList(){return odb().then(function(db){return new Promise(function(
   c.onsuccess=function(){var u=c.result;if(u){var v=u.value;if(v&&v.sy!==1&&(v.thumb||v.blob))out.push(v);u.continue()}};
   t.oncomplete=function(){res(out)};t.onerror=function(){rej(t.error)};
 })})}
+/* Kayıt üzerine yazılınca (özellikle iOS'ta) daha önce okunmuş Blob'lar geçersiz kalır; ekranlar bu olayla listeyi tazeler. */
+var rwT=0;function rewritten(){clearTimeout(rwT);rwT=setTimeout(function(){try{window.dispatchEvent(new Event("pq-rewritten"))}catch(e){}},500)}
 function markClean(r){return odb().then(function(db){return new Promise(function(res,rej){
-  var t=db.transaction("q","readwrite"),s=t.objectStore("q"),g=s.get(r.id);
-  g.onsuccess=function(){var c=g.result;if(c&&c.sy!==1&&(c.ua||0)===(r.ua||0)){c.sy=1;SYNCW++;try{s.put(c)}finally{SYNCW--}}};
-  t.oncomplete=function(){res()};t.onerror=t.onabort=function(){rej(t.error)};
+  var t=db.transaction("q","readwrite"),s=t.objectStore("q"),g=s.get(r.id),ch=false;
+  g.onsuccess=function(){var c=g.result;if(c&&c.sy!==1&&(c.ua||0)===(r.ua||0)){c.sy=1;ch=true;SYNCW++;try{s.put(c)}finally{SYNCW--}}};
+  t.oncomplete=function(){res();if(ch)rewritten()};t.onerror=t.onabort=function(){rej(t.error)};
 })})}
 
 /* ---------- Durum göstergesi ---------- */
