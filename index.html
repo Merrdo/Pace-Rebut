@@ -4098,16 +4098,16 @@ html.vz-sivi .vzbg{position:absolute;left:0;top:0;width:100%;height:100%;backgro
 html.vz-sivi .vzlq{position:absolute;left:-30%;width:160%;top:0;height:1400px;transform-origin:50% 0;will-change:transform}
 html.vz-sivi .vzfl{position:absolute;left:0;right:0;top:14px;bottom:0;background:var(--vzi);transition:background-color 1.2s var(--ease)}
 html.vz-sivi .vzs{position:absolute;left:0;top:-24px;width:100%;height:110px;transform-origin:0 24px;will-change:transform}
-html.vz-sivi .vzm{position:absolute;top:0;height:110px;will-change:transform}
-html.vz-sivi .vzm svg{display:block;width:100%;height:100%;overflow:visible}
-html.vz-sivi .vzm path{fill:var(--vzi);transition:fill 1.2s var(--ease)}
+html.vz-sivi .vzs>.vzm{position:absolute;top:0;height:110px;will-change:transform}
+html.vz-sivi .vzs>.vzm svg{display:block;width:100%;height:100%;overflow:visible}
+html.vz-sivi .vzs>.vzm path{fill:var(--vzi);transition:fill 1.2s var(--ease)}
 html.vz-sivi .vzs2 path{fill:var(--vzi);opacity:.5}
 @supports (color:color-mix(in srgb,red,blue)){html.vz-sivi .vzs2 path{opacity:1;fill:color-mix(in srgb,var(--vzi) 80%,var(--bg))}}
 html.vz-sivi .tswt{overflow-x:clip;overflow-y:visible}
 html.vz-sivi .tswt .swt-page{position:relative;overflow:visible}
 /* Rakamların ters renkli kopyası: yalnızca sıvının içinde görünür (clip-path her karede dalga yüzeyine göre hesaplanır) */
-html.vz-sivi .vzcl{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:baseline;white-space:nowrap;color:var(--bg);pointer-events:none}
-html.vz-sivi .vzcl i{color:var(--bg);opacity:.6}
+html.vz-sivi .clk>.vzcl{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:baseline;white-space:nowrap;color:var(--bg);pointer-events:none}
+html.vz-sivi .clk>.vzcl i{color:var(--bg);opacity:.6}
 html.vz-sivi .ts{position:relative;transition:color .3s var(--ease)}
 html.vz-sivi .ts.vzinv,html.vz-sivi .pmp .ts.vzinv{color:var(--bg)}
 html.vz-sivi .ts.vzinv .pdots i{background:var(--bg);opacity:.35}
@@ -4115,7 +4115,10 @@ html.vz-sivi .ts.vzinv .pdots i.on,html.vz-sivi .ts.vzinv .pdots i.cur{opacity:1
 html.vz-sivi .cb.main{transition:transform .5s var(--sp),background-color .3s var(--ease),color .3s var(--ease)}
 html.vz-sivi .cb.main.vzinv{background:var(--bg);color:var(--fg)}
 html.vz-sivi .chip.on.vzinv{background:var(--bg);color:var(--fg)}
-html.vz-sivi .tswt.vznav{--swt-ink:var(--bg);--swt-accent:var(--bg)}
+/* Üst sekme başlıkları: rakamlarla aynı yöntem; ters renkli kopya yalnızca sıvının içinde görünür (clip-path her karede yüzeye göre hesaplanır) */
+html.vz-sivi .swt-nav.vznc{clip-path:inset(100%);-webkit-clip-path:inset(100%)}
+html.vz-sivi .swt-nav.vznc button{color:var(--bg);pointer-events:none}
+html.vz-sivi .swt-nav.vznc .swt-ul{background:var(--bg);transition:none}
 /* Seçim kartı önizlemesi */
 #vzp .vzsv{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--surf2);--vzi:#15171c}
 html[data-theme=dark] #vzp .vzsv{--vzi:#efece4}
@@ -6280,7 +6283,7 @@ function paint(){
   });
   ppSync(ST.pm);
   if(!TB)return;
-  $$("#tswt .swt-nav button").forEach(function(b,q){var m=MS[q],t=ST[m],v=b.lastChild,x="";if(m!==MODE){if(t.run)x=fm(m==="sw"?Math.floor(el(t)/1e3):Math.ceil(Math.max(0,t.cd-el(t))/1e3));else if(t.done)x="Bitti"}if(v.textContent!==x)v.textContent=x});
+  $$("#tswt .swt-nav:not(.vznc) button").forEach(function(b,q){var m=MS[q],t=ST[m],v=b.lastChild,x="";if(m!==MODE){if(t.run)x=fm(m==="sw"?Math.floor(el(t)/1e3):Math.ceil(Math.max(0,t.cd-el(t))/1e3));else if(t.done)x="Bitti"}if(v.textContent!==x)v.textContent=x});
 }
 function pfin(p,q){var sl=p.ph===0?"pf":p.ph===1?"ps":"pl";if(p.ph===0){p.n++;p.ph=p.n%PS.r===0?2:1}else p.ph=0;p.cd=PD[p.ph];p.acc=0;p.run=false;p.done=false;wk();savT();sync();paint();if(!q)beep(sl)}
 function tick(){stTrack();paint();var c=ST.cd,p=ST.pm;if(c.run&&el(c)>=c.cd)finish(c);if(p.run&&el(p)>=p.cd)pfin(p)}
@@ -6960,7 +6963,8 @@ function svFrame(now){
   SV.fr++;
   for(i=0;i<SV.pg.length;i++){
     pg=SV.pg[i];pr=pg.page.getBoundingClientRect();
-    if(pr.right<-40||pr.left>innerWidth+40)continue;
+    pg.pr=(pr.right<-40||pr.left>innerWidth+40)?null:pr;
+    if(!pg.pr)continue;
     t1=pg.a1.currentTime||0;t2=pg.a2.currentTime||0;
     pg.d1=((t1%9000)/9000)*SVT;pg.d2=(1-(t2%14000)/14000)*SVT;
     cr=pg.clk.getBoundingClientRect();w=cr.width;h=cr.height;
@@ -6974,11 +6978,47 @@ function svFrame(now){
     if(i===cp&&SV.fr%2===0){
       svIn(pg,i,pr,$("#tgo"));
       var ch=$("#pre .chip.on");if(ch)svIn(pg,i,pr,ch);
-      var nv=$(".swt-nav"),nr=nv.getBoundingClientRect(),sfn=pr.top+pg.off-100+svSurf(pg,i,nr.left+nr.width/2-pr.left),tw=$("#tswt"),ni=tw._vn;
-      ni=nr.top+nr.height/2>sfn+(ni?-5:5);
-      if(tw._vn!==ni){tw._vn=ni;tw.classList.toggle("vznav",ni)}
     }
   }
+  svNav();
+}
+/* Üstteki sekme başlıkları (Kronometre / Geri sayım / Pomodoro): rakamlardaki gibi ters renkli bir kopya, yüzeyin tam altında kalan kısımda görünür.
+   Kopya her karede özgün başlıkla eşitlenir (kayma sırasındaki ölçek/saydamlık, çalışan sayaçların küçük süre yazısı, alt çizgi). */
+function svNavMk(){
+  var o=$("#tswt .swt-nav:not(.vznc)"),c;
+  if(!o||SV.nc)return;
+  c=o.cloneNode(true);
+  c.classList.add("vznc");c.removeAttribute("role");c.setAttribute("aria-hidden","true");c.inert=true;
+  [].forEach.call(c.querySelectorAll("button"),function(b){b.removeAttribute("role");b.removeAttribute("aria-selected");b.tabIndex=-1});
+  o.parentNode.appendChild(c);
+  SV.nc={o:o,c:c,ob:[].slice.call(o.querySelectorAll("button")),cb:[].slice.call(c.querySelectorAll("button")),ou:o.querySelector(".swt-ul"),cu:c.querySelector(".swt-ul"),cs:""};
+}
+function svNavSync(n){
+  var i,a,b,x;
+  for(i=0;i<n.ob.length;i++){
+    a=n.ob[i].firstChild;b=n.cb[i].firstChild;x=a.style.cssText;if(b.style.cssText!==x)b.style.cssText=x;
+    a=n.ob[i].lastChild;b=n.cb[i].lastChild;x=a.textContent;if(b.textContent!==x)b.textContent=x;
+  }
+  x=n.ou.style.cssText;if(n.cu.style.cssText!==x)n.cu.style.cssText=x;
+}
+function svNav(){
+  var n=SV.nc,r,w,h,k,j,x,X,Y,i,pg,pr,mn=1e9,pts=[],str;
+  if(!n||!SV.pg.length)return;
+  svNavSync(n);
+  r=n.o.getBoundingClientRect();w=r.width;h=r.height;
+  if(w<2||h<2)return;
+  k=Math.max(4,Math.ceil(w/24));
+  for(j=0;j<=k;j++){
+    x=j*w/k;X=r.left+x;Y=h+500;
+    /* kayma sırasında iki sayfa aynı anda ekranda olabilir: her nokta kendi altındaki sayfanın yüzeyini kullanır */
+    for(i=0;i<SV.pg.length;i++){
+      pg=SV.pg[i];pr=pg.pr;
+      if(pr&&pg.off!==undefined&&X>=pr.left&&X<=pr.right){Y=pr.top+pg.off-100+svSurf(pg,i,X-pr.left)-r.top;break}
+    }
+    pts.push(x.toFixed(1)+"px "+Y.toFixed(1)+"px");if(Y<mn)mn=Y;
+  }
+  str=mn>h+30?"inset(100%)":"polygon("+pts.join(",")+","+w.toFixed(1)+"px "+(h+500)+"px,0px "+(h+500)+"px)";
+  if(str!==n.cs){n.cs=str;n.c.style.clipPath=str;n.c.style.webkitClipPath=str}
 }
 function svTilt(e){
   var a=0,g=e.gamma,b=e.beta,t;
@@ -7030,13 +7070,14 @@ function siviSw(on){
     try{window.addEventListener("deviceorientation",svTilt,true);
       if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&event&&event.isTrusted)DeviceOrientationEvent.requestPermission().catch(function(){})}catch(e){}
     $("#tgo").addEventListener("click",svKick);$("#trs").addEventListener("click",svKick);
+    svNavMk();
     svFit();window.addEventListener("resize",svFitR);
     SV.raf=requestAnimationFrame(svFrame);
   }else if(!on&&SV.on){
     SV.on=0;cancelAnimationFrame(SV.raf);SV.raf=0;
     SV.pg.forEach(function(o){o.a1.cancel();o.a2.cancel();o.mo.disconnect();o.cl.remove();o.c.remove();if(o.ts){o.ts._vi=null;o.ts.classList.remove("vzinv")}});SV.pg=[];
     ["#tgo","#pre .chip.on"].forEach(function(q){var e=$(q);if(e){e._vi=null;e.classList.remove("vzinv")}});
-    var tw0=$("#tswt");if(tw0){tw0._vn=null;tw0.classList.remove("vznav")}
+    if(SV.nc){SV.nc.c.remove();SV.nc=null}
     window.removeEventListener("resize",svFitR);
     var tt=$("#tswt");if(tt){tt.style.marginLeft=tt.style.marginRight=tt.style.width="";try{window.dispatchEvent(new Event("resize"))}catch(e){}}
     try{window.removeEventListener("deviceorientation",svTilt,true)}catch(e){}
