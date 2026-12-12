@@ -4085,7 +4085,7 @@ html.vz-nokta .tswt .swt-page{overflow:visible}
 @media (prefers-reduced-motion:reduce){.dmx circle{transition-duration:.01s!important;transition-delay:0s!important}.dmx.dmn{animation:none}}
 </style>
 <style id="vzi-css">
-/* ===== Mürekkep görünümü: zemin mürekkeple dolar / boşalır, rakamlar sıvının sınırında ters renge döner ===== */
+/* ===== Mürekkep görünümü: zemin mürekkeple dolar / boşalır, rakamlar sıvının sınırında ters renge döner (mix-blend-mode:difference) ===== */
 html.vz-sivi{--vzi:#15171c;--vzp:#f4f2ee}
 html[data-theme=dark].vz-sivi{--vzi:#efece4;--vzp:#000}
 html.vz-sivi .pmp[data-ph="1"]{--vzi:#1e3a2b}
@@ -4103,19 +4103,19 @@ html.vz-sivi .vzm svg{display:block;width:100%;height:100%;overflow:visible}
 html.vz-sivi .vzm path{fill:var(--vzi);transition:fill 1.2s var(--ease)}
 html.vz-sivi .vzs2 path{fill:var(--vzi);opacity:.5}
 @supports (color:color-mix(in srgb,red,blue)){html.vz-sivi .vzs2 path{opacity:1;fill:color-mix(in srgb,var(--vzi) 80%,var(--bg))}}
-html.vz-sivi .tswt{overflow-x:clip;overflow-y:visible}
+html.vz-sivi .tswt{overflow-x:clip;overflow-y:visible;--swt-ink:#fff;--swt-accent:#fff}
 html.vz-sivi .tswt .swt-page{position:relative;overflow:visible}
-/* Rakamların ters renkli kopyası: yalnızca sıvının içinde görünür (clip-path her karede dalga yüzeyine göre hesaplanır) */
-html.vz-sivi .vzcl{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:baseline;white-space:nowrap;color:var(--bg);pointer-events:none}
-html.vz-sivi .vzcl i{color:var(--bg);opacity:.6}
-html.vz-sivi .ts{position:relative;transition:color .3s var(--ease)}
-html.vz-sivi .ts.vzinv,html.vz-sivi .pmp .ts.vzinv{color:var(--bg)}
-html.vz-sivi .ts.vzinv .pdots i{background:var(--bg);opacity:.35}
-html.vz-sivi .ts.vzinv .pdots i.on,html.vz-sivi .ts.vzinv .pdots i.cur{opacity:1}
-html.vz-sivi .cb.main{transition:transform .5s var(--sp),background-color .3s var(--ease),color .3s var(--ease)}
-html.vz-sivi .cb.main.vzinv{background:var(--bg);color:var(--fg)}
-html.vz-sivi .chip.on.vzinv{background:var(--bg);color:var(--fg)}
-html.vz-sivi .tswt.vznav{--swt-ink:var(--bg);--swt-accent:var(--bg)}
+html.vz-sivi .tswt .swt-nav{mix-blend-mode:difference}
+html.vz-sivi .tswt .swt-nav button{color:#fff}
+html.vz-sivi .swt-page>.clk,html.vz-sivi .swt-page>.ts{mix-blend-mode:difference;color:#fff}
+html.vz-sivi .clk i{color:#fff;opacity:.6}
+html.vz-sivi .ts,html.vz-sivi .pmp .ts{color:#fff}
+html.vz-sivi .pdots i{background:rgba(255,255,255,.28)}
+html.vz-sivi .pdots i.on,html.vz-sivi .pdots i.cur{background:#fff}
+html.vz-sivi .chip{background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+html.vz-sivi .chip.on{background:var(--fg);color:var(--bg)}
+html.vz-sivi .cb,html.vz-sivi .cb.sec{background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg)}
+html.vz-sivi .cb.main{background:var(--fg);color:var(--bg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg)}
 /* Seçim kartı önizlemesi */
 #vzp .vzsv{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--surf2);--vzi:#15171c}
 html[data-theme=dark] #vzp .vzsv{--vzi:#efece4}
@@ -4123,9 +4123,7 @@ html[data-theme=dark] #vzp .vzsv{--vzi:#efece4}
 #vzp .vzsv svg path{fill:var(--vzi)}
 #vzp .vzsv svg .vzw2{opacity:.5}
 @supports (color:color-mix(in srgb,red,blue)){#vzp .vzsv svg .vzw2{opacity:1;fill:color-mix(in srgb,var(--vzi) 80%,var(--bg))}}
-#vzp .vzsv text{font:500 66px Outfit,Inter,"SF Pro Display",system-ui,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-#vzp .vzsv .vzt1{fill:var(--fg)}
-#vzp .vzsv .vzt2{fill:var(--bg)}
+#vzp .vzsv b{z-index:2;color:#fff;mix-blend-mode:difference}
 </style>
 <style id="dm-css">
 /* ===== Veri yönetimi: tablet listesi + panel, telefon sayfası + alt panel (ortak içerik: .dmx-*) ===== */
@@ -5529,7 +5527,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
         <div class="vzt"><div><b>Nokta</b><small>Rakamlar küçük noktalardan oluşur; her değişimde noktalar dalga gibi yanıp söner.</small></div><i class="vzk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
       </button>
       <button class="vzc" type="button" role="radio" aria-checked="false" data-v="sivi" style="--i:4">
-        <div class="vzpv vzsv"><svg id="vzsvs" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+        <div class="vzpv vzsv"><svg id="vzsvs" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true"></svg><b>24:36</b></div>
         <div class="vzt"><div><b>Mürekkep</b><small>Zemin mürekkeple dolar ya da boşalır; rakamlar sıvının sınırını geçtikçe ters renge döner. Telefonu eğince yüzey de eğilir.</small></div><i class="vzk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
       </button>
     </div>
@@ -6867,7 +6865,7 @@ function dmOff(){
   DS={};
 }
 /* ---- Mürekkep görünümü: her sayfada tam ekran bir sıvı katmanı; seviye sayaçtan, yüzey yaylı fizikten ve telefonun eğiminden gelir ---- */
-var SV={fr:0,on:0,raf:0,pg:[],lv:{sw:.04,cd:.04,pm:.04},vel:{sw:0,cd:0,pm:0},en:0,enT:0,spd:.8,A:5,tl:0,tt:0,lt:0,mf:60,was:0,H:700};
+var SV={on:0,raf:0,pg:[],lv:{sw:.04,cd:.04,pm:.04},vel:{sw:0,cd:0,pm:0},en:0,enT:0,spd:.8,A:5,tl:0,tt:0,lt:0,mf:60,was:0,H:700};
 var SVT=720,SVB=24;
 /* Seviye üç sayaçta da aşağıdan yukarı: kronometre dakikada bir, geri sayım ve Pomodoro süre bitince tam dolar */
 function svTarget(m){
@@ -6901,23 +6899,6 @@ function svMeasure(){
     if(pg.off!==off||pg.hh!==vr.height){pg.off=off;pg.hh=vr.height;pg.c.style.top=(off-100).toFixed(1)+"px";pg.c.style.height=(vr.height+200)+"px";pg.q.style.height=(vr.height+400)+"px"}
     svBuild(pg);
   }
-}
-/* Yüzeyin çözümü: CSS ile hareket eden dalganın aynısı JS'te hesaplanır (rakam kopyası tam yüzeye oturur) */
-function svF1(u){return 10*Math.sin(u)+4*Math.sin(2*u+1.3)}
-function svF2(u){return 9*Math.sin(u+2.1)+5*Math.sin(3*u)}
-function svSurf(pg,i,xC){
-  var W=pg.bw,y=100+(1-SV.lv[MS[i]])*SV.H,c=Math.cos(SV.tl),sn=Math.sin(SV.tl),s=SV.A/14,dy=0,dx,xl,k,a,b,k2=6.2832/SVT;
-  for(k=0;k<2;k++){
-    dx=(xC-.5*W+dy*sn)/c;xl=dx+.8*W;
-    a=-s*svF1((xl+SVT-pg.d1)*k2);b=-9-1.3*s*svF2((xl+SVT-pg.d2)*k2);
-    dy=Math.min(a,b);
-  }
-  return y+dx*sn+dy*c;
-}
-function svSet(el,inside){if(el&&el._vi!==inside){el._vi=inside;el.classList.toggle("vzinv",inside)}}
-function svIn(pg,i,pr,el){
-  var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,sf=pr.top+pg.off-100+svSurf(pg,i,cx-pr.left);
-  svSet(el,cy>sf+(el._vi?-5:5));
 }
 function svFrame(now){
   var vw,dt,i,pg,rm=false,run,k,y,s;
@@ -6954,31 +6935,6 @@ function svFrame(now){
     k="scaleY("+s.toFixed(3)+")";
     if(k!==pg.k1){pg.k1=k;pg.s1.style.transform=k;pg.s2.style.transform="translateY(-9px) scaleY("+(s*1.3).toFixed(3)+")"}
   }
-  /* rakam kopyası + küçük yazılar */
-  if(SV.pg[0].off===undefined)return;
-  var cp=(typeof TB!=="undefined"&&TB&&TB.index>=0)?TB.index:0,pr,cr,w,h,n,j,x,Y,ox,oy,co,mn,pts,str,t1,t2;
-  SV.fr++;
-  for(i=0;i<SV.pg.length;i++){
-    pg=SV.pg[i];pr=pg.page.getBoundingClientRect();
-    if(pr.right<-40||pr.left>innerWidth+40)continue;
-    t1=pg.a1.currentTime||0;t2=pg.a2.currentTime||0;
-    pg.d1=((t1%9000)/9000)*SVT;pg.d2=(1-(t2%14000)/14000)*SVT;
-    cr=pg.clk.getBoundingClientRect();w=cr.width;h=cr.height;
-    if(w>2){
-      n=Math.max(4,Math.ceil(w/24));ox=cr.left-pr.left;oy=cr.top-pr.top;co=pg.off-100-oy;mn=1e9;pts=[];
-      for(j=0;j<=n;j++){x=j*w/n;Y=svSurf(pg,i,ox+x)+co;pts.push(x.toFixed(1)+"px "+Y.toFixed(1)+"px");if(Y<mn)mn=Y}
-      str=mn>h+30?"inset(100%)":"polygon("+pts.join(",")+","+w.toFixed(1)+"px "+(h+500)+"px,0px "+(h+500)+"px)";
-      if(str!==pg.cs){pg.cs=str;pg.cl.style.clipPath=str;pg.cl.style.webkitClipPath=str}
-    }
-    if(SV.fr%2===0&&pg.ts)svIn(pg,i,pr,pg.ts);
-    if(i===cp&&SV.fr%2===0){
-      svIn(pg,i,pr,$("#tgo"));
-      var ch=$("#pre .chip.on");if(ch)svIn(pg,i,pr,ch);
-      var nv=$(".swt-nav"),nr=nv.getBoundingClientRect(),sfn=pr.top+pg.off-100+svSurf(pg,i,nr.left+nr.width/2-pr.left),tw=$("#tswt"),ni=tw._vn;
-      ni=nr.top+nr.height/2>sfn+(ni?-5:5);
-      if(tw._vn!==ni){tw._vn=ni;tw.classList.toggle("vznav",ni)}
-    }
-  }
 }
 function svTilt(e){
   var a=0,g=e.gamma,b=e.beta,t;
@@ -7010,17 +6966,7 @@ function siviSw(on){
         '<div class="vzs vzs1"><div class="vzm"><svg preserveAspectRatio="none"><path d=""/></svg></div></div></div>';
       page.insertBefore(c,page.firstChild);
       o={page:page,c:c,q:c.lastChild,s2:c.lastChild.childNodes[0],s1:c.lastChild.childNodes[2]};
-      o.m2=o.s2.firstChild;o.m1=o.s1.firstChild;o.d1=0;o.d2=0;
-      o.clk=page.querySelector(".clk");o.ts=page.querySelector(".ts");
-      (function(o,m){
-        var k=TK[m],cl=document.createElement("div");cl.className="vzcl";cl.setAttribute("aria-hidden","true");
-        o.clk.appendChild(cl);o.cl=cl;
-        function mir(){cl.innerHTML=k.b.outerHTML+k.i.outerHTML}
-        mir();
-        o.mo=new MutationObserver(mir);
-        o.mo.observe(k.b,{childList:true,subtree:true,characterData:true});
-        o.mo.observe(k.i,{childList:true,subtree:true,characterData:true});
-      })(o,MS[SV.pg.length]);
+      o.m2=o.s2.firstChild;o.m1=o.s1.firstChild;
       var kf=[{transform:"translateX(0)"},{transform:"translateX("+SVT+"px)"}];
       o.a1=o.m1.animate(kf,{duration:9000,iterations:Infinity});
       o.a2=o.m2.animate(kf,{duration:14000,iterations:Infinity,direction:"reverse"});
@@ -7034,29 +6980,20 @@ function siviSw(on){
     SV.raf=requestAnimationFrame(svFrame);
   }else if(!on&&SV.on){
     SV.on=0;cancelAnimationFrame(SV.raf);SV.raf=0;
-    SV.pg.forEach(function(o){o.a1.cancel();o.a2.cancel();o.mo.disconnect();o.cl.remove();o.c.remove();if(o.ts){o.ts._vi=null;o.ts.classList.remove("vzinv")}});SV.pg=[];
-    ["#tgo","#pre .chip.on"].forEach(function(q){var e=$(q);if(e){e._vi=null;e.classList.remove("vzinv")}});
-    var tw0=$("#tswt");if(tw0){tw0._vn=null;tw0.classList.remove("vznav")}
+    SV.pg.forEach(function(o){o.a1.cancel();o.a2.cancel();o.c.remove()});SV.pg=[];
     window.removeEventListener("resize",svFitR);
     var tt=$("#tswt");if(tt){tt.style.marginLeft=tt.style.marginRight=tt.style.width="";try{window.dispatchEvent(new Event("resize"))}catch(e){}}
     try{window.removeEventListener("deviceorientation",svTilt,true)}catch(e){}
     $("#tgo").removeEventListener("click",svKick);$("#trs").removeEventListener("click",svKick);
   }
 }
-/* Kart önizlemesi: dalgalanan, kabaran ve çekilen sıvı; "24:36" sınırdan geçerken renk değiştirir (yalnızca seçim sayfası açıkken çalışır) */
+/* Kart önizlemesi: dalgalanan, kabaran ve çekilen sıvı; "24:36" sınırdan geçerken renk değiştirir */
 (function(){
-  var s=$("#vzsvs"),vp=$("#vzp");if(!s||!vp)return;
-  var tx='x="200" y="136" text-anchor="middle"',raf=0,t0=0;
-  s.innerHTML='<defs><clipPath id="vzcp"><path id="vzcpp" d=""/></clipPath></defs><text class="vzt1" '+tx+'>24:36</text><path class="vzw2" id="vzpb" d=""/><path class="vzw1" id="vzpf" d=""/><text class="vzt2" '+tx+' clip-path="url(#vzcp)">24:36</text>';
-  var pb=$("#vzpb"),pf=$("#vzpf"),pc=$("#vzcpp");
-  function wv(y0,A,ph,k){var d="M0 "+y0.toFixed(1),x;for(x=0;x<=400;x+=10)d+="L"+x+" "+(y0+A*Math.sin(x/400*6.2832*1.4+ph)+A*.4*Math.sin(x/400*6.2832*3-ph*k)).toFixed(1);return d+"L400 330L0 330Z"}
-  function fr(now){
-    raf=0;if(!vp.classList.contains("on"))return;
-    raf=requestAnimationFrame(fr);if(!t0)t0=now;
-    var t=(now-t0)/1000,base=104+46*Math.sin(t*.7),d=wv(base,6,t*2.1,1.7);
-    pf.setAttribute("d",d);pc.setAttribute("d",d);pb.setAttribute("d",wv(base-8,7,-t*1.5+2,1.3));
-  }
-  new MutationObserver(function(){if(vp.classList.contains("on")&&!raf){t0=0;raf=requestAnimationFrame(fr)}}).observe(vp,{attributes:true,attributeFilter:["class"]});
+  var s=$("#vzsvs");if(!s)return;
+  function wv(y0,A,ph){var d="M0 "+y0,x;for(x=0;x<=800;x+=10)d+="L"+x+" "+(y0+A*Math.sin(x/400*6.2832+ph)+A*.4*Math.sin(x/400*6.2832*2.3-ph)).toFixed(1);return d+"L800 330L0 330Z"}
+  s.innerHTML='<g><animateTransform attributeName="transform" type="translate" values="0 40;0 -34;0 40" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>'+
+    '<path class="vzw2" d="'+wv(112,8,1.4)+'"><animateTransform attributeName="transform" type="translate" values="0 0;-400 0" dur="6s" repeatCount="indefinite" additive="sum"/></path>'+
+    '<path class="vzw1" d="'+wv(118,7,0)+'"><animateTransform attributeName="transform" type="translate" values="0 0;-400 0" dur="4.2s" repeatCount="indefinite" additive="sum"/></path></g>';
 })();
 function vzGet(){try{var v=localStorage.getItem(KEY);return v&&$('#vzl .vzc[data-v="'+v+'"]')?v:"classic"}catch(e){return"classic"}}
 function vzSet(v,quiet){
