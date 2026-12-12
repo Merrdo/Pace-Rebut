@@ -4440,6 +4440,20 @@ html:not(.kmd) #sup .subody{padding:20px 24px 56px}
 .pnx .pnbt{display:block;width:100%;margin-top:8px;padding:16px;border:0;border-radius:22px;background:var(--fg);color:var(--bg);font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
 .pnx .pnbt:disabled{opacity:.6}
 </style>
+<script id="src-color-js">
+/* Kaynak simgesi: o kaynağın sorularında en çok geçen dersin rengiyle boyanır; yazı rengi zemine göre siyah/beyaz seçilir. */
+window.PaceSrcColor=function(items,book){
+  var cnt={},best="",bn=0;
+  items.forEach(function(it){if(!it.c||String(it.book||"").replace(/\s+/g," ").trim()!==book)return;cnt[it.c]=(cnt[it.c]||0)+1;if(cnt[it.c]>bn){bn=cnt[it.c];best=it.c}});
+  return best;
+};
+window.PaceInk=function(hex){
+  var m=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex||"").trim());if(!m)return"";
+  var h=m[1];if(h.length===3)h=h.replace(/./g,function(c){return c+c});
+  var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+  return(r*299+g*587+b*114)/1000>150?"#111":"#fff";
+};
+</script>
 <style id="kmq-src-css">
 #kmd .kmqcl.kmqsc{left:auto;margin:0;right:max(env(safe-area-inset-right,0px),18px)}
 #kmd .kmqcl.kmqsc svg{width:23px;height:23px;stroke-width:2}
@@ -8813,6 +8827,7 @@ function qkFill(){
     tot+=o.n;
     var r=el("button","qkr"),i=el("span","qki"),t=el("div","qkt"),c=el("div","qkc"),ds=Object.keys(o.d);
     r.type="button";i.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg>';
+    var cl=PaceSrcColor(ITEMS,o.name);if(cl){i.style.background=cl;i.firstChild.style.stroke=PaceInk(cl)||"var(--fg)"}
     t.appendChild(el("b","",o.name));
     if(ds.length)t.appendChild(el("small","",ds.slice(0,3).join(" · ")+(ds.length>3?" +"+(ds.length-3):"")));
     c.appendChild(el("b","",o.n));c.appendChild(el("small","","soru"));
@@ -11275,6 +11290,7 @@ function qkFill(){
     var r=document.createElement("button"),sp=document.createElement("span"),em=document.createElement("em");
     r.type="button";r.className="kmqkr";r.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg>';
     sp.textContent=o.name;em.textContent=o.n+" soru";r.appendChild(sp);r.appendChild(em);
+    var cl=PaceSrcColor(qAll,o.name),sv=r.firstChild;if(cl){sv.style.background=cl;sv.style.color=PaceInk(cl)||"";sv.style.stroke="currentColor"}
     r.onclick=function(){qKs(false);QS.q=o.name;qsi.value=o.name;qtop.classList.add("so");qsb.setAttribute("aria-expanded","true");qApply({bottom:true})};
     qkl.appendChild(r);
   });
