@@ -5725,8 +5725,8 @@ var KA=[
 ["tSkip","t","Süre","Pomodoro'da sonraki tura geç","Odak turunu molaya, molayı sonraki odak turuna geçirir.","s"],
 ["tPrev","t","Süre","Önceki mod","Pomodoro, geri sayım ve kronometre arasında sola geçer.","ArrowLeft"],
 ["tNext","t","Süre","Sonraki mod / tura geç","Kronometre, geri sayım ve pomodoro arasında sağa geçer. Pomodoro açıkken sonraki tura (odak → mola → odak) geçer.","ArrowRight"],
-["tUp","t","Süre","Geri sayıma 5 dk ekle","Geri sayım hazırken süreyi 5 dakika artırır.","ArrowUp"],
-["tDown","t","Süre","Geri sayımdan 5 dk çıkar","Geri sayım hazırken süreyi 5 dakika azaltır.","ArrowDown"],
+["tUp","t","Süre","Dersleri aç / 5 dk ekle","Kronometrede Dersler panelini açar. Geri sayım hazırken süreyi 5 dakika artırır.","ArrowUp"],
+["tDown","t","Süre","Dersleri kapat / 5 dk çıkar","Açık Dersler panelini kapatır. Geri sayım hazırken süreyi 5 dakika azaltır.","ArrowDown"],
 ["kPrev","k","Konular","Önceki ders","Konular sayfasında bir önceki dersi seçer.","ArrowLeft"],
 ["kNext","k","Konular","Sonraki ders","Konular sayfasında bir sonraki dersi seçer.","ArrowRight"],
 ["cPrev","c","Takvim","Önceki dönem","Takvim sayfasında bir önceki günü, haftayı, ayı ya da yılı açar.","ArrowLeft"],
@@ -6464,7 +6464,7 @@ DSP.addEventListener("click",function(e){
   if(!was)go();else{savT();sync();paint()}
   dsClose();
 });
-window.addEventListener("keydown",function(e){if(!DSP.classList.contains("on"))return;if(e.key==="Escape"){e.preventDefault();dsClose()}e.stopImmediatePropagation()},true);
+window.addEventListener("keydown",function(e){if(!DSP.classList.contains("on"))return;if(e.key==="Escape"||(KB.on&&kbNorm(e)===kbGet("tDown"))){e.preventDefault();dsClose()}e.stopImmediatePropagation()},true);
 setInterval(function(){if(DSP.classList.contains("on")&&ST.sw.run&&DSV===dsData().sel){stTrack();dsRight();dsLeft()}},15000);
 dsChip();
 $("#v-timer").addEventListener("pointerdown",ctlPoke,true);
@@ -9243,7 +9243,8 @@ function kRun(id,e,c){
     case"tReset":reset();return true;
     case"tSkip":if(MODE!=="pm")return false;skip();return true;
     case"tPrev":case"tNext":if(c.a&&c.a.closest&&c.a.closest(".swt-nav"))return false;if(id==="tNext"&&MODE==="pm"){skip();return true}if(c.fs)return false;TB.go(TB.index+(id==="tNext"?1:-1));return true;
-    case"tUp":case"tDown":if(MODE!=="cd"||c.fs)return false;k=$('.chip[data-a="'+(id==="tUp"?"5":"-5")+'"]');if(k)k.click();return true;
+    case"tUp":case"tDown":if(MODE==="sw"&&id==="tUp"){if($("#vzp").classList.contains("on"))return false;if(!e.repeat)dsOpen();return true}
+      if(MODE!=="cd"||c.fs)return false;k=$('.chip[data-a="'+(id==="tUp"?"5":"-5")+'"]');if(k)k.click();return true;
     case"kPrev":case"kNext":
       var L=vis(),i=0;L.forEach(function(s,n){if(s.id===S.sel)i=n});
       i=Math.max(0,Math.min(L.length-1,i+(id==="kNext"?1:-1)));
