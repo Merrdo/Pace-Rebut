@@ -6403,6 +6403,8 @@ $("#tgo").onclick=go;$("#trs").onclick=reset;$("#tsk").onclick=skip;
 var DSD=null,DSV=null,DSC="";
 function dsData(){if(!DSD){try{DSD=JSON.parse(localStorage.getItem("dd-lstudy"))}catch(e){}if(!DSD||!DSD.d)DSD={sel:"",d:{},log:[]}}return DSD}
 function dsSave(){try{if(DSD)localStorage.setItem("dd-lstudy",JSON.stringify(DSD))}catch(e){}}
+/* Bir günün ders sürelerini ve oturum kayıtlarını siler */
+function dsClearDay(k){var L=dsData();delete L.d[k];L.log=L.log.filter(function(q){return dk(new Date(q[1]))!==k});dsSave();DSC="";dsChip()}
 function dsKey(x){return x.g+"|"+x.n}
 function dsFind(k){return vis().filter(function(x){return dsKey(x)===k})[0]}
 function dsAdd(n,d){
@@ -6803,7 +6805,7 @@ function saR(){
   $$("#sap .chip").forEach(function(b){b.classList.toggle("on",+b.dataset.sc===SA.m)});
   $$("#stadd [data-sa]").forEach(function(b){b.disabled=full||(+b.dataset.sa<0?SA.m<=5:SA.m>=mx)});
   $("#sak").disabled=full;
-  $("#saz").classList.toggle("on",tot>0);
+  $("#saz").classList.toggle("on",tot>0||!!dsData().d[SA.k]);
 }
 function saDis(){clearTimeout(SA.rt);var z=$("#saz");z.classList.remove("arm");z.textContent="Günü sıfırla"}
 function saStop(){clearTimeout(SA.h1);clearInterval(SA.h2)}
@@ -6825,7 +6827,7 @@ $("#stadd").addEventListener("click",function(e){
   else if(t.id==="sak")saAdd();
   else if(t.id==="saz"){
     if(!ddHold.ok(t))return;
-    saDis();if(S.study)delete S.study[SA.k];save();saClose();stRender();
+    saDis();stTrack();if(S.study)delete S.study[SA.k];dsClearDay(SA.k);save();saClose();stRender();
   }
 });
 $("#stadd").addEventListener("pointerdown",function(e){
@@ -7314,7 +7316,7 @@ window.PaceTimer={
     for(k in m){
       v=+m[k]||0;
       if(k===tk){if(ST.sw.run||ST.cd.run||(ST.pm.run&&ST.pm.ph===0))v=Math.max(v,S.study[k]||0);SL=Date.now()}
-      if(v>0)S.study[k]=v;else delete S.study[k];
+      if(v>0)S.study[k]=v;else{delete S.study[k];dsClearDay(k)}
     }
     save();
   }
