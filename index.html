@@ -6875,7 +6875,7 @@ var SVT=720,SVB=24;
 /* Seviye üç sayaçta da aşağıdan yukarı: kronometre dakikada bir, geri sayım ve Pomodoro süre bitince tam dolar */
 function svTarget(m){
   var t=ST[m],e;
-  if(!t.run&&!t.done&&el(t)<=0)return -.25;
+  if(!t.run&&!t.done&&el(t)<=0&&document.querySelector('.app.fs'))return -.25;
   if(m==="sw"){e=el(t)/1000;return .04+.9*((e%60)/60)}
   if(t.done)return .94;
   return .04+.9*Math.max(0,Math.min(1,el(t)/t.cd));
