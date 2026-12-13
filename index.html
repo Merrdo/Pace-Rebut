@@ -4101,8 +4101,8 @@ html.vz-sivi .vzs{position:absolute;left:0;top:-24px;width:100%;height:110px;tra
 html.vz-sivi .vzs>.vzm{position:absolute;top:0;height:110px;will-change:transform}
 html.vz-sivi .vzs>.vzm svg{display:block;width:100%;height:100%;overflow:visible}
 html.vz-sivi .vzs>.vzm path{fill:var(--vzi);transition:fill 1.2s var(--ease)}
-html.vz-sivi .vzs2>.vzm path{fill:var(--vzi);opacity:.5}
-@supports (color:color-mix(in srgb,red,blue)){html.vz-sivi .vzs2>.vzm path{opacity:1;fill:color-mix(in srgb,var(--vzi) 42%,var(--bg))}}
+html.vz-sivi .vzs2 path{fill:var(--vzi);opacity:.5}
+@supports (color:color-mix(in srgb,red,blue)){html.vz-sivi .vzs2 path{opacity:1;fill:color-mix(in srgb,var(--vzi) 80%,var(--bg))}}
 html.vz-sivi .tswt{overflow-x:clip;overflow-y:visible}
 html.vz-sivi .tswt .swt-page{position:relative;overflow:visible}
 /* Rakamların ters renkli kopyası: yalnızca sıvının içinde görünür (clip-path her karede dalga yüzeyine göre hesaplanır) */
@@ -4125,7 +4125,7 @@ html[data-theme=dark] #vzp .vzsv{--vzi:#efece4}
 #vzp .vzsv svg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden}
 #vzp .vzsv svg path{fill:var(--vzi)}
 #vzp .vzsv svg .vzw2{opacity:.5}
-@supports (color:color-mix(in srgb,red,blue)){#vzp .vzsv svg .vzw2{opacity:1;fill:color-mix(in srgb,var(--vzi) 42%,var(--bg))}}
+@supports (color:color-mix(in srgb,red,blue)){#vzp .vzsv svg .vzw2{opacity:1;fill:color-mix(in srgb,var(--vzi) 80%,var(--bg))}}
 #vzp .vzsv text{font:500 66px Outfit,Inter,"SF Pro Display",system-ui,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 #vzp .vzsv .vzt1{fill:var(--fg)}
 #vzp .vzsv .vzt2{fill:var(--bg)}
@@ -6913,8 +6913,8 @@ function svSurf(pg,i,xC){
   var W=pg.bw,y=100+(1-SV.lv[MS[i]])*SV.H,c=Math.cos(SV.tl),sn=Math.sin(SV.tl),s=SV.A/14,dy=0,dx,xl,k,a,b,k2=6.2832/SVT;
   for(k=0;k<2;k++){
     dx=(xC-.5*W+dy*sn)/c;xl=dx+.8*W;
-    a=-s*svF1((xl+SVT-pg.d1)*k2);
-    dy=a;
+    a=-s*svF1((xl+SVT-pg.d1)*k2);b=-9-1.3*s*svF2((xl+SVT-pg.d2)*k2);
+    dy=Math.min(a,b);
   }
   return y+dx*sn+dy*c;
 }
@@ -6956,7 +6956,7 @@ function svFrame(now){
     k="translate3d(0,"+y.toFixed(1)+"px,0) rotate("+SV.tl.toFixed(4)+"rad)";
     if(k!==pg.k){pg.k=k;pg.q.style.transform=k}
     k="scaleY("+s.toFixed(3)+")";
-    if(k!==pg.k1){pg.k1=k;pg.s1.style.transform=k;pg.s2.style.transform="translateY(-17px) scaleY("+(s*1.7).toFixed(3)+")"}
+    if(k!==pg.k1){pg.k1=k;pg.s1.style.transform=k;pg.s2.style.transform="translateY(-9px) scaleY("+(s*1.3).toFixed(3)+")"}
   }
   /* rakam kopyası + küçük yazılar */
   if(SV.pg[0].off===undefined)return;
