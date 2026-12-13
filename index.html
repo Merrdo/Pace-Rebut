@@ -4065,113 +4065,6 @@ html.kmd:not(.sure) body>#vzp{display:none!important}
 @media (orientation:landscape) and (max-height:520px){#vzp .vzbk{top:18px}#vzp .vztop{height:74px}#vzp .vzsc{padding-top:92px}#vzp .vzpv{height:140px}}
 @media (prefers-reduced-motion:reduce){#vzp{transition-duration:.01s!important;transition-delay:0s!important}#vzp.on .vzhd,#vzp.on .vzg,#vzp.on .vzc,#vzp.on .vzft{animation:none}}
 
-/* ===== Süre > Hub > Dersler: ders bazlı süre (şimdilik yalnızca kronometre) =====
-   Sol 1/3: seçili dersin özeti + Başlat. Sağ 2/3: TYT / AYT ders listesi (sıra ve renkler Ayarlar > Dersler ile aynı kaynaktan gelir). */
-.mni.dlm svg{overflow:visible}
-#dlp{position:fixed;inset:0;z-index:240;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);--lc:#c6f36b;--lt:#4f7a00;transform:translateY(100%);visibility:hidden;transition:transform .62s cubic-bezier(.32,.72,0,1),visibility 0s .62s;will-change:transform}
-#dlp.on{transform:none;visibility:visible;transition-delay:0s}
-html.kmd:not(.sure) body>#dlp{display:none!important}
-#dlp .dlhd{flex:none;display:flex;align-items:center;gap:16px;padding:max(56px,7lvh) max(24px,env(safe-area-inset-right)) 18px max(24px,env(safe-area-inset-left))}
-#dlp .dlbk{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--surf);color:var(--fg);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.3);transition:transform .5s var(--sp);-webkit-tap-highlight-color:transparent}
-#dlp .dlbk:active{transform:scale(.9);transition-duration:.12s}
-#dlp .dlbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#dlp .dlhd h2{font:800 36px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em}
-#dlp .dlhd p{margin:4px 0 0;color:var(--dim);font:500 16px/1.25 "Baloo 2",ui-rounded,"Avenir Next",system-ui,sans-serif}
-#dlp .dlbd{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;padding:0 max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
-/* Sol: seçili ders */
-#dlp .dll{min-height:0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:20px;margin-bottom:-20px}
-#dlp .dll::-webkit-scrollbar{display:none}
-#dlp .dlhr{position:relative;flex:1 1 auto;min-height:210px;display:flex;flex-direction:column;padding:22px 22px 20px;border-radius:32px;background:var(--lc);color:#111;overflow:hidden;isolation:isolate;transition:background .45s var(--ease)}
-#dlp .dlhr::before,#dlp .dlhr::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:rgba(255,255,255,.28)}
-#dlp .dlhr::before{width:190px;height:190px;right:-60px;top:-70px}
-#dlp .dlhr::after{width:120px;height:120px;right:40px;bottom:-60px;background:rgba(17,17,17,.06)}
-#dlp .dlgp{align-self:flex-start;padding:5px 11px;border-radius:999px;background:rgba(17,17,17,.1);font:800 12.5px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:.09em}
-#dlp .dln{margin:12px 0 0;font:800 31px/1.04 "Baloo 2",system-ui,sans-serif;letter-spacing:-.015em;overflow-wrap:anywhere}
-#dlp .dlbig{margin-top:auto;padding-top:18px}
-#dlp .dlbig em{display:block;font:700 14px/1 "Baloo 2",system-ui,sans-serif;font-style:normal;letter-spacing:.09em;text-transform:uppercase;opacity:.62}
-#dlp .dlbig strong{display:block;margin-top:6px;font:500 clamp(46px,5.2vw,76px)/1 Outfit,Inter,"SF Pro Display",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
-#dlp .dlbig strong small{font-size:.36em;font-weight:600;margin:0 .35em 0 .08em;opacity:.65;letter-spacing:0}
-#dlp .dlsh{display:flex;align-items:center;gap:10px;margin-top:14px;font:700 14px/1 "Baloo 2",system-ui,sans-serif}
-#dlp .dlsh i{flex:1;height:8px;border-radius:99px;background:rgba(17,17,17,.14);overflow:hidden}
-#dlp .dlsh u{display:block;height:100%;border-radius:inherit;background:rgba(17,17,17,.78);text-decoration:none;transition:width .8s var(--ease)}
-#dlp .dlsh span{flex:none;opacity:.7}
-#dlp .dlwk{flex:none;padding:16px 18px 14px;border-radius:28px;background:var(--surf)}
-#dlp .dlwh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-#dlp .dlwh span{color:var(--dim);font:700 14px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-#dlp .dlwh b{font:800 19px/1 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-#dlp .dlwh b small{font-size:.62em;margin:0 3px 0 1px;color:var(--dim)}
-#dlp .dlbr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:12px}
-#dlp .dlbr div{display:flex;flex-direction:column;align-items:center;gap:6px}
-#dlp .dlbr s{position:relative;display:flex;align-items:flex-end;width:100%;height:62px;text-decoration:none}
-#dlp .dlbr u{display:block;width:100%;min-height:5px;height:var(--h,0%);border-radius:9px;background:color-mix(in srgb,var(--lc) 58%,var(--surf2));transform-origin:bottom;text-decoration:none;transition:height .7s var(--sp)}
-#dlp .dlbr .z u{background:var(--surf2);height:5px}
-#dlp .dlbr .t u{background:var(--lc)}
-#dlp .dlbr span{font:700 12px/1 "Baloo 2",system-ui,sans-serif;color:var(--dim)}
-#dlp .dlbr .t span{color:var(--fg)}
-#dlp .dlst{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#dlp .dlst div{padding:13px 16px;border-radius:22px;background:var(--surf);min-width:0}
-#dlp .dlst span{display:block;color:var(--dim);font:700 12.5px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-#dlp .dlst b{display:block;margin-top:7px;font:800 20px/1.05 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-#dlp .dlst b small{font-size:.6em;margin:0 3px 0 1px;color:var(--dim)}
-#dlp .dlgo{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:66px;border:0;border-radius:33px;background:var(--lc);color:#111;font:800 21px/1 "Baloo 2",system-ui,sans-serif;box-shadow:0 14px 30px -14px color-mix(in srgb,var(--lc) 85%,#000);transition:transform .5s var(--sp),background .45s var(--ease);-webkit-tap-highlight-color:transparent}
-#dlp .dlgo:active{transform:scale(.96);transition-duration:.12s}
-#dlp .dlgo i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#111}
-#dlp .dlgo svg{width:15px;height:15px;fill:var(--lc);stroke:var(--lc);stroke-width:2;stroke-linejoin:round}
-/* Sağ: ders listesi */
-#dlp .dlr{min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px;-webkit-overflow-scrolling:touch}
-#dlp .dlgh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 4px 12px}
-#dlp .dlgh+.dlcl{margin-bottom:26px}
-#dlp .dlgh b{font:800 17px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:.09em}
-#dlp .dlgh span{color:var(--dim);font:700 14px/1 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-#dlp .dlcl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-#dlp .dlcd{position:relative;display:flex;align-items:center;gap:14px;min-width:0;padding:14px 16px 19px 14px;border:0;border-radius:28px;background:var(--surf);color:var(--fg);text-align:left;overflow:hidden;box-shadow:0 1px 0 rgba(17,17,17,.04),0 10px 26px -18px rgba(17,17,17,.25);transition:transform .5s var(--sp),background .35s var(--ease),box-shadow .3s var(--ease);-webkit-tap-highlight-color:transparent;outline:none}
-#dlp .dlcd:active{transform:scale(.97);transition-duration:.12s}
-#dlp .dlcd.on{background:color-mix(in srgb,var(--lc) 20%,var(--surf));box-shadow:inset 0 0 0 3px var(--fg)}
-#dlp .dlcd:focus-visible{box-shadow:inset 0 0 0 3px var(--fg)}
-#dlp .dlti{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:19px;background:var(--lc);color:#111;font:800 24px/1 "Baloo 2",system-ui,sans-serif;transition:transform .55s var(--sp),border-radius .45s var(--ease)}
-#dlp .dlcd.on .dlti{transform:scale(1.07) rotate(-4deg);border-radius:50%}
-#dlp .dltx{flex:1;min-width:0}
-#dlp .dltx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 19px/1.15 "Baloo 2",system-ui,sans-serif}
-#dlp .dltx small{display:flex;align-items:center;gap:6px;margin-top:3px;color:var(--dim);font:600 13.5px/1.2 "Baloo 2",system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-#dlp .dltd{flex:none;text-align:right}
-#dlp .dltd b{display:block;font:800 21px/1 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-#dlp .dltd b small{font-size:.6em;margin:0 2px 0 1px;color:var(--dim)}
-#dlp .dltd em{display:block;margin-top:3px;color:var(--dim);font:600 12px/1 "Baloo 2",system-ui,sans-serif;font-style:normal}
-#dlp .dlcd.z .dltd b{color:var(--dim);font-weight:700}
-#dlp .dlbar{position:absolute;left:14px;right:14px;bottom:8px;height:4px;border-radius:99px;background:var(--surf2);overflow:hidden}
-#dlp .dlcd.on .dlbar{background:rgba(127,127,127,.2)}
-#dlp .dlbar u{display:block;height:100%;width:var(--w,0%);border-radius:inherit;background:var(--lc);text-decoration:none;transition:width .7s var(--ease)}
-#dlp .dlrn{display:inline-flex;align-items:center;gap:5px;color:#1f9d5a;font-weight:800}
-#dlp .dlrn::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fbf71;animation:dlpl 1.4s ease-in-out infinite}
-@keyframes dlpl{0%,100%{box-shadow:0 0 0 0 rgba(47,191,113,.55)}50%{box-shadow:0 0 0 5px rgba(47,191,113,0)}}
-#dlp.fx .dlhd,#dlp.fx .dlhr,#dlp.fx .dlwk,#dlp.fx .dlst,#dlp.fx .dlgo,#dlp.fx .dlgh,#dlp.fx .dlcd{animation:suin .7s var(--ease) calc(var(--i,0)*45ms + 140ms) backwards}
-#dlp .dll.pop .dlhr,#dlp .dll.pop .dlwk,#dlp .dll.pop .dlst,#dlp .dll.pop .dlgo{animation:suin .5s var(--ease) calc(var(--i,0)*45ms) backwards}
-/* Kronometre sayfası: ders seçici + başlat düğmesi rengi */
-.dlch{display:flex;align-items:center;margin-top:2px;height:40px;border-radius:999px;background:var(--surf);font-size:15px;font-weight:700;transition:background .4s var(--ease),transform .5s var(--sp)}
-.dlch .dlcb{display:flex;align-items:center;gap:9px;height:100%;padding:0 16px 0 14px;border-radius:999px;-webkit-tap-highlight-color:transparent}
-.dlch .dlcb:active{transform:scale(.95)}
-.dlch .dlcb i{flex:none;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--dim);opacity:.55;transition:background .3s,box-shadow .3s,opacity .3s}
-.dlch .dlcb b{font-weight:700;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dlch .dlcx{display:none;place-items:center;width:34px;height:34px;margin-right:3px;border-radius:50%;color:var(--dim);-webkit-tap-highlight-color:transparent}
-.dlch .dlcx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
-.dlch.has{background:color-mix(in srgb,var(--lc) 30%,var(--surf))}
-.dlch.has .dlcb i{background:var(--lc);box-shadow:none;opacity:1}
-.dlch.has .dlcx{display:grid}
-.tctl.dltint .cb.main{background:var(--dlc);color:#111;box-shadow:0 14px 30px -14px color-mix(in srgb,var(--dlc) 85%,#000)}
-.tctl .cb.main{transition:transform .5s var(--sp),background-color .4s var(--ease),color .3s var(--ease),box-shadow .4s var(--ease)}
-/* Dar ekran / dikey: tek sütun */
-@media (max-width:860px),(orientation:portrait){
-  #dlp .dlbd{display:block;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(max(24px,env(safe-area-inset-bottom)) + 84px);-webkit-overflow-scrolling:touch}
-  #dlp .dll{overflow:visible;margin-bottom:26px;padding-bottom:0}
-  #dlp .dlhr{flex:none;min-height:0}
-  #dlp .dlbig{padding-top:26px}
-  #dlp .dlr{overflow:visible;margin:0;padding:0}
-  #dlp .dlgo{position:fixed;z-index:5;left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:auto;height:62px}
-  #dlp .dlcl{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-  #dlp .dlhd{padding-top:max(56px,7lvh)}
-}
-@media (orientation:landscape) and (max-height:520px){#dlp .dlhd{padding-top:18px;padding-bottom:12px}}
-@media (prefers-reduced-motion:reduce){#dlp{transition-duration:.01s!important;transition-delay:0s!important}#dlp.fx *,#dlp .dll.pop *{animation:none!important}}
 /* ===== Nokta teması: sayaç rakamları nokta matris (5x7). Arka plana dokunulmaz. ===== */
 html.vz-nokta .clk b,html.vz-nokta .clk i,html.vz-nokta .clk .gh{display:none!important}
 /* Alt satır noktaları hiçbir kapsayıcıda kesilmesin: yükseklik klasik rakamla aynı (1em), dikeyde ortalı, sayfa dikeyde taşabilir */
@@ -5458,12 +5351,12 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
         <div class="mnw"><div class="mnl" id="mnl">
           <button class="mni" id="sub" style="--k:0" aria-label="Ayarlar" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Ayarlar</span></button>
           <button class="mni vzm" id="vzm" style="--k:1" aria-label="Görünüm" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="4.5"/><circle cx="9" cy="9.4" r="1.6"/><path d="M3.5 15.5c3-3 5.5-3 8.5 0s5.5 3 8.5 0"/></svg><span>Görünüm</span></button>
-          <button class="mni dlm" id="dlm" style="--k:2" aria-label="Dersler" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17V4.5zM5 17a2.5 2.5 0 012.5-2.5H18"/></svg><span>Dersler</span></button>
+          <button class="mni drm" id="dsm" style="--k:2" aria-label="Dersler" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg><span>Dersler</span></button>
           <button class="mni mxb" id="mxb" style="--k:3" aria-label="Çıkış"><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 16l-4-4 4-4M6 12h10" transform="translate(0 0)"/></svg><span>Çıkış</span></button>
         </div></div>
       </div>
       <div class="tw">
-        <div class="tswt" id="tswt"><section class="swt-page" data-title="Kronometre"><div class="clk" data-m="sw"><b></b><i></i></div><div class="ts"></div><div class="dlch" id="dlch"><button class="dlcb" id="dlcb" type="button" aria-label="Ders seç"><i></i><b>Ders seç</b></button><button class="dlcx" id="dlcx" type="button" aria-label="Dersi kaldır"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></section><section class="swt-page" data-title="Geri sayım"><div class="clk" data-m="cd"><b></b><i></i></div><div class="ts"></div><div class="fold" id="pw"><div><div class="pre" id="pre"></div></div></div></section><section class="swt-page pmp" data-title="Pomodoro"><div class="clk" data-m="pm"><b></b><i></i></div><div class="ts"></div></section></div>
+        <div class="tswt" id="tswt"><section class="swt-page" data-title="Kronometre"><div class="clk" data-m="sw"><b></b><i></i></div><div class="ts"></div></section><section class="swt-page" data-title="Geri sayım"><div class="clk" data-m="cd"><b></b><i></i></div><div class="ts"></div><div class="fold" id="pw"><div><div class="pre" id="pre"></div></div></div></section><section class="swt-page pmp" data-title="Pomodoro"><div class="clk" data-m="pm"><b></b><i></i></div><div class="ts"></div></section></div>
         <div class="tctl">
           <button class="cb sec" id="trs" aria-label="Sıfırla"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button>
           <button class="cb main" id="tgo" aria-label="Başlat / Duraklat"><svg class="i-g" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-p" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg></button>
@@ -5646,15 +5539,94 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
     </div>
   </div></div>
 </section>
-<section id="dlp" role="dialog" aria-modal="true" aria-label="Dersler" aria-hidden="true">
-  <header class="dlhd" style="--i:0">
-    <button class="dlbk" id="dlbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div><h2>Dersler</h2><p>Kronometre süreni hangi derse yazacağını seç.</p></div>
-  </header>
-  <div class="dlbd">
-    <div class="dll" id="dll"></div>
-    <div class="dlr" id="dlr"></div>
-  </div>
+<style id="drs-css">
+/* ===== Süre > Hub > Dersler: ders bazlı kronometre sayfası (yalnızca büyük ekran) =====
+   Sol 1/3: seçili dersin bugünü (dersin renginde zemin). Sağ 2/3: TYT / AYT dersleri; satırın dolgusu bugünkü süreyi gösterir.
+   Renk değişkenleri: sol panelde --dc (zemin) --dt (koyu ton) --dx (koyu tonun üstündeki yazı); satırlarda --c --t. */
+html.kmd .mni.drm,html.kmd #dsp{display:none!important}
+#dsp{position:fixed;inset:0;z-index:240;background:var(--bg);color:var(--fg);transform:translateY(100%);visibility:hidden;transition:transform .62s cubic-bezier(.32,.72,0,1),visibility 0s .62s;will-change:transform}
+#dsp.on{transform:none;visibility:visible;transition-delay:0s}
+#dsp .dstop{position:absolute;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));top:max(56px,7lvh);height:44px;z-index:3;display:flex;align-items:center;gap:16px}
+#dsp .dsbk{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--surf);color:var(--fg);box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -10px rgba(17,17,17,.3);transition:transform .5s var(--sp);-webkit-tap-highlight-color:transparent}
+#dsp .dsbk:active{transform:scale(.9);transition-duration:.12s}
+#dsp .dsbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#dsp .dstop h2{font:800 38px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em}
+#dsp .dsg{position:absolute;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));top:calc(max(56px,7lvh) + 70px);bottom:max(24px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px}
+
+/* sol: seçili ders */
+#dsp .dsl{--dc:var(--surf);--dt:var(--fg);--dx:var(--bg);position:relative;min-height:0;display:flex;flex-direction:column;padding:28px 26px 24px;border-radius:38px;background:var(--dc);color:#111;overflow:hidden;transition:background .55s var(--ease)}
+#dsp .dsl.nil{color:var(--fg)}
+#dsp .dsl .dsem2{margin:auto 0;font:600 17px/1.4 "Baloo 2",system-ui,sans-serif;color:var(--dim)}
+#dsp .dsn{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#dsp .dsn h3{font:800 40px/1.02 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em;min-width:0;overflow-wrap:anywhere}
+#dsp .dsn span{flex:none;margin-top:6px;height:28px;padding:0 12px;border-radius:14px;display:grid;place-items:center;font:800 14px/1 "Baloo 2",system-ui,sans-serif;box-shadow:inset 0 0 0 2px rgba(17,17,17,.7)}
+#dsp .dsh{margin-top:auto;padding-top:22px}
+#dsp .dst{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:6px;font-family:Outfit,Inter,"SF Pro Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#dsp .dst b{font-weight:400;font-size:clamp(64px,7.4vw,112px);line-height:.92;letter-spacing:-.04em}
+#dsp .dst i{font:800 22px/1 "Baloo 2",system-ui,sans-serif;font-style:normal;margin-right:12px}
+#dsp .dsq{margin:10px 2px 0;font:700 16px/1.2 "Baloo 2",system-ui,sans-serif;color:var(--dt)}
+#dsp .dsw{margin-top:24px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:118px}
+#dsp .dsw div{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+#dsp .dsw em{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid rgba(17,17,17,.16)}
+#dsp .dsw u{display:block;width:100%;max-width:28px;height:var(--h);min-height:4px;border-radius:9px 9px 3px 3px;background:var(--dt);opacity:.3;transform-origin:50% 100%}
+#dsp .dsw .td u{opacity:1}
+#dsp .dsw .fu u{min-height:0;height:0}
+#dsp .dsw span{font:700 11.5px/1 "Baloo 2",system-ui,sans-serif;opacity:.7}
+#dsp .dsw .td span{opacity:1}
+#dsp .dsx{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#dsp .dsx div{padding-top:12px;border-top:2px solid rgba(17,17,17,.18);min-width:0}
+#dsp .dsx small{display:block;font:700 13px/1 "Baloo 2",system-ui,sans-serif;opacity:.65}
+#dsp .dsx b{display:block;margin-top:6px;font:500 22px/1.15 Outfit,Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#dsp .dsgo{flex:none;margin-top:22px;height:64px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:32px;background:var(--dt);color:var(--dx);font:800 20px/1 "Baloo 2",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .5s var(--sp),background .55s var(--ease),color .55s var(--ease)}
+#dsp .dsgo:active{transform:scale(.96);transition-duration:.12s}
+#dsp .dsgo svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#dsp .dsgo:focus-visible,#dsp .dsrow:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+#dsp .dsk{margin:10px 6px 0;text-align:center;font:600 13px/1.3 "Baloo 2",system-ui,sans-serif;opacity:.72}
+#dsp .dsl.sw>*{animation:dssw .55s var(--ease) backwards}
+#dsp .dsl.sw>*:nth-child(2){animation-delay:.04s}#dsp .dsl.sw>*:nth-child(3){animation-delay:.08s}#dsp .dsl.sw>*:nth-child(4){animation-delay:.12s}#dsp .dsl.sw>*:nth-child(5){animation-delay:.16s}#dsp .dsl.sw>*:nth-child(6){animation-delay:.2s}
+#dsp .dsl.sw .dsw u{animation:dsgr .85s var(--ease) .2s backwards}
+@keyframes dssw{from{opacity:0;transform:translateY(12px)}}
+@keyframes dsgr{from{transform:scaleY(0)}}
+
+/* sağ: TYT / AYT */
+#dsp .dsr{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-content:start;padding:2px 2px 20px}
+#dsp .dsem{grid-column:1/-1;padding:8px 6px;font:600 17px/1.4 "Baloo 2",system-ui,sans-serif;color:var(--dim)}
+#dsp .dsgp header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 8px 14px}
+#dsp .dsgp h3{font:800 30px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
+#dsp .dsgp header span{font:500 16px/1 Outfit,Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--dim)}
+#dsp .dsrw{display:grid;gap:10px}
+#dsp .dsrow{--c:#e9e6e0;--t:#8a8782;--w:0%;position:relative;display:flex;align-items:center;gap:12px;width:100%;height:68px;padding:0 20px 0 18px;border:0;border-radius:24px;background:var(--surf);color:var(--fg);text-align:left;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 22px -16px rgba(17,17,17,.28);transition:transform .5s var(--sp),background .45s var(--ease),color .3s var(--ease),box-shadow .45s var(--ease)}
+#dsp .dsrow:active{transform:scale(.975);transition-duration:.12s}
+#dsp .dsf{position:absolute;left:0;top:0;bottom:0;width:var(--w);pointer-events:none;transition:width .7s var(--ease)}
+#dsp .dsf::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.34;transition:background .45s var(--ease),opacity .45s var(--ease)}
+#dsp .dsf::after{content:"";position:absolute;right:0;top:14px;bottom:14px;width:5px;border-radius:3px 0 0 3px;background:var(--c);transition:background .45s var(--ease)}
+#dsp .dsrow[style*="--w:0%"] .dsf{display:none}
+#dsp .dsd{position:relative;z-index:1;flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);transition:background .45s var(--ease)}
+#dsp .dsrow b{position:relative;z-index:1;flex:1;min-width:0;font:800 20px/1.1 "Baloo 2",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dsp .dsrow em{position:relative;z-index:1;flex:none;font:500 17px/1 Outfit,Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;color:var(--dim);transition:color .3s var(--ease)}
+#dsp .dsrow.on{background:var(--c);color:#111;box-shadow:0 14px 30px -16px var(--c)}
+#dsp .dsrow.on .dsf::before{background:var(--t);opacity:.2}
+#dsp .dsrow.on .dsf::after{background:var(--t)}
+#dsp .dsrow.on .dsd{background:var(--t)}
+#dsp .dsrow.on em{color:rgba(17,17,17,.7)}
+#dsp .dsrow.run .dsd::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--t);animation:dspl 1.7s ease-out infinite}
+@keyframes dspl{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(1.5)}}
+#dsp.ent .dsgp header,#dsp.ent .dsrow{animation:suin .7s var(--ease) calc(var(--i,0)*38ms + 180ms) backwards}
+#dsp.ent .dsrow .dsf{animation:dsfl 1s var(--ease) calc(var(--i,0)*38ms + 420ms) backwards}
+@keyframes dsfl{from{width:0}}
+
+@media (max-width:900px){
+  #dsp .dsg{display:block;overflow-y:auto;overscroll-behavior:contain}
+  #dsp .dsl{margin-bottom:22px}
+  #dsp .dsr{overflow:visible}
+}
+@media (max-width:640px){#dsp .dsr{grid-template-columns:minmax(0,1fr)}}
+@media (orientation:landscape) and (max-height:520px){#dsp .dstop{top:18px}#dsp .dsg{top:82px}#dsp .dsw{height:84px}#dsp .dsgo{height:54px;margin-top:14px}}
+@media (prefers-reduced-motion:reduce){#dsp{transition-duration:.01s!important;transition-delay:0s!important}#dsp .dsl.sw>*,#dsp .dsl.sw .dsw u,#dsp.ent .dsgp header,#dsp.ent .dsrow,#dsp.ent .dsrow .dsf,#dsp .dsrow.run .dsd::after{animation:none}}
+</style>
+<section id="dsp" role="dialog" aria-modal="true" aria-label="Dersler" aria-hidden="true">
+  <div class="dstop"><button class="dsbk" id="dsbk" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Dersler</h2></div>
+  <div class="dsg"><aside class="dsl" id="dsl"></aside><div class="dsr" id="dsr"></div></div>
 </section>
 <section id="sup" role="dialog" aria-modal="true" aria-label="Süre ayarları" aria-hidden="true">
   <div class="sutop"></div>
@@ -6413,7 +6385,6 @@ function sync(){
     if(m==="pm")txSwap(PTX,st);else txSwap(k.s,st)});
   pmUi();
   $("#tgo").classList.toggle("on",T.run);
-  dlSync();
   if(!T.run){clearTimeout(CHT);CHT=0;$(".tctl").classList.remove("hid")}
     $(".tctl").classList.toggle("pmx",(TB?MS[TB.index]:MODE)==="pm");
   $("#pw").classList.toggle("off",fs||ST.cd.run||ST.cd.acc>0);
@@ -6430,7 +6401,7 @@ function ctlPoke(){
   CHL=Date.now();clearTimeout(CHT);CHT=0;$(".tctl").classList.remove("hid");
   if(T.run)CHT=setTimeout(ctlChk,2500);
 }
-function reset(){T.run=false;T.acc=0;T.done=false;wk();savT();sync();paint()}
+function reset(){var e0=T===ST.sw?dersE():0;T.run=false;T.acc=0;T.done=false;if(T===ST.sw)dersReset(e0);wk();savT();sync();paint()}
 function finish(c,q){c.acc=c.cd;c.run=false;c.done=true;wk();savT();sync();paint();if(!q)beep("cd")}
 function go(){
   if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
@@ -6511,15 +6482,6 @@ $("#sup").addEventListener("pointerdown",function(e){
 });
 window.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#sup").classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();suClose()}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#stsheet").classList.contains("on")){e.preventDefault();stClose()}});
-/* Ders bazlı süre: S.sl = {dersId:{"YYYY-AA-GG":saniye}}. Şimdilik yalnızca kronometre yazar; S.tl kronometrenin seçili dersidir. */
-function slG(id,k){var o=S.sl&&S.sl[id];return o&&o[k]>0?o[k]:0}
-function slAdd(id,k,sec){if(!S.sl||typeof S.sl!=="object")S.sl={};var o=S.sl[id]||(S.sl[id]={});o[k]=(o[k]||0)+sec}
-/* Kronometre sayfasındaki ders seçici ve Başlat düğmesinin ders rengi (sync() içinden çağrılır; yüklenme sırasından bağımsız çalışsın diye kendi başına yeter) */
-function dlSync(){
-  var id=S.tl,s=(typeof id==="number"&&D[id]&&!S.gone[id])?D[id]:null,c=document.getElementById("dlch"),t=document.querySelector(".tctl");
-  if(c){c.classList.toggle("has",!!s);if(s)c.style.setProperty("--lc",s.c);var b=c.querySelector(".dlcb b"),n=s?s.n:"Ders seç";if(b&&b.textContent!==n)b.textContent=n;c.querySelector(".dlcb").setAttribute("aria-label",s?"Dersi değiştir: "+s.n:"Ders seç")}
-  if(t){var on=!!s&&MODE==="sw";t.classList.toggle("dltint",on);if(on)t.style.setProperty("--dlc",s.c);else t.style.removeProperty("--dlc")}
-}
 /* Çalışma takibi: kronometre, geri sayım ve Pomodoro odak süresi güne yazılır */
 var STH=0,SL=0,SLS=Date.now(),STS={sel:"",wo:0,mo:0,dir:0},STI=0,STK=-1,SDAY=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
 function dk(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
@@ -6530,6 +6492,32 @@ function fh(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+"<sma
 function ft(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" sa "+m+" dk":m+" dk"}
 function fb(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+":"+p2(m):m+"dk"}
 function stFlush(){SLS=Date.now();S.lt=SLS;var o=S.study,k;if(o&&typeof o==="object"){k=dk(new Date());if(o[k])o[k]=Math.round(o[k]*10)/10;save()}}
+/* ===== Ders bazlı süre (kronometre) =====
+   Ana süre kesintisiz akar; ders yalnızca kronometre DURAKLATILMIŞKEN değişir.
+   S.dcur={k:"TYT:Matematik",s:ms}   etkin ders; s = bölümün başladığı andaki kronometre süresi (ms)
+   S.dday={"2026-12-13":{"TYT:Matematik":sn}}   günlük ders toplamları (kronometre çalışırken birikir)
+   S.dseg=[{k,d,s,e}]   biten bölümler: s = başlangıç, e = bitiş (kronometre saniyesi); çalışılan süre = e - s */
+function dersDk(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function dersE(){var t=ST.sw;return t.acc+(t.run?Date.now()-t.t0:0)}
+function dersLog(k,s,e){
+  if(!k||e-s<1000)return;
+  var a=S.dseg||(S.dseg=[]);
+  a.push({k:k,d:dersDk(new Date()),s:Math.round(s/1000),e:Math.round(e/1000)});
+  if(a.length>400)a.splice(0,a.length-400);
+}
+/* Dersi değiştirir: önceki dersin bölümü şimdiki kronometre süresinde biter, yenisi aynı anda başlar. Çalışırken değişmez. */
+function dersSet(k){
+  var o=S.dcur,E=dersE();
+  if(ST.sw.run)return false;
+  if(o&&o.k===k)return true;
+  if(o)dersLog(o.k,o.s,E);
+  S.dcur={k:k,s:E};save();return true;
+}
+/* Kronometre sıfırlanınca bölüm kapanır; seçili ders kalır ve 0'dan yeniden başlar */
+function dersReset(e0){var o=S.dcur;if(!o)return;dersLog(o.k,o.s,e0);o.s=0;save()}
+function dersDay(k,d){var x=S.dday&&S.dday[d];return x&&x[k]>0?x[k]:0}
+function dersSum(k){var t=0,d;if(S.dday)for(d in S.dday)if(S.dday[d][k]>0)t+=S.dday[d][k];return t}
+function dersAdd(k,d,sn){if(!S.dday)S.dday={};if(!S.dday[d])S.dday[d]={};S.dday[d][k]=(S.dday[d][k]||0)+sn}
 function stTrack(u){
   if(STH&&!u)return;           /* bulutla eşitlenirken (uyandıktan sonra) uzak değişiklik gelene kadar sayma */
   if(u&&SL&&u<=SL)return;
@@ -6537,7 +6525,7 @@ function stTrack(u){
   if(d<=0||d>432e5||!(ST.sw.run||ST.cd.run||(ST.pm.run&&ST.pm.ph===0)))return;
   if(!S.study||typeof S.study!=="object")S.study={};
   o=S.study;k=dk(new Date(n));o[k]=(o[k]||0)+d/1000;
-  if(ST.sw.run&&typeof S.tl==="number"&&D[S.tl]&&!S.gone[S.tl])slAdd(S.tl,k,d/1000);
+  if(ST.sw.run&&S.dcur&&S.dcur.k)dersAdd(S.dcur.k,k,d/1000);
   if(n-SLS>15000)stFlush();
 }
 document.addEventListener("visibilitychange",function(){if(document.hidden){stTrack();stFlush()}});
@@ -6548,7 +6536,9 @@ document.addEventListener("visibilitychange",function(){if(document.hidden){stTr
   if(!l||!t.length)return;a=Math.max(l,Math.min.apply(null,t));
   if(n-a<=0||n-a>432e5)return;
   if(!S.study||typeof S.study!=="object")S.study={};
-  k=dk(new Date(n));S.study[k]=(S.study[k]||0)+(n-a)/1000;if(ST.sw.run&&typeof S.tl==="number"&&D[S.tl]&&!S.gone[S.tl])slAdd(S.tl,k,(n-a)/1000);S.lt=n;save();
+  k=dk(new Date(n));S.study[k]=(S.study[k]||0)+(n-a)/1000;
+  if(ST.sw.run&&S.dcur&&S.dcur.k){var la=Math.max(l,ST.sw.t0),dd=n-la;if(dd>0&&dd<=432e5)dersAdd(S.dcur.k,k,dd/1000)}
+  S.lt=n;save();
 })();
 window.addEventListener("pagehide",function(){stTrack();stFlush()});
 var SHI='<svg viewBox="0 0 24 24"><path class="ar" d="M12 14.2V3.9M8.3 7.5 12 3.8l3.7 3.7"/><path d="M8.6 10H7.7A2.7 2.7 0 0 0 5 12.7v5.6A2.7 2.7 0 0 0 7.7 21h8.6a2.7 2.7 0 0 0 2.7-2.7v-5.6A2.7 2.7 0 0 0 16.3 10h-.9"/></svg>';
@@ -7253,100 +7243,104 @@ $("#vzm").onclick=vzOpen;$("#vzbk").onclick=vzClose;
 $("#vzl").addEventListener("click",function(e){var c=e.target.closest(".vzc");if(c)vzSet(c.dataset.v)});
 window.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#vzp").classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();vzClose()}},true);
 vzSet(vzGet(),true);
-
-/* ===== Süre > Hub > Dersler: ders seç, özetine bak, kronometreyi o ders için başlat =====
-   Liste Ayarlar > Dersler ile aynı kaynaktan (vis(): sıra, renk, silinenler) her açılışta yeniden kurulur. */
-var DLP=(function(){
-  var P=$("#dlp"),L=$("#dll"),R=$("#dlr"),sel=-1,iv=0,sig="",fxT=0,DY=["P","S","Ç","P","C","C","P"];
-  function big(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+"<small>sa</small>"+p2(m)+"<small>dk</small>":m+"<small>dk</small>"}
-  function lt(s){return(s.n.charAt(0)||"?").toLocaleUpperCase("tr")}
-  function week(id){var now=new Date(),ws=wkS(now),a=[],i,k,v,t=0,m=0;for(i=0;i<7;i++){k=dk(new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i));v=slG(id,k);a.push([k,v]);t+=v;if(v>m)m=v}return{d:a,t:t,m:m}}
-  function allT(id){var o=S.sl&&S.sl[id],t=0,k;if(o)for(k in o)if(o[k]>0)t+=o[k];return t}
-  function runOn(id){return S.tl===id&&ST.sw.run}
-  function check(){var v=vis();if(!v.length)return false;if(!(D[sel]&&!S.gone[sel]))sel=(typeof S.tl==="number"&&D[S.tl]&&!S.gone[S.tl])?S.tl:(D[S.sel]&&!S.gone[S.sel]?S.sel:v[0].id);return true}
-  /* Sol parça */
-  function left(){
-    var s=D[sel],tk=dk(new Date()),td=slG(sel,tk),dt=sg(tk),sh=dt>0?Math.min(100,Math.round(td/dt*100)):0,w=week(sel),ref=Math.max(w.m,1800),i,bars="",lab,
-      here=S.tl===sel,run=runOn(sel),pa=here&&!run&&ST.sw.acc>0,gl=run?"Kronometreye git":pa?"Devam et":"Başlat";
-    for(i=0;i<7;i++){var v=w.d[i][1],cl=(w.d[i][0]===tk?"t":"")+(v>0?"":" z");bars+='<div class="'+cl+'"><s><u style="--h:'+(v>0?Math.max(8,Math.round(v/ref*100)):0)+'%"></u></s><span>'+DY[i]+'</span></div>'}
-    P.style.setProperty("--lc",s.c);P.style.setProperty("--lt",s.ct);
-    L.innerHTML=
-      '<div class="dlhr" style="--i:0"><span class="dlgp">'+s.g+'</span><h3 class="dln">'+esc(s.n)+'</h3>'+
-        '<div class="dlbig"><em>Bugün</em><strong>'+big(td)+'</strong></div>'+
-        '<div class="dlsh"><i><u style="width:'+sh+'%"></u></i><span>'+(dt>0?"Günün payı %"+sh:"Bugün henüz süre yok")+'</span></div></div>'+
-      '<div class="dlwk" style="--i:1"><div class="dlwh"><span>Bu hafta</span><b>'+big(w.t)+'</b></div><div class="dlbr">'+bars+'</div></div>'+
-      '<div class="dlst" style="--i:2"><div><span>Toplam</span><b>'+big(allT(sel))+'</b></div><div><span>Konular</span><b>'+cnt(s)+'<small>/ '+s.t.length+'</small></b></div></div>'+
-      '<button class="dlgo" id="dlgo" type="button" style="--i:3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i>'+gl+'</button>';
-  }
-  /* Sağ parça */
-  function right(){
-    var v=vis(),h="",mx=1,g,n=0;
-    v.forEach(function(s){var t=week(s.id).t;if(t>mx)mx=t});
-    ["TYT","AYT"].forEach(function(gr){
-      var a=v.filter(function(s){return s.g===gr}),tk=dk(new Date()),sum=0;if(!a.length)return;
-      a.forEach(function(s){sum+=slG(s.id,tk)});
-      h+='<div class="dlgh" style="--i:'+(n++)+'"><b>'+gr+'</b><span>'+(sum>0?"Bugün "+ft(sum):"Bugün —")+'</span></div><div class="dlcl">';
-      a.forEach(function(s){
-        var td=slG(s.id,tk),wk=week(s.id).t,run=runOn(s.id);
-        h+='<button class="dlcd'+(s.id===sel?" on":"")+(td>0?"":" z")+'" type="button" data-id="'+s.id+'" style="--lc:'+s.c+';--i:'+(n++)+'" aria-pressed="'+(s.id===sel)+'">'+
-          '<span class="dlti">'+esc(lt(s))+'</span>'+
-          '<span class="dltx"><b>'+esc(s.n)+'</b><small>'+(run?'<span class="dlrn">Çalışıyor</span>':"Hafta · "+(wk>0?ft(wk):"—"))+'</small></span>'+
-          '<span class="dltd"><b>'+(td>0?big(td):"—")+'</b><em>bugün</em></span>'+
-          '<i class="dlbar"><u style="--w:'+Math.round(wk/mx*100)+'%"></u></i></button>';
-      });
-      h+='</div>';
-    });
-    R.innerHTML=h;
-  }
-  function signature(){var tk=dk(new Date()),w=sel+"|"+(S.tl)+"|"+ST.sw.run+"|"+(ST.sw.acc>0);vis().forEach(function(s){w+="|"+Math.floor(slG(s.id,tk)/60)+"."+Math.floor(week(s.id).t/60)});return w+"|"+Math.floor(sg(tk)/60)}
-  function paintAll(pop){
-    if(!check()){L.innerHTML="";R.innerHTML="";return}
-    if(pop){L.classList.remove("pop");void L.offsetWidth;L.classList.add("pop")}
-    var st=R.scrollTop;left();right();R.scrollTop=st;sig=signature();
-  }
-  function open(id){
-    mnSet(false);
-    if(typeof id==="number"&&D[id]&&!S.gone[id])sel=id;else sel=-1;
-    stTrack();paintAll(false);R.scrollTop=0;L.scrollTop=0;P.scrollTop=0;
-    var b=P.querySelector(".dlbd");if(b)b.scrollTop=0;
-    P.classList.add("fx");clearTimeout(fxT);fxT=setTimeout(function(){P.classList.remove("fx")},1600);
-    P.classList.add("on");P.setAttribute("aria-hidden","false");
-    clearInterval(iv);iv=setInterval(function(){if(!P.classList.contains("on")){clearInterval(iv);return}stTrack();if(signature()!==sig)paintAll(false)},1000);
-  }
-  function close(){
-    P.classList.remove("on");P.setAttribute("aria-hidden","true");clearInterval(iv);iv=0;
-    try{var b=$("#mnb");if(b&&b.offsetParent)b.focus({preventScroll:true})}catch(e){}
-  }
-  function start(){
-    var s=D[sel];if(!s||S.gone[sel])return;
-    var w=ST.sw,same=S.tl===sel;
-    stTrack();
-    S.tl=sel;
-    if(!same||w.done){w.run=false;w.acc=0;w.done=false}   /* farklı ders: kronometre baştan; önceki dersin süresi zaten yazıldı */
-    if(!w.run){w.t0=Date.now();w.run=true}
-    MODE="sw";T=w;
-    try{TB.go(0,true)}catch(e){}
-    wk();savT();sync();paint();ctlPoke();
-    try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
-    close();
-  }
-  R.addEventListener("click",function(e){
-    var c=e.target.closest(".dlcd");if(!c)return;var id=+c.dataset.id;if(id===sel)return;
-    sel=id;
-    $$("#dlr .dlcd").forEach(function(x){var o=+x.dataset.id===sel;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)});
-    P.style.setProperty("--lc",D[sel].c);left();L.classList.remove("pop");void L.offsetWidth;L.classList.add("pop");sig=signature();
-    try{navigator.vibrate&&navigator.vibrate(4)}catch(x){}
-  });
-  L.addEventListener("click",function(e){if(e.target.closest("#dlgo"))start()});
-  $("#dlbk").onclick=close;
-  $("#dlm").onclick=function(){open(typeof S.tl==="number"?S.tl:undefined)};
-  $("#dlcb").onclick=function(){open(typeof S.tl==="number"?S.tl:undefined)};
-  $("#dlcx").onclick=function(){stTrack();delete S.tl;save();dlSync();try{navigator.vibrate&&navigator.vibrate(4)}catch(x){}};
-  window.addEventListener("keydown",function(e){if(e.key==="Escape"&&P.classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();close()}},true);
-  dlSync();
-  return{open:open,close:close};
 })();
-window.DlPage=DLP;
+
+/* ===== Süre > Hub > Dersler: sayfa =====
+   DURUM (1. aşama bitti): Hub'da Dersler, sol panel (seçili dersin bugünü / haftası / toplamı), sağ liste (TYT-AYT, ayarlardaki Dersler ile senkron),
+   Başlat ile kronometreye geçiş ve ders süresi motoru (dersSet, dersReset, S.dcur / S.dday / S.dseg).
+   2. AŞAMA (yapılacak): (1) Kronometre sayfasında etkin dersin renkli etiketi; duraklatılmışken dokununca ders seçici -> dersSet(k).
+   (2) Kronometre sayfasında günün bölüm kaydı (ders, başlangıç-bitiş, süre; kaynak S.dseg). (3) Sol panele son bölümler ve küçük cilalar.
+   (4) İsteğe bağlı: S.dday / S.dseg bulut eşitlemesi (pcsync). Geri sayım ve Pomodoro'ya genişletme kullanıcı tarafından sonra istenecek.
+   KURAL: yalnızca büyük ekran tasarımı; telefon (html.kmd) ve eski yerleşim düşünülmez. */
+(function(){
+var P=$("#dsp"),L=$("#dsl"),R=$("#dsr"),LS=[],VW=null,OPEN=0,TM=0,SIG="",EN=0;
+P.inert=true;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function key(l){return l.g+":"+l.n}
+function info(k){for(var i=0;i<LS.length;i++)if(key(LS[i])===k)return LS[i];return null}
+function hm(s){s=Math.round(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" sa"+(m?" "+m+" dk":""):m?m+" dk":s>0?"<1 dk":"0 dk"}
+function hero(s){s=Math.round(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?"<b>"+h+"</b><i>sa</i><b>"+p2(m)+"</b><i>dk</i>":"<b>"+m+"</b><i>dk</i>"}
+function lum(x){var n=parseInt(String(x).slice(1),16)||0;return(.2126*((n>>16)&255)+.7152*((n>>8)&255)+.0722*(n&255))/255}
+function allDay(d){var o=S.dday&&S.dday[d],t=0,k;if(o)for(k in o)t+=o[k]>0?o[k]:0;return t}
+function weekOf(k){
+  var n=new Date(),ws=new Date(n.getFullYear(),n.getMonth(),n.getDate()-((n.getDay()+6)%7)),tk=dersDk(n),o=[],t=0,mx=0,i,d,v,dd;
+  for(i=0;i<7;i++){d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i);dd=dersDk(d);v=dersDay(k,dd);o.push({n:SDAY[i],v:v,td:dd===tk,fu:dd>tk});t+=v;if(v>mx)mx=v}
+  return{d:o,t:t,mx:mx};
+}
+function paintL(swap){
+  var l=info(VW),tk=dersDk(new Date());
+  if(!l){L.className="dsl nil";L.innerHTML='<p class="dsem2">Ders yok. Ayarlar &gt; Dersler bölümünden ders ekleyebilirsin.</p>';return}
+  var k=key(l),td=dersDay(k,tk),all=allDay(tk),sh=all>0?Math.round(td/all*100):0,wk=weekOf(k),tot=dersSum(k),run=ST.sw.run,E=dersE(),act=!!(S.dcur&&S.dcur.k===k),lb,hint="",bars="",i,x,mx=Math.max(wk.mx,1800);
+  if(run){lb="Kronometreye dön";if(!act)hint="Ders değiştirmek için önce kronometreyi duraklat."}
+  else if(E>0)lb=act?"Devam et":"Derse geç ve devam et";
+  else lb="Başlat";
+  for(i=0;i<7;i++){x=wk.d[i];bars+='<div class="'+(x.td?"td":"")+(x.fu?" fu":"")+'" title="'+x.n+" · "+hm(x.v)+'"><em><u style="--h:'+Math.round(x.v/mx*100)+'%"></u></em><span>'+x.n+"</span></div>"}
+  L.className="dsl"+(swap?" sw":"");
+  L.style.setProperty("--dc",l.c);L.style.setProperty("--dt",l.ct);L.style.setProperty("--dx",lum(l.ct)>.55?"#111":"#fff");
+  L.innerHTML='<div class="dsn"><h3>'+esc(l.n)+"</h3><span>"+esc(l.g)+"</span></div>"+
+    '<div class="dsh"><div class="dst">'+hero(td)+'</div><p class="dsq">bugün'+(sh>0?" · bugünün %"+sh+"'i":"")+"</p></div>"+
+    '<div class="dsw" aria-label="Bu haftanın günleri">'+bars+"</div>"+
+    '<div class="dsx"><div><small>Bu hafta</small><b>'+hm(wk.t)+"</b></div><div><small>Toplam</small><b>"+hm(tot)+"</b></div></div>"+
+    '<button class="dsgo" id="dsgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'+lb+"</button>"+
+    (hint?'<p class="dsk">'+hint+"</p>":"");
+}
+function paintR(){
+  var tk=dersDk(new Date()),mx=0,h="",n=0,a=S.dcur&&S.dcur.k;
+  if(!LS.length){R.innerHTML='<p class="dsem">Henüz ders yok. Ayarlar &gt; Dersler bölümünden ders ekleyebilirsin.</p>';return}
+  LS.forEach(function(l){var v=dersDay(key(l),tk);if(v>mx)mx=v});
+  ["TYT","AYT"].forEach(function(g){
+    var rows=LS.filter(function(l){return l.g===g}),gt=0,r="";
+    if(!rows.length)return;
+    rows.forEach(function(l){
+      var k=key(l),v=dersDay(k,tk),w=v>0&&mx>0?Math.max(9,Math.round(v/mx*100)):0,on=k===VW;gt+=v;
+      r+='<button class="dsrow'+(on?" on":"")+(ST.sw.run&&a===k?" run":"")+'" type="button" data-k="'+esc(k)+'" aria-pressed="'+on+'" style="--c:'+l.c+";--t:"+l.ct+";--w:"+w+"%;--i:"+(n++)+'"><i class="dsf"></i><span class="dsd"></span><b>'+esc(l.n)+"</b><em>"+(v>0?hm(v):"–")+"</em></button>";
+    });
+    h+='<section class="dsgp" style="--i:'+n+'"><header><h3>'+g+"</h3><span>"+(gt>0?hm(gt):"")+'</span></header><div class="dsrw">'+r+"</div></section>";
+  });
+  R.innerHTML=h;
+}
+function sig(){var tk=dersDk(new Date());return VW+"|"+Math.floor(allDay(tk)/60)+"|"+(ST.sw.run?1:0)+"|"+(S.dcur?S.dcur.k:"")+"|"+(dersE()>0?1:0)}
+function paint(){SIG=sig();paintL(false);paintR()}
+function open(){
+  mnSet(false);LS=PaceLessons.list();
+  var a=S.dcur&&S.dcur.k;
+  if(a&&info(a))VW=a;else if(!info(VW))VW=LS[0]?key(LS[0]):null;
+  SIG=sig();paintL(true);paintR();
+  P.classList.add("ent","on");P.setAttribute("aria-hidden","false");P.inert=false;OPEN=1;
+  clearTimeout(EN);EN=setTimeout(function(){P.classList.remove("ent")},2200);
+  clearInterval(TM);TM=setInterval(function(){if(OPEN&&sig()!==SIG)paint()},1000);
+  R.scrollTop=0;
+}
+function close(){
+  OPEN=0;clearInterval(TM);TM=0;P.classList.remove("on","ent");P.setAttribute("aria-hidden","true");P.inert=true;
+  try{var b=$("#mnb");if(b&&b.offsetParent)b.focus({preventScroll:true})}catch(e){}
+}
+/* Başlat: dersi seç, kronometreye geç ve süreyi başlat. Kronometre zaten çalışıyorsa ders değişmez, yalnızca kronometreye dönülür. */
+function startSel(){
+  var l=info(VW);if(!l)return;
+  if(!ST.sw.run){
+    dersSet(key(l));
+    MODE="sw";T=ST.sw;
+    if(TB&&TB.index!==0)TB.go(0);
+    $("#tgo").click();
+  }
+  close();
+}
+R.addEventListener("click",function(e){
+  var b=e.target.closest(".dsrow");if(!b)return;
+  VW=b.dataset.k;
+  $$("#dsr .dsrow").forEach(function(x){var o=x===b;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o?"true":"false")});
+  paintL(true);try{navigator.vibrate&&navigator.vibrate(4)}catch(x){}
+});
+L.addEventListener("click",function(e){if(e.target.closest("#dsgo"))startSel()});
+$("#dsm").onclick=open;$("#dsbk").onclick=close;
+document.addEventListener("pace-lessons",function(){
+  LS=PaceLessons.list();
+  if(VW&&!info(VW))VW=LS[0]?key(LS[0]):null;
+  if(OPEN)paint();
+});
+window.addEventListener("keydown",function(e){if(e.key==="Escape"&&OPEN){e.preventDefault();e.stopImmediatePropagation();close()}},true);
+window.DersPage={open:open,close:close};
 })();
 
 /* Bulut: süre sayfası eşitleme kancası. Okuma/yazma pcsync betiği tarafından yapılır. */
@@ -19745,8 +19739,7 @@ $("kmpdshare").onclick=function(){if(S.res&&S.res.file)navigator.share({files:[S
 
 <style>
 /* Tablet: düğmeler gizlenince süre ekranın ortasına kayar */
-html:not(.kmd) #v-timer .clk,html:not(.kmd) #v-timer .ts,html:not(.kmd) #v-timer .dlch{translate:0 var(--cy,0px)}
-html:not(.kmd) #v-timer .dlch{transition:background .4s var(--ease),translate .7s var(--ease)}
+html:not(.kmd) #v-timer .clk,html:not(.kmd) #v-timer .ts{translate:0 var(--cy,0px)}
 html:not(.kmd) #v-timer .clk{transition:font-size .85s var(--ease),translate .7s var(--ease)}
 html:not(.kmd) #v-timer .ts{transition:color 1.2s var(--ease),translate .7s var(--ease)}
 html:not(.kmd) .app.fzx #v-timer .clk{transition:translate .7s var(--ease)}
@@ -19758,8 +19751,8 @@ function top(e){var y=0;while(e&&e!==v){y+=e.offsetTop;e=e.offsetParent}return y
 function center(){
   var on=c.classList.contains("hid")&&!document.documentElement.classList.contains("kmd");
   v.querySelectorAll(".swt-page").forEach(function(p){
-    var k=p.querySelector(".clk"),s=p.querySelector(".ts"),q=p.querySelector(".dlch"),dy=0;
-    if(on&&k){var a=top(k),z=q?top(q)+q.offsetHeight:s&&s.textContent.trim()?top(s)+s.offsetHeight:a+k.offsetHeight;dy=Math.round(v.clientHeight/2-(a+z)/2)}
+    var k=p.querySelector(".clk"),s=p.querySelector(".ts"),dy=0;
+    if(on&&k){var a=top(k),z=s&&s.textContent.trim()?top(s)+s.offsetHeight:a+k.offsetHeight;dy=Math.round(v.clientHeight/2-(a+z)/2)}
     p.style.setProperty("--cy",dy+"px");
   });
 }
