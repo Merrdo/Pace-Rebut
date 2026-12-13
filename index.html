@@ -4673,6 +4673,13 @@ html.kmd:not(.sure) body>#dsp{display:none}
 @keyframes dsno{20%{translate:-9px}40%{translate:8px}60%{translate:-5px}80%{translate:3px}}
 @media (prefers-reduced-motion:reduce){#dsc.no{animation-name:dsno-r}}
 @keyframes dsno-r{50%{opacity:.6}}
+#sal{margin:14px 0 4px;min-width:0}
+#sal div{display:flex;align-items:center;gap:6px;overflow-x:auto;touch-action:pan-x;padding:4px 0}
+#sal b{flex:none;width:34px;font-size:13px;color:var(--dim)}
+#sal button{flex:none;display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:20px;background:var(--surf2);font-size:15px;font-weight:700}
+#sal button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+#sal button[aria-checked=true]{background:var(--c);color:#111}
+#sal button[aria-checked=true] i{background:#111}
 #dsc.off{opacity:0;visibility:hidden;pointer-events:none}
 .app.fs #dsc{top:28px}
 html.kmd.sure #dsc{top:calc(var(--top) + 56px);left:28px}
@@ -5471,7 +5478,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
   </main>
   <div class="sheet" id="sheet"><button class="fl fl-l" id="fl">Dersler</button><div class="fl-r"><button class="fl fp" id="fp" aria-label="Yeni ders">+</button><button class="fl fk" id="sx">Kapat</button></div><div class="shw" id="shw"></div><div class="mod" id="mod"><div class="mc card" id="mc"></div></div></div>
   <div class="sheet" id="ksheet"><div class="fl-r kfr" id="kfr"><button class="fl fk" id="kbx2">Bitti</button></div><div class="shw"><div class="sh-h"><div><h1>Klavye kısa yolları</h1><p>Bir kısa yola dokun, ardından yeni tuşa bas. Backspace atamayı kaldırır, Esc vazgeçer.</p></div><button class="btn pr" id="kbx">Bitti</button></div><div class="card lc"><div><h2>Kısa yolları kullan</h2><p>Kapalıyken klavye uygulamada hiçbir şey yapmaz.</p></div><button class="tg on" data-kb="tg" aria-label="Klavye kısa yolları"><i></i></button></div><div id="kbl"></div><div class="card"><h2>Varsayılana dön</h2><p>Tüm kısa yollar ilk hâline döner.</p><div class="row"><button class="btn dg" id="kbr" data-hold>Hepsini sıfırla</button></div></div></div><div class="kbt" id="kbt" role="status"></div></div>
-  <div class="sheet" id="stsheet"><div class="fl-r"><button class="fl fk" id="stx">Kapat</button></div><div class="shw"><div class="sh-h"><div><h1>İstatistikler</h1><p>Kronometre, geri sayım ve Pomodoro odak turlarında geçen süre günlük olarak burada toplanır.</p></div></div><div id="stbody"></div></div><div class="mod" id="stadd"><div class="mc card" id="stamc" tabindex="-1" role="dialog" aria-modal="true" aria-label="Süre ekle"><h2 id="sah"></h2><p id="sas"></p><div class="pm-l"><div class="pm-row"><div><b>Eklenecek süre</b><small>5 dakikalık adımlarla</small></div><div class="pm-stp"><button data-sa="-1" aria-label="Süreyi azalt">−</button><output id="sao"></output><button data-sa="1" aria-label="Süreyi artır">+</button></div></div><div class="pm-row pm-cr"><div class="pm-pick" id="sap"></div></div></div><div class="row"><button class="btn dg" id="saz" data-hold>Günü sıfırla</button><button class="btn" id="sax">Vazgeç</button><button class="btn pr" id="sak">Ekle</button></div></div></div></div>
+  <div class="sheet" id="stsheet"><div class="fl-r"><button class="fl fk" id="stx">Kapat</button></div><div class="shw"><div class="sh-h"><div><h1>İstatistikler</h1><p>Kronometre, geri sayım ve Pomodoro odak turlarında geçen süre günlük olarak burada toplanır.</p></div></div><div id="stbody"></div></div><div class="mod" id="stadd"><div class="mc card" id="stamc" tabindex="-1" role="dialog" aria-modal="true" aria-label="Süre ekle"><h2 id="sah"></h2><p id="sas"></p><div class="pm-l"><div class="pm-row"><div><b>Eklenecek süre</b><small>5 dakikalık adımlarla</small></div><div class="pm-stp"><button data-sa="-1" aria-label="Süreyi azalt">−</button><output id="sao"></output><button data-sa="1" aria-label="Süreyi artır">+</button></div></div><div class="pm-row pm-cr"><div class="pm-pick" id="sap"></div></div></div><div id="sal" role="radiogroup" aria-label="Ders"></div><div class="row"><button class="btn dg" id="saz" data-hold>Günü sıfırla</button><button class="btn" id="sax">Vazgeç</button><button class="btn pr" id="sak">Ekle</button></div></div></div></div>
   <div class="qv" id="qv" role="dialog" aria-modal="true" aria-label="Soru"><button class="qvx" id="qvx" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="qvm" id="qvm"><span class="qvmd" id="qvmd"></span><div class="qvmt" id="qvmt"><small id="qvmg"></small><b id="qvmn"></b></div><svg class="qvmx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div><div class="qvp" id="qvp"><div id="qvpd"></div><div class="qvft"><span class="qvsrc" id="qvsrc" role="img"></span><button class="qvdel" id="qvdel" type="button" data-hold><svg viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5M14 11v5"/></svg><span>Sil</span></button></div></div><span class="qvc" id="qvmc"></span><button class="qva" id="qva" type="button" aria-label="Cevabı göster"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="qvat">Cevabı gör</span><span class="qvaa" id="qvaa"></span></button><button class="qvdl" id="qvdl" type="button" aria-label="Soruyu indir"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></button><button class="qvk" id="qvk" type="button" aria-label="Çözüldü olarak işaretle" aria-pressed="false"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.8l4.6 4.7L19 7.5"/></svg></button><button class="qvn qvn-l" id="qvnl" type="button" aria-label="Önceki soru"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="qvn qvn-r" id="qvnr" type="button" aria-label="Sonraki soru"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="qvs" id="qvs"><img id="qvi" alt="Soru" draggable="false"></div><div class="qvb" id="qvb"><div class="qvz"><div class="qvl"><b id="qvt">1×</b><i><u id="qvf"></u></i></div><button class="qvr" id="qvr" type="button" aria-label="Sığdır"><svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Sığdır</button></div></div></div>
   <div class="qc" id="qc" role="dialog" aria-modal="true" aria-label="Soru ekle">
     <div class="qct">
@@ -6821,15 +6828,29 @@ function saR(){
 function saDis(){clearTimeout(SA.rt);var z=$("#saz");z.classList.remove("arm");z.textContent="Günü sıfırla"}
 function saStop(){clearTimeout(SA.h1);clearInterval(SA.h2)}
 function saStep(d){var v=Math.max(5,Math.min(saMax(),SA.m+d*5));if(v===SA.m)return false;SA.m=v;saR();try{navigator.vibrate&&navigator.vibrate(3)}catch(e){}return true}
-function saOpen(k){SA.k=k;SA.m=30;saDis();saR();$("#stadd").classList.add("on");setTimeout(function(){if($("#stadd").classList.contains("on"))$("#stamc").focus({preventScroll:true})},60)}
+/* eklenecek süre hangi derse yazılacak (boş = dersiz) */
+function saLes(){
+  var v=vis(),h="";
+  ["TYT","AYT"].forEach(function(g){
+    h+="<div><b>"+g+"</b>";
+    v.forEach(function(x){if(x.g!==g)return;var k=dsKey(x),on=SA.s===k;h+='<button type="button" role="radio" aria-checked="'+on+'" data-sl="'+dsEsc(k)+'" style="--c:'+x.c+'"><i></i>'+dsEsc(x.n)+"</button>"});
+    h+="</div>";
+  });
+  $("#sal").innerHTML=h;
+}
+function saOpen(k){SA.k=k;SA.m=30;SA.s=dsFind(dsData().sel)?dsData().sel:"";saLes();saDis();saR();$("#stadd").classList.add("on");setTimeout(function(){if($("#stadd").classList.contains("on"))$("#stamc").focus({preventScroll:true})},60)}
 function saClose(){saStop();saDis();$("#stadd").classList.remove("on")}
 function saAdd(){
   if(saFull())return;
   if(!S.study||typeof S.study!=="object")S.study={};
-  S.study[SA.k]=Math.min(86400,Math.round(sg(SA.k)+SA.m*60));save();saClose();stRender();
+  var old=sg(SA.k),nw=Math.min(86400,Math.round(old+SA.m*60));S.study[SA.k]=nw;
+  if(SA.s){var L=dsData(),d=L.d[SA.k]||(L.d[SA.k]={});d[SA.s]=(d[SA.s]||0)+nw-old;dsSave();dsChip()}
+  save();saClose();stRender();
 }
 $("#stadd").addEventListener("click",function(e){
   if(e.target===this){saClose();return}
+  var l=e.target.closest("[data-sl]");
+  if(l){SA.s=SA.s===l.dataset.sl?"":l.dataset.sl;[].forEach.call($("#sal").querySelectorAll("button"),function(y){y.setAttribute("aria-checked",y.dataset.sl===SA.s)});return}
   var c=e.target.closest("[data-sc]"),b=e.target.closest("[data-sa]"),t=e.target.closest("button");
   if(c){SA.m=Math.min(+c.dataset.sc,saMax());saR();try{navigator.vibrate&&navigator.vibrate(3)}catch(x){}return}
   if(b){if(e.detail===0)saStep(+b.dataset.sa);return}
@@ -6838,7 +6859,7 @@ $("#stadd").addEventListener("click",function(e){
   else if(t.id==="sak")saAdd();
   else if(t.id==="saz"){
     if(!ddHold.ok(t))return;
-    saDis();if(S.study)delete S.study[SA.k];save();saClose();stRender();
+    saDis();if(S.study)delete S.study[SA.k];var L=dsData();delete L.d[SA.k];L.log=L.log.filter(function(q){return dk(new Date(q[1]))!==SA.k});dsSave();dsChip();save();saClose();stRender();
   }
 });
 $("#stadd").addEventListener("pointerdown",function(e){
