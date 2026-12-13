@@ -4666,16 +4666,14 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsp .dst span{margin-top:6px;font-size:18px;font-weight:700;line-height:1.15}
 #dsp .dst small{margin-bottom:18px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 #dsp .dst .dsf{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
-#dsp .dst .dsf path{stroke:var(--c);stroke-width:7;stroke-dasharray:var(--s) 100;opacity:0;transition:opacity .3s,stroke-dasharray 0s .3s}
-#dsp .dst.on .dsf path{stroke-dasharray:100 0;opacity:1;transition:stroke-dasharray .7s cubic-bezier(.65,0,.35,1)}
-
+#dsp .dst .dsf path{fill:var(--c);opacity:0;transition:opacity .3s}
+#dsp .dst.on .dsf path{opacity:1;transition:none}
 #dsp .dst em{position:absolute;right:14px;top:16px;width:10px;height:10px;border-radius:50%;background:currentColor;animation:dsp 1.6s ease-in-out infinite}
 @keyframes dsp{50%{opacity:.25}}
-#dsc{position:absolute;z-index:3;top:84px;left:24px;display:flex;align-items:center;gap:12px;max-width:45%;padding:8px 22px 8px 8px;border-radius:999px;background:var(--surf);text-align:left;transition:top .5s var(--sp),opacity .3s,visibility 0s,transform .3s var(--sp)}
-#dsc i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--surf2);color:#111;font-size:13px;font-style:normal;font-weight:800;letter-spacing:.02em}
-#dsc span{display:block;min-width:0}
-#dsc b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:18px;font-weight:800;line-height:1.25;color:var(--fg)}
-#dsc small{display:block;font-size:13px;font-weight:600;line-height:1.3;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+#dsc{position:absolute;z-index:3;top:84px;left:24px;display:flex;align-items:center;gap:11px;max-width:45%;padding:9px 18px 9px 11px;border-radius:20px;background:var(--surf);text-align:left;transition:top .5s var(--sp),opacity .3s,visibility 0s,transform .3s var(--sp)}
+#dsc i{flex:none;width:8px;height:36px;border-radius:5px;background:var(--dim)}
+#dsc span{display:block;min-width:0;font-size:14px;line-height:1.25;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dsc b{display:block;font-size:19px;color:var(--fg);font-variant-numeric:tabular-nums}
 #dsc:active{transform:scale(.95)}
 #dsc.no{animation:dsno .45s ease;box-shadow:inset 0 0 0 2px var(--dim)}
 @keyframes dsno{20%{translate:-9px}40%{translate:8px}60%{translate:-5px}80%{translate:3px}}
@@ -6436,7 +6434,7 @@ DSP.innerHTML='<button type="button" class="dsx" aria-label="Geri"><svg viewBox=
 document.body.appendChild(DSP);
 DSB.type="button";DSB.id="dsc";$(".stb").parentNode.appendChild(DSB);
 function dsChip(){if(!DSB)return;
-  var L=dsData(),x=dsFind(L.sel),h=x?'<i style="background:'+x.c+'">'+dsEsc(x.g)+"</i><span><b>"+dsEsc(x.n)+"</b><small>Bugün "+dsT((L.d[dk(new Date())]||{})[L.sel]||0).replace(/ 0 dk$/,"")+"</small></span>":"<i>+</i><span><b>Ders seç</b></span>";
+  var L=dsData(),x=dsFind(L.sel),h=x?'<i style="background:'+x.c+'"></i><span>'+dsEsc(x.g+" "+x.n)+"<b>"+dsT((L.d[dk(new Date())]||{})[L.sel]||0)+"</b></span>":"<i></i><span>Ders seç</span>";
   DSB.classList.toggle("off",MODE!=="sw");
   if(h!==DSC)DSB.innerHTML=DSC=h;
 }
@@ -6449,13 +6447,40 @@ function dsRight(){
   });
   DSP.querySelector(".dsr").innerHTML=h+"</div>";dsFrame();void DSP.offsetWidth;dsMark();
 }
-/* Karo çevresi: renk çizgisinin sağ ucundan başlar, sola doğru dolanıp aynı yere döner */
+/* Karo çevresi: üstteki renk çizgisinin aynı şekli (7px, iç köşeleri yuvarlak) sağ ucundan sola doğru uzayıp dolanır */
 function dsFrame(){[].forEach.call(DSP.querySelectorAll(".dst"),function(b){
-  var w=b.offsetWidth,h=b.offsetHeight,i=3.5,r=22.5,o=b.querySelector(".dsf");if(o)o.remove();if(!w)return;
-  var x=w-i,y=h-i,len=2*(w-2*i-2*r)+2*(h-2*i-2*r)+2*Math.PI*r,d="M48 "+i+"H"+(i+r)+"A"+r+" "+r+" 0 0 0 "+i+" "+(i+r)+"V"+(y-r)+"A"+r+" "+r+" 0 0 0 "+(i+r)+" "+y+"H"+(x-r)+"A"+r+" "+r+" 0 0 0 "+x+" "+(y-r)+"V"+(i+r)+"A"+r+" "+r+" 0 0 0 "+(x-r)+" "+i+"H38";
-  b.insertAdjacentHTML("beforeend",'<svg class="dsf" aria-hidden="true" style="--s:'+(34/(len+10)*100).toFixed(2)+'"><path pathLength="100" d="'+d+'"/></svg>');
+  var o=b.querySelector(".dsf");if(o)o.remove();if(!b.offsetWidth)return;
+  b.insertAdjacentHTML("beforeend",'<svg class="dsf" aria-hidden="true"><path/></svg>');
 })}
-function dsMark(){[].forEach.call(DSP.querySelectorAll(".dst"),function(b){var on=b.dataset.k===DSV;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+/* t: x=48'den sola doğru çevre uzunluğu, d: kenardan içeri derinlik */
+function dsPt(w,h,t,d){
+  var R=26,r=R-d,q=Math.PI*R/2,W=w-2*R,H=h-2*R,P=2*(W+H)+4*q,S=[W,q,H,q,W,q,H,q],i=0,u=((t+w-R-48)%P+P)%P,a;
+  while(u>S[i]&&i<7){u-=S[i];i++}
+  a=u/R;
+  var p=[[w-R-u,d],[R-r*Math.sin(a),R-r*Math.cos(a)],[d,R+u],[R-r*Math.cos(a),h-R+r*Math.sin(a)],[R+u,h-d],[w-R+r*Math.sin(a),h-R+r*Math.cos(a)],[w-d,h-R-u],[w-R+r*Math.cos(a),R-r*Math.sin(a)]][i];
+  return p[0].toFixed(2)+" "+p[1].toFixed(2);
+}
+function dsShape(w,h,L){
+  var C=7,P=2*(w+h-104)+2*Math.PI*26,p=[],t,k,a,full=L>=P+C*2;
+  if(full){var o=[],n=[];for(t=0;t<P;t+=3){o.push(dsPt(w,h,t,0));n.unshift(dsPt(w,h,t,C))}return"M"+o.join("L")+"ZM"+n.join("L")+"Z"}
+  for(t=0;t<L;t+=3)p.push(dsPt(w,h,t,0));
+  for(k=0;k<=8;k++){a=Math.PI/2*(1-k/8);p.push(dsPt(w,h,L-C+C*Math.sin(a),C*Math.cos(a)))}
+  for(t=L-C;t>C;t-=3)p.push(dsPt(w,h,t,C));
+  for(k=0;k<=8;k++){a=Math.PI/2*k/8;p.push(dsPt(w,h,C-C*Math.sin(a),C*Math.cos(a)))}
+  return"M"+p.join("L")+"Z";
+}
+function dsDraw(b){
+  var e=b.querySelector(".dsf path");if(!e)return;
+  var w=b.offsetWidth,h=b.offsetHeight,from=34.5,to=2*(w+h-104)+2*Math.PI*26+14,t0=0,id=e._id=(e._id||0)+1;
+  e.setAttribute("d",dsShape(w,h,from));
+  requestAnimationFrame(function step(n){
+    if(e._id!==id||!e.isConnected||!b.classList.contains("on"))return;
+    t0=t0||n;var k=Math.min(1,(n-t0)/700);k=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;
+    e.setAttribute("d",dsShape(w,h,from+(to-from)*k));
+    if(k<1)requestAnimationFrame(step);
+  });
+}
+function dsMark(){[].forEach.call(DSP.querySelectorAll(".dst"),function(b){var on=b.dataset.k===DSV,was=b.classList.contains("on");b.classList.toggle("on",on);if(on&&!was)dsDraw(b);b.setAttribute("aria-pressed",on)})}
 /* Bugünün tüm dersleri tek halkada; tam tur = günlük hedef (aşılırsa toplam). Derse yazılmayan süre gri dilim.
    DSF: dokunularak seçilen dilim (null = toplam) */
 var DSS="",DSF=null,DSR={P:[],tot:0,G:1};
