@@ -4658,9 +4658,15 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsp .dst.on::before{background:linear-gradient(#111,#111) left/calc(var(--f)*100%) 100% no-repeat rgba(0,0,0,.16)}
 #dsp .dst em{position:absolute;right:14px;top:16px;width:10px;height:10px;border-radius:50%;background:currentColor;animation:dsp 1.6s ease-in-out infinite}
 @keyframes dsp{50%{opacity:.25}}
-#dsc{display:flex;align-items:center;gap:8px;margin:14px auto 0;padding:9px 16px;border-radius:30px;background:var(--surf);font-size:16px;position:relative;z-index:3}
-#dsc i{width:12px;height:12px;border-radius:50%;background:var(--dim)}
-.app.fs #dsc{display:none}
+#dsc{position:absolute;z-index:3;top:84px;left:24px;display:flex;align-items:center;gap:11px;max-width:45%;padding:9px 18px 9px 11px;border-radius:20px;background:var(--surf);text-align:left;transition:top .5s var(--sp),opacity .3s,visibility 0s,transform .3s var(--sp)}
+#dsc i{flex:none;width:8px;height:36px;border-radius:5px;background:var(--dim)}
+#dsc span{display:block;min-width:0;font-size:14px;line-height:1.25;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dsc b{display:block;font-size:19px;color:var(--fg);font-variant-numeric:tabular-nums}
+#dsc:active{transform:scale(.95)}
+#dsc.off{opacity:0;visibility:hidden;pointer-events:none}
+.app.fs #dsc{top:28px}
+html.kmd.sure #dsc{top:calc(var(--top) + 56px);left:28px}
+html.kmd.sure .app.fs #dsc{top:var(--top)}
 @media (max-width:700px),(orientation:portrait){
 #dsp{display:block;overflow-y:auto}
 #dsp .dsl,#dsp .dsr{overflow:visible}
@@ -4668,7 +4674,6 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsp .dsr{padding:12px 16px 40px}
 #dsp .dsgo{position:static}
 }
-@media (orientation:landscape) and (max-height:500px){#dsc{display:none}}
 @media (prefers-reduced-motion:reduce){#dsp,#dsp *,#dsp *::before{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -6359,6 +6364,7 @@ function sync(){
   $("#tgo").classList.toggle("on",T.run);
   if(!T.run){clearTimeout(CHT);CHT=0;$(".tctl").classList.remove("hid")}
     $(".tctl").classList.toggle("pmx",(TB?MS[TB.index]:MODE)==="pm");
+  dsChip();
   $("#pw").classList.toggle("off",fs||ST.cd.run||ST.cd.acc>0);
   $$(".chip[data-p]").forEach(function(b){b.classList.toggle("on",+b.dataset.p*6e4===ST.cd.cd)});
 }
@@ -6408,9 +6414,10 @@ var DSP=document.createElement("section"),DSB=document.createElement("button");
 DSP.id="dsp";DSP.setAttribute("role","dialog");DSP.setAttribute("aria-label","Dersler");DSP.inert=true;
 DSP.innerHTML='<button type="button" class="dsx" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dsl"></div><div class="dsr"></div>';
 document.body.appendChild(DSP);
-DSB.type="button";DSB.id="dsc";$('.clk[data-m="sw"]').parentNode.appendChild(DSB);
+DSB.type="button";DSB.id="dsc";$(".stb").parentNode.appendChild(DSB);
 function dsChip(){if(!DSB)return;
-  var L=dsData(),x=dsFind(L.sel),h=x?'<i style="background:'+x.c+'"></i>'+dsEsc(x.g+" "+x.n)+" <b>"+dsT((L.d[dk(new Date())]||{})[L.sel]||0)+"</b>":"<i></i>Ders seç";
+  var L=dsData(),x=dsFind(L.sel),h=x?'<i style="background:'+x.c+'"></i><span>'+dsEsc(x.g+" "+x.n)+"<b>"+dsT((L.d[dk(new Date())]||{})[L.sel]||0)+"</b></span>":"<i></i><span>Ders seç</span>";
+  DSB.classList.toggle("off",MODE!=="sw");
   if(h!==DSC)DSB.innerHTML=DSC=h;
 }
 function dsRight(){
