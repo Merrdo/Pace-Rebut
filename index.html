@@ -4663,6 +4663,10 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsc span{display:block;min-width:0;font-size:14px;line-height:1.25;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #dsc b{display:block;font-size:19px;color:var(--fg);font-variant-numeric:tabular-nums}
 #dsc:active{transform:scale(.95)}
+#dsc.no{animation:dsno .45s ease;box-shadow:inset 0 0 0 2px var(--dim)}
+@keyframes dsno{20%{translate:-9px}40%{translate:8px}60%{translate:-5px}80%{translate:3px}}
+@media (prefers-reduced-motion:reduce){#dsc.no{animation-name:dsno-r}}
+@keyframes dsno-r{50%{opacity:.6}}
 #dsc.off{opacity:0;visibility:hidden;pointer-events:none}
 .app.fs #dsc{top:28px}
 html.kmd.sure #dsc{top:calc(var(--top) + 56px);left:28px}
@@ -6446,12 +6450,18 @@ function dsLeft(){
    (log?"<ul>"+log+"</ul>":"")+
    '<button type="button" class="dsgo">'+(run?(same?"Sayaca dön":"Duraklat ve bu derse geç"):(el(ST.sw)>0?"Bu dersle devam et":"Başlat"))+"</button>";
 }
+function dsDeny(){
+  if(MODE!=="sw"){TB.go(0,true);MODE="sw";T=ST.sw;savT();sync();paint()}
+  DSB.classList.remove("no");void DSB.offsetWidth;DSB.classList.add("no");
+  try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
+}
 function dsOpen(){
-  mnSet(false);stTrack();var L=dsData(),a=vis();DSV=dsFind(L.sel)?L.sel:a[0]&&dsKey(a[0]);
+  mnSet(false);if(ST.sw.run)return dsDeny();stTrack();var L=dsData(),a=vis();DSV=dsFind(L.sel)?L.sel:a[0]&&dsKey(a[0]);
   dsRight();dsLeft();DSP.inert=false;DSP.classList.add("on");
 }
 function dsClose(){DSP.classList.remove("on");DSP.inert=true;dsChip()}
 $("#dsm").onclick=DSB.onclick=dsOpen;
+DSB.addEventListener("animationend",function(){DSB.classList.remove("no")});
 DSP.addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   if(b.className==="dsx")return dsClose();
