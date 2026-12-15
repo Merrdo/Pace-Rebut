@@ -4669,14 +4669,20 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsp .dsrow .dsleg{display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,22px);grid-auto-columns:minmax(0,1fr);align-content:start;gap:12px 18px;width:100%;height:100%;margin:0;overflow:hidden}
 #dsp .dsrow .dsleg em{height:22px;max-width:none;min-width:0;font-size:15px;color:var(--fg);transition:opacity .25s}
 #dsp .dsrow.lf .dsleg em:not(.on){opacity:.4}
-#dsp .dsmid span{font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--fg)}
-#dsp .dsmid .ck{display:flex;align-items:flex-start;gap:3px}
-#dsp .dsmid .ck>div{display:flex;flex-direction:column;align-items:center;gap:6px}
-#dsp .dsmid .ck strong{font-variant-numeric:tabular-nums}
-#dsp .dsmid .ck b{font-size:clamp(40px,5.6vh,54px);font-weight:800;line-height:1;color:var(--fg);transform:translateY(-.05em)}
 #dsp .dsgt{position:absolute;left:24px;top:26px;z-index:3;font-size:20px;line-height:1.15;font-weight:800;letter-spacing:-.01em;color:var(--fg);white-space:nowrap;pointer-events:none}
 #dsp .dsgt em{margin-left:3px;font-size:.6em;font-style:normal;font-weight:700;color:inherit}
 #dsp .dsring svg{stroke-width:14}
+#dsp .dsmid .t{position:relative}
+#dsp .dsmid .t span{position:absolute;left:0;right:0;top:100%;margin-top:4px;text-align:center;font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--fg)}
+#dsp header{align-items:center;gap:12px}
+#dsp .dsht{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#dsp .dsht h2{flex:none;font-size:30px;line-height:1.05}
+#dsp .dsht small{padding:0;border-radius:0;background:none;font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--fg)}
+#dsp .dsnv{flex:none;display:flex;align-items:center;gap:6px}
+#dsp .dsnv button{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:none;color:var(--fg);transition:transform .3s var(--sp)}
+#dsp .dsnv button:active{transform:scale(.88)}
+#dsp .dsnv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#dsp .dsnv b{min-width:42px;text-align:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--fg)}
 #dsp .dsmid strong{font-size:clamp(40px,5.6vh,54px);font-weight:800;letter-spacing:-.02em;color:var(--fg)}
 #dsp .dsring .v{stroke-linecap:butt}
 #dsp.on .dsring .v{animation:none}
@@ -6571,6 +6577,11 @@ function dsMark(){[].forEach.call(DSP.querySelectorAll(".dst"),function(b){var o
    DSF: dokunularak seçilen dilim (null = toplam) */
 var DSS="",DSF=null,DSR={P:[],tot:0,G:1};
 function dsBig(v){return dsT(v).replace(/ 0 dk$/,"").replace(/(sa|dk|sn)/g,"<em>$1</em>")}
+function dsGoal(G){var h=Math.floor(G/3600),m=Math.floor(G%3600/60);return h?h+" Saat"+(m?" "+m+" dk":""):m+" dk"}
+function dsHead(x){
+  var A=vis(),n=A.length,ix=0;A.forEach(function(q,j){if(dsKey(q)===DSV)ix=j});
+  return'<header><div class="dsht"><small>'+x.g+'</small><h2>'+dsEsc(x.n)+'</h2></div><div class="dsnv"><button type="button" data-d="-1" aria-label="Önceki ders"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>'+(ix+1)+"/"+n+'</b><button type="button" data-d="1" aria-label="Sonraki ders"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></header>'
+}
 function dsClk(v){v=Math.floor(v);var m=Math.floor(v%3600/60);return Math.floor(v/3600)+":"+(m<10?"0":"")+m}
 function dsRing(t,day,G){
   var P=[],l="",sum=0,psum=0,at=0,c="",tot,base,full,L,m="",GAP=.35,CAP=2.14;
@@ -6585,7 +6596,7 @@ function dsRing(t,day,G){
   full=tot>=G&&psum>0;base=full?psum:G;DSR={P:P,tot:tot,G:G};
   P.forEach(function(q){var p=q.v/base*100,len=Math.max(p-GAP,.2);c+='<circle class="v" data-k="'+dsEsc(q.k)+'" cx="60" cy="60" r="52" pathLength="100" style="--c:'+q.c+';stroke-dasharray:'+len.toFixed(3)+' '+(100-len).toFixed(3)+';stroke-dashoffset:'+(-at).toFixed(3)+'"/>';at+=p});
   if(P.length&&!full){L=Math.max(psum/base*100,2*CAP+1);m='<mask id="dsmk" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="140"><circle class="dsmk" cx="60" cy="60" r="52" pathLength="100" style="stroke:#fff;stroke-linecap:round;stroke-dasharray:'+(L-2*CAP).toFixed(3)+' '+(100-L+2*CAP).toFixed(3)+';stroke-dashoffset:'+(-CAP)+'"/></mask>'}
-  return'<div class="dsrow"><div class="dsinfo" aria-live="polite"><div class="dsleg">'+l+'</div></div><div class="dsring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/>'+m+'<g'+(m?' mask="url(#dsmk)"':'')+'>'+c+'</g></svg><div class="dsmid"></div></div><div class="dsgt">Hedef '+dsClk(G)+'</div></div>';
+  return'<div class="dsrow"><div class="dsinfo" aria-live="polite"><div class="dsleg">'+l+'</div></div><div class="dsring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/>'+m+'<g'+(m?' mask="url(#dsmk)"':'')+'>'+c+'</g></svg><div class="dsmid"></div></div><div class="dsgt">Hedef '+dsGoal(G)+'</div></div>';
 }
 function dsFocus(){
   var r=DSP.querySelector(".dsring");if(!r)return;
@@ -6594,7 +6605,7 @@ function dsFocus(){
   r.classList.toggle("f",!!(x&&x.v));
   [].forEach.call(r.querySelectorAll(".v"),function(e){e.classList.toggle("on",e.getAttribute("data-k")===DSF)});var rw=r.parentNode;rw.classList.toggle("lf",!!(x&&x.v));[].forEach.call(rw.querySelectorAll(".dsleg em"),function(e){e.classList.toggle("on",e.getAttribute("data-f")===DSF)});
   var mid=r.querySelector(".dsmid"),key=(x?x.k||DSF:"")+"|"+dsClk(v);
-  if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><div class="ck"><div><strong>'+Math.floor(v/3600)+"</strong><span>sa</span></div><b>:</b><div><strong>"+("0"+Math.floor(v%3600/60)).slice(-2)+"</strong><span>dk</span></div></div></div>"}
+  if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><strong>'+dsClk(v)+"</strong><span>"+(v>=3600?"sa":"dk")+"</span></div>"}
   /* sol taraf (.dsinfo) bilerek boş */
 }
 /* Haftalık dalga: bugüne kadar olan günler monoton kübik eğriyle birleşir (aşağı taşma yok). Bir güne dokununca etiket oraya kayar */
@@ -6662,7 +6673,7 @@ function dsLeft(){
   var same=L.sel===DSV,run=ST.sw.run,G=gsec(),R=dsRing(t,sg(tk),G);
   p.style.setProperty("--c",x.c);
   var an=DSWL!==DSV,oldRow=p.querySelector(".dsrow"),keep=!!oldRow&&p._R===R;DSWL=DSV;p._R=R;
-  p.innerHTML=R+'<header><i></i><h2>'+dsEsc(x.n)+"</h2><small>"+x.g+'</small></header>'+bars+'<div class="dsn"><div><b>'+dsT(sum)+"</b><span>bu hafta</span></div><div><b>"+dsT(all)+"</b><span>toplam</span></div></div>"+
+  p.innerHTML=R+dsHead(x)+bars+'<div class="dsn"><div><b>'+dsT(sum)+"</b><span>bu hafta</span></div><div><b>"+dsT(all)+"</b><span>toplam</span></div></div>"+
    '<section class="dss"><div class="dsh"><h4>Seanslar</h4><button type="button" class="dsall" hidden>Tümü<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'+(log?"<ul>"+log+"</ul>":'<p class="dse">Bugün bu derse henüz seans yok</p>')+"</section>"+
    '<button type="button" class="dsgo">'+(run?(same?"Sayaca dön":"Duraklat ve bu derse geç"):(el(ST.sw)>0?"Bu dersle devam et":"Başlat"))+"</button>";
   if(keep){var nrw=p.querySelector(".dsrow");nrw.parentNode.replaceChild(oldRow,nrw)}
@@ -6722,6 +6733,7 @@ DSP.addEventListener("click",function(e){
   var lg=e.target.closest&&e.target.closest(".dsleg em");if(lg){var f=lg.getAttribute("data-f");DSF=f&&f!==DSF?f:null;dsFocus();return}
   if(e.target.closest(".dsring")){var k=e.target.getAttribute("data-k");DSF=k&&k!==DSF?k:null;dsFocus();return}
   var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.d){dsStep(+b.dataset.d);return}
   if(b.className==="dsx")return dsClose();
   if(b.dataset.k){DSV=b.dataset.k;DSK=1;DSF=null;
     dsMark();dsLeft();return}
