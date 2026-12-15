@@ -4641,8 +4641,9 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsp .dsmid{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 #dsp .dsmid .t{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;animation:dsmid .55s cubic-bezier(.22,1,.36,1)}
 #dsp .dsmid small{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--dim)}
-#dsp .dsmid strong{font-size:clamp(25px,3.4vh,33px);line-height:1;font-weight:800;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#dsp .dsmid strong{font-size:clamp(28px,3.7vh,36px);line-height:1;font-weight:800;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
 #dsp .dsmid strong em{margin:0 2px 0 3px;font-size:.42em;font-style:normal;font-weight:700;letter-spacing:.02em;color:var(--dim)}
+#dsp .dsmid strong em:last-child{margin-right:0}
 @keyframes dsmid{from{opacity:0;transform:translateY(6px) scale(.94);filter:blur(3px)}}
 #dsp .dsl .dsinfo .dsex{margin:2px 0 0 44px;font-size:12px;font-weight:600;color:var(--dim)}
 #dsp .dsleg{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:9px;margin-top:10px;overflow-y:auto;scrollbar-width:none}
@@ -6561,8 +6562,8 @@ function dsFocus(){
   var x=DSF&&(DSR.P.filter(function(q){return q.k===DSF})[0]||dsFind(DSF)),v=x?x.v||0:DSR.tot,pc=Math.floor(v/DSR.G*100);
   r.classList.toggle("f",!!(x&&x.v));
   [].forEach.call(r.querySelectorAll(".v"),function(e){e.classList.toggle("on",e.getAttribute("data-k")===DSF)});
-  var mid=r.querySelector(".dsmid"),lab=x?dsEsc(x.n):(DSR.tot>=DSR.G?"Hedef tamam":"Bugün"),key=(x?x.k||DSF:"")+"|"+lab+"|"+dsBig(v);
-  if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><small>'+lab+"</small><strong>"+dsBig(v)+"</strong></div>"}
+  var mid=r.querySelector(".dsmid"),key=(x?x.k||DSF:"")+"|"+dsBig(v);
+  if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><strong>'+dsBig(v)+"</strong></div>"}
   /* sol taraf (.dsinfo) bilerek boş */
 }
 function dsLeft(){
@@ -6579,9 +6580,11 @@ function dsLeft(){
   DSLOG=log;
   var same=L.sel===DSV,run=ST.sw.run,G=gsec(),R=dsRing(t,sg(tk),G);
   p.style.setProperty("--c",x.c);
+  var oldRow=p.querySelector(".dsrow"),keep=!!oldRow&&p._R===R;p._R=R;
   p.innerHTML=R+'<header><i></i><h2>'+dsEsc(x.n)+"</h2><small>"+x.g+'</small></header>'+'<div class="dsw'+(hi?" lb":"")+'">'+bars+'</div><div class="dsn"><div><b>'+dsT(sum)+"</b><span>bu hafta</span></div><div><b>"+dsT(all)+"</b><span>toplam</span></div></div>"+
    '<section class="dss"><div class="dsh"><h4>Seanslar</h4><button type="button" class="dsall" hidden>Tümü<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'+(log?"<ul>"+log+"</ul>":'<p class="dse">Bugün bu derse henüz seans yok</p>')+"</section>"+
    '<button type="button" class="dsgo">'+(run?(same?"Sayaca dön":"Duraklat ve bu derse geç"):(el(ST.sw)>0?"Bu dersle devam et":"Başlat"))+"</button>";
+  if(keep){var nrw=p.querySelector(".dsrow");nrw.parentNode.replaceChild(oldRow,nrw)}
   dsFocus();dsFit();
 }
 var DSLOG="",DSM=null;
@@ -6649,7 +6652,34 @@ DSP.addEventListener("click",function(e){
   if(!was)go();else{savT();sync();paint()}
   dsClose();
 });
-window.addEventListener("keydown",function(e){if(!DSP.classList.contains("on"))return;if(e.key==="Escape"||(KB.on&&kbNorm(e)===kbGet("tDown"))){e.preventDefault();dsClose()}e.stopImmediatePropagation()},true);
+/* Sağ/sol ok: dersler arasında geç (sondan başa döner). Enter: dersi seç, paneli kapat; kronometre başlamaz */
+function dsStep(d){
+  var a=vis(),i=0,n=a.length;if(n<2)return;
+  for(;i<n;i++)if(dsKey(a[i])===DSV)break;
+  i=((i<n?i:0)+d+n)%n;
+  DSV=dsKey(a[i]);DSK=1;DSF=null;
+  dsMark();dsLeft();dsSlide(d);dsReveal();
+}
+function dsSlide(d){
+  if(!DSP.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var p=DSP.querySelector(".dsl"),k=0;
+  [].forEach.call(p.children,function(c){
+    if(c.classList.contains("dsrow"))return;
+    c.animate([{opacity:0,transform:"translateX("+(d*34)+"px)"},{opacity:1,transform:"none"}],{duration:460,delay:k++*50,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"});
+  });
+  var t=DSP.querySelector(".dst.on");
+  if(t)t.animate([{transform:"scale(.93)"},{transform:"scale(1.04)",offset:.55},{transform:"scale(1)"}],{duration:520,easing:"cubic-bezier(.22,1,.36,1)"});
+}
+function dsReveal(){var t=DSP.querySelector(".dst.on");if(t&&t.scrollIntoView)t.scrollIntoView({block:"nearest",inline:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function dsPick(){if(!dsFind(DSV))return;stTrack();DSK=1;dsClose()}
+window.addEventListener("keydown",function(e){
+  if(!DSP.classList.contains("on"))return;
+  if(e.key==="Escape"||(KB.on&&kbNorm(e)===kbGet("tDown"))){e.preventDefault();dsClose()}
+  else if(!(DSM&&DSM.classList.contains("on"))&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();dsStep(e.key==="ArrowRight"?1:-1)}
+    else if(e.key==="Enter"){e.preventDefault();if(!e.repeat)dsPick()}
+  }
+  e.stopImmediatePropagation()},true);
 setInterval(function(){if(DSP.classList.contains("on")&&ST.sw.run&&DSV===dsData().sel){stTrack();dsRight();dsLeft()}},15000);
 dsChip();dsMk();
 /* Sayfa yenilenince (ör. klavye bağlantısı kopup tarayıcı yeniden yükleyince) Dersler paneli sessizce geri açılsın */
