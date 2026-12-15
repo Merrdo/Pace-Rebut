@@ -7131,7 +7131,7 @@ DYLB.onclick=dylOpen;
     if(!q.lock)return;
     DYLSW=Date.now();
     if(e.type!=="pointercancel"&&(Math.abs(dx)>70||v>.45&&Math.abs(dx)>24)&&n>=DYLMIN&&n<=DYLMAX){
-      if(ll.animate&&!DYLRM()){ll.animate([{transform:"translateX("+dx*.9+"px)",opacity:ll.style.opacity||1},{transform:"translateX("+(-dir*90)+"px)",opacity:0}],{duration:150,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).onfinish=function(){dylGo(n,dir)}}
+      if(ll.animate&&!DYLRM()){ll.animate([{transform:"translateX("+dx*.9+"px)",opacity:ll.style.opacity||1},{transform:"translateX("+(-dir*90)+"px)",opacity:0}],{duration:150,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).onfinish=function(){var a=this;try{a.cancel()}catch(x){}dylGo(n,dir)}}
       else dylGo(n,dir);
     }else back(dx*.9);
   }
