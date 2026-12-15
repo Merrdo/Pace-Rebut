@@ -4664,11 +4664,14 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsp .dsinfo span{line-height:1.35}
 @keyframes dsfade{from{opacity:0}}
 #dsp .dsrow{justify-content:center}
-#dsp .dsrow .dsinfo{display:none}
+#dsp .dsrow{position:relative}
+#dsp .dsrow .dsinfo{position:absolute;left:0;top:0;z-index:1}
+#dsp .dsrow .dsinfo strong{font-size:20px;color:var(--fg)}
+#dsp .dsrow .dsinfo strong em{margin-left:3px;color:inherit}
 #dsp .dsring svg{stroke-width:12}
 #dsp .dsmid .t{gap:5px}
 #dsp .dsmid small{font-size:12.5px;letter-spacing:.08em}
-#dsp .dsmid span{font-size:12.5px;font-weight:700;color:var(--dim);white-space:nowrap}
+
 @keyframes dsup{from{transform:scaleY(0)}}
 #dsp .dsn{display:grid;grid-template-columns:1fr 1fr;text-align:center}
 #dsp .dsn div+div{border-left:1.5px solid var(--surf2)}
@@ -6583,8 +6586,8 @@ function dsFocus(){
   r.classList.toggle("f",!!(x&&x.v));
   [].forEach.call(r.querySelectorAll(".v"),function(e){e.classList.toggle("on",e.getAttribute("data-k")===DSF)});
   var mid=r.querySelector(".dsmid"),key=(x?x.k||DSF:"")+"|"+dsBig(v);
-  if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><small>'+(x?dsEsc(x.n):"BUGÜN")+"</small><strong>"+dsBig(v)+"</strong><span>%"+pc+" · hedef "+dsT(DSR.G).replace(/ 0 dk$/,"")+"</span></div>"}
-  /* sol taraf (.dsinfo) bilerek boş */
+  if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><small>'+(x?dsEsc(x.n):"BUGÜN")+"</small><strong>"+dsBig(v)+"</strong></div>"}
+  var gi=r.querySelector(".dsinfo");if(gi)gi.innerHTML="<strong>Hedef "+dsBig(DSR.G)+"</strong>";
 }
 /* Haftalık dalga: bugüne kadar olan günler monoton kübik eğriyle birleşir (aşağı taşma yok). Bir güne dokununca etiket oraya kayar */
 var DSWA=-1,DSWL="";
