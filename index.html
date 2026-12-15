@@ -6651,7 +6651,7 @@ DSP.innerHTML='<button type="button" class="dsx" aria-label="Geri"><svg viewBox=
 document.body.appendChild(DSP);
 DSB.type="button";DSB.id="dsc";$(".stb").parentNode.appendChild(DSB);
 function dsChip(){if(!DSB)return;
-  var L=dsData(),x=dsFind(L.sel),h=x?'<i style="background:'+x.c+'"></i><span>'+dsEsc(x.g+" "+x.n)+"<b>"+dsT((L.d[dk(new Date())]||{})[L.sel]||0)+"</b></span>":"<i></i><span>Ders seç</span>";
+  var L=dsData(),x=dsFind(L.sel),h=x?'<i style="background:'+x.c+'"></i><span><u>'+dsEsc(x.g+" "+x.n)+"</u><b>"+dsT((L.d[dk(new Date())]||{})[L.sel]||0)+"</b></span>":"<i></i><span>Ders seç</span>";
   DSB.classList.toggle("off",MODE!=="sw");if(DYLB){DYLB.classList.toggle("off",MODE!=="sw");dylTick()}
   if(h!==DSC)DSB.innerHTML=DSC=h;
 }
@@ -6873,7 +6873,7 @@ function dsDeny(){
   try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
 }
 function dsOpen(){
-  mnSet(false);if(ST.sw.run)return dsDeny();DSK=0;DSF=null;DSS="";DSWL="";stTrack();var L=dsData(),a=vis();DSV=dsFind(L.sel)?L.sel:a[0]&&dsKey(a[0]);
+  window.mnQuick&&mnQuick();mnSet(false);if(ST.sw.run)return dsDeny();DSK=0;DSF=null;DSS="";DSWL="";stTrack();var L=dsData(),a=vis();DSV=dsFind(L.sel)?L.sel:a[0]&&dsKey(a[0]);
   DSP.inert=false;DSP.classList.add("on");dsRight();dsLeft();
 }
 var DSK=0;
@@ -7976,13 +7976,21 @@ function siviSw(on){
   s.innerHTML='<defs><clipPath id="vzcp"><path id="vzcpp" d=""/></clipPath></defs><text class="vzt1" '+tx+'>24:36</text><path class="vzw2" id="vzpb" d=""/><path class="vzw1" id="vzpf" d=""/><text class="vzt2" '+tx+' clip-path="url(#vzcp)">24:36</text>';
   var pb=$("#vzpb"),pf=$("#vzpf"),pc=$("#vzcpp");
   function wv(y0,A,ph,k){var d="M0 "+y0.toFixed(1),x;for(x=0;x<=400;x+=10)d+="L"+x+" "+(y0+A*Math.sin(x/400*6.2832*1.4+ph)+A*.4*Math.sin(x/400*6.2832*3-ph*k)).toFixed(1);return d+"L400 330L0 330Z"}
+  /* Sayfa alttan kayarken (0,62 sn) ana iş parçacığı serbest kalsın: önizleme önce tek sabit kare çizer, canlı dalga geçiş bitince başlar */
+  var live=0,lt=0;
+  function paintAt(t){var base=104+46*Math.sin(t*.7),d=wv(base,6,t*2.1,1.7);pf.setAttribute("d",d);pc.setAttribute("d",d);pb.setAttribute("d",wv(base-8,7,-t*1.5+2,1.3))}
   function fr(now){
-    raf=0;if(!vp.classList.contains("on"))return;
+    raf=0;if(!live||!vp.classList.contains("on"))return;
     raf=requestAnimationFrame(fr);if(!t0)t0=now;
-    var t=(now-t0)/1000,base=104+46*Math.sin(t*.7),d=wv(base,6,t*2.1,1.7);
-    pf.setAttribute("d",d);pc.setAttribute("d",d);pb.setAttribute("d",wv(base-8,7,-t*1.5+2,1.3));
+    paintAt((now-t0)/1000);
   }
-  new MutationObserver(function(){if(vp.classList.contains("on")&&!raf){t0=0;raf=requestAnimationFrame(fr)}}).observe(vp,{attributes:true,attributeFilter:["class"]});
+  new MutationObserver(function(){
+    clearTimeout(lt);
+    if(vp.classList.contains("on")){
+      if(!raf){t0=0;paintAt(0)}
+      lt=setTimeout(function(){live=1;if(!raf){t0=0;raf=requestAnimationFrame(fr)}},660);
+    }else live=0;
+  }).observe(vp,{attributes:true,attributeFilter:["class"]});
 })();
 function vzGet(){try{var v=localStorage.getItem(KEY);return v&&$('#vzl .vzc[data-v="'+v+'"]')?v:"classic"}catch(e){return"classic"}}
 function vzSet(v,quiet){
@@ -7994,7 +8002,7 @@ function vzSet(v,quiet){
   siviSw(v==="sivi");
   if(!quiet){try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}
 }
-function vzOpen(){mnSet(false);var g=$("#vzp");$("#vzsc").scrollTop=0;g.classList.add("on");g.setAttribute("aria-hidden","false")}
+function vzOpen(){window.mnQuick&&mnQuick();mnSet(false);var g=$("#vzp");$("#vzsc").scrollTop=0;g.classList.add("on");g.setAttribute("aria-hidden","false")}
 function vzClose(){
   var g=$("#vzp");g.classList.remove("on");g.setAttribute("aria-hidden","true");
   try{var b=$("#mnb");if(b&&b.offsetParent)b.focus({preventScroll:true})}catch(e){}
@@ -19782,6 +19790,56 @@ g.addEventListener("pointermove",function(e){if(!on)return;dy=Math.max(0,e.clien
 function end(){if(!on)return;on=false;pn.style.transition="";if(dy>110||(dy>40&&dy/Math.max(1,Date.now()-t0)>.6))close();else pn.style.transform=""}
 g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end);
 })();
+</script>
+<style id="kmd-polish-css">
+/* ===== Telefon cilası: ders etiketi, tam ekran geçişi, ders sayfası çıkış tuşu ===== */
+
+/* — Ders etiketi: tek satırlık sade kapsül [● Ders adı | süre ⌄]. Yalnızca telefondaki Süre sayfasında. — */
+html.kmd.sure #dsc{height:42px;padding:0 13px 0 15px;gap:9px;border-radius:999px;background:var(--surf);box-shadow:inset 0 0 0 1.5px var(--surf2);-webkit-tap-highlight-color:transparent}
+html.kmd.sure #dsc i{width:10px;height:10px;border-radius:50%}
+#dsc u{text-decoration:none}
+html.kmd.sure #dsc span{flex:0 1 auto;display:flex;align-items:center;font:700 15px/1 "Baloo 2",system-ui,sans-serif;color:var(--fg);letter-spacing:0;padding-top:1px}
+html.kmd.sure #dsc span u{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.kmd.sure #dsc span b{flex:none;display:block;margin-left:10px;padding-left:10px;border-left:1.5px solid var(--surf2);font:600 14.5px/1 "Baloo 2",system-ui,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+html.kmd.sure #dsc::after{content:"";flex:none;width:6px;height:6px;margin:-3px 1px 0 0;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);border-radius:0 0 2px 0;transform:rotate(45deg);opacity:.9}
+
+/* Dikey telefon: etiket her zaman yatayda ortada kalır; tam ekrana girerken yalnızca GPU ile (translate) yukarı süzülür, çıkarken aynı yoldan iner.
+   Eskiden "left/right/margin" anında değişiyor, etiket ortadan sola sıçrıyordu. */
+@media (orientation:portrait){
+  html.kmd.sure #dsc,html.kmd.sure .app.fs #dsc{
+    --dy:114px;
+    top:var(--top);left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 148px);
+    translate:0 var(--dy);will-change:translate;
+    transition:translate .85s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s,transform .3s var(--sp)
+  }
+  html.kmd.sure .app.fs #dsc{--dy:2px}
+  html.kmd.sure #dsc.no{animation-name:dscno}
+  @keyframes dscno{20%{translate:-9px var(--dy)}40%{translate:8px var(--dy)}60%{translate:-5px var(--dy)}80%{translate:3px var(--dy)}}
+}
+/* Yatay telefon: etiket yerinde kalır, yalnızca yukarı kayar (zaten akıcıydı); burada da aynı yumuşak eğri */
+@media (orientation:landscape){
+  html.kmd.sure #dsc{transition:top .85s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s,transform .3s var(--sp)}
+}
+
+/* — Ders sayfası (Dersler): çıkış tuşu kaydırınca da ekranda kalır. Kart içinde mutlak konumlu olduğu için kayıp gidiyordu;
+     sticky olunca kapanış animasyonunda da (fixed gibi) zıplamaz. — */
+@media (max-width:700px),(orientation:portrait){
+  #dsp .dsx{position:sticky;top:calc(var(--st) + 6px);right:auto;margin:0 max(18px,env(safe-area-inset-right)) -44px auto;z-index:6;background:var(--surf2);box-shadow:0 6px 18px -6px rgba(0,0,0,.35)}
+}
+
+/* — Süre sayfası açıkken arkadaki Yakala arayüzü (kamera, animasyonlar) boşuna çizilmesin: giriş animasyonu bitince gizlenir, çıkışa başlarken anında geri gelir.
+     Telefondaki tüm Süre geçişlerini (Görünüm, Dersler, tam ekran) hafifletir. — */
+html.kmd.sure:not(.surex) #kmd{visibility:hidden;transition:visibility 0s .7s}
+
+/* — Hub menüsü bir sayfa açarken hızlı kapanır (sayfa kayarken yan yana yerleşim animasyonu çalışmasın) — */
+html.kmd.sure .mn.q,html.kmd.sure .mn.q *,html.kmd.sure .mn.q~#mnscr,html.kmd.sure #mnscr{transition-duration:.16s!important;transition-delay:0s!important}
+
+/* — Görünüm sayfası: önizlemeler kendi katmanında çizilir; sayfa katmanı GPU'ya önceden alınır — */
+#vzp{backface-visibility:hidden}
+#vzp .vzpv{contain:layout paint style}
+</style>
+<script>
+(function(){var t=0;window.mnQuick=function(){var m=document.getElementById("mn");if(!m||!m.classList.contains("on"))return;m.classList.add("q");clearTimeout(t);t=setTimeout(function(){m.classList.remove("q")},520)}})();
 </script>
 <script id="kmd-gate-js">
 (function(){var H=document.documentElement,d=false;
