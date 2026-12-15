@@ -4766,12 +4766,30 @@ html.kmd:not(.sure) body>#dsp{display:none}
 .app.fs #dsc{top:28px}
 html.kmd.sure #dsc{top:calc(var(--top) + 56px);left:28px}
 html.kmd.sure .app.fs #dsc{top:var(--top)}
+/* Dikey telefon: "Ders seç" kutusu sekme başlıklarının (Kronometre / Geri sayım / Pomodoro) altında, ortada durur; üst üste binmez */
+@media (orientation:portrait){
+html.kmd.sure #dsc{top:calc(var(--top) + 114px);left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 56px)}
+html.kmd.sure .app.fs #dsc{top:var(--top);left:28px;right:auto;margin:0}
+}
 @media (max-width:700px),(orientation:portrait){
-#dsp{display:block;overflow-y:auto}
+#dsp{--st:max(env(safe-area-inset-top),14px);display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #dsp .dsl,#dsp .dsr{overflow:visible}
-#dsp .dsl{padding-top:72px}
-#dsp .dsr{padding:12px 16px 40px}
-#dsp .dsgo{position:static}
+/* Telefon: kart sıkı, halka + 5 satırlık etiket listesi yan yana, "Başlat" düğmesi ekranın altında yapışık kalır */
+#dsp .dsl{margin:10px;gap:14px;padding:calc(var(--st) + 62px) 18px 16px;border-radius:28px}
+#dsp .dsx{top:calc(var(--st) + 6px);right:max(18px,env(safe-area-inset-right))}
+#dsp .dsgt{left:20px;top:calc(var(--st) + 14px);font-size:21px}
+#dsp .dsrow{height:172px;margin-top:4px;gap:12px}
+#dsp .dsrow .dsring{width:min(172px,46vw)}
+#dsp .dsrow .dsleg{max-height:150px;align-self:center}
+#dsp header{gap:8px}
+#dsp .dsht h2{font-size:28px}
+#dsp .dsr{padding:6px 14px calc(36px + env(safe-area-inset-bottom))}
+#dsp h3{font-size:20px;margin:2px 4px 10px}
+#dsp .dsg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+#dsp .dst{height:104px;padding:13px;border-radius:24px}
+#dsp .dst span{font-size:17px}
+#dsp .dst small{margin-bottom:16px;font-size:16px}
+#dsp .dsgo{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;margin-top:4px;min-height:56px;border-radius:20px;box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}
 }
 /* Haftalık dalga */
 #dsp .dsl .dsw{display:block;position:relative;grid-template-columns:none;height:var(--dh,clamp(150px,23vh,210px));min-height:112px;padding:0}
@@ -4796,6 +4814,7 @@ html.kmd.sure .app.fs #dsc{top:var(--top)}
 #dsp .dwh{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:repeat(7,1fr)}
 #dsp .dwh button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #dsp .dwh button:disabled{cursor:default}
+@media (max-width:700px),(orientation:portrait){#dsp .dsl .dsw{height:112px;min-height:96px}}
 @media (prefers-reduced-motion:reduce){#dsp,#dsp *,#dsp *::before{transition:none!important;animation:none!important}}
 /* ===== Süre > Kronometre > Günlük ders listesi: üstte toplam süre, altında bugün çalışılan dersler, oynat ile derse geç ===== */
 #dylb{position:absolute;z-index:3;top:28px;right:136px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--surf);box-shadow:0 6px 18px rgba(0,0,0,.06);transition:transform .5s var(--sp),opacity .35s var(--ease),visibility 0s}
