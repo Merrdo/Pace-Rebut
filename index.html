@@ -19831,6 +19831,20 @@ html.kmd.sure #dsc::after{content:"";flex:none;width:6px;height:6px;margin:-3px 
      Telefondaki tüm Süre geçişlerini (Görünüm, Dersler, tam ekran) hafifletir. — */
 html.kmd.sure:not(.surex) #kmd{visibility:hidden;transition:visibility 0s .7s}
 
+/* — Ders etiketi: yalnızca ders adı (süre ve ok kaldırıldı) — */
+html.kmd.sure #dsc{padding:0 17px 0 15px}
+html.kmd.sure #dsc span b,html.kmd.sure #dsc::after{display:none}
+
+/* — Günlük ders listesi (⇄): içerik geç geliyordu. Sayfa opaklığı ile içerik opaklığı üst üste çarpılıyor, satırlara da gecikme biniyordu.
+     Artık sayfa hemen görünür, başlık ve satırlar kısa gecikmeyle (en geç ~0,3 sn) kayarak oturur. — */
+html.kmd.sure #dylp{transition:opacity .2s ease-out,transform .6s cubic-bezier(.22,1,.36,1),visibility 0s .6s}
+html.kmd.sure #dylp.on{transition:opacity .16s ease-out,transform .6s cubic-bezier(.22,1,.36,1),visibility 0s 0s}
+html.kmd.sure #dylp.fx{transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .65s cubic-bezier(.4,0,.2,1),visibility 0s .65s}
+html.kmd.sure #dylp.ent .dylh,html.kmd.sure #dylp.ent .dylt{animation:dylup2 .5s cubic-bezier(.22,1,.36,1) backwards;animation-delay:0s}
+html.kmd.sure #dylp.ent .dylr{animation:dylin2 .5s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i)*28ms + 30ms)}
+@keyframes dylup2{from{transform:translateY(14px)}}
+@keyframes dylin2{from{opacity:0;transform:translateY(14px)}}
+
 /* — Hub menüsü bir sayfa açarken hızlı kapanır (sayfa kayarken yan yana yerleşim animasyonu çalışmasın) — */
 html.kmd.sure .mn.q,html.kmd.sure .mn.q *,html.kmd.sure .mn.q~#mnscr,html.kmd.sure #mnscr{transition-duration:.16s!important;transition-delay:0s!important}
 
