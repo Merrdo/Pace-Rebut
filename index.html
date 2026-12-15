@@ -4663,6 +4663,28 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsp .dsinfo small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--dim)}
 #dsp .dsinfo span{line-height:1.35}
 @keyframes dsfade{from{opacity:0}}
+#dsp .dsrow{gap:20px}
+#dsp .dsday{position:relative;flex:none;width:clamp(56px,8.5vh,76px);border-radius:99px;background:var(--surf2);overflow:hidden;cursor:pointer;transition:box-shadow .4s}
+#dsp .dsrow.ok .dsday{box-shadow:0 0 0 2px color-mix(in srgb,var(--fg) 35%,transparent)}
+#dsp .dsin{position:absolute;inset:5px}
+#dsp .dsin .v{position:absolute;left:0;right:0;border-radius:99px;background:var(--c);transform-origin:bottom;transition:opacity .25s,bottom .6s var(--ease),height .6s var(--ease)}
+#dsp .dsin s{position:absolute;left:0;right:0;height:2px;margin-bottom:-1px;background:var(--surf2);opacity:.9;pointer-events:none;text-decoration:none}
+#dsp .dsrow.f .v{opacity:.25}#dsp .dsrow.f .v.on{opacity:1}
+#dsp.on .dsrow:not(.still) .v{animation:dsgrow .9s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes dsgrow{from{transform:scaleY(0);opacity:0}}
+#dsp .dsinfo{flex:1;gap:4px}
+#dsp .dsinfo .dsmid{position:static;display:block;pointer-events:none}
+#dsp .dsinfo .dsmid .t{align-items:flex-start;gap:4px;text-align:left}
+#dsp .dsinfo .dsmid small{max-width:100%;letter-spacing:.04em}
+#dsp .dsinfo .dsmid strong{font-size:clamp(30px,4.2vh,40px)}
+#dsp .dsgl{font-size:13px;font-weight:700;color:var(--dim)}#dsp .dsgl b{color:var(--fg)}
+#dsp .dsrow .dsleg{margin-top:8px;gap:10px}
+#dsp .dsrow .dsleg em{position:relative;padding-bottom:8px;color:var(--fg);transition:opacity .25s}
+#dsp .dsrow .dsleg em span{flex:1;min-width:0}
+#dsp .dsrow .dsleg em b{flex:none;font-weight:700;font-variant-numeric:tabular-nums;color:var(--dim)}
+#dsp .dsrow .dsleg em::after{content:"";position:absolute;left:12px;right:0;bottom:0;height:4px;border-radius:4px;background:linear-gradient(var(--c),var(--c)) left/var(--w) 100% no-repeat var(--surf2)}
+#dsp .dsrow.f .dsleg em:not(.on){opacity:.4}
+#dsp .dsz{font-size:13px;color:var(--dim)}
 @keyframes dsup{from{transform:scaleY(0)}}
 #dsp .dsn{display:grid;grid-template-columns:1fr 1fr;text-align:center}
 #dsp .dsn div+div{border-left:1.5px solid var(--surf2)}
@@ -6551,34 +6573,27 @@ function dsMark(){[].forEach.call(DSP.querySelectorAll(".dst"),function(b){var o
 var DSS="",DSF=null,DSR={P:[],tot:0,G:1};
 function dsBig(v){return dsT(v).replace(/ 0 dk$/,"").replace(/(sa|dk|sn)/g,"<em>$1</em>")}
 function dsRing(t,day,G){
-  var P=[],sum=0,psum=0,at=0,c="",tot,base,full,CAP=1.53,GAP=1.4,MIN=5,n,small=0,big=0,used=0,cut,lo=[],one;
+  var P=[],sum=0,psum=0,mx=0,tot,base,full,at=0,c="",tk="",l="",h,GAP=1.6;
   vis().forEach(function(x){var v=t[dsKey(x)]||0;if(v>0){P.push({k:dsKey(x),n:x.n,c:x.c,v:v});sum+=v}});
   tot=Math.max(sum,day);if(tot-sum>=30||(!sum&&tot>0))P.push({k:"*",n:"Derssiz",c:"#8e8a84",v:tot-sum});
-  P.forEach(function(q){psum+=q.v});
-  /* hedef dolduysa halka tam tur kapanır: dilimler toplama göre paylaşılır; dolmadıysa tam tur = hedef */
+  P.forEach(function(q){psum+=q.v;mx=Math.max(mx,q.v)});
+  /* gün kapsülü: tepe = günlük hedef; hedef aşılırsa kapsül toplama göre ölçeklenir. Her çizgi 1 saat */
   full=tot>=G&&psum>0;base=full?psum:G;DSR={P:P,tot:tot,G:G};
-  P.forEach(function(q){q.p=q.v/base*100;used+=q.p;if(q.p<MIN)small+=MIN-q.p;else big+=q.p-MIN});
-  cut=Math.max(0,used+small-100);
-  P.forEach(function(q){n=q.p<MIN?MIN:q.p-(big?cut*(q.p-MIN)/big:0);lo.push([at,at+n]);at+=n});
-  if(full&&at>0)lo=lo.map(function(r){return[r[0]*100/at,r[1]*100/at]});
-  one=P.length<2&&full;
-  /* her dilim kendi yayı: aynı renkli dersler arasında bile ince, eşit boşluk kalır; tam turda başlangıç noktasında da */
-  P.forEach(function(q,i){
-    var a,b,len,off;
-    if(one){len=100;off=0}
-    else{a=lo[i][0]+CAP+(i>0||full?GAP/2:0);b=lo[i][1]-CAP-(i<P.length-1||full?GAP/2:0);len=Math.max(.01,b-a);off=a}
-    c+='<circle class="v" data-k="'+dsEsc(q.k)+'" cx="60" cy="60" r="52" pathLength="100" style="--c:'+q.c+';stroke-dasharray:'+len.toFixed(3)+' '+(100-len).toFixed(3)+';stroke-dashoffset:'+(-off).toFixed(3)+'"/>'});
-  return'<div class="dsrow"><div class="dsinfo" aria-live="polite"></div><div class="dsring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/>'+c+'</svg><div class="dsmid"></div></div></div>';
+  P.forEach(function(q){var p=q.v/base*100;c+='<b class="v" data-k="'+dsEsc(q.k)+'" style="--c:'+q.c+';bottom:'+at.toFixed(2)+'%;height:'+Math.max(p-GAP,2.5).toFixed(2)+'%"></b>';at+=p});
+  for(h=1;h*3600<base&&h<=24;h++)tk+='<s style="bottom:'+(h*3600/base*100).toFixed(2)+'%"></s>';
+  P.slice().sort(function(x,y){return y.v-x.v}).forEach(function(q){l+='<em data-f="'+dsEsc(q.k)+'" style="--c:'+q.c+';--w:'+(q.v/mx*100).toFixed(1)+'%"><i></i><span>'+dsEsc(q.n)+'</span><b>'+dsT(q.v)+'</b></em>'});
+  return'<div class="dsrow"><div class="dsday"><div class="dsin">'+c+tk+'</div></div><div class="dsinfo" aria-live="polite"><div class="dsmid"></div><div class="dsgl"></div><div class="dsleg">'+(l||'<span class="dsz">Bugün henüz çalışma yok</span>')+'</div></div></div>';
 }
 function dsFocus(){
-  var r=DSP.querySelector(".dsring");if(!r)return;
+  var r=DSP.querySelector(".dsrow");if(!r)return;
   var sig=JSON.stringify(DSR);r.classList.toggle("still",sig===DSS);DSS=sig;
-  var x=DSF&&(DSR.P.filter(function(q){return q.k===DSF})[0]||dsFind(DSF)),v=x?x.v||0:DSR.tot,pc=Math.floor(v/DSR.G*100);
-  r.classList.toggle("f",!!(x&&x.v));
+  var x=DSF&&(DSR.P.filter(function(q){return q.k===DSF})[0]||dsFind(DSF)),v=x?x.v||0:DSR.tot,pc=Math.round(v/DSR.G*100);
+  r.classList.toggle("f",!!(x&&x.v));r.classList.toggle("ok",DSR.tot>=DSR.G);
   [].forEach.call(r.querySelectorAll(".v"),function(e){e.classList.toggle("on",e.getAttribute("data-k")===DSF)});
+  [].forEach.call(r.querySelectorAll(".dsleg em"),function(e){e.classList.toggle("on",e.getAttribute("data-f")===DSF)});
   var mid=r.querySelector(".dsmid"),key=(x?x.k||DSF:"")+"|"+dsBig(v);
-  if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><strong>'+dsBig(v)+"</strong></div>"}
-  /* sol taraf (.dsinfo) bilerek boş */
+  if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><small>'+(x?dsEsc(x.n):"Bugün")+"</small><strong>"+dsBig(v)+"</strong></div>"}
+  r.querySelector(".dsgl").innerHTML="<b>%"+pc+"</b> · hedef "+dsT(DSR.G);
 }
 /* Haftalık dalga: bugüne kadar olan günler monoton kübik eğriyle birleşir (aşağı taşma yok). Bir güne dokununca etiket oraya kayar */
 var DSWA=-1,DSWL="";
@@ -6703,7 +6718,7 @@ $("#dsm").onclick=DSB.onclick=dsOpen;
 DSB.addEventListener("animationend",function(){DSB.classList.remove("no")});
 DSP.addEventListener("click",function(e){
   var lg=e.target.closest&&e.target.closest(".dsleg em");if(lg){var f=lg.getAttribute("data-f");DSF=f&&f!==DSF?f:null;dsFocus();return}
-  if(e.target.closest(".dsring")){var k=e.target.getAttribute("data-k");DSF=k&&k!==DSF?k:null;dsFocus();return}
+  if(e.target.closest(".dsday")){var q=e.target.closest("[data-k]"),k=q&&q.getAttribute("data-k");DSF=k&&k!==DSF?k:null;dsFocus();return}
   var b=e.target.closest("button");if(!b)return;
   if(b.className==="dsx")return dsClose();
   if(b.dataset.k){DSV=b.dataset.k;DSK=1;DSF=null;
