@@ -4641,6 +4641,10 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsp .dsmid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none}
 #dsp .dsmid b{font-size:clamp(17px,2.2vh,22px);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 #dsp .dsmid svg{width:18px;height:18px;fill:none;stroke:var(--c,currentColor);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#dsp .dsleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+#dsp .dsleg em{display:flex;align-items:center;gap:6px;max-width:100%;font-style:normal;font-size:12.5px;font-weight:700;color:var(--dim);cursor:pointer;transition:color .2s}
+#dsp .dsleg em.on{color:var(--fg)}
+#dsp .dsleg i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
 #dsp .dsinfo{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
 #dsp .dsrow .dsring{width:clamp(110px,17vh,156px);flex:none;margin:0}
 #dsp .dsinfo strong{font-size:clamp(30px,3.3vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -6547,9 +6551,11 @@ function dsFocus(){
   var x=DSF&&(DSR.P.filter(function(q){return q.k===DSF})[0]||dsFind(DSF)),v=x?x.v||0:DSR.tot,pc=Math.floor(v/DSR.G*100);
   r.classList.toggle("f",!!(x&&x.v));
   [].forEach.call(r.querySelectorAll(".v"),function(e){e.classList.toggle("on",e.getAttribute("data-k")===DSF)});
+  var leg=DSR.P.filter(function(q){return q.k!=="*"}).sort(function(a,b){return b.v-a.v}).slice(0,3).map(function(q){return'<em data-f="'+dsEsc(q.k)+'"'+(q.k===DSF?' class="on"':"")+' style="--c:'+q.c+'"><i></i>'+dsEsc(q.n)+"</em>"}).join("");
+  leg=leg?'<div class="dsleg">'+leg+"</div>":"";
   var G=dsT(DSR.G).replace(/ 0 dk$/,""),done=!x&&DSR.tot>=DSR.G;
   r.querySelector(".dsmid").innerHTML=(done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':"")+"<b>%"+pc+"</b>";
-  DSP.querySelector(".dsinfo").innerHTML="<small>"+(x?dsEsc(x.n):"Bugün")+"</small><strong>"+dsBig(v)+"</strong><span>"+(x?"hedefin %"+pc:"hedef "+G+(DSR.tot>DSR.G?" · +"+dsT(DSR.tot-DSR.G)+" fazla":""))+"</span>";
+  DSP.querySelector(".dsinfo").innerHTML="<small>"+(x?dsEsc(x.n):"Bugün")+"</small><strong>"+dsBig(v)+"</strong><span>"+(x?"hedefin %"+pc:"hedef "+G+(DSR.tot>DSR.G?" · +"+dsT(DSR.tot-DSR.G)+" fazla":""))+"</span>"+leg;
 }
 function dsLeft(){
   var x=dsFind(DSV),L=dsData(),now=new Date(),tk=dk(now),t=L.d[tk]||{},w=wkS(now),W=[],sum=0,all=0,mx=gsec(),i,k,bars="",log="",hi=0,p=DSP.querySelector(".dsl");
@@ -6621,6 +6627,7 @@ function dsClose(){if(DSK&&!ST.sw.run&&dsFind(DSV)){var L=dsData();if(L.sel!==DS
 $("#dsm").onclick=DSB.onclick=dsOpen;
 DSB.addEventListener("animationend",function(){DSB.classList.remove("no")});
 DSP.addEventListener("click",function(e){
+  var lg=e.target.closest&&e.target.closest(".dsleg em");if(lg){var f=lg.getAttribute("data-f");DSF=f&&f!==DSF?f:null;dsFocus();return}
   if(e.target.closest(".dsring")){var k=e.target.getAttribute("data-k");DSF=k&&k!==DSF?k:null;dsFocus();return}
   var b=e.target.closest("button");if(!b)return;
   if(b.className==="dsx")return dsClose();
