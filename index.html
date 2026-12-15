@@ -6563,11 +6563,7 @@ function dsFocus(){
   [].forEach.call(r.querySelectorAll(".v"),function(e){e.classList.toggle("on",e.getAttribute("data-k")===DSF)});
   var mid=r.querySelector(".dsmid"),lab=x?dsEsc(x.n):(DSR.tot>=DSR.G?"Hedef tamam":"Bugün"),key=(x?x.k||DSF:"")+"|"+lab+"|"+dsBig(v);
   if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><small>'+lab+"</small><strong>"+dsBig(v)+"</strong></div>"}
-  var leg=DSR.P.filter(function(q){return q.k!=="*"}).map(function(q){return'<em data-f="'+dsEsc(q.k)+'"'+(q.k===DSF?' class="on"':"")+' style="--c:'+q.c+'"><i></i><span>'+dsEsc(q.n)+"</span></em>"}).join("");
-  var gl=dsT(DSR.G).replace(/ 0 dk$/,""),ex=DSR.tot>DSR.G?"+"+dsT(DSR.tot-DSR.G)+" fazla":"kalan "+dsT(DSR.G-DSR.tot);
-  var inf=DSP.querySelector(".dsinfo"),ik="g|"+gl+"|"+ex+"|"+DSF+"|"+leg;
-  if(inf.getAttribute("data-s")!==ik){inf.setAttribute("data-s",ik);inf.innerHTML='<div class="dsgoal"><span class="dsgi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/></svg></span><div><small>Hedef</small><strong>'+dsBig(DSR.G)+'</strong></div></div><span class="dsex">'+ex+"</span>"+(leg?'<div class="dsleg">'+leg+"</div>":"")}
-  var lgE=DSP.querySelector(".dsleg");if(lgE)lgE.classList.toggle("mo",lgE.scrollHeight>lgE.clientHeight+2);
+  /* sol taraf (.dsinfo) bilerek boş */
 }
 function dsLeft(){
   var x=dsFind(DSV),L=dsData(),now=new Date(),tk=dk(now),t=L.d[tk]||{},w=wkS(now),W=[],sum=0,all=0,mx=gsec(),i,k,bars="",log="",hi=0,p=DSP.querySelector(".dsl");
