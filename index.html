@@ -4671,9 +4671,9 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsp .dsrow .dsleg em{position:relative;padding-left:12px;gap:0}
 #dsp .dsrow .dsleg em i{position:absolute;left:0;top:3px;bottom:3px;width:4px;height:auto;border-radius:99px;transition:width .55s var(--ease),top .45s var(--ease),bottom .45s var(--ease)}
 #dsp .dsrow .dsleg em span{position:relative;z-index:1;min-width:0;transition:color .2s}
-#dsp .dsrow .dsleg em.on{justify-self:start;width:max-content;max-width:calc(100% - 12px);z-index:2}
+#dsp .dsrow .dsleg em.on{justify-self:start;width:max-content;max-width:none;z-index:2}
 #dsp .dsrow .dsleg em.on i{top:0;bottom:0;width:calc(100% + 12px)}
-#dsp .dsrow .dsleg em.on span{overflow:visible;text-overflow:clip;color:var(--tc)}
+#dsp .dsrow .dsleg em.on span{overflow:hidden;text-overflow:ellipsis;color:var(--tc)}
 #dsp .dsrow.lf .dsleg em:not(.on){opacity:.4}
 #dsp .dsrow .dsleg em.hid{opacity:0!important;pointer-events:none}
 #dsp .dsgt{position:absolute;left:24px;top:26px;z-index:3;font-size:20px;line-height:1.15;font-weight:800;letter-spacing:-.01em;color:var(--fg);white-space:nowrap;pointer-events:none}
@@ -6613,8 +6613,8 @@ function dsFocus(){
   r.classList.toggle("f",!!(x&&x.v));
   [].forEach.call(r.querySelectorAll(".v"),function(e){e.classList.toggle("on",e.getAttribute("data-k")===DSF)});var rw=r.parentNode;rw.classList.toggle("lf",!!(x&&x.v));[].forEach.call(rw.querySelectorAll(".dsleg em"),function(e){e.classList.toggle("on",e.getAttribute("data-f")===DSF)});
   var ems=[].slice.call(rw.querySelectorAll(".dsleg em")),se=ems.filter(function(e){return e.classList.contains("on")})[0];
-  ems.forEach(function(e){e.classList.remove("hid")});
-  if(se){var sa=se.getBoundingClientRect(),sr=sa.right+12;ems.forEach(function(e){if(e===se)return;var b=e.getBoundingClientRect();if(b.left<sr&&b.right>sa.left&&b.top<sa.bottom&&b.bottom>sa.top)e.classList.add("hid")})}
+  ems.forEach(function(e){e.classList.remove("hid");e.style.maxWidth=""});
+  if(se){var lgr=se.parentNode.getBoundingClientRect(),sl=se.getBoundingClientRect().left;se.style.maxWidth=Math.max(60,lgr.right-sl-12)+"px";var sa=se.getBoundingClientRect(),sr=sa.right+12;ems.forEach(function(e){if(e===se)return;var b=e.getBoundingClientRect();if(b.left<sr&&b.right>sa.left&&b.top<sa.bottom&&b.bottom>sa.top)e.classList.add("hid")})}
   var mid=r.querySelector(".dsmid"),key=(x?x.k||DSF:"")+"|"+dsClk(v);
   if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><strong>'+dsClk(v)+"</strong><span>"+(v>=3600?"sa":"dk")+"</span></div>"}
   /* sol taraf (.dsinfo) bilerek boş */
