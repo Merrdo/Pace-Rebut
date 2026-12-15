@@ -4663,13 +4663,17 @@ html.kmd:not(.sure) body>#dsp{display:none}
 #dsp .dsinfo small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--dim)}
 #dsp .dsinfo span{line-height:1.35}
 @keyframes dsfade{from{opacity:0}}
-#dsp .dsrow{justify-content:space-between}
+#dsp .dsrow{justify-content:space-between;margin-top:36px}
 #dsp .dsl{position:relative}
 #dsp .dsrow .dsinfo{display:block;flex:1;min-width:0;height:100%;overflow:hidden}
-#dsp .dsrow .dsleg{width:100%;height:100%;margin:0;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:12px 18px;overflow:hidden}
-#dsp .dsrow .dsleg em{max-width:48%;font-size:15px;color:var(--fg);transition:opacity .25s}
+#dsp .dsrow .dsleg{display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,22px);grid-auto-columns:minmax(0,1fr);align-content:start;gap:12px 18px;width:100%;height:100%;margin:0;overflow:hidden}
+#dsp .dsrow .dsleg em{height:22px;max-width:none;min-width:0;font-size:15px;color:var(--fg);transition:opacity .25s}
 #dsp .dsrow.lf .dsleg em:not(.on){opacity:.4}
 #dsp .dsmid span{font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--fg)}
+#dsp .dsmid .ck{display:flex;align-items:flex-start;gap:3px}
+#dsp .dsmid .ck>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+#dsp .dsmid .ck strong{font-variant-numeric:tabular-nums}
+#dsp .dsmid .ck b{font-size:clamp(40px,5.6vh,54px);font-weight:800;line-height:1;color:var(--fg);transform:translateY(-.05em)}
 #dsp .dsgt{position:absolute;left:24px;top:26px;z-index:3;font-size:20px;line-height:1.15;font-weight:800;letter-spacing:-.01em;color:var(--fg);white-space:nowrap;pointer-events:none}
 #dsp .dsgt em{margin-left:3px;font-size:.6em;font-style:normal;font-weight:700;color:inherit}
 #dsp .dsring svg{stroke-width:14}
@@ -6590,7 +6594,7 @@ function dsFocus(){
   r.classList.toggle("f",!!(x&&x.v));
   [].forEach.call(r.querySelectorAll(".v"),function(e){e.classList.toggle("on",e.getAttribute("data-k")===DSF)});var rw=r.parentNode;rw.classList.toggle("lf",!!(x&&x.v));[].forEach.call(rw.querySelectorAll(".dsleg em"),function(e){e.classList.toggle("on",e.getAttribute("data-f")===DSF)});
   var mid=r.querySelector(".dsmid"),key=(x?x.k||DSF:"")+"|"+dsClk(v);
-  if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><strong>'+dsClk(v)+"</strong><span>"+(v>=3600?"sa":"dk")+"</span></div>"}
+  if(mid.getAttribute("data-s")!==key){mid.setAttribute("data-s",key);mid.innerHTML='<div class="t"><div class="ck"><div><strong>'+Math.floor(v/3600)+"</strong><span>sa</span></div><b>:</b><div><strong>"+("0"+Math.floor(v%3600/60)).slice(-2)+"</strong><span>dk</span></div></div></div>"}
   /* sol taraf (.dsinfo) bilerek boş */
 }
 /* Haftalık dalga: bugüne kadar olan günler monoton kübik eğriyle birleşir (aşağı taşma yok). Bir güne dokununca etiket oraya kayar */
