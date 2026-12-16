@@ -245,7 +245,7 @@ div.hl small{display:block;font-size:14px;font-weight:500;color:var(--dim);curso
 .seg button{position:relative;flex:1;padding:8px;font-weight:700;color:#55524d;transition:color .35s}.seg button.on{color:var(--bg)}
 .swr{display:flex;flex-wrap:wrap;gap:10px;padding:14px 8px 10px}
 .swb{width:36px;height:36px;border-radius:50%;background:var(--c);border:3px solid var(--surf);box-shadow:0 0 0 2px transparent;transition:transform .5s var(--sp),box-shadow .35s}
-.swb.on{box-shadow:0 0 0 2px var(--ct);transform:scale(1.14)}.swb:active{transform:scale(.88)}
+.swbr{flex:0 0 100%;height:0;margin:-2px 0}.swb.swt{width:30px;height:30px;margin:0 3px}.swb.on{box-shadow:0 0 0 2px var(--ct);transform:scale(1.14)}.swb:active{transform:scale(.88)}
 .ll{display:flex;flex-direction:column}
 .lw{display:grid;grid-template-rows:1fr;margin-bottom:10px;animation:up .65s var(--ease) var(--d,0ms) backwards;transition:grid-template-rows .45s var(--ease),margin .45s var(--ease),opacity .3s}
 .lw .li{min-height:0;overflow:hidden;border-radius:20px}
@@ -3909,6 +3909,8 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #kmd .kmsr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px;padding:6px 18px 20px}
 #kmd .kmsq{position:relative;width:100%;aspect-ratio:1;border:0;border-radius:50%;background:var(--c);transition:transform .45s var(--sp),box-shadow .3s var(--ease);-webkit-tap-highlight-color:transparent}
 #kmd .kmsq:active{transform:scale(.86)}
+#kmd .kmsq.kmtn:nth-child(13){grid-column:2}
+#kmd .kmsq.kmtn{margin-top:4px}
 #kmd .kmsq.on{box-shadow:0 0 0 3px var(--surf),0 0 0 5px var(--ct)}
 #kmd .kmsq.on::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.5 3.5L17 9'/%3E%3C/svg%3E") center/55% no-repeat}
 #kmd .kmbot{position:absolute;left:0;right:0;bottom:0;z-index:2;height:calc(env(safe-area-inset-bottom,0px) + 112px);background:linear-gradient(transparent,var(--bg) 62%);pointer-events:none}
@@ -6318,8 +6320,30 @@ buildSubs();buildSettings();showSub(false);
 
 /* Ders yonetimi */
 var PAL=[["#ff90e8","#b8189a"],["#ffb46e","#b85c00"],["#c6f36b","#4d7a00"],["#6ec6ff","#0a76b8"],["#b79cff","#6a3fd1"],["#7ee8c0","#0b7a57"],["#ffd84a","#b88700"],["#ff8a8a","#c0262d"],["#8fb4ff","#2a5bd0"],["#f5c6a5","#a5552a"],["#5fe0e6","#0b7c82"],["#ffb3c7","#b8305a"]],nf={g:"TYT",p:0};
+/* Renk sistemi: 12 renk ailesi x 4 ton = 48 hazır renk, ama seçici yalnızca 2 sıra yer kaplar (12 aile + seçili ailenin 4 tonu).
+   İndeks = ton*12 + aile; ilk 12 (normal ton) eskisiyle aynıdır, kayıtlı renkler bozulmaz. Özel renk ileride tonların yanına eklenebilir. */
+var PFAM=12,PFN=["Pembe","Turuncu","Yeşil","Mavi","Mor","Nane","Sarı","Kırmızı","Lacivert","Bej","Turkuaz","Pudra"],PTN=["Normal","Canlı","Derin","Koyu"];
+(function(){
+  function hs(c){var r=parseInt(c.substr(1,2),16)/255,g=parseInt(c.substr(3,2),16)/255,b=parseInt(c.substr(5,2),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0,sa=0;
+    if(d){sa=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,sa,l]}
+  function hx(h,sa,l){function f(p,q,t){if(t<0)t+=1;if(t>1)t-=1;return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p}
+    var q=l<.5?l*(1+sa):l+sa-l*sa,p=2*l-q,o=[f(p,q,h+1/3),f(p,q,h),f(p,q,h-1/3)];
+    return"#"+o.map(function(v){var n=Math.round(v*255).toString(16);return n.length<2?"0"+n:n}).join("")}
+  var T=[[-.04,-.1],[-.1,-.21],[-.16,-.32]],base=PAL.slice(0,PFAM);
+  T.forEach(function(t){base.forEach(function(p){var q=hs(p[0]);var sa=Math.max(.35,Math.min(1,q[1]+t[0])),l=Math.max(.3,q[2]+t[1]);PAL.push([hx(q[0],sa,l),hx(q[0],Math.min(1,sa),Math.max(.17,l-.34))])})});
+})();
+function palSel(c){for(var i=0;i<PAL.length;i++)if(PAL[i][0]===c)return i;return-1}
+/* mk(indeks, renk, seçili mi, ton satırı mı, etiket) -> html; sep iki sıra arasına konur */
+function palRows(sel,mk,sep){
+  var t=sel<0?0:Math.floor(sel/PFAM),f=sel<0?0:sel%PFAM,h="",i,k;
+  for(i=0;i<PFAM;i++){k=i+PFAM*t;h+=mk(k,PAL[k],k===sel,false,PFN[i])}
+  h+=sep||"";
+  for(i=0;i<PTN.length;i++){k=f+PFAM*i;h+=mk(k,PAL[k],k===sel,true,PFN[f]+" · "+PTN[i])}
+  return h;
+}
 function refresh(){buildSubs();showSub(false);buildSettings()}
-function swatches(c){return PAL.map(function(p,k){return'<button class="swb'+(p[0]===c?" on":"")+'" data-p="'+k+'" style="--c:'+p[0]+';--ct:'+p[1]+'" aria-label="Renk '+(k+1)+'"></button>'}).join("")}
+function swatchesI(sel){return palRows(sel,function(k,p,on,tn,nm){return'<button class="swb'+(tn?" swt":"")+(on?" on":"")+'" data-p="'+k+'" style="--c:'+p[0]+';--ct:'+p[1]+'" aria-label="'+nm+'"></button>'},'<i class="swbr"></i>')}
+function swatches(c){return swatchesI(palSel(c))}
 function rowH(s,i){return'<div class="lw" data-id="'+s.id+'" style="--c:'+s.c+';--ct:'+s.ct+';--d:'+Math.min(i*45+100,500)+'ms"><div class="li"><div class="lr"><div class="lh"><button class="grip" aria-label="Sırala"><svg viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg></button><button class="dot" aria-label="Rengi değiştir"></button><div class="ln"><b>'+esc(s.n)+'</b><small>'+s.t.length+' konu</small></div>'+(s.x?'<button class="dl" data-hold>Sil</button>':"")+'</div><div class="sw"><div class="swi"><div class="swr">'+swatches(s.c)+'</div></div></div></div></div></div>'}
 function buildSheet(){
   nf={g:"TYT",p:0};
@@ -6357,7 +6381,7 @@ function shClick(e){
   if(id==="fc")return closeForm();
   if(t.closest(".seg")){nf.g=t.dataset.g;t.parentNode.dataset.g=nf.g;[].forEach.call(t.parentNode.querySelectorAll("button"),function(b){b.classList.toggle("on",b===t)});return}
   if(t.classList.contains("swb")){
-    var k=+t.dataset.p;[].forEach.call(t.parentNode.children,function(b){b.classList.toggle("on",b===t)});
+    var k=+t.dataset.p;t.parentNode.innerHTML=swatchesI(k);
     if(w){var s=D[w.dataset.id];s.c=PAL[k][0];s.ct=PAL[k][1];S.col[s.id]=PAL[k];w.style.setProperty("--c",s.c);w.style.setProperty("--ct",s.ct);save();refresh()}else nf.p=k;
     return;
   }
@@ -6438,7 +6462,7 @@ function lesApply(d){
   try{document.dispatchEvent(new CustomEvent("pace-lessons"))}catch(e){}
 }
 window.PaceLessons={
-  pal:PAL,
+  pal:PAL,fam:PFAM,rows:palRows,sel:palSel,
   list:function(){return vis().map(function(x){return{id:x.id,g:x.g,n:x.n,c:x.c,ct:x.ct,k:x.t.length,x:!!x.x}})},
   color:function(id,k){var x=D[id],q=PAL[k];if(!x||!q)return;x.c=q[0];x.ct=q[1];S.col[x.id]=q;save();refresh()},
   order:function(ids){S.order=ids.filter(function(i){return D[i]&&!S.gone[i]});norm();save();refresh()},
@@ -6974,7 +6998,7 @@ function dadMk(){
     '<div class="dad-pv" aria-hidden="true"><b>Ders adı</b><small>TYT</small></div>'+
     '<label class="dad-f"><input type="text" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" spellcheck="false" placeholder="Ders adı" aria-label="Ders adı"><em>0/24</em></label>'+
     '<div class="dad-seg" role="radiogroup" aria-label="Kategori" data-g="TYT"><i></i><button type="button" role="radio" data-g="TYT" aria-checked="true">TYT</button><button type="button" role="radio" data-g="AYT" aria-checked="false">AYT</button></div>'+
-    '<div class="dad-sw" role="radiogroup" aria-label="Renk">'+pal.map(function(p,k){return'<button type="button" role="radio" data-p="'+k+'" aria-checked="false" aria-label="Renk '+(k+1)+'" style="--c:'+p[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></button>'}).join("")+'</div>'+
+    '<div class="dad-sw" role="radiogroup" aria-label="Renk">'+PaceLessons.rows(0,function(k,p,on,tn,nm){return'<button type="button" role="radio" class="'+(tn?"dad-tn":"")+'" data-p="'+k+'" aria-checked="false" aria-label="'+nm+'" style="--c:'+p[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></button>'})+'</div>'+
     '<button type="button" class="dad-more" aria-expanded="false"><span>Konu ekle</span><small>isteğe bağlı</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
     '<div class="dad-tp"><div><textarea rows="4" maxlength="2400" placeholder="Her satıra bir konu yaz" aria-label="Konular"></textarea></div></div>'+
     '<p class="dad-msg" role="alert"></p>'+
@@ -7000,7 +7024,10 @@ function dadSync(){
   var pv=dadQ(".dad-pv");pv.firstChild.textContent=n||"Ders adı";pv.classList.toggle("ph",!n);pv.lastChild.textContent=DADG;
   dadQ(".dad-f em").textContent=dadQ("input").value.length+"/24";
   var sg=dadQ(".dad-seg");sg.dataset.g=DADG;[].forEach.call(sg.querySelectorAll("button"),function(b){b.setAttribute("aria-checked",b.dataset.g===DADG)});
-  [].forEach.call(DAD.querySelectorAll(".dad-sw button"),function(b){b.setAttribute("aria-checked",+b.dataset.p===DADC)});
+  (function(){var F=PaceLessons.fam,t=Math.floor(DADC/F),f=DADC%F,pl=PaceLessons.pal;
+    [].forEach.call(DAD.querySelectorAll(".dad-sw button"),function(b,n){
+      var k=n<F?n+F*t:f+F*(n-F);b.dataset.p=k;b.style.setProperty("--c",pl[k][0]);b.setAttribute("aria-checked",k===DADC)});
+  })();
   dadQ(".dad-ok").setAttribute("aria-disabled",n?"false":"true");
 }
 function dadErr(t){
@@ -7050,7 +7077,7 @@ function dadSubmit(){
 /* ===== Dersler > derse basılı tutma menüsü (Süreyi sıfırla / Süre ekle / Sırala) + Süre ekle paneli =====
    Menü: karoya ~0,4 sn basılı tutunca (fare ile sağ tık) karonun yanında açılır. Karo seçilmez, tıklama yutulur.
    Sırala yalnızca dsSortStart tanımlıysa görünür (2. aşama). */
-var DMN=null,DMK="",DMEL=null,DMCT=0,DMSUP=0,DMB=true,DMTOP=0,DMP={t:0,p:0,x:0,y:0,id:-1,b:null};
+var DMW="reset",DMN=null,DMK="",DMEL=null,DMCT=0,DMSUP=0,DMB=true,DMTOP=0,DMP={t:0,p:0,x:0,y:0,id:-1,b:null};
 function dmnRm(){return matchMedia("(prefers-reduced-motion:reduce)").matches}
 function dmnToday(k){return(dsData().d[dk(new Date())]||{})[k]||0}
 function dmnIc(p){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"}
@@ -7064,6 +7091,7 @@ function dmnMk(){
       '<button type="button" role="menuitem" data-a="reset" style="--i:0">'+dmnIcN('<path d="M3.6 12a8.4 8.4 0 1 0 2.5-6L3.8 8.3"/><path d="M3.6 3.8v4.6h4.6"/><path d="M12 7.8V12l3 1.9"/>')+dmnIc('<path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><path d="M3.5 4.5V9H8"/>')+"<span>Süreyi sıfırla</span></button>"+
       '<button type="button" role="menuitem" data-a="add" style="--i:1">'+dmnIcN('<path d="M9.6 2.8h4.8M12 2.8V6M18.3 7.2l1.5-1.5"/><circle cx="12" cy="13.6" r="7.6"/><path d="M12 10.6v6M9 13.6h6"/>')+dmnIc('<circle cx="10.5" cy="13.5" r="7"/><path d="M10.5 9.8v3.9l2.6 1.6"/><path d="M19 3.5v5M16.5 6h5"/>')+"<span>Süre ekle</span></button>"+
       '<button type="button" role="menuitem" data-a="sort" style="--i:2" hidden>'+dmnIc('<path d="M8 20V4M8 4L4.5 7.5M8 4l3.5 3.5"/><path d="M16 4v16M16 20l-3.5-3.5M16 20l3.5-3.5"/>')+"<span>Sırala</span></button>"+
+      '<button type="button" role="menuitem" data-a="del" style="--i:3" hidden>'+dmnIc('<path d="M4 7h16M10 3.5h4M6.5 7l.9 12a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8l.9-12"/><path d="M10 11v6M14 11v6"/>')+"<span>Dersi sil</span></button>"+
     '</div><div class="dmn-cf" aria-hidden="true"><p></p><div><button type="button" data-a="no">Vazgeç</button><button type="button" data-a="yes">Sıfırla</button></div></div></div></div>';
   document.body.appendChild(DMN);
   DMN.addEventListener("contextmenu",function(e){e.preventDefault()});
@@ -7073,10 +7101,16 @@ function dmnMk(){
     var a=b.dataset.a,k=DMK;
     if(a==="reset"){
       var v=dmnToday(k);if(!v)return;
+      DMW="reset";DMN.querySelector('.dmn-cf [data-a="yes"]').textContent="Sıfırla";
       DMN.querySelector(".dmn-cf p").innerHTML="<b>Bugünkü "+dsT(v)+" silinsin mi?</b><small>Bu dersin bugünkü seans kayıtları da kaldırılır.</small>";
       dmnMode(true);return}
+    if(a==="del"){
+      var dx=dsFind(k);if(!dx||!dx.x)return;
+      DMW="del";DMN.querySelector('.dmn-cf [data-a="yes"]').textContent="Sil";
+      DMN.querySelector(".dmn-cf p").innerHTML="<b>“"+dsEsc(dx.n)+"” dersi silinsin mi?</b><small>Ders, kayıtlı süreleri ve Konular'daki ilerlemesi kaldırılır. Bu işlem geri alınamaz.</small>";
+      dmnMode(true);return}
     if(a==="no"){dmnMode(false);return}
-    if(a==="yes"){dmnClose();setTimeout(function(){dsResetLesson(k)},200);return}
+    if(a==="yes"){var w=DMW;dmnClose();setTimeout(function(){if(w==="del")dsDeleteLesson(k);else dsResetLesson(k)},200);return}
     if(a==="add"){dmnClose();setTimeout(function(){dtmOpen(k)},140);return}
     if(a==="sort"&&typeof dsSortStart==="function"){dmnClose(1);setTimeout(function(){dsSortStart(k)},140)}
   });
@@ -7096,6 +7130,7 @@ function dmnOpen(b,x,y){
   mn=DMN.querySelector(".dmn-mn");mn.classList.add("nt");
   DMN.classList.remove("cf");DMN.querySelector(".dmn-cf").setAttribute("aria-hidden","true");DMN.querySelector(".dmn-st").style.height="";
   DMN.querySelector('[data-a="reset"]').setAttribute("aria-disabled",v?"false":"true");
+  DMN.querySelector('[data-a="del"]').hidden=!xx.x;
   DMN.querySelector('[data-a="sort"]').hidden=typeof dsSortStart!=="function"||document.documentElement.classList.contains("kmd");
   b.classList.remove("pr");b.classList.add("lp");
   r=b.getBoundingClientRect();vw=innerWidth;vh=innerHeight;w=mn.offsetWidth;h=mn.offsetHeight;
@@ -7193,6 +7228,25 @@ function dsResetLesson(k){
   }
   L.log=L.log.filter(function(q){return!(q[0]===k&&dk(new Date(q[1]))===day)});
   dsSave();DSC="";dsChip();dsQuiet();
+}
+/* Dersi sil: yalnızca sonradan eklenen dersler. Dersin süre kayıtları da temizlenir; günlük toplam süre değişmez */
+function dsDeleteLesson(k){
+  var x=dsFind(k);if(!x||!x.x||dsRun())return;
+  var L=dsData(),t=[].filter.call(DSP.querySelectorAll(".dst"),function(b){return b.dataset.k===k})[0];
+  function fin(){
+    var d,a;
+    window.PaceLessons.remove(x.id);
+    for(d in L.d){if(L.d[d]&&k in L.d[d]){delete L.d[d][k];if(!Object.keys(L.d[d]).length)delete L.d[d]}}
+    L.log=L.log.filter(function(q){return q[0]!==k});
+    a=vis();
+    if(L.sel===k)L.sel=a[0]?dsKey(a[0]):"";
+    if(DSV===k)DSV=dsFind(L.sel)?L.sel:a[0]?dsKey(a[0]):null;
+    dsSave();DSC="";dsChip();dsRight();dsLeft();dsQuiet();
+  }
+  if(t&&t.animate&&!dmnRm()){
+    t.style.pointerEvents="none";
+    t.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.86)"}],{duration:240,easing:"cubic-bezier(.4,0,.6,1)",fill:"forwards"}).onfinish=fin;
+  }else fin();
 }
 /* Süre eklenince / sıfırlanınca değerler yerinde değişir; giriş animasyonları yeniden oynamaz */
 function dsQuiet(){
@@ -7723,7 +7777,7 @@ DYL.addEventListener("click",function(e){
   if(b.classList.contains("dylok"))return dylCreate();
   if(b.classList.contains("dylno"))return dylFormClose();
   if(b.closest(".dylsg")){DYLG=b.dataset.g;b.parentNode.dataset.g=DYLG;[].forEach.call(b.parentNode.querySelectorAll("button"),function(q){q.classList.toggle("on",q===b)});return}
-  if(b.classList.contains("swb")){DYLP=+b.dataset.p;[].forEach.call(b.parentNode.children,function(q){q.classList.toggle("on",q===b)});return}
+  if(b.classList.contains("swb")){DYLP=+b.dataset.p;b.parentNode.innerHTML=swatchesI(DYLP);return}
   r=b.closest(".dylr");if(!r)return;
   if(b.dataset.a==="p")dylPlay(r.dataset.k);
   else if(b.dataset.a==="m")dylMenu(r);
@@ -13631,7 +13685,8 @@ function paintRows(){
 try{new MutationObserver(function(){$("kmrgrn").textContent=theme()+" tema"}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
 
 /* ---- Dersler ---- */
-function swH(c){return PL.pal.map(function(p,k){return'<button type="button" class="kmsq'+(p[0]===c?" on":"")+'" data-p="'+k+'" style="--c:'+p[0]+';--ct:'+p[1]+'" aria-label="Renk '+(k+1)+'"></button>'}).join("")}
+function swHI(sel){return PL.rows(sel,function(k,p,on,tn,nm){return'<button type="button" class="kmsq'+(tn?" kmtn":"")+(on?" on":"")+'" data-p="'+k+'" style="--c:'+p[0]+';--ct:'+p[1]+'" aria-label="'+nm+'"></button>'})}
+function swH(c){return swHI(PL.sel(c))}
 function rowH(s){
   return'<div class="kmlw" data-id="'+s.id+'" style="--c:'+s.c+';--ct:'+s.ct+'"><div class="kmlr">'+
     '<button class="kmgp" type="button" aria-label="Sırala"><svg viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg></button>'+
@@ -13658,7 +13713,7 @@ $("kmlsl").addEventListener("click",function(e){
   }
   if(t.classList.contains("kmsq")){
     var k=+t.dataset.p,p=PL.pal[k];
-    $$(".kmsq",w).forEach(function(b){b.classList.toggle("on",b===t)});
+    t.parentNode.innerHTML=swHI(k);
     w.style.setProperty("--c",p[0]);w.style.setProperty("--ct",p[1]);
     PL.color(+w.dataset.id,k);vib(8);return;
   }
@@ -13732,7 +13787,7 @@ $("kmlsa").onclick=function(){modal(true);vib(6)};
 $("kmfc2").onclick=function(){modal(false)};
 $("kmmod").addEventListener("click",function(e){if(e.target===this)modal(false)});
 $("kmfg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;nf.g=b.dataset.g;$$("#kmfg button").forEach(function(x){x.classList.toggle("on",x===b)});vib(5)});
-$("kmfs").addEventListener("click",function(e){var b=e.target.closest(".kmsq");if(!b)return;nf.p=+b.dataset.p;$$("#kmfs .kmsq").forEach(function(x){x.classList.toggle("on",x===b)});vib(6)});
+$("kmfs").addEventListener("click",function(e){var b=e.target.closest(".kmsq");if(!b)return;nf.p=+b.dataset.p;$("kmfs").innerHTML=swHI(nf.p);vib(6)});
 $("kmfok").onclick=function(){
   var n=$("kmfn").value.trim();
   if(!n){$("kmfm").textContent="Ders adı yaz.";$("kmfn").focus();return}
@@ -21292,6 +21347,8 @@ html.kmd.sure #dsc::after{content:none}
 #dad .dad-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 8px;margin-top:16px}
 #dad .dad-sw button{position:relative;aspect-ratio:1;border-radius:50%;background:var(--c);display:grid;place-items:center;transition:transform .4s var(--sp),box-shadow .3s;-webkit-tap-highlight-color:transparent}
 #dad .dad-sw button:active{transform:scale(.88)}
+#dad .dad-sw .dad-tn:nth-child(13){grid-column:2}
+#dad .dad-sw .dad-tn{margin-top:6px}
 #dad .dad-sw svg{width:46%;height:46%;fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s var(--ease)}
 #dad .dad-sw button[aria-checked=true]{box-shadow:0 0 0 3px var(--surf),0 0 0 5.5px var(--c);transform:scale(.9)}
 #dad .dad-sw button[aria-checked=true] svg{stroke-dashoffset:0;transition-delay:.06s}
@@ -21370,6 +21427,7 @@ html.kmd.sure #dsc::after{content:none}
 #dmn .dmn-cf button:active{transform:scale(.95)}
 #dmn .dmn-cf [data-a=no]{background:var(--surf2);color:var(--fg)}
 #dmn .dmn-cf [data-a=yes]{background:#e5383b;color:#fff}
+#dmn .dmn-ls [data-a=del]{color:#e5383b}
 #dmn button:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
 
 /* — Dersler: Süre ekle paneli — */
@@ -21448,7 +21506,7 @@ html.kmd.sure #dsc::after{content:none}
 #dmn .dmn-ls button svg.yn{display:none}
 html:not(.kmd) #dmn .dmn-ls button svg.yn{display:block;width:24px;height:24px}
 html:not(.kmd) #dmn .dmn-ls button svg.yn+svg{display:none}
-html:not(.kmd) #dmn .dmn-ls button[data-a=sort] svg{display:block;width:24px;height:24px}
+html:not(.kmd) #dmn .dmn-ls button[data-a=sort] svg,html:not(.kmd) #dmn .dmn-ls button[data-a=del] svg{display:block;width:24px;height:24px}
 html:not(.kmd) #dmn .dmn-ls button{gap:14px;padding:0 14px}
 #dmn .dmn-ls button svg{opacity:.82}
 /* — Ders ekle (büyük sayfa): ayrı ön izleme yok, kartın kendisi isim alanı — */
