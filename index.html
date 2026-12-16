@@ -6631,6 +6631,7 @@ $("#tgo").onclick=go;$("#trs").onclick=reset;$("#tsk").onclick=skip;
 /* ===== Hub > Dersler: ders ders süre. Ana kronometre kesilmez; çalıştığı her an aktif derse yazılır ===== */
 var DSD=null,DSV=null,DSC="";
 function dsData(){if(!DSD){try{DSD=JSON.parse(localStorage.getItem("dd-lstudy"))}catch(e){}if(!DSD||!DSD.d)DSD={sel:"",d:{},log:[]}}return DSD}
+function dsRun(){return !!(ST.sw.run||ST.cd.run||(ST.pm.run&&ST.pm.ph===0))}
 function dsSave(){try{if(DSD)localStorage.setItem("dd-lstudy",JSON.stringify(DSD))}catch(e){}try{window.__ptChange&&window.__ptChange()}catch(e){}}
 /* Bir günün ders sürelerini ve oturum kayıtlarını siler */
 function dsClearDay(k){var L=dsData();delete L.d[k];L.log=L.log.filter(function(q){return dk(new Date(q[1]))!==k});dsSave();DSC="";dsChip()}
@@ -6652,7 +6653,7 @@ document.body.appendChild(DSP);
 DSB.type="button";DSB.id="dsc";$(".stb").parentNode.appendChild(DSB);
 function dsChip(){if(!DSB)return;
   var L=dsData(),x=dsFind(L.sel),h=x?'<i style="--dc:'+x.c+'"></i><span class="ls" style="--dc:'+x.c+";--di:"+dsInk(x.c)+'"><u>'+dsEsc(x.g+" "+x.n)+"</u><s></s><b>"+dsT((L.d[dk(new Date())]||{})[L.sel]||0)+"</b></span>":'<i></i><span class="ph">Ders seç</span>';
-  DSB.classList.toggle("off",MODE!=="sw");if(DYLB){DYLB.classList.toggle("off",MODE!=="sw");dylTick()}
+  DSB.classList.remove("off");if(DYLB){DYLB.classList.toggle("off",MODE!=="sw");dylTick()}
   if(h!==DSC){
     var nk=x?L.sel:"",sw=DSB._k!==undefined&&DSB._k!==nk&&DSB.offsetWidth>0;
     DSB._k=nk;DSB.innerHTML=DSC=h;
@@ -6660,7 +6661,7 @@ function dsChip(){if(!DSB)return;
     if(sw&&DSB.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)[].forEach.call(DSB.children,function(c,j){c.animate([{opacity:0,transform:"translateY(5px)"},{opacity:1,transform:"none"}],{duration:420,delay:j*40,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"})});
   }
   /* sayaç durunca ders sayfası arka planda hazırlanır */
-  var rn=!!ST.sw.run;if(DSB._r&&!rn)dsWarmLater(700);DSB._r=rn;
+  var rn=dsRun();if(DSB._r&&!rn)dsWarmLater(700);DSB._r=rn;
   if(!DSB._w&&DSB.offsetWidth){DSB._w=1;dsWarmLater(900)}
 }
 function dsRight(q){
@@ -6668,7 +6669,7 @@ function dsRight(q){
   vis().forEach(function(x){
     var k=dsKey(x),v=t[k]||0;
     if(x.g!==g){h+=(g?"</div>":"")+"<h3>"+x.g+'</h3><div class="dsg">';g=x.g}
-    h+='<button type="button" class="dst" data-k="'+dsEsc(k)+'" style="--c:'+x.c+';--f:'+(v?Math.max(.04,Math.min(1,v/G)):0).toFixed(3)+'"><span>'+dsEsc(x.n)+"</span><small>"+(v?dsT(v):"")+"</small>"+(L.sel===k&&ST.sw.run?"<em></em>":"")+"</button>";
+    h+='<button type="button" class="dst" data-k="'+dsEsc(k)+'" style="--c:'+x.c+';--f:'+(v?Math.max(.04,Math.min(1,v/G)):0).toFixed(3)+'"><span>'+dsEsc(x.n)+"</span><small>"+(v?dsT(v):"")+"</small>"+(L.sel===k&&dsRun()?"<em></em>":"")+"</button>";
   });
   var r=DSP.querySelector(".dsr");h+="</div>";
   if(r._h!==h){r.innerHTML=r._h=h;
@@ -6819,12 +6820,12 @@ function dsLeft(){
   var sl=L.log.filter(function(q){return q[0]===DSV&&dk(new Date(q[1]))===tk&&q[3]>=1});
   sl.slice().reverse().slice(0,60).forEach(function(q,j){var no=sl.length-j;log+='<li data-n="'+(no<10?"0":"")+no+'"><span>'+hm(q[1])+" – "+hm(q[2])+"</span><b>"+dsT(q[3])+"</b></li>"});
   DSLOG=log;
-  var same=L.sel===DSV,run=ST.sw.run,G=gsec(),R=dsRing(t,sg(tk),G);
+  var same=L.sel===DSV,run=ST.sw.run,nsw=MODE!=="sw",G=gsec(),R=dsRing(t,sg(tk),G);
   p.style.setProperty("--c",x.c);
   var an=DSWL!==DSV,oldRow=p.querySelector(".dsrow"),keep=!!oldRow&&p._R===R;DSWL=DSV;p._R=R;
   var F=R+dsHead(x)+bars+'<div class="dsn"><div><b>'+dsT(sum)+"</b><span>bu hafta</span></div><div><b>"+dsT(all)+"</b><span>toplam</span></div></div>"+
    '<section class="dss"><div class="dsh"><h4>Seanslar</h4><button type="button" class="dsall" hidden>Tümü<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'+(log?"<ul>"+log+"</ul>":'<p class="dse">Bugün bu derse henüz seans yok</p>')+"</section>"+
-   '<button type="button" class="dsgo">'+(run?(same?"Sayaca dön":"Duraklat ve bu derse geç"):(el(ST.sw)>0?"Bu dersle devam et":"Başlat"))+"</button>",
+   '<button type="button" class="dsgo">'+(nsw?"Bu dersi seç":run?(same?"Sayaca dön":"Duraklat ve bu derse geç"):(el(ST.sw)>0?"Bu dersle devam et":"Başlat"))+"</button>",
    sz=p.clientWidth+"x"+p.clientHeight;
   /* hiçbir şey değişmediyse (ör. önceden hazırlanmış panel açılırken) DOM'a dokunulmaz */
   if(p._F===F&&p._S===sz){dsFocus();dsWkInit(an);return}
@@ -6871,12 +6872,11 @@ function dsMore(){
 }
 DSP.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".dsall")){e.stopPropagation();dsMore()}},true);
 function dsDeny(){
-  if(MODE!=="sw"){TB.go(0,true);MODE="sw";T=ST.sw;savT();sync();paint()}
   DSB.classList.remove("no");void DSB.offsetWidth;DSB.classList.add("no");
   try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
 }
 function dsOpen(){
-  window.mnQuick&&mnQuick();mnSet(false);if(ST.sw.run)return dsDeny();DSK=0;DSF=null;DSS="";DSWL="";stTrack();var L=dsData(),a=vis();DSV=dsFind(L.sel)?L.sel:a[0]&&dsKey(a[0]);
+  window.mnQuick&&mnQuick();mnSet(false);if(dsRun())return dsDeny();DSK=0;DSF=null;DSS="";DSWL="";stTrack();var L=dsData(),a=vis();DSV=dsFind(L.sel)?L.sel:a[0]&&dsKey(a[0]);
   clearTimeout(DSWQ);dsRight();dsLeft();
   DSP.classList.remove("pw");DSP.classList.add("on");
   /* stil hesabı yükü kareye yayılır: önce kayma başlar, çerçeve çizimi ve etkileşim bir sonraki karelerde açılır */
@@ -6886,7 +6886,7 @@ function dsOpen(){
    Hazırlık sırasında ekranın hemen altında görünmez durur (yalnızca çizim önbelleğine alınması için kısa süre "pw"). */
 var DSWQ=0,DSWT=0;
 function dsWarm(){
-  if(DSP.classList.contains("on")||ST.sw.run||!DSP.getClientRects().length)return;
+  if(DSP.classList.contains("on")||dsRun()||!DSP.getClientRects().length)return;
   var L=dsData(),a=vis();DSV=dsFind(L.sel)?L.sel:a[0]&&dsKey(a[0]);DSF=null;DSS="";
   dsRight();dsLeft();
   DSP.classList.add("pw");
@@ -6894,7 +6894,7 @@ function dsWarm(){
 }
 function dsWarmLater(ms){clearTimeout(DSWQ);DSWQ=setTimeout(function(){(window.requestIdleCallback||function(c){setTimeout(c,1)})(dsWarm,{timeout:3000})},ms||0)}
 var DSK=0;
-function dsClose(){dsSortEnd();if(DSK&&!ST.sw.run&&dsFind(DSV)){var L=dsData();if(L.sel!==DSV){L.sel=DSV;dsSave()}}DSK=0;if(DSM)DSM.classList.remove("on");try{dadClose(1)}catch(e){}try{dmnClose();dtmClose()}catch(e){}DSP.classList.remove("on");requestAnimationFrame(function(){if(!DSP.classList.contains("on"))DSP.inert=true});dsChip();dsWarmLater(900)}
+function dsClose(){dsSortEnd();if(DSK&&!dsRun()&&dsFind(DSV)){var L=dsData();if(L.sel!==DSV){L.sel=DSV;dsSave()}}DSK=0;if(DSM)DSM.classList.remove("on");try{dadClose(1)}catch(e){}try{dmnClose();dtmClose()}catch(e){}DSP.classList.remove("on");requestAnimationFrame(function(){if(!DSP.classList.contains("on"))DSP.inert=true});dsChip();dsWarmLater(900)}
 $("#dsm").onclick=DSB.onclick=dsOpen;
 DSB.addEventListener("animationend",function(){DSB.classList.remove("no")});
 DSP.addEventListener("click",function(e){
@@ -6912,6 +6912,7 @@ DSP.addEventListener("click",function(e){
     dsMark();dsLeft();return}
   if(b.className!=="dsgo")return;
   var L=dsData(),same=L.sel===DSV,was=ST.sw.run;
+  if(MODE!=="sw"){stTrack();if(dsFind(DSV)){L.sel=DSV;dsSave()}dsClose();return}
   TB.go(0,true);MODE="sw";T=ST.sw;
   if(was&&!same)go();               /* ders yalnızca süre duraklamışken değişir */
   stTrack();L.sel=DSV;dsSave();
@@ -6954,7 +6955,7 @@ window.addEventListener("keydown",function(e){
     else if(e.key==="Enter"){e.preventDefault();if(!e.repeat)dsPick()}
   }
   e.stopImmediatePropagation()},true);
-setInterval(function(){if(DSP.classList.contains("on")&&ST.sw.run&&DSV===dsData().sel){stTrack();dsRight();dsLeft()}},15000);
+setInterval(function(){if(DSP.classList.contains("on")&&dsRun()&&DSV===dsData().sel){stTrack();dsRight();dsLeft()}},15000);
 
 /* ===== Dersler > Ders ekle paneli =====
    Tabletlerde ortada yüzen kart, telefonda alttan çıkan sayfa. Canlı önizleme, TYT/AYT seçici, renk seçici ve isteğe bağlı konular. */
@@ -7080,7 +7081,7 @@ function dmnMk(){
 }
 function dmnOpen(b,x,y){
   var k=b&&b.dataset.k,xx=k&&dsFind(k),mn,r,w,h,vw,vh,left,top,below=true;
-  if(!xx||!DSP.classList.contains("on")||ST.sw.run)return;
+  if(!xx||!DSP.classList.contains("on")||dsRun())return;
   if(DMN&&DMN.classList.contains("on"))return;
   if(DAD&&DAD.classList.contains("on"))return;
   dmnMk();clearTimeout(DMCT);
@@ -7267,7 +7268,7 @@ var DSO=false,DSG=null,DSOK=null;
 function dsSortStart(k){
   var t=[].filter.call(DSP.querySelectorAll(".dst"),function(b){return b.dataset.k===k})[0];
   [].forEach.call(DSP.querySelectorAll(".dst.lp,.dst.pr"),function(b){b.classList.remove("lp","pr")});
-  if(!t||!DSP.classList.contains("on")||ST.sw.run||document.documentElement.classList.contains("kmd"))return;
+  if(!t||!DSP.classList.contains("on")||dsRun()||document.documentElement.classList.contains("kmd"))return;
   if(!DSOK){
     DSOK=document.createElement("button");DSOK.type="button";DSOK.id="dsok";DSOK.textContent="Bitti";
     document.body.appendChild(DSOK);DSOK.addEventListener("click",dsSortEnd);
@@ -7492,7 +7493,7 @@ dsChip();dsMk();dsWarmLater(1800);
 document.addEventListener("pace-lessons",function(){dsWarmLater(500)});
 /* Sayfa yenilenince (ör. klavye bağlantısı kopup tarayıcı yeniden yükleyince) Dersler paneli sessizce geri açılsın */
 window.DSX={v:function(){return DSV},resume:function(v){
-  if(ST.sw.run)return;
+  if(dsRun())return;
   DSP.style.transition="none";dsOpen();void DSP.offsetWidth;DSP.style.transition="";
   if(v&&dsFind(v)){DSV=v;dsMark();dsLeft()}
 }};
@@ -7847,7 +7848,7 @@ function stTrack(u){
   if(d<=0||d>432e5||!(ST.sw.run||ST.cd.run||(ST.pm.run&&ST.pm.ph===0)))return;
   if(!S.study||typeof S.study!=="object")S.study={};
   o=S.study;k=dk(new Date(n));o[k]=(o[k]||0)+d/1000;
-  if(ST.sw.run)dsAdd(n,d);
+  dsAdd(n,d);
   if(n-SLS>15000)stFlush();
 }
 document.addEventListener("visibilitychange",function(){if(document.hidden){stTrack();stFlush()}});
@@ -7859,7 +7860,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden){stTr
   if(n-a<=0||n-a>432e5)return;
   if(!S.study||typeof S.study!=="object")S.study={};
   k=dk(new Date(n));S.study[k]=(S.study[k]||0)+(n-a)/1000;S.lt=n;save();
-  if(ST.sw.run){dsAdd(n,n-a);dsSave()}
+  {dsAdd(n,n-a);dsSave()}
 })();
 window.addEventListener("pagehide",function(){stTrack();stFlush()});
 var SHI='<svg viewBox="0 0 24 24"><path class="ar" d="M12 14.2V3.9M8.3 7.5 12 3.8l3.7 3.7"/><path d="M8.6 10H7.7A2.7 2.7 0 0 0 5 12.7v5.6A2.7 2.7 0 0 0 7.7 21h8.6a2.7 2.7 0 0 0 2.7-2.7v-5.6A2.7 2.7 0 0 0 16.3 10h-.9"/></svg>';
