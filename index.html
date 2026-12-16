@@ -6892,7 +6892,7 @@ function dsWarm(){
 }
 function dsWarmLater(ms){clearTimeout(DSWQ);DSWQ=setTimeout(function(){(window.requestIdleCallback||function(c){setTimeout(c,1)})(dsWarm,{timeout:3000})},ms||0)}
 var DSK=0;
-function dsClose(){if(DSK&&!ST.sw.run&&dsFind(DSV)){var L=dsData();if(L.sel!==DSV){L.sel=DSV;dsSave()}}DSK=0;if(DSM)DSM.classList.remove("on");try{dadClose(1)}catch(e){}DSP.classList.remove("on");requestAnimationFrame(function(){if(!DSP.classList.contains("on"))DSP.inert=true});dsChip();dsWarmLater(900)}
+function dsClose(){if(DSK&&!ST.sw.run&&dsFind(DSV)){var L=dsData();if(L.sel!==DSV){L.sel=DSV;dsSave()}}DSK=0;if(DSM)DSM.classList.remove("on");try{dadClose(1)}catch(e){}try{dmnClose();dtmClose()}catch(e){}DSP.classList.remove("on");requestAnimationFrame(function(){if(!DSP.classList.contains("on"))DSP.inert=true});dsChip();dsWarmLater(900)}
 $("#dsm").onclick=DSB.onclick=dsOpen;
 DSB.addEventListener("animationend",function(){DSB.classList.remove("no")});
 DSP.addEventListener("click",function(e){
@@ -6938,6 +6938,8 @@ function dsReveal(){var t=DSP.querySelector(".dst.on");if(t&&t.scrollIntoView)t.
 function dsPick(){if(!dsFind(DSV))return;stTrack();DSK=1;dsClose()}
 window.addEventListener("keydown",function(e){
   if(!DSP.classList.contains("on"))return;
+  if(DMN&&DMN.classList.contains("on")){dmnKey(e);e.stopImmediatePropagation();return}
+  if(DTM&&DTM.classList.contains("on")){dtmKey(e);e.stopImmediatePropagation();return}
   if(DAD&&DAD.classList.contains("on")){
     if(e.key==="Escape"){e.preventDefault();dadClose()}
     else if(e.key==="Enter"&&!e.isComposing&&e.target.tagName!=="TEXTAREA"&&!(e.target.closest&&e.target.closest("button"))){e.preventDefault();dadSubmit()}
@@ -7037,6 +7039,271 @@ function dadSubmit(){
       if(t.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)t.animate([{opacity:0,transform:"scale(.84)"},{opacity:1,transform:"scale(1.04)",offset:.6},{opacity:1,transform:"none"}],{duration:620,easing:"cubic-bezier(.22,1,.36,1)"});
     }
   },230);
+}
+/* ===== Dersler > derse basılı tutma menüsü (Süreyi sıfırla / Süre ekle / Sırala) + Süre ekle paneli =====
+   Menü: karoya ~0,4 sn basılı tutunca (fare ile sağ tık) karonun yanında açılır. Karo seçilmez, tıklama yutulur.
+   Sırala yalnızca dsSortStart tanımlıysa görünür (2. aşama). */
+var DMN=null,DMK="",DMEL=null,DMCT=0,DMSUP=0,DMB=true,DMTOP=0,DMP={t:0,p:0,x:0,y:0,id:-1,b:null};
+function dmnRm(){return matchMedia("(prefers-reduced-motion:reduce)").matches}
+function dmnToday(k){return(dsData().d[dk(new Date())]||{})[k]||0}
+function dmnIc(p){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"}
+function dmnMk(){
+  if(DMN)return DMN;
+  DMN=document.createElement("div");DMN.id="dmn";DMN.inert=true;DMN.setAttribute("aria-hidden","true");
+  DMN.innerHTML='<div class="dmn-bd"></div><div class="dmn-mn" role="menu" aria-label="Ders işlemleri" tabindex="-1">'+
+    '<div class="dmn-hd"><i></i><span><b></b><small></small></span></div>'+
+    '<div class="dmn-st"><div class="dmn-ls">'+
+      '<button type="button" role="menuitem" data-a="reset" style="--i:0">'+dmnIc('<path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><path d="M3.5 4.5V9H8"/>')+"<span>Süreyi sıfırla</span></button>"+
+      '<button type="button" role="menuitem" data-a="add" style="--i:1">'+dmnIc('<circle cx="10.5" cy="13.5" r="7"/><path d="M10.5 9.8v3.9l2.6 1.6"/><path d="M19 3.5v5M16.5 6h5"/>')+"<span>Süre ekle</span></button>"+
+      '<button type="button" role="menuitem" data-a="sort" style="--i:2" hidden>'+dmnIc('<path d="M8 20V4M8 4L4.5 7.5M8 4l3.5 3.5"/><path d="M16 4v16M16 20l-3.5-3.5M16 20l3.5-3.5"/>')+"<span>Sırala</span></button>"+
+    '</div><div class="dmn-cf" aria-hidden="true"><p></p><div><button type="button" data-a="no">Vazgeç</button><button type="button" data-a="yes">Sıfırla</button></div></div></div></div>';
+  document.body.appendChild(DMN);
+  DMN.addEventListener("contextmenu",function(e){e.preventDefault()});
+  DMN.addEventListener("click",function(e){
+    var t=e.target;if(t.classList.contains("dmn-bd"))return dmnClose();
+    var b=t.closest&&t.closest("button");if(!b||!DMN.contains(b))return;
+    var a=b.dataset.a,k=DMK;
+    if(a==="reset"){
+      var v=dmnToday(k);if(!v)return;
+      DMN.querySelector(".dmn-cf p").innerHTML="<b>Bugünkü "+dsT(v)+" silinsin mi?</b><small>Bu dersin bugünkü seans kayıtları da kaldırılır.</small>";
+      dmnMode(true);return}
+    if(a==="no"){dmnMode(false);return}
+    if(a==="yes"){dmnClose();setTimeout(function(){dsResetLesson(k)},200);return}
+    if(a==="add"){dmnClose();setTimeout(function(){dtmOpen(k)},140);return}
+    if(a==="sort"&&typeof dsSortStart==="function"){dmnClose(1);setTimeout(function(){dsSortStart(k)},140)}
+  });
+  return DMN;
+}
+function dmnOpen(b,x,y){
+  var k=b&&b.dataset.k,xx=k&&dsFind(k),mn,r,w,h,vw,vh,left,top,below=true;
+  if(!xx||!DSP.classList.contains("on")||ST.sw.run)return;
+  if(DMN&&DMN.classList.contains("on"))return;
+  if(DAD&&DAD.classList.contains("on"))return;
+  dmnMk();clearTimeout(DMCT);
+  DMK=k;DMEL=b;
+  DMN.style.setProperty("--c",xx.c);DMN.style.setProperty("--ink",dsInk(xx.c));
+  var v=dmnToday(k);
+  DMN.querySelector(".dmn-hd b").textContent=xx.g+" "+xx.n;
+  DMN.querySelector(".dmn-hd small").textContent=v?"Bugün "+dsT(v):"Bugün süre yok";
+  mn=DMN.querySelector(".dmn-mn");mn.classList.add("nt");
+  DMN.classList.remove("cf");DMN.querySelector(".dmn-cf").setAttribute("aria-hidden","true");DMN.querySelector(".dmn-st").style.height="";
+  DMN.querySelector('[data-a="reset"]').setAttribute("aria-disabled",v?"false":"true");
+  DMN.querySelector('[data-a="sort"]').hidden=typeof dsSortStart!=="function";
+  b.classList.remove("pr");b.classList.add("lp");
+  r=b.getBoundingClientRect();vw=innerWidth;vh=innerHeight;w=mn.offsetWidth;h=mn.offsetHeight;
+  left=Math.round(Math.max(12,Math.min(vw-w-12,r.left+r.width/2-w/2)));
+  top=Math.round(r.bottom+10);
+  if(top+h>vh-12){top=Math.round(r.top-10-h);below=false}
+  if(top<12){top=Math.round(Math.max(12,Math.min(vh-h-12,r.top+r.height/2-h/2)));below=true}
+  DMB=below;DMTOP=top;
+  mn.style.left=left+"px";mn.style.top=top+"px";
+  mn.style.setProperty("--ox",Math.round(Math.max(18,Math.min(w-18,(x==null?r.left+r.width/2:x)-left)))+"px");
+  mn.style.setProperty("--oy",below?"0px":h+"px");
+  DMN.inert=false;DMN.removeAttribute("aria-hidden");
+  void DMN.offsetWidth;mn.classList.remove("nt");
+  DMN.classList.add("on");
+  try{mn.focus({preventScroll:true})}catch(e){}
+}
+function dmnClose(keep){
+  if(!DMN||!DMN.classList.contains("on"))return;
+  DMN.classList.remove("on");DMN.inert=true;DMN.setAttribute("aria-hidden","true");
+  var b=DMEL;DMEL=null;if(b&&!keep)b.classList.remove("lp");
+  var a=document.activeElement;if(a&&DMN.contains(a))a.blur();
+  clearTimeout(DMCT);DMCT=setTimeout(function(){
+    if(!DMN||DMN.classList.contains("on"))return;
+    var mn=DMN.querySelector(".dmn-mn"),st=DMN.querySelector(".dmn-st");
+    mn.classList.add("nt");DMN.classList.remove("cf");st.style.height="";mn.style.top=DMTOP+"px";void mn.offsetWidth;mn.classList.remove("nt");
+  },420);
+}
+/* Liste <-> onay görünümü: menü yüksekliği akıcı değişir; menü karonun üstündeyse alt kenarı sabit kalır */
+function dmnMode(cf){
+  var mn=DMN.querySelector(".dmn-mn"),st=DMN.querySelector(".dmn-st"),ls=st.querySelector(".dmn-ls"),c=st.querySelector(".dmn-cf"),
+  lh=ls.offsetHeight,ch=c.offsetHeight,h0=cf?lh:ch,h1=cf?ch:lh,mh,t;
+  if(DMN.classList.contains("cf")===cf)return;
+  st.style.height=h0+"px";void st.offsetHeight;
+  DMN.classList.toggle("cf",cf);c.setAttribute("aria-hidden",cf?"false":"true");
+  st.style.height=h1+"px";
+  mh=mn.offsetHeight-h0+h1;
+  t=DMB?DMTOP:DMTOP-(cf?ch-lh:0);
+  mn.style.top=Math.round(Math.max(12,Math.min(innerHeight-12-mh,t)))+"px";
+  if(cf){var y=c.querySelector('[data-a="no"]');setTimeout(function(){if(DMN.classList.contains("cf"))try{y.focus({preventScroll:true})}catch(e){}},260)}
+  else try{mn.focus({preventScroll:true})}catch(e){}
+}
+function dmnTrap(e,root){
+  var its=[].filter.call(root.querySelectorAll("button"),function(b){return!b.hidden&&b.getAttribute("aria-disabled")!=="true"&&b.offsetParent!==null}),i=its.indexOf(document.activeElement),d=e.shiftKey?-1:1;
+  if(!its.length)return;
+  e.preventDefault();
+  i=i<0?(d>0?0:its.length-1):(i+d+its.length)%its.length;
+  its[i].focus({preventScroll:true});
+}
+function dmnKey(e){
+  var k=e.key,cf=DMN.classList.contains("cf");
+  if(k==="Escape"){e.preventDefault();if(cf)dmnMode(false);else dmnClose()}
+  else if(k==="ArrowDown"||k==="ArrowUp"){
+    var its=[].filter.call(DMN.querySelectorAll(cf?".dmn-cf button":".dmn-ls button"),function(b){return!b.hidden&&b.getAttribute("aria-disabled")!=="true"}),i=its.indexOf(document.activeElement);
+    e.preventDefault();if(!its.length)return;
+    i=i<0?(k==="ArrowDown"?0:its.length-1):(i+(k==="ArrowDown"?1:-1)+its.length)%its.length;its[i].focus({preventScroll:true})}
+  else if(k==="Tab")dmnTrap(e,DMN.querySelector(cf?".dmn-cf":".dmn-ls"));
+}
+/* Basılı tutma algılama: parmak 9 px'den fazla kayarsa ya da kaydırma başlarsa iptal; menü açılınca ardından gelen tıklama yutulur */
+function dmnPrClr(){
+  clearTimeout(DMP.t);clearTimeout(DMP.p);DMP.t=DMP.p=0;
+  if(DMP.b)DMP.b.classList.remove("pr");
+  DMP.b=null;DMP.id=-1;
+}
+DSP.addEventListener("pointerdown",function(e){
+  DMSUP=0;dmnPrClr();
+  if(e.button>0||e.isPrimary===false)return;
+  var b=e.target.closest&&e.target.closest(".dst");if(!b)return;
+  DMP.b=b;DMP.id=e.pointerId;DMP.x=e.clientX;DMP.y=e.clientY;
+  DMP.p=setTimeout(function(){if(DMP.b===b)b.classList.add("pr")},130);
+  DMP.t=setTimeout(function(){
+    var bb=DMP.b,x=DMP.x,y=DMP.y;if(!bb)return;
+    DMP.t=0;DMSUP=Date.now()+1200;bb.classList.remove("pr");
+    try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+    dmnOpen(bb,x,y);
+  },400);
+});
+DSP.addEventListener("pointermove",function(e){if(DMP.b&&e.pointerId===DMP.id&&Math.hypot(e.clientX-DMP.x,e.clientY-DMP.y)>9)dmnPrClr()});
+["pointerup","pointercancel"].forEach(function(n){DSP.addEventListener(n,function(e){if(e.pointerId===DMP.id)dmnPrClr()},true)});
+DSP.addEventListener("click",function(e){
+  if(DMSUP&&Date.now()<DMSUP&&e.target.closest&&e.target.closest(".dst")){DMSUP=0;e.stopImmediatePropagation();e.preventDefault()}
+},true);
+DSP.addEventListener("contextmenu",function(e){
+  var b=e.target.closest&&e.target.closest(".dst");if(!b)return;
+  e.preventDefault();
+  if(DMN&&DMN.classList.contains("on"))return;
+  dmnPrClr();DMSUP=Date.now()+700;dmnOpen(b,e.clientX,e.clientY);
+});
+/* Süreyi sıfırla: yalnızca bugünün o derse yazılan süresi ve o derse ait bugünkü seans kayıtları silinir */
+function dsResetLesson(k){
+  var L=dsData(),day=dk(new Date()),o=L.d[day];
+  if(o){delete o[k];if(!Object.keys(o).length)delete L.d[day]}
+  L.log=L.log.filter(function(q){return!(q[0]===k&&dk(new Date(q[1]))===day)});
+  dsSave();DSC="";dsChip();dsRight();dsLeft();dsPulse(k);
+}
+function dsPulse(k){
+  var t=[].filter.call(DSP.querySelectorAll(".dst"),function(b){return b.dataset.k===k})[0];
+  if(!t)return;
+  try{t.scrollIntoView({block:"nearest",behavior:dmnRm()?"auto":"smooth"})}catch(e){}
+  if(t.animate&&!dmnRm())t.animate([{transform:"scale(.93)"},{transform:"scale(1.035)",offset:.55},{transform:"none"}],{duration:580,easing:"cubic-bezier(.22,1,.36,1)"});
+}
+
+/* ===== Dersler > Süre ekle paneli =====
+   Büyük süre göstergesi, −/+ (basılı tutunca hızlanır), birikimli hızlı düğmeler, son 7 gün şeridi ve canlı önizleme (önce → sonra). */
+var DTM=null,DTK="",DTA=0,DTI=6,DTD=[],DTDT=[],DTRP=0,DTRT=0,DTHD=0,DTCAP=720,DTW=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+function dtmQ(q){return DTM.querySelector(q)}
+function dtmMk(){
+  if(DTM)return DTM;
+  DTM=document.createElement("div");DTM.id="dtm";DTM.inert=true;DTM.setAttribute("aria-hidden","true");
+  DTM.innerHTML='<div class="dtm-bd"></div><section class="dtm-sh" role="dialog" aria-modal="true" aria-label="Süre ekle" tabindex="-1">'+
+    '<header><i class="dtm-dot"></i><div><h2>Süre ekle</h2><p></p></div></header>'+
+    '<div class="dtm-rd">'+
+      '<button type="button" class="dtm-sp" data-s="-5" aria-label="5 dakika azalt">'+dmnIc('<path d="M6 12h12"/>')+"</button>"+
+      '<div class="dtm-bg z" role="status" aria-live="polite"><span class="dtm-u"><b data-u="h">0</b><em>sa</em></span><span class="dtm-u"><b data-u="m">00</b><em>dk</em></span></div>'+
+      '<button type="button" class="dtm-sp" data-s="5" aria-label="5 dakika artır">'+dmnIc('<path d="M12 6v12M6 12h12"/>')+"</button>"+
+    "</div>"+
+    '<div class="dtm-ch" role="group" aria-label="Hızlı ekle"><button type="button" data-a="15">+15 dk</button><button type="button" data-a="30">+30 dk</button><button type="button" data-a="60">+1 sa</button><button type="button" data-a="120">+2 sa</button>'+
+      '<button type="button" class="dtm-cl" data-a="0" aria-label="Temizle">'+dmnIc('<path d="M7 7l10 10M17 7L7 17"/>')+"</button></div>"+
+    '<div class="dtm-dy" role="radiogroup" aria-label="Gün"></div>'+
+    '<div class="dtm-pv"><div class="dtm-ln"><span class="dtm-lb"></span><span class="dtm-tt"></span></div><div class="dtm-tr"><i class="a"></i><i class="b"></i></div></div>'+
+    '<div class="dtm-act"><button type="button" class="dtm-cn">Vazgeç</button><button type="button" class="dtm-ok" aria-disabled="true"><span>Ekle</span></button></div></section>';
+  document.body.appendChild(DTM);
+  DTM.addEventListener("click",function(e){
+    var t=e.target;if(t.classList.contains("dtm-bd"))return dtmClose();
+    var b=t.closest&&t.closest("button");if(!b||!DTM.contains(b))return;
+    if(b.classList.contains("dtm-cn"))return dtmClose();
+    if(b.classList.contains("dtm-ok"))return dtmSubmit();
+    if(b.classList.contains("dtm-sp")){if(e.detail===0&&b.getAttribute("aria-disabled")!=="true")dtmStep(+b.dataset.s);return}
+    if(b.dataset.a!==undefined){var a=+b.dataset.a;if(!a){DTA=0;dtmSync(-1)}else dtmStep(a);return}
+    if(b.dataset.i!==undefined)dtmDay(+b.dataset.i);
+  });
+  /* −/+ basılı tutulunca tekrarlar ve hızlanır; tıklama ile çift sayılmaz (yalnızca klavye tıklaması e.detail===0 ile işlenir) */
+  DTM.addEventListener("pointerdown",function(e){
+    var b=e.target.closest&&e.target.closest(".dtm-sp");if(!b||e.button>0||b.getAttribute("aria-disabled")==="true")return;
+    var d=+b.dataset.s;dtmStop();DTRP=0;dtmStep(d);
+    var tick=function(){DTRP++;var s=DTRP>24?30:DTRP>10?15:5;if(!dtmStep(d>0?s:-s))return dtmStop();DTRT=setTimeout(tick,DTRP>10?75:115)};
+    DTRT=setTimeout(tick,430);
+  });
+  ["pointerup","pointercancel"].forEach(function(n){window.addEventListener(n,dtmStop,true)});
+  window.addEventListener("blur",dtmStop);
+  return DTM;
+}
+function dtmStop(){clearTimeout(DTRT);DTRT=0;DTRP=0}
+function dtmStep(d){
+  var n=Math.max(0,Math.min(DTCAP,DTA+d));
+  if(n===DTA)return false;
+  DTA=n;dtmSync(d>0?1:-1);return true;
+}
+function dtmDay(j){
+  j=Math.max(0,Math.min(6,j));if(j===DTI)return;
+  DTI=j;dtmSync(0);
+}
+function dtmRoll(el,txt,dir){
+  if(el.textContent===txt)return;
+  el.textContent=txt;
+  if(!dir||!el.animate||dmnRm())return;
+  el.animate([{opacity:0,transform:"translateY("+(dir>0?"34%":"-34%")+")"},{opacity:1,transform:"none"}],{duration:DTRP?190:340,easing:"cubic-bezier(.22,1,.36,1)"});
+}
+function dtmSync(dir,init){
+  var L=dsData(),day=DTD[DTI],d=DTDT[DTI],base=(L.d[day]||{})[DTK]||0,add=DTA*60,G=gsec(),den=Math.max(G,base+add,1),h=Math.floor(DTA/60),m=DTA%60;
+  dtmRoll(dtmQ('[data-u="h"]'),String(h),init?0:dir);
+  dtmRoll(dtmQ('[data-u="m"]'),(m<10?"0":"")+m,init?0:dir);
+  dtmQ(".dtm-bg").classList.toggle("z",!DTA);
+  DTM.classList.toggle("nz",!!DTA);
+  var sp=DTM.querySelectorAll(".dtm-sp");
+  sp[0].setAttribute("aria-disabled",DTA<=0?"true":"false");sp[1].setAttribute("aria-disabled",DTA>=DTCAP?"true":"false");
+  var dy=dtmQ(".dtm-dy");dy.style.setProperty("--i",DTI);
+  [].forEach.call(dy.querySelectorAll("button"),function(b){b.setAttribute("aria-checked",+b.dataset.i===DTI)});
+  dtmQ(".dtm-lb").textContent=DTI===6?"Bugün":DTI===5?"Dün":d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"});
+  dtmQ(".dtm-tt").innerHTML=dsT(base)+(add?dmnIc('<path d="M5 12h14M13 6l6 6-6 6"/>')+"<b>"+dsT(base+add)+"</b>":"");
+  var tr=dtmQ(".dtm-tr");
+  tr.querySelector(".a").style.setProperty("--w",((base+add)/den*100).toFixed(2)+"%");
+  tr.querySelector(".b").style.setProperty("--w",(base/den*100).toFixed(2)+"%");
+  var ok=dtmQ(".dtm-ok");ok.setAttribute("aria-disabled",DTA?"false":"true");ok.firstChild.textContent=DTA?dsT(add)+" ekle":"Ekle";
+}
+function dtmOpen(k){
+  var x=dsFind(k);if(!x||!DSP.classList.contains("on"))return;
+  var first=!DTM,n=new Date(),i,d,dy;dtmMk();
+  DTD=[];DTDT=[];
+  for(i=6;i>=0;i--){d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);DTDT.push(d);DTD.push(dk(d))}
+  DTK=k;DTA=0;DTI=6;dtmStop();
+  var sh=dtmQ(".dtm-sh");sh.style.setProperty("--c",x.c);sh.style.setProperty("--ink",dsInk(x.c));
+  dtmQ("header p").textContent=x.g+" "+x.n;
+  dy=dtmQ(".dtm-dy");
+  dy.innerHTML="<i></i>"+DTDT.map(function(q,j){return'<button type="button" role="radio" data-i="'+j+'" aria-checked="'+(j===6)+'"><small>'+(j===6?"Bugün":DTW[q.getDay()])+"</small><b>"+q.getDate()+"</b></button>"}).join("");
+  dy.classList.add("nt");dy.style.setProperty("--i",6);
+  dtmQ('[data-u="h"]').textContent="0";dtmQ('[data-u="m"]').textContent="00";
+  dtmSync(0,true);
+  DTM.inert=false;DTM.removeAttribute("aria-hidden");
+  void DTM.offsetWidth;dy.classList.remove("nt");
+  DTM.classList.add("on");
+  setTimeout(function(){if(DTM.classList.contains("on"))try{sh.focus({preventScroll:true})}catch(e){}},120);
+}
+function dtmClose(){
+  if(!DTM||!DTM.classList.contains("on"))return;
+  dtmStop();DTM.classList.remove("on");DTM.inert=true;DTM.setAttribute("aria-hidden","true");
+  var a=document.activeElement;if(a&&DTM.contains(a))a.blur();
+}
+function dtmSubmit(){
+  if(!DTM||!DTM.classList.contains("on"))return;
+  if(!DTA){
+    var r=dtmQ(".dtm-rd");r.classList.remove("no");void r.offsetWidth;r.classList.add("no");
+    try{navigator.vibrate&&navigator.vibrate(24)}catch(e){}return}
+  var k=DTK,L=dsData(),day=DTD[DTI],o;
+  if(!dsFind(k))return dtmClose();
+  o=L.d[day]||(L.d[day]={});o[k]=(o[k]||0)+DTA*60;
+  dsSave();DSC="";dtmClose();
+  /* ağır işler kapanış animasyonu başladıktan sonra yapılır */
+  setTimeout(function(){dsChip();dsRight();dsLeft();dsPulse(k)},230);
+}
+function dtmKey(e){
+  var k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest("button");
+  if(k==="Escape"){e.preventDefault();dtmClose()}
+  else if(k==="Enter"&&!e.isComposing&&!onBtn){e.preventDefault();if(!e.repeat)dtmSubmit()}
+  else if(k==="ArrowUp"||k==="ArrowDown"){e.preventDefault();dtmStep(k==="ArrowUp"?5:-5)}
+  else if(k==="ArrowRight"||k==="ArrowLeft"){e.preventDefault();dtmDay(DTI+(k==="ArrowRight"?1:-1))}
+  else if(k==="Tab")dmnTrap(e,dtmQ(".dtm-sh"));
 }
 setTimeout(function(){try{if(window.PaceLessons)dadMk()}catch(e){}},2200);
 dsChip();dsMk();dsWarmLater(1800);
@@ -20861,6 +21128,111 @@ html.kmd.sure #dsc::after{content:none}
 @media (prefers-reduced-motion:reduce){
   #dad *,#dad{transition-duration:.01s!important;animation-duration:.01s!important}
 }
+
+/* — Dersler: karoya basılı tutma menüsü — */
+#dsp .dst{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .3s var(--sp),background .3s,color .3s,box-shadow .35s var(--ease)}
+#dsp .dst.pr{transform:scale(.965)}
+#dsp .dst.lp{transform:scale(.97);box-shadow:0 0 0 2.5px var(--c),0 16px 32px -16px color-mix(in srgb,var(--c) 75%,transparent)}
+#dmn{position:fixed;inset:0;z-index:246;visibility:hidden;pointer-events:none;transition:visibility 0s .34s;color:var(--fg)}
+#dmn.on{visibility:visible;pointer-events:auto;transition-delay:0s}
+#dmn .dmn-bd{position:absolute;inset:0;background:rgba(0,0,0,.24);opacity:0;transition:opacity .34s var(--ease)}
+#dmn.on .dmn-bd{opacity:1}
+#dmn .dmn-mn{position:absolute;left:0;top:0;width:256px;padding:8px;border-radius:28px;background:var(--surf);outline:0;
+  box-shadow:0 0 0 1.5px var(--surf2),0 30px 64px -20px rgba(0,0,0,.55);
+  transform-origin:var(--ox,50%) var(--oy,0);opacity:0;transform:scale(.82);
+  transition:opacity .18s var(--ease),transform .2s var(--ease),top .45s var(--ease)}
+#dmn.on .dmn-mn{opacity:1;transform:none;transition:opacity .22s var(--ease),transform .55s var(--sp),top .45s var(--ease)}
+#dmn .dmn-mn.nt{transition:none!important}
+#dmn .dmn-hd{display:flex;align-items:center;gap:11px;padding:10px 12px 12px}
+#dmn .dmn-hd i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3.5px color-mix(in srgb,var(--c) 24%,transparent)}
+#dmn .dmn-hd span{min-width:0;display:flex;flex-direction:column;gap:3px}
+#dmn .dmn-hd b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;line-height:1.15;font-weight:800}
+#dmn .dmn-hd small{color:var(--dim);font-size:12.5px;font-weight:700}
+#dmn .dmn-st{position:relative;transition:height .45s var(--ease)}
+#dmn .dmn-ls{display:flex;flex-direction:column;gap:2px;transition:opacity .28s var(--ease) .06s,transform .5s var(--ease) .06s,visibility 0s}
+#dmn.cf .dmn-ls{opacity:0;transform:translateY(-8px) scale(.98);visibility:hidden;pointer-events:none;transition:opacity .18s,transform .32s var(--ease),visibility 0s .18s}
+#dmn .dmn-ls button{display:flex;align-items:center;gap:13px;height:52px;padding:0 14px;border-radius:19px;color:var(--fg);font-size:16px;font-weight:700;text-align:left;
+  -webkit-tap-highlight-color:transparent;transition:transform .3s var(--sp),background .2s,opacity .25s}
+#dmn .dmn-ls button[hidden]{display:none}
+#dmn .dmn-ls button svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#dmn .dmn-ls button:active{transform:scale(.965);background:var(--surf2)}
+@media (hover:hover){#dmn .dmn-ls button:hover{background:var(--surf2)}}
+#dmn .dmn-ls button[aria-disabled=true]{opacity:.36}
+#dmn.on .dmn-ls button{animation:dmnin .5s var(--ease) backwards;animation-delay:calc(var(--i)*45ms + 70ms)}
+@keyframes dmnin{from{opacity:0;transform:translateY(9px)}}
+#dmn .dmn-cf{position:absolute;left:0;right:0;top:0;padding:4px 6px 6px;visibility:hidden;opacity:0;transform:translateY(10px) scale(.98);pointer-events:none;transition:opacity .18s,transform .3s var(--ease),visibility 0s .18s}
+#dmn.cf .dmn-cf{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .3s var(--ease) .08s,transform .55s var(--sp) .08s,visibility 0s}
+#dmn .dmn-cf p{display:flex;flex-direction:column;gap:5px;padding:6px 6px 14px;font-size:15px;line-height:1.3}
+#dmn .dmn-cf p b{font-weight:800}
+#dmn .dmn-cf p small{color:var(--dim);font-size:13px;font-weight:600;line-height:1.4}
+#dmn .dmn-cf div{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
+#dmn .dmn-cf button{height:50px;border-radius:18px;font-size:15.5px;font-weight:800;transition:transform .3s var(--sp);-webkit-tap-highlight-color:transparent}
+#dmn .dmn-cf button:active{transform:scale(.95)}
+#dmn .dmn-cf [data-a=no]{background:var(--surf2);color:var(--fg)}
+#dmn .dmn-cf [data-a=yes]{background:#e5383b;color:#fff}
+#dmn button:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+
+/* — Dersler: Süre ekle paneli — */
+#dtm{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+  visibility:hidden;pointer-events:none;transition:visibility 0s .5s;color:var(--fg)}
+#dtm.on{visibility:visible;pointer-events:auto;transition-delay:0s}
+#dtm .dtm-bd{position:absolute;inset:0;background:rgba(0,0,0,.44);opacity:0;transition:opacity .42s var(--ease)}
+#dtm.on .dtm-bd{opacity:1}
+#dtm .dtm-sh{position:relative;width:min(424px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;outline:0;
+  padding:24px 22px 22px;border-radius:34px;background:var(--surf);box-shadow:0 40px 90px -30px rgba(0,0,0,.55);
+  opacity:0;transform:translate3d(0,26px,0) scale(.965);transition:opacity .3s var(--ease),transform .55s var(--ease)}
+#dtm .dtm-sh::-webkit-scrollbar{display:none}
+#dtm.on .dtm-sh{opacity:1;transform:none}
+#dtm header{display:flex;align-items:center;gap:13px}
+#dtm .dtm-dot{flex:none;width:10px;height:36px;border-radius:6px;background:var(--c);transition:background .35s}
+#dtm header h2{font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+#dtm header p{margin-top:4px;color:var(--dim);font-size:14px;font-weight:700}
+#dtm .dtm-rd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 4px}
+#dtm .dtm-rd.no{animation:dtmno .42s ease}
+@keyframes dtmno{20%{translate:-8px}40%{translate:7px}60%{translate:-4px}80%{translate:2px}}
+#dtm .dtm-sp{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--surf2);color:var(--fg);
+  transition:transform .3s var(--sp),opacity .25s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#dtm .dtm-sp svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#dtm .dtm-sp:active{transform:scale(.88)}
+#dtm .dtm-sp[aria-disabled=true]{opacity:.3;pointer-events:none}
+#dtm .dtm-bg{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dtm .dtm-u{display:flex;align-items:baseline;gap:5px}
+#dtm .dtm-u b{display:inline-block;font-size:54px;line-height:1;font-weight:800;letter-spacing:-.03em;transition:color .3s}
+#dtm .dtm-u em{font-size:16px;font-style:normal;font-weight:800;color:var(--dim)}
+#dtm .dtm-bg.z .dtm-u b{color:var(--dim)}
+#dtm .dtm-ch{display:flex;gap:8px;margin-top:20px}
+#dtm .dtm-ch button{flex:1;min-width:0;height:46px;border-radius:16px;background:var(--surf2);color:var(--fg);font-size:14.5px;font-weight:800;
+  transition:transform .3s var(--sp),background .25s,color .25s,opacity .3s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#dtm .dtm-ch button:active{transform:scale(.92);background:var(--c);color:var(--ink)}
+#dtm .dtm-ch .dtm-cl{flex:none;width:46px;display:grid;place-items:center;opacity:0;pointer-events:none;transform:scale(.7)}
+#dtm.nz .dtm-ch .dtm-cl{opacity:1;pointer-events:auto;transform:none}
+#dtm .dtm-ch .dtm-cl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#dtm .dtm-dy{position:relative;display:grid;grid-template-columns:repeat(7,1fr);margin-top:12px;padding:4px;border-radius:21px;background:var(--surf2)}
+#dtm .dtm-dy i{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/7);border-radius:17px;background:var(--c);
+  transform:translateX(calc(var(--i,6)*100%));transition:transform .5s var(--sp),background .35s}
+#dtm .dtm-dy.nt i{transition:none}
+#dtm .dtm-dy button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;border-radius:17px;color:var(--dim);
+  transition:color .3s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#dtm .dtm-dy small{font-size:11.5px;font-weight:700;letter-spacing:.02em}
+#dtm .dtm-dy b{font-size:17px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+#dtm .dtm-dy button[aria-checked=true]{color:var(--ink)}
+#dtm .dtm-pv{margin-top:12px;padding:15px 16px 17px;border-radius:23px;background:var(--surf2)}
+#dtm .dtm-ln{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:700;color:var(--dim)}
+#dtm .dtm-lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dtm .dtm-tt{flex:none;display:flex;align-items:center;gap:7px;color:var(--fg);font-weight:800;font-variant-numeric:tabular-nums}
+#dtm .dtm-tt svg{width:14px;height:14px;fill:none;stroke:var(--dim);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#dtm .dtm-tr{position:relative;height:8px;margin-top:13px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--fg) 10%,transparent)}
+#dtm .dtm-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:var(--w,0%);transition:width .55s var(--ease)}
+#dtm .dtm-tr .a{background:var(--c)}
+#dtm .dtm-tr .b{background:color-mix(in srgb,var(--c) 40%,var(--surf2))}
+#dtm .dtm-act{display:grid;grid-template-columns:1fr 1.9fr;gap:10px;margin-top:18px}
+#dtm .dtm-act button{height:56px;border-radius:20px;font-size:17px;font-weight:800;transition:transform .3s var(--sp),opacity .3s,filter .3s;-webkit-tap-highlight-color:transparent}
+#dtm .dtm-act button:active{transform:scale(.96)}
+#dtm .dtm-cn{background:var(--surf2);color:var(--fg)}
+#dtm .dtm-ok{background:var(--c);color:var(--ink)}
+#dtm .dtm-ok[aria-disabled=true]{opacity:.4;filter:saturate(.5)}
+#dtm button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#dmn *,#dmn,#dtm *,#dtm{transition-duration:.01s!important;animation-duration:.01s!important}}
 </style>
 </body>
 </html>
