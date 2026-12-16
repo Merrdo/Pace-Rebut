@@ -7182,7 +7182,11 @@ DSP.addEventListener("contextmenu",function(e){
 /* Süreyi sıfırla: yalnızca bugünün o derse yazılan süresi ve o derse ait bugünkü seans kayıtları silinir */
 function dsResetLesson(k){
   var L=dsData(),day=dk(new Date()),o=L.d[day];
-  if(o){delete o[k];if(!Object.keys(o).length)delete L.d[day]}
+  if(o){
+    var cut=o[k]||0,rest=0,q;delete o[k];for(q in o)rest+=o[q];
+    if(cut&&S.study&&S.study[day]){var left=Math.round(Math.max(rest,S.study[day]-cut));if(left>0)S.study[day]=left;else delete S.study[day];save()}
+    if(!Object.keys(o).length)delete L.d[day];
+  }
   L.log=L.log.filter(function(q){return!(q[0]===k&&dk(new Date(q[1]))===day)});
   dsSave();DSC="";dsChip();dsQuiet();
 }
@@ -7469,6 +7473,8 @@ function dtmSubmit(){
   if(!dsFind(k))return dtmClose();
   var snap=dsSnap(k);
   o=L.d[day]||(L.d[day]={});o[k]=(o[k]||0)+DTA*60;
+  /* İstatistikler günlük toplamı ayrı tutar: oraya da aynı süre işlenir */
+  stTrack();if(!S.study||typeof S.study!=="object")S.study={};S.study[day]=Math.min(86400,Math.round(sg(day)+DTA*60));save();
   dsSave();DSC="";dtmClose();
   /* ağır işler kapanış animasyonu başladıktan sonra yapılır */
   setTimeout(function(){dsChip();dsQuiet();dsGrow(snap)},230);
@@ -7568,12 +7574,22 @@ function dylSync(){
   if(c!==DYLC){DYLC=c;DYL.querySelector(".dylc").innerHTML=c}
   return miss;
 }
+/* Toplamda olup listede satırı olmayan süre (listeden çıkarılan, silinen ya da derssiz) */
+function dylRest(t,tot){
+  var box=DYL.querySelector(".dyll"),e=box.querySelector(".dylrs"),seen=0,x;
+  [].forEach.call(box.querySelectorAll(".dylr"),function(r){seen+=t[r.dataset.k]||0});
+  x=Math.floor(tot-seen);
+  if(x<60){if(e)e.remove();return}
+  if(!e){e=document.createElement("p");e.className="dylrs";box.appendChild(e)}
+  var txt="Toplamın "+dylF(x)+" kadarı listede olmayan süre";if(e.textContent!==txt)e.textContent=txt;
+}
 function dylTick(){
   if(!DYL||!DYL.classList.contains("on"))return;
   var L=dylL(),dkey=dylK(),today=DYLO===0,t=L.d[dkey]||{},run=ST.sw.run&&today,sum=0,k,s,key,r,v,e,f;
   if(dkey!==DYLD){dylRender();return}
   for(k in t)sum+=t[k];
   s=dylF(Math.max(sum,sg(dkey)));if(s!==DYLT){DYLT=s;DYL.querySelector(".dyln").textContent=s}
+  dylRest(t,Math.max(sum,sg(dkey)));
   key=(run?1:0)+"|"+L.sel+"|"+DYLO;
   if(key!==DYLK){DYLK=key;if(dylSync()){dylRender();return}}
   if(run){r=DYL.querySelector(".dylr.on");if(r){v=t[r.dataset.k]||0;s=dylF(v);e=r.querySelector(".dylv");if(e.textContent!==s)e.textContent=s;f=v?Math.max(.04,Math.min(1,v/gsec())).toFixed(3):"0";if(r.__f!==f){r.__f=f;r.style.setProperty("--f",f)}}}
@@ -21432,6 +21448,7 @@ html:not(.kmd) #dad .dad-f:focus-within{box-shadow:inset 0 0 0 2.5px var(--c)}
 html:not(.kmd) #dad .dad-f::after{content:"";position:absolute;left:18px;top:0;width:34px;height:7px;border-radius:0 0 7px 7px;background:var(--c);transition:background .35s}
 html:not(.kmd) #dad .dad-f input{height:100%;padding:26px 18px 0;background:none;box-shadow:none;font-size:25px;font-weight:800}
 html:not(.kmd) #dad .dad-f em{top:20px}
+#dylp .dylrs{margin:12px 0 0;text-align:center;color:var(--dim);font-size:13px;font-weight:700}
 @media (prefers-reduced-motion:reduce){#dmn *,#dmn,#dtm *,#dtm{transition-duration:.01s!important;animation-duration:.01s!important}}
 </style>
 </body>
