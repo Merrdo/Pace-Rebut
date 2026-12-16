@@ -6651,7 +6651,7 @@ DSP.innerHTML='<button type="button" class="dsx" aria-label="Geri"><svg viewBox=
 document.body.appendChild(DSP);
 DSB.type="button";DSB.id="dsc";$(".stb").parentNode.appendChild(DSB);
 function dsChip(){if(!DSB)return;
-  var L=dsData(),x=dsFind(L.sel),h=x?'<i style="--dc:'+x.c+'"></i><span><u>'+dsEsc(x.g+" "+x.n)+"</u><b>"+dsT((L.d[dk(new Date())]||{})[L.sel]||0)+"</b></span>":'<i></i><span class="ph">Ders seç</span>';
+  var L=dsData(),x=dsFind(L.sel),h=x?'<i style="--dc:'+x.c+'"></i><span class="ls" style="--dc:'+x.c+";--di:"+dsInk(x.c)+'"><u>'+dsEsc(x.g+" "+x.n)+"</u><s></s><b>"+dsT((L.d[dk(new Date())]||{})[L.sel]||0)+"</b></span>":'<i></i><span class="ph">Ders seç</span>';
   DSB.classList.toggle("off",MODE!=="sw");if(DYLB){DYLB.classList.toggle("off",MODE!=="sw");dylTick()}
   if(h!==DSC){
     var nk=x?L.sel:"",sw=DSB._k!==undefined&&DSB._k!==nk&&DSB.offsetWidth>0;
@@ -21449,6 +21449,17 @@ html:not(.kmd) #dad .dad-f::after{content:"";position:absolute;left:18px;top:0;w
 html:not(.kmd) #dad .dad-f input{height:100%;padding:26px 18px 0;background:none;box-shadow:none;font-size:25px;font-weight:800}
 html:not(.kmd) #dad .dad-f em{top:20px}
 #dylp .dylrs{margin:12px 0 0;text-align:center;color:var(--dim);font-size:13px;font-weight:700}
+/* — Sol üst ders etiketi (büyük sayfa): daire yok; ders adı kendi renginde, süreye eğik dalgayla geçilir — */
+#dsc span.ls s{display:none}
+html:not(.kmd) #dsc:has(span.ls){padding:0;overflow:hidden}
+html:not(.kmd) #dsc i{display:none}
+html:not(.kmd) #dsc span.ph{padding-left:3px}
+html:not(.kmd) #dsc span.ls{align-self:stretch;align-items:stretch;gap:0;padding:0;height:40px}
+html:not(.kmd) #dsc span.ls u{display:block;height:40px;padding:1px 0 0 18px;line-height:39px;background:var(--dc);color:var(--di);transition:background .35s,color .35s}
+html:not(.kmd) #dsc span.ls s{position:relative;display:block;flex:none;width:28px;height:40px;margin-left:-.5px;text-decoration:none}
+html:not(.kmd) #dsc span.ls s::before,html:not(.kmd) #dsc span.ls s::after{content:"";position:absolute;inset:0;background:var(--dc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H24C15 2 20 16 13 21S8 39 0 40Z'/%3E%3C/svg%3E") left/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H24C15 2 20 16 13 21S8 39 0 40Z'/%3E%3C/svg%3E") left/100% 100% no-repeat}
+html:not(.kmd) #dsc span.ls s::before{right:-5px;opacity:.34}
+html:not(.kmd) #dsc span.ls b{align-self:center;padding:1px 17px 0 8px}
 @media (prefers-reduced-motion:reduce){#dmn *,#dmn,#dtm *,#dtm{transition-duration:.01s!important;animation-duration:.01s!important}}
 </style>
 </body>
