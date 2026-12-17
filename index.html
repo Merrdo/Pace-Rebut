@@ -6322,21 +6322,23 @@ buildSubs();buildSettings();showSub(false);
 var PAL=[["#ff90e8","#b8189a"],["#ffb46e","#b85c00"],["#c6f36b","#4d7a00"],["#6ec6ff","#0a76b8"],["#b79cff","#6a3fd1"],["#7ee8c0","#0b7a57"],["#ffd84a","#b88700"],["#ff8a8a","#c0262d"],["#8fb4ff","#2a5bd0"],["#f5c6a5","#a5552a"],["#5fe0e6","#0b7c82"],["#ffb3c7","#b8305a"]],nf={g:"TYT",p:0};
 /* Renk sistemi: 12 renk ailesi x 4 ton = 48 hazır renk, ama seçici yalnızca 2 sıra yer kaplar (12 aile + seçili ailenin 4 tonu).
    İndeks = ton*12 + aile; ilk 12 (normal ton) eskisiyle aynıdır, kayıtlı renkler bozulmaz. Özel renk ileride tonların yanına eklenebilir. */
-var PFAM=12,PFN=["Pembe","Turuncu","Yeşil","Mavi","Mor","Nane","Sarı","Kırmızı","Lacivert","Bej","Turkuaz","Pudra"],PTN=["Normal","Canlı","Derin","Koyu"];
+var PFAM=12,PFN=["Pembe","Turuncu","Yeşil","Gök mavisi","Mor","Nane","Sarı","Kırmızı","Mavi","Bej","Turkuaz","Pudra"],PTN=["Normal","Canlı","Derin","Koyu"];
 (function(){
   function hs(c){var r=parseInt(c.substr(1,2),16)/255,g=parseInt(c.substr(3,2),16)/255,b=parseInt(c.substr(5,2),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0,sa=0;
     if(d){sa=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,sa,l]}
   function hx(h,sa,l){function f(p,q,t){if(t<0)t+=1;if(t>1)t-=1;return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p}
     var q=l<.5?l*(1+sa):l+sa-l*sa,p=2*l-q,o=[f(p,q,h+1/3),f(p,q,h),f(p,q,h-1/3)];
     return"#"+o.map(function(v){var n=Math.round(v*255).toString(16);return n.length<2?"0"+n:n}).join("")}
-  var T=[[-.04,-.1],[-.1,-.21],[-.16,-.32]],base=PAL.slice(0,PFAM);
+  var T=[[-.04,-.1],[-.1,-.21]],base=PAL.slice(0,PFAM),KO=["#d1239d","#e8590c","#4aa10f","#0a7fd0","#5e2fc2","#12a174","#d99100","#d62839","#2f5fe0","#b9743d","#0f9aa6","#df4575"];
   T.forEach(function(t){base.forEach(function(p){var q=hs(p[0]);var sa=Math.max(.35,Math.min(1,q[1]+t[0])),l=Math.max(.3,q[2]+t[1]);PAL.push([hx(q[0],sa,l),hx(q[0],Math.min(1,sa),Math.max(.17,l-.34))])})});
+  /* Koyu ton: rengi sadece karartmak yerine her ailenin kendi güzel koyu tonu */
+  KO.forEach(function(c){var q=hs(c);PAL.push([c,hx(q[0],q[1],Math.max(.17,q[2]-.24))])});
 })();
 function palSel(c){for(var i=0;i<PAL.length;i++)if(PAL[i][0]===c)return i;return-1}
 /* mk(indeks, renk, seçili mi, ton satırı mı, etiket) -> html; sep iki sıra arasına konur */
 function palRows(sel,mk,sep,lab){
   var t=sel<0?0:Math.floor(sel/PFAM),f=sel<0?0:sel%PFAM,h="",i,k;
-  for(i=0;i<PFAM;i++){k=i+PFAM*t;h+=mk(k,PAL[k],k===sel,false,PFN[i])}
+  for(i=0;i<PFAM;i++){k=i+PFAM*t;h+=mk(k,PAL[i],sel>=0&&i===f,false,PFN[i])}
   h+=(sep||"")+(lab||"");
   for(i=0;i<PTN.length;i++){k=f+PFAM*i;h+=mk(k,PAL[k],k===sel,true,PFN[f]+" · "+PTN[i])}
   return h;
@@ -7026,7 +7028,7 @@ function dadSync(){
   var sg=dadQ(".dad-seg");sg.dataset.g=DADG;[].forEach.call(sg.querySelectorAll("button"),function(b){b.setAttribute("aria-checked",b.dataset.g===DADG)});
   (function(){var F=PaceLessons.fam,t=Math.floor(DADC/F),f=DADC%F,pl=PaceLessons.pal;
     [].forEach.call(DAD.querySelectorAll(".dad-sw button"),function(b,n){
-      var k=n<F?n+F*t:f+F*(n-F);b.dataset.p=k;b.style.setProperty("--c",pl[k][0]);b.setAttribute("aria-checked",k===DADC)});
+      var k=n<F?n+F*t:f+F*(n-F);b.dataset.p=k;b.style.setProperty("--c",pl[n<F?n:k][0]);b.setAttribute("aria-checked",n<F?n===f:k===DADC)});
   })();
   dadQ(".dad-ok").setAttribute("aria-disabled",n?"false":"true");
 }
