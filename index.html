@@ -226,7 +226,7 @@ div.hl small{display:block;font-size:14px;font-weight:500;color:var(--dim);curso
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 .view.on .card{animation:up .7s var(--ease) backwards}
 .card:nth-child(3){animation-delay:.07s!important}.card:nth-child(4){animation-delay:.14s!important}.card:nth-child(5){animation-delay:.21s!important}
-.lc{display:flex;align-items:center;gap:16px}.lc>div:first-child{flex:1}
+.lc{display:flex;align-items:center;gap:16px}.lc>div:first-child{flex:1;min-width:0}.lc .btn{flex:none;margin-right:8px}.lc .dots{padding-left:8px}.lc .dots i{margin-left:-8px}
 .dots{display:flex;margin-top:14px;padding-left:4px}.dots i{width:20px;height:20px;border-radius:50%;background:var(--c);margin-left:-5px;border:2px solid var(--surf)}
 .sheet{position:fixed;inset:0;z-index:8;background:var(--bg);overflow:auto;padding:34px 24px 70px;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
 .sheet.on{opacity:1;visibility:visible;transition-delay:0s}
@@ -245,7 +245,7 @@ div.hl small{display:block;font-size:14px;font-weight:500;color:var(--dim);curso
 .seg button{position:relative;flex:1;padding:8px;font-weight:700;color:#55524d;transition:color .35s}.seg button.on{color:var(--bg)}
 .swr{display:flex;flex-wrap:wrap;gap:10px;padding:14px 8px 10px}
 .swb{width:36px;height:36px;border-radius:50%;background:var(--c);border:3px solid var(--surf);box-shadow:0 0 0 2px transparent;transition:transform .5s var(--sp),box-shadow .35s}
-.swbr{flex:0 0 100%;height:0;margin:-2px 0}.swb.swt{width:30px;height:30px;margin:0 3px}.swb.on{box-shadow:0 0 0 2px var(--ct);transform:scale(1.14)}.swb:active{transform:scale(.88)}
+.swbr{flex:0 0 100%;height:0;margin:-2px 0}.swl{min-width:36px;padding-left:2px}.swb.swt{width:30px;height:30px;margin:0 3px}.swb.on{box-shadow:0 0 0 2px var(--ct);transform:scale(1.14)}.swb:active{transform:scale(.88)}
 .ll{display:flex;flex-direction:column}
 .lw{display:grid;grid-template-rows:1fr;margin-bottom:10px;animation:up .65s var(--ease) var(--d,0ms) backwards;transition:grid-template-rows .45s var(--ease),margin .45s var(--ease),opacity .3s}
 .lw .li{min-height:0;overflow:hidden;border-radius:20px}
@@ -3909,8 +3909,8 @@ html[data-theme=dark] .pcb:before{background:linear-gradient(100deg,transparent 
 #kmd .kmsr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px;padding:6px 18px 20px}
 #kmd .kmsq{position:relative;width:100%;aspect-ratio:1;border:0;border-radius:50%;background:var(--c);transition:transform .45s var(--sp),box-shadow .3s var(--ease);-webkit-tap-highlight-color:transparent}
 #kmd .kmsq:active{transform:scale(.86)}
-#kmd .kmsq.kmtn:nth-child(13){grid-column:2}
-#kmd .kmsq.kmtn{margin-top:4px}
+#kmd .kmsq.kmtn{margin-top:4px;width:76%;justify-self:center}
+#kmd .kmtl{margin-top:4px;padding-left:2px}
 #kmd .kmsq.on{box-shadow:0 0 0 3px var(--surf),0 0 0 5px var(--ct)}
 #kmd .kmsq.on::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.5 3.5L17 9'/%3E%3C/svg%3E") center/55% no-repeat}
 #kmd .kmbot{position:absolute;left:0;right:0;bottom:0;z-index:2;height:calc(env(safe-area-inset-bottom,0px) + 112px);background:linear-gradient(transparent,var(--bg) 62%);pointer-events:none}
@@ -6334,15 +6334,15 @@ var PFAM=12,PFN=["Pembe","Turuncu","Yeşil","Mavi","Mor","Nane","Sarı","Kırmı
 })();
 function palSel(c){for(var i=0;i<PAL.length;i++)if(PAL[i][0]===c)return i;return-1}
 /* mk(indeks, renk, seçili mi, ton satırı mı, etiket) -> html; sep iki sıra arasına konur */
-function palRows(sel,mk,sep){
+function palRows(sel,mk,sep,lab){
   var t=sel<0?0:Math.floor(sel/PFAM),f=sel<0?0:sel%PFAM,h="",i,k;
   for(i=0;i<PFAM;i++){k=i+PFAM*t;h+=mk(k,PAL[k],k===sel,false,PFN[i])}
-  h+=sep||"";
+  h+=(sep||"")+(lab||"");
   for(i=0;i<PTN.length;i++){k=f+PFAM*i;h+=mk(k,PAL[k],k===sel,true,PFN[f]+" · "+PTN[i])}
   return h;
 }
 function refresh(){buildSubs();showSub(false);buildSettings()}
-function swatchesI(sel){return palRows(sel,function(k,p,on,tn,nm){return'<button class="swb'+(tn?" swt":"")+(on?" on":"")+'" data-p="'+k+'" style="--c:'+p[0]+';--ct:'+p[1]+'" aria-label="'+nm+'"></button>'},'<i class="swbr"></i>')}
+function swatchesI(sel){return palRows(sel,function(k,p,on,tn,nm){return'<button class="swb'+(tn?" swt":"")+(on?" on":"")+'" data-p="'+k+'" style="--c:'+p[0]+';--ct:'+p[1]+'" aria-label="'+nm+'"></button>'},'<i class="swbr"></i>','<span class="swl" aria-hidden="true">Ton</span>')}
 function swatches(c){return swatchesI(palSel(c))}
 function rowH(s,i){return'<div class="lw" data-id="'+s.id+'" style="--c:'+s.c+';--ct:'+s.ct+';--d:'+Math.min(i*45+100,500)+'ms"><div class="li"><div class="lr"><div class="lh"><button class="grip" aria-label="Sırala"><svg viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg></button><button class="dot" aria-label="Rengi değiştir"></button><div class="ln"><b>'+esc(s.n)+'</b><small>'+s.t.length+' konu</small></div>'+(s.x?'<button class="dl" data-hold>Sil</button>':"")+'</div><div class="sw"><div class="swi"><div class="swr">'+swatches(s.c)+'</div></div></div></div></div></div>'}
 function buildSheet(){
@@ -6998,7 +6998,7 @@ function dadMk(){
     '<div class="dad-pv" aria-hidden="true"><b>Ders adı</b><small>TYT</small></div>'+
     '<label class="dad-f"><input type="text" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" spellcheck="false" placeholder="Ders adı" aria-label="Ders adı"><em>0/24</em></label>'+
     '<div class="dad-seg" role="radiogroup" aria-label="Kategori" data-g="TYT"><i></i><button type="button" role="radio" data-g="TYT" aria-checked="true">TYT</button><button type="button" role="radio" data-g="AYT" aria-checked="false">AYT</button></div>'+
-    '<div class="dad-sw" role="radiogroup" aria-label="Renk">'+PaceLessons.rows(0,function(k,p,on,tn,nm){return'<button type="button" role="radio" class="'+(tn?"dad-tn":"")+'" data-p="'+k+'" aria-checked="false" aria-label="'+nm+'" style="--c:'+p[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></button>'})+'</div>'+
+    '<div class="dad-sw" role="radiogroup" aria-label="Renk">'+PaceLessons.rows(0,function(k,p,on,tn,nm){return'<button type="button" role="radio" class="'+(tn?"dad-tn":"")+'" data-p="'+k+'" aria-checked="false" aria-label="'+nm+'" style="--c:'+p[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></button>'},"",'<span class="dad-tl" aria-hidden="true">Ton</span>')+'</div>'+
     '<button type="button" class="dad-more" aria-expanded="false"><span>Konu ekle</span><small>isteğe bağlı</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
     '<div class="dad-tp"><div><textarea rows="4" maxlength="2400" placeholder="Her satıra bir konu yaz" aria-label="Konular"></textarea></div></div>'+
     '<p class="dad-msg" role="alert"></p>'+
@@ -13685,7 +13685,7 @@ function paintRows(){
 try{new MutationObserver(function(){$("kmrgrn").textContent=theme()+" tema"}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
 
 /* ---- Dersler ---- */
-function swHI(sel){return PL.rows(sel,function(k,p,on,tn,nm){return'<button type="button" class="kmsq'+(tn?" kmtn":"")+(on?" on":"")+'" data-p="'+k+'" style="--c:'+p[0]+';--ct:'+p[1]+'" aria-label="'+nm+'"></button>'})}
+function swHI(sel){return PL.rows(sel,function(k,p,on,tn,nm){return'<button type="button" class="kmsq'+(tn?" kmtn":"")+(on?" on":"")+'" data-p="'+k+'" style="--c:'+p[0]+';--ct:'+p[1]+'" aria-label="'+nm+'"></button>'},"",'<span class="kmtl" aria-hidden="true">Ton</span>')}
 function swH(c){return swHI(PL.sel(c))}
 function rowH(s){
   return'<div class="kmlw" data-id="'+s.id+'" style="--c:'+s.c+';--ct:'+s.ct+'"><div class="kmlr">'+
@@ -21347,8 +21347,9 @@ html.kmd.sure #dsc::after{content:none}
 #dad .dad-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 8px;margin-top:16px}
 #dad .dad-sw button{position:relative;aspect-ratio:1;border-radius:50%;background:var(--c);display:grid;place-items:center;transition:transform .4s var(--sp),box-shadow .3s;-webkit-tap-highlight-color:transparent}
 #dad .dad-sw button:active{transform:scale(.88)}
-#dad .dad-sw .dad-tn:nth-child(13){grid-column:2}
-#dad .dad-sw .dad-tn{margin-top:6px}
+#dad .dad-sw .dad-tn{margin-top:6px;width:76%;justify-self:center}
+#dad .dad-tl,#kmd .kmtl,.swl{align-self:center;color:var(--dim);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;line-height:1}
+#dad .dad-tl{margin-top:6px}
 #dad .dad-sw svg{width:46%;height:46%;fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s var(--ease)}
 #dad .dad-sw button[aria-checked=true]{box-shadow:0 0 0 3px var(--surf),0 0 0 5.5px var(--c);transform:scale(.9)}
 #dad .dad-sw button[aria-checked=true] svg{stroke-dashoffset:0;transition-delay:.06s}
@@ -21511,11 +21512,11 @@ html:not(.kmd) #dmn .dmn-ls button{gap:14px;padding:0 14px}
 #dmn .dmn-ls button svg{opacity:.82}
 /* — Ders ekle (büyük sayfa): ayrı ön izleme yok, kartın kendisi isim alanı — */
 html:not(.kmd) #dad .dad-pv{display:none}
-html:not(.kmd) #dad .dad-f{height:104px;margin-top:18px;overflow:hidden;border-radius:26px;background:var(--surf2);cursor:text;transition:box-shadow .3s;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 55%,transparent)}
+html:not(.kmd) #dad .dad-f{height:76px;margin-top:18px;overflow:hidden;border-radius:26px;background:var(--surf2);cursor:text;transition:box-shadow .3s;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 55%,transparent)}
 html:not(.kmd) #dad .dad-f:focus-within{box-shadow:inset 0 0 0 2.5px var(--c)}
 html:not(.kmd) #dad .dad-f::after{content:"";position:absolute;left:18px;top:0;width:34px;height:7px;border-radius:0 0 7px 7px;background:var(--c);transition:background .35s}
-html:not(.kmd) #dad .dad-f input{height:100%;padding:26px 18px 0;background:none;box-shadow:none;font-size:25px;font-weight:800}
-html:not(.kmd) #dad .dad-f em{top:20px}
+html:not(.kmd) #dad .dad-f input{height:100%;padding:3px 58px 0 18px;background:none;box-shadow:none;font-size:25px;font-weight:800}
+html:not(.kmd) #dad .dad-f em{top:50%}
 #dylp .dylrs{margin:12px 0 0;text-align:center;color:var(--dim);font-size:13px;font-weight:700}
 /* — Sol üst ders etiketi (büyük sayfa): daire yok; ders adı kendi renginde, süreye eğik dalgayla geçilir — */
 #dsc span.ls s{display:none}
