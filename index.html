@@ -10664,6 +10664,7 @@ $$(".db").forEach(function(b,n){b.onclick=function(){
   $$(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+b.dataset.v)});
   ap.classList.toggle("c1on",b.dataset.v==="cal");ap.classList.remove("c1dk");
   (function(q){q.inert=!q.classList.contains("on");q.setAttribute("aria-hidden",q.inert?"true":"false")})($("#v-questions"));
+  try{localStorage.setItem("ui-lastview",JSON.stringify({v:b.dataset.v,t:Date.now()}))}catch(e){}
 }});
 
 /* Klavye kısayolları: atamalar KA listesinde, kullanıcının değişiklikleri KB.map'te (Ayarlar > Klavye kısa yolları) */
@@ -10834,6 +10835,7 @@ window.ddLessons=function(){return vis().map(function(l){return{g:l.g,n:l.n,c:l.
   var last=null;try{last=localStorage.getItem("dd-build")}catch(e){}
   var reg=function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})};
   if(last===BUILD){reg();return}
+  try{if(sessionStorage.getItem("ui-brl")===BUILD){reg();return}sessionStorage.setItem("ui-brl",BUILD)}catch(e){}
   try{localStorage.setItem("dd-build",BUILD)}catch(e){}
   navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))})
   .then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0})
@@ -21529,6 +21531,24 @@ html:not(.kmd) #dsc span.ls s{position:relative;display:block;flex:none;width:28
 html:not(.kmd) #dsc span.ls s::after{content:"";position:absolute;inset:0;background:var(--dc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H28C12 0 16 40 0 40Z'/%3E%3C/svg%3E") left/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H28C12 0 16 40 0 40Z'/%3E%3C/svg%3E") left/100% 100% no-repeat}
 html:not(.kmd) #dsc span.ls b{align-self:center;padding:1px 17px 0 8px}
 @media (prefers-reduced-motion:reduce){#dmn *,#dmn,#dtm *,#dtm{transition-duration:.01s!important;animation-duration:.01s!important}}
+/* Renk seçicilerde tik: seçim kalkınca hemen silinir (yavaş geri çekilme ve uçta kalan nokta yok); seçilince çizilerek gelir */
+.tzcs svg,.wkcs svg,.gn-dot svg,#dad .dad-sw svg{opacity:0;transition:stroke-dashoffset .09s ease-in,opacity .08s linear}
+.tzcs.on svg,.wkcs.on svg,.tzo.on .gn-dot svg,#dad .dad-sw button[aria-checked=true] svg{opacity:1;transition:stroke-dashoffset .38s var(--ease) .06s,opacity .01s linear}
 </style>
+<script>
+/* Tarayıcı arka plandaki sekmeyi bellekten attığında ya da uygulama yeniden başlatıldığında, kaldığın sayfaya (12 saat içindeyse) geri dönülür */
+(function(){
+  var K="ui-lastview",MAX=432e5;
+  function stamp(){try{var j=JSON.parse(localStorage.getItem(K)||"null");if(j&&j.v){j.t=Date.now();localStorage.setItem(K,JSON.stringify(j))}}catch(e){}}
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stamp()});
+  window.addEventListener("pagehide",stamp);
+  try{
+    var j=JSON.parse(localStorage.getItem(K)||"null");
+    if(!j||!j.v||j.v==="topics"||!(Date.now()-j.t<MAX))return;
+    var b=document.querySelector('.db[data-v="'+j.v+'"]');
+    if(b&&!b.classList.contains("on")&&b.onclick){var ap=document.querySelector(".app");b.onclick();if(ap){ap.classList.remove("navx");clearTimeout(ap._nx)}}
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
