@@ -10757,7 +10757,6 @@ $$(".db").forEach(function(b,n){b.onclick=function(){
   $$(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+b.dataset.v)});
   ap.classList.toggle("c1on",b.dataset.v==="cal");ap.classList.remove("c1dk");
   (function(q){q.inert=!q.classList.contains("on");q.setAttribute("aria-hidden",q.inert?"true":"false")})($("#v-questions"));
-  try{localStorage.setItem("ui-lastview",JSON.stringify({v:b.dataset.v,t:Date.now()}))}catch(e){}
 }});
 
 /* Klavye kısayolları: atamalar KA listesinde, kullanıcının değişiklikleri KB.map'te (Ayarlar > Klavye kısa yolları) */
@@ -21311,45 +21310,6 @@ if(window.ResizeObserver){var r=new ResizeObserver(center);r.observe(v);v.queryS
 v.addEventListener("transitionend",function(e){if(e.propertyName!=="translate")center()});
 })();
 </script>
-<script>
-/* Süre ekranını yenilemeden sonra geri getirir: klavye uyku moduna girip bağlantısı kopunca sayfa yeniden yüklense de
-   Süre sayfası, tam ekran ve Dersler paneli kaldığı yerden açılır. Kronometrenin kendisi zaten kayıtlıdır (S.tm). */
-(function(){
-var H=document.documentElement,K="pace-resume",MAXAGE=2*36e5,live=0;
-function rd(){try{var o=JSON.parse(localStorage.getItem(K));return o&&Date.now()-o.t<MAXAGE?o:null}catch(e){return null}}
-function wr(){
-  if(!live)return;
-  var o={t:Date.now(),sure:H.classList.contains("sure")&&!H.classList.contains("surex")};
-  try{
-    if(o.sure){var a=document.querySelector(".app"),d=document.getElementById("dsp");o.fs=!!(a&&a.classList.contains("fs"));o.ds=!!(d&&d.classList.contains("on"));if(o.ds&&window.DSX)o.v=window.DSX.v()}
-    localStorage.setItem(K,JSON.stringify(o));
-  }catch(e){}
-}
-function arm(){
-  live=1;wr();
-  var mo=new MutationObserver(wr),a=document.querySelector(".app"),d=document.getElementById("dsp");
-  mo.observe(H,{attributes:true,attributeFilter:["class"]});
-  if(a)mo.observe(a,{attributes:true,attributeFilter:["class"]});
-  if(d)mo.observe(d,{attributes:true,attributeFilter:["class"]});
-  setInterval(wr,6e4);
-  document.addEventListener("visibilitychange",wr);window.addEventListener("pagehide",wr);
-}
-function restore(){
-  var o=rd(),b=document.getElementById("kmhs");
-  if(!o||!o.sure||!b||!H.classList.contains("kmd")||H.classList.contains("sure")){arm();return}
-  try{b.click()}catch(e){}
-  setTimeout(function(){
-    try{
-      var a=document.querySelector(".app"),f=document.getElementById("fsb");
-      if(o.fs&&a&&!a.classList.contains("fs")&&f)f.click();
-      if(o.ds&&window.DSX)window.DSX.resume(o.v);
-    }catch(e){}
-    setTimeout(arm,700);
-  },900);
-}
-if(document.readyState==="complete")setTimeout(restore,350);else window.addEventListener("load",function(){setTimeout(restore,350)});
-})();
-</script>
 <style id="ders-v2-css">
 /* =====================================================================
    Dersler v2: hazır panel, sade ders etiketi, "Ders ekle" paneli
@@ -21628,20 +21588,5 @@ html:not(.kmd) #dsc span.ls b{align-self:center;padding:1px 17px 0 8px}
 .tzcs svg,.wkcs svg,.gn-dot svg,#dad .dad-sw svg{opacity:0;transition:stroke-dashoffset .09s ease-in,opacity .08s linear}
 .tzcs.on svg,.wkcs.on svg,.tzo.on .gn-dot svg,#dad .dad-sw button[aria-checked=true] svg{opacity:1;transition:stroke-dashoffset .38s var(--ease) .06s,opacity .01s linear}
 </style>
-<script>
-/* Tarayıcı arka plandaki sekmeyi bellekten attığında ya da uygulama yeniden başlatıldığında, kaldığın sayfaya (12 saat içindeyse) geri dönülür */
-(function(){
-  var K="ui-lastview",MAX=432e5;
-  function stamp(){try{var j=JSON.parse(localStorage.getItem(K)||"null");if(j&&j.v){j.t=Date.now();localStorage.setItem(K,JSON.stringify(j))}}catch(e){}}
-  document.addEventListener("visibilitychange",function(){if(document.hidden)stamp()});
-  window.addEventListener("pagehide",stamp);
-  try{
-    var j=JSON.parse(localStorage.getItem(K)||"null");
-    if(!j||!j.v||j.v==="topics"||!(Date.now()-j.t<MAX))return;
-    var b=document.querySelector('.db[data-v="'+j.v+'"]');
-    if(b&&!b.classList.contains("on")&&b.onclick){var ap=document.querySelector(".app");b.onclick();if(ap){ap.classList.remove("navx");clearTimeout(ap._nx)}}
-  }catch(e){}
-})();
-</script>
 </body>
 </html>
