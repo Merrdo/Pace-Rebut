@@ -310,6 +310,28 @@ div.hl small{display:block;font-size:14px;font-weight:500;color:var(--dim);curso
 .view.on .tw .clk.done{animation:dn 1.6s ease-in-out infinite}
 .ts{min-height:1.4em;margin-bottom:12px;font-size:18px;font-weight:700;color:var(--dim)}
 .pre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:640px}
+html:not(.kmd) .pre{max-width:780px}
+html:not(.kmd) .tswt{overflow-x:clip;overflow-y:visible}
+.hzb{position:absolute;z-index:2;top:28px;right:136px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--surf);color:var(--fg);opacity:0;visibility:hidden;pointer-events:none;transform:scale(.6);transition:transform .5s var(--sp),opacity .35s var(--ease),visibility 0s .35s,background .35s,color .35s}
+.hzb.vis{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:transform .5s var(--sp),opacity .35s var(--ease),visibility 0s,background .35s,color .35s}
+.hzb.vis:active{transform:scale(.92)}
+.hzb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hzb.on{background:var(--fg);color:var(--bg)}.hzb.on svg{fill:currentColor}
+.app.fs .hzb{right:80px}
+.mn.on~.hzb{opacity:0;pointer-events:none}
+.clk[data-m="cd"]{transition:font-size .85s var(--ease),opacity .7s var(--ease)}.clk[data-m="cd"].gap{opacity:.35}
+.ts.hzn{font-family:Outfit,Inter,system-ui,sans-serif;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.06em;opacity:.75}
+#ctm{z-index:40}#ctm .mc{width:min(380px,100%);text-align:center}
+.ctm-r{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0 22px}
+.ctm-r>b{font:500 44px/1 Outfit,Inter,system-ui,sans-serif;margin-bottom:22px}
+.ctm-c{display:flex;flex-direction:column;align-items:center;gap:8px;width:108px}
+.ctm-c button{width:64px;height:46px;border-radius:999px;background:var(--surf2);font-size:24px;font-weight:700;touch-action:manipulation;transition:transform .5s var(--sp)}
+.ctm-c button:active{transform:scale(.9)}
+.ctm-c output{font:500 52px/1.1 Outfit,Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ctm-c small{font-size:13px;font-weight:600;color:var(--dim)}
+#ctm .row{display:flex;justify-content:center;gap:10px}
+.hz-dim{opacity:.45}
+html.kmd .hzb,html.kmd .chip[data-x],html.kmd #susec4,html.kmd [data-su="susec4"],html.kmd #pml .pm-lo{display:none}
 .chip{padding:9px 18px;border-radius:999px;background:var(--surf);font-size:16px;font-weight:700;transition:transform .5s var(--sp),background .35s,color .35s}
 .chip:active{transform:scale(.94)}.chip.on{background:var(--fg);color:var(--bg)}
 .tctl{display:flex;align-items:center;gap:24px;margin-top:26px;transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s}
@@ -5655,10 +5677,11 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
           <button class="mni mxb" id="mxb" style="--k:3" aria-label="Çıkış"><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 16l-4-4 4-4M6 12h10" transform="translate(0 0)"/></svg><span>Çıkış</span></button>
         </div></div>
       </div>
+      <button class="hzb" id="hzb" type="button" aria-label="Hız modu" aria-pressed="false" title="Hız modu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.8 5 13.6h6.2L10.800 21.2 19 10.400h-6.2z"/></svg></button>
       <div class="tw">
         <div class="tswt" id="tswt"><section class="swt-page" data-title="Kronometre"><div class="clk" data-m="sw"><b></b><i></i></div><div class="ts"></div></section><section class="swt-page" data-title="Geri sayım"><div class="clk" data-m="cd"><b></b><i></i></div><div class="ts"></div><div class="fold" id="pw"><div><div class="pre" id="pre"></div></div></div></section><section class="swt-page pmp" data-title="Pomodoro"><div class="clk" data-m="pm"><b></b><i></i></div><div class="ts"></div></section></div>
         <div class="tctl">
-          <button class="cb sec" id="trs" aria-label="Sıfırla"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button>
+          <button class="cb sec" id="trs" aria-label="Sıfırla"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 8.5-8.5 9.2 9.2 0 0 0-6.4 2.6L3.5 8.2"/><path d="M3.5 3.5v4.7h4.7"/></svg></button>
           <button class="cb main" id="tgo" aria-label="Başlat / Duraklat"><svg class="i-g" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-p" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg></button>
           <button class="cb sec sk" id="tsk" aria-label="Sonraki tura geç"><svg viewBox="0 0 24 24"><path d="M6 5.5v13l9-6.5z"/><path d="M18.5 5.5v13"/></svg></button>
         </div>
@@ -5695,6 +5718,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
   </main>
   <div class="sheet" id="sheet"><button class="fl fl-l" id="fl">Dersler</button><div class="fl-r"><button class="fl fp" id="fp" aria-label="Yeni ders">+</button><button class="fl fk" id="sx">Kapat</button></div><div class="shw" id="shw"></div><div class="mod" id="mod"><div class="mc card" id="mc"></div></div></div>
   <div class="sheet" id="ksheet"><div class="fl-r kfr" id="kfr"><button class="fl fk" id="kbx2">Bitti</button></div><div class="shw"><div class="sh-h"><div><h1>Klavye kısa yolları</h1><p>Bir kısa yola dokun, ardından yeni tuşa bas. Backspace atamayı kaldırır, Esc vazgeçer.</p></div><button class="btn pr" id="kbx">Bitti</button></div><div class="card lc"><div><h2>Kısa yolları kullan</h2><p>Kapalıyken klavye uygulamada hiçbir şey yapmaz.</p></div><button class="tg on" data-kb="tg" aria-label="Klavye kısa yolları"><i></i></button></div><div id="kbl"></div><div class="card"><h2>Varsayılana dön</h2><p>Tüm kısa yollar ilk hâline döner.</p><div class="row"><button class="btn dg" id="kbr" data-hold>Hepsini sıfırla</button></div></div></div><div class="kbt" id="kbt" role="status"></div></div>
+  <div class="mod" id="ctm"><div class="mc card" role="dialog" aria-modal="true" aria-label="Özel süre"><h2>Özel süre</h2><div class="ctm-r"><div class="ctm-c"><button type="button" data-ct="m" data-d="1" aria-label="Dakika artır">+</button><output id="ctmm"></output><button type="button" data-ct="m" data-d="-1" aria-label="Dakika azalt">−</button><small>dakika</small></div><b>:</b><div class="ctm-c"><button type="button" data-ct="s" data-d="1" aria-label="Saniye artır">+</button><output id="ctms"></output><button type="button" data-ct="s" data-d="-1" aria-label="Saniye azalt">−</button><small>saniye</small></div></div><div class="row"><button type="button" class="btn" id="ctx">Vazgeç</button><button type="button" class="btn pr" id="ctk">Ayarla</button></div></div></div>
   <div class="sheet" id="stsheet"><div class="fl-r"><button class="fl fk" id="stx">Kapat</button></div><div class="shw"><div class="sh-h"><div><h1>İstatistikler</h1><p>Kronometre, geri sayım ve Pomodoro odak turlarında geçen süre günlük olarak burada toplanır.</p></div></div><div id="stbody"></div></div><div class="mod" id="stadd"><div class="mc card" id="stamc" tabindex="-1" role="dialog" aria-modal="true" aria-label="Süre ekle"><h2 id="sah"></h2><p id="sas"></p><div class="pm-l"><div class="pm-row"><div><b>Eklenecek süre</b><small>5 dakikalık adımlarla</small></div><div class="pm-stp"><button data-sa="-1" aria-label="Süreyi azalt">−</button><output id="sao"></output><button data-sa="1" aria-label="Süreyi artır">+</button></div></div><div class="pm-row pm-cr"><div class="pm-pick" id="sap"></div></div><div class="pm-row pm-cr"><div class="pm-pick" id="sal" role="group" aria-label="Ders"></div></div></div><div class="row"><button class="btn dg" id="saz" data-hold>Günü sıfırla</button><button class="btn" id="sax">Vazgeç</button><button class="btn pr" id="sak">Ekle</button></div></div></div></div>
   <div class="qv" id="qv" role="dialog" aria-modal="true" aria-label="Soru"><button class="qvx" id="qvx" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="qvm" id="qvm"><span class="qvmd" id="qvmd"></span><div class="qvmt" id="qvmt"><small id="qvmg"></small><b id="qvmn"></b></div><svg class="qvmx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div><div class="qvp" id="qvp"><div id="qvpd"></div><div class="qvft"><span class="qvsrc" id="qvsrc" role="img"></span><button class="qvdel" id="qvdel" type="button" data-hold><svg viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5M14 11v5"/></svg><span>Sil</span></button></div></div><span class="qvc" id="qvmc"></span><button class="qva" id="qva" type="button" aria-label="Cevabı göster"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="qvat">Cevabı gör</span><span class="qvaa" id="qvaa"></span></button><button class="qvdl" id="qvdl" type="button" aria-label="Soruyu indir"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></button><button class="qvk" id="qvk" type="button" aria-label="Çözüldü olarak işaretle" aria-pressed="false"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.8l4.6 4.7L19 7.5"/></svg></button><button class="qvn qvn-l" id="qvnl" type="button" aria-label="Önceki soru"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="qvn qvn-r" id="qvnr" type="button" aria-label="Sonraki soru"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="qvs" id="qvs"><img id="qvi" alt="Soru" draggable="false"></div><div class="qvb" id="qvb"><div class="qvz"><div class="qvl"><b id="qvt">1×</b><i><u id="qvf"></u></i></div><button class="qvr" id="qvr" type="button" aria-label="Sığdır"><svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Sığdır</button></div></div></div>
   <div class="qc" id="qc" role="dialog" aria-modal="true" aria-label="Soru ekle">
@@ -5848,6 +5872,7 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       <p class="sulead">Sesleri, Pomodoro'yu ve kronometreyi tek yerden ayarla. Değişiklikler anında kaydedilir.</p>
       <nav class="sunav" id="sunav" role="tablist" aria-label="Süre ayarları bölümleri">
         <button type="button" role="tab" class="on" aria-selected="true" aria-controls="susec1" data-su="susec1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 010 6M18.2 6.5a8 8 0 010 11"/></svg><span>Sesler</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="susec4" data-su="susec4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg><span>Geri sayım</span></button>
         <button type="button" role="tab" aria-selected="false" aria-controls="susec2" data-su="susec2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1.2-3.4 3-4M9 7.6C7.8 7.3 6.8 6.6 6 5.5M12 10.5V14l2.2 1.4"/></svg><span>Pomodoro</span></button>
         <button type="button" role="tab" aria-selected="false" aria-controls="susec3" data-su="susec3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 2.5h4M12 2.5V6M18.4 5.6l1.4-1.4"/></svg><span>Kronometre</span></button>
       </nav>
@@ -5859,6 +5884,15 @@ window.addEventListener("resize",up);window.addEventListener("orientationchange"
       <div class="pm-row"><div><b>Sesleri kullan</b><small>Kapalıyken süre bitince yalnızca titreşim olur.</small></div><button class="tg on" data-sn="tg" role="switch" aria-label="Sesleri kullan"><i></i></button></div>
       <div class="pm-row sn-vr" id="snvr"><div class="sn-v"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/></svg><input type="range" id="snv" min="0" max="100" step="1" aria-label="Ses seviyesi"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 010 6M18.2 6.5a8 8 0 010 11"/></svg><output id="snvo"></output></div></div>
       <div id="snl"></div>
+    </div>
+
+    </section>
+    <section class="susec" id="susec4" role="tabpanel">
+    <div class="sug" style="--i:1">Geri sayım</div>
+    <div class="sucd" style="--i:1">
+      <div class="pm-row"><div><b>Hız modu</b><small>Süre bitince kısa bir aradan sonra aynı süre yeniden başlar</small></div><button class="tg" data-hz="on" role="switch" aria-label="Hız modu"><i></i></button></div>
+      <div class="pm-row" id="hzgr"><div><b>Ara süresi</b><small>Turlar arası bekleme, çalışma süresine eklenmez</small></div><div class="pm-stp"><button data-hzs="-1" aria-label="Ara süresini azalt">−</button><output id="hzgo"></output><button data-hzs="1" aria-label="Ara süresini artır">+</button></div></div>
+      <div class="pm-row"><div><b>Kısa yol</b><small>Geri sayım ekranına hız modu düğmesi ekler</small></div><button class="tg" data-hz="sc" role="switch" aria-label="Hız modu kısa yolu"><i></i></button></div>
     </div>
 
     </section>
@@ -6473,13 +6507,14 @@ window.PaceLessons={
 };
 
 /* Sure */
-var ST={sw:{run:false,t0:0,acc:0,done:false},cd:{run:false,t0:0,acc:0,done:false,cd:15e5},pm:{run:false,t0:0,acc:0,done:false,cd:15e5,ph:0,n:0}},PD=[15e5,3e5,9e5],PS={f:25,s:5,l:15,r:4},SS={c:true,h:true},PDF={f:25,s:5,l:15,r:4},PL={f:[1,180,"dk"],s:[1,60,"dk"],l:[1,120,"dk"],r:[2,8,"tur"]},PX={},PH1,PH2,PN=["Odak","Kısa mola","Uzun mola"],MS=["sw","cd","pm"],MODE="sw",T,AC=null,WL=null,LT={},TK={},TB;
+var ST={sw:{run:false,t0:0,acc:0,done:false},cd:{run:false,t0:0,acc:0,done:false,cd:15e5,lap:1,gt:0},pm:{run:false,t0:0,acc:0,done:false,cd:15e5,ph:0,n:0}},PD=[15e5,3e5,9e5],PS={f:25,s:5,l:15,r:4,u:1},SS={c:true,h:true},PDF={f:25,s:5,l:15,r:4,u:1},PL={f:[1,180,"dk"],s:[1,60,"dk"],l:[1,120,"dk"],r:[2,8,"tur"],u:[0,1,""]},PX={},PH1,PH2,PN=["Odak","Kısa mola","Uzun mola"],MS=["sw","cd","pm"],MODE="sw",T,AC=null,WL=null,LT={},TK={},TB;
 MS.forEach(function(m){var c=$('.clk[data-m="'+m+'"]');TK[m]={c:c,b:c.firstChild,i:c.lastChild,s:c.nextElementSibling}});
 /* Pomodoro görselleri: durum satırı (tur noktaları + metin), alttaki ilerleme çizgisi */
 TK.pm.s.innerHTML='<span class="pdots"></span><span class="ptx"></span>';
 var PTT=0,PDS=TK.pm.s.firstChild,PTX=TK.pm.s.lastChild,PMP=TK.pm.c.parentNode,PPB=$("#pp"),PPF=$("#ppf");
 function pmUi(){
   var p=ST.pm,r=PS.r,c=p.n%r,dn=p.ph===0?c:(c===0?r:c),i,d,h="";
+  PDS.style.display=PS.u?"":"none";
   if(PDS.children.length!==r){for(i=0;i<r;i++)h+="<i></i>";PDS.innerHTML=h}
   for(i=0;i<r;i++){d=PDS.children[i];d.classList.toggle("on",i<dn);d.classList.toggle("cur",p.ph===0&&i===dn)}
   if(LT.pph!==undefined&&LT.pph!==p.ph&&fxOk()&&TK.pm.c.offsetWidth>0)TK.pm.c.animate([{opacity:.2,transform:"translateY(10px) scale(.97)"},{opacity:1,transform:"none"}],{duration:700,easing:FXE});
@@ -6490,20 +6525,24 @@ function pmUi(){
   var o=S.tm||{};
   function ld(t,x){if(!x||typeof x!=="object")return;if(x.acc>0&&x.acc<1e10)t.acc=+x.acc;t.done=!!x.done;if(x.run&&+x.t0>0){t.run=true;t.t0=Math.min(+x.t0,Date.now())}}
   MODE=o.m==="cd"||o.m==="pm"?o.m:"sw";
-  if(o.cd>=6e4)ST.cd.cd=Math.min(+o.cd,432e5);
+  if(o.cd>=1e4)ST.cd.cd=Math.min(+o.cd,432e5);
   if(!o.sw&&!o.c)ld(ST[MODE],o);else{ld(ST.sw,o.sw);ld(ST.cd,o.c)}
+  if(o.c){if(o.c.lap>=1&&o.c.lap<1e6)ST.cd.lap=o.c.lap|0;if(o.c.gt>0)ST.cd.gt=+o.c.gt}
   var q=o.p;if(q&&typeof q==="object"){ld(ST.pm,q);if(q.ph>=0&&q.ph<3)ST.pm.ph=q.ph|0;if(q.n>=0&&q.n<1e6)ST.pm.n=q.n|0}
   if(o.sx&&typeof o.sx==="object"){SS.c=o.sx.c!==false;SS.h=o.sx.h!==false}
   PS=pcl(o.pc);PD=pdur();ST.pm.cd=PD[ST.pm.ph];
   T=ST[MODE];
 })();
 function pk(t){return{run:t.run,t0:t.t0,acc:t.acc,done:t.done}}
-function savT(){var p=pk(ST.pm);p.ph=ST.pm.ph;p.n=ST.pm.n;S.tm={m:MODE,cd:ST.cd.cd,sw:pk(ST.sw),c:pk(ST.cd),p:p,pc:PS,sx:SS};save()}
+function savT(){var p=pk(ST.pm);p.ph=ST.pm.ph;p.n=ST.pm.n;var c=pk(ST.cd);c.lap=ST.cd.lap;c.gt=ST.cd.gt;S.tm={m:MODE,cd:ST.cd.cd,sw:pk(ST.sw),c:c,p:p,pc:PS,sx:SS};save()}
 function el(t){return t.acc+(t.run?Date.now()-t.t0:0)}
 function p2(n){return(n<10?"0":"")+n}
 function fm(s){var h=Math.floor(s/3600);return(h?h+":"+p2(Math.floor(s%3600/60)):p2(Math.floor(s/60)))+":"+p2(s%60)}
 function wl(on){try{if(on&&navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){WL=l}).catch(function(){});else if(!on&&WL){WL.release();WL=null}}catch(e){}}
-function wk(){wl(ST.sw.run||ST.cd.run||ST.pm.run)}
+function wk(){wl(ST.sw.run||ST.cd.run||ST.cd.gt>0||ST.pm.run)}
+/* Hız modu (geri sayım): tur bitince HZ.gap saniye sonra aynı süre yeniden başlar. Arada sayaç durur, süre istatistiğe yazılmaz */
+var HZ={on:false,gap:3,sc:false};
+try{var hj=JSON.parse(localStorage.getItem("dd-hz"));if(hj){HZ.on=!!hj.on;HZ.sc=!!hj.sc;if(hj.gap>=1&&hj.gap<=600)HZ.gap=Math.round(hj.gap)}}catch(e){}
 /* Sesler: tamamen Web Audio ile üretilen çan, cam, marimba vb. sesler */
 var SD={cd:["Cam","glass",[[523.25,0],[659.25,.09],[783.99,.18],[1046.5,.27]],1.7],pf:["Çan","bell",[[523.25,0],[783.99,.38]],2.6],ps:["Marimba","mallet",[[783.99,0],[659.25,.17],[523.25,.34],[783.99,.51]],.6],pl:["Kase","bowl",[[261.63,0],[392,.55]],4.2]},
 TIM={bell:[[1,1,1],[2.01,.3,.7],[2.76,.45,.55],[5.4,.2,.3],[8.93,.1,.15]],glass:[[1,1,1],[2.4,.28,.4],[4.7,.12,.2]],mallet:[[1,1,1],[3.9,.35,.12],[9.2,.1,.05]],bowl:[[1,1,1],[1.006,.9,1],[2.74,.35,.6],[4.1,.15,.4]]},
@@ -6611,51 +6650,86 @@ function paint(){
   });
   ppSync(ST.pm);
   if(!TB)return;
-  $$("#tswt .swt-nav:not(.vznc) button").forEach(function(b,q){var m=MS[q],t=ST[m],v=b.lastChild,x="";if(m!==MODE){if(t.run)x=fm(m==="sw"?Math.floor(el(t)/1e3):Math.ceil(Math.max(0,t.cd-el(t))/1e3));else if(t.done)x="Bitti"}if(v.textContent!==x)v.textContent=x});
+  $$("#tswt .swt-nav:not(.vznc) button").forEach(function(b,q){var m=MS[q],t=ST[m],v=b.lastChild,x="";if(m!==MODE){if(t.run||t.gt)x=fm(m==="sw"?Math.floor(el(t)/1e3):Math.ceil(Math.max(0,t.cd-el(t))/1e3));else if(t.done)x="Bitti"}if(v.textContent!==x)v.textContent=x});
 }
-function pfin(p,q){var sl=p.ph===0?"pf":p.ph===1?"ps":"pl";if(p.ph===0){p.n++;p.ph=p.n%PS.r===0?2:1}else p.ph=0;p.cd=PD[p.ph];p.acc=0;p.run=false;p.done=false;wk();savT();sync();paint();if(!q)beep(sl)}
-function tick(){stTrack();dsChip();paint();var c=ST.cd,p=ST.pm;if(c.run&&el(c)>=c.cd)finish(c);if(p.run&&el(p)>=p.cd)pfin(p)}
+function pfin(p,q){var sl=p.ph===0?"pf":p.ph===1?"ps":"pl";if(p.ph===0){p.n++;p.ph=PS.u&&p.n%PS.r===0?2:1}else p.ph=0;p.cd=PD[p.ph];p.acc=0;p.run=false;p.done=false;wk();savT();sync();paint();if(!q)beep(sl)}
+function tick(){stTrack();dsChip();paint();var c=ST.cd,p=ST.pm;if(c.run&&el(c)>=c.cd)finish(c);else if(c.gt&&(!HZ.on||Date.now()>=c.gt))hzNext(c);if(p.run&&el(p)>=p.cd)pfin(p)}
 function sync(){
   var fs=$(".app").classList.contains("fs");
   MS.forEach(function(m){var t=ST[m],k=TK[m],st=t.done?"Süre doldu":"";
     k.c.classList.toggle("run",t.run);k.c.classList.toggle("done",t.done);
-    if(m==="pm")st=PN[t.ph]+(t.ph===0?" "+(t.n%PS.r+1)+"/"+PS.r:"")+(st?" · "+st:"");
+    if(m==="pm")st=PN[t.ph]+(t.ph===0?" "+(PS.u?(t.n%PS.r+1)+"/"+PS.r:t.n+1):"")+(st?" · "+st:"");
+    if(m==="cd"){var hn=HZ.on&&(t.run||t.acc>0||t.gt>0||t.lap>1);if(hn)st=String(t.lap||1);k.s.classList.toggle("hzn",hn);k.c.classList.toggle("gap",t.gt>0)}
     if(m==="pm")txSwap(PTX,st);else txSwap(k.s,st)});
   pmUi();
-  $("#tgo").classList.toggle("on",T.run);
-  if(!T.run){clearTimeout(CHT);CHT=0;$(".tctl").classList.remove("hid")}
+  $("#tgo").classList.toggle("on",T.run||T.gt>0);
+  var hb=$("#hzb");hb.classList.toggle("vis",HZ.sc&&(TB?MS[TB.index]:MODE)==="cd");hb.classList.toggle("on",HZ.on);hb.setAttribute("aria-pressed",HZ.on);
+  if(!T.run&&!(T.gt>0)){clearTimeout(CHT);CHT=0;$(".tctl").classList.remove("hid")}
     $(".tctl").classList.toggle("pmx",(TB?MS[TB.index]:MODE)==="pm");
   dsChip();
-  $("#pw").classList.toggle("off",fs||ST.cd.run||ST.cd.acc>0);
+  $("#pw").classList.toggle("off",fs||ST.cd.run||ST.cd.acc>0||ST.cd.gt>0);
   $$(".chip[data-p]").forEach(function(b){b.classList.toggle("on",+b.dataset.p*6e4===ST.cd.cd)});
+  var xb=$(".chip[data-x]");if(xb){var own=[15,25,40,60,90].indexOf(ST.cd.cd/6e4)<0;xb.classList.toggle("on",own);xb.textContent=own?fm(Math.round(ST.cd.cd/1e3)):"Özel"}
 }
 /* Sayaç çalışırken Sıfırla/Başlat düğmeleri son dokunuştan 2,5 sn sonra gizlenir; boş bir yere dokununca geri gelir */
 var CHT=0,CHL=0;
 function ctlChk(){
-  CHT=0;if(!T.run)return;
+  CHT=0;if(!T.run&&!T.gt)return;
   var r=2500-(Date.now()-CHL);
   if(r>30)CHT=setTimeout(ctlChk,r);else $(".tctl").classList.add("hid");
 }
 function ctlPoke(){
   CHL=Date.now();clearTimeout(CHT);CHT=0;$(".tctl").classList.remove("hid");
-  if(T.run)CHT=setTimeout(ctlChk,2500);
+  if(T.run||T.gt)CHT=setTimeout(ctlChk,2500);
 }
-function reset(){stTrack();dsSave();T.run=false;T.acc=0;T.done=false;wk();savT();sync();paint()}
-function finish(c,q){c.acc=c.cd;c.run=false;c.done=true;wk();savT();sync();paint();if(!q)beep("cd")}
+function reset(){stTrack();dsSave();T.run=false;T.acc=0;T.done=false;if(T===ST.cd){T.gt=0;T.lap=1}wk();savT();sync();paint()}
+function finish(c,q){
+  if(HZ.on){c.acc=0;c.run=false;c.done=false;c.lap=(c.lap||1)+1;c.gt=Date.now()+HZ.gap*1000}
+  else{c.acc=c.cd;c.run=false;c.done=true}
+  wk();savT();sync();paint();if(!q)beep("cd");
+}
+function hzNext(c){stTrack();c.gt=0;if(HZ.on){c.acc=0;c.done=false;c.t0=Date.now();c.run=true}wk();savT();sync();paint()}
+function hzSave(){try{localStorage.setItem("dd-hz",JSON.stringify(HZ))}catch(e){}}
+function hzToggle(){
+  stTrack();HZ.on=!HZ.on;if(!HZ.on){ST.cd.gt=0;ST.cd.lap=1}
+  hzSave();wk();savT();sync();paint();hzRender();try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}
+}
+function hzRender(){
+  $$("#sup [data-hz]").forEach(function(b){var o=!!HZ[b.dataset.hz];b.classList.toggle("on",o);b.setAttribute("aria-checked",o)});
+  var v=HZ.gap;$("#hzgo").textContent=v<60?v+" sn":Math.floor(v/60)+" dk"+(v%60?" "+v%60+" sn":"");
+  $("#hzgr").classList.toggle("hz-dim",!HZ.on);
+  $$("#sup [data-hzs]").forEach(function(b){b.disabled=+b.dataset.hzs<0?v<=1:v>=600});
+}
 function go(){
   if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
   if(AC&&AC.resume)AC.resume();
+  if(T===ST.cd&&T.gt){T.gt=0;wk();savT();sync();paint();ctlPoke();return} /* aradayken duraklat: sıradaki tur beklemede kalır */
   stTrack();dsSave();
   if(T.run){T.acc+=Date.now()-T.t0;T.run=false}
   else{if(T.done){T.acc=0;T.done=false}T.t0=Date.now();T.run=true}
   wk();savT();sync();paint();ctlPoke();
 }
-function setCd(ms){ST.cd.cd=Math.max(6e4,Math.min(432e5,ms));savT();sync();paint()}
-$("#pre").innerHTML='<button class="chip" data-a="-5">−5 dk</button>'+[15,25,40,60,90].map(function(n){return'<button class="chip" data-p="'+n+'">'+n+' dk</button>'}).join("")+'<button class="chip" data-a="5">+5 dk</button>';
-$("#pre").addEventListener("click",function(e){var b=e.target.closest(".chip"),c=ST.cd;if(!b||c.run||c.acc)return;setCd(b.dataset.p?+b.dataset.p*6e4:c.cd+ +b.dataset.a*6e4)});
+function setCd(ms){ST.cd.lap=1;ST.cd.cd=Math.max(1e4,Math.min(432e5,ms));savT();sync();paint()}
+$("#pre").innerHTML='<button class="chip" data-a="-5">−5 dk</button>'+[15,25,40,60,90].map(function(n){return'<button class="chip" data-p="'+n+'">'+n+' dk</button>'}).join("")+'<button class="chip" data-x="1">Özel</button><button class="chip" data-a="5">+5 dk</button>';
+$("#pre").addEventListener("click",function(e){var b=e.target.closest(".chip"),c=ST.cd;if(!b||c.run||c.acc||c.gt)return;if(b.dataset.x){ctOpen();return}setCd(b.dataset.p?+b.dataset.p*6e4:c.cd+ +b.dataset.a*6e4)});
 /* Pomodoro: sonraki tura geç (odak -> mola, mola -> odak). Sayaç çalışıyorsa yeni turda da çalışmaya devam eder */
 function skip(){var p=ST.pm,r=p.run;pfin(p,true);if(r){p.t0=Date.now();p.run=true;wk();savT();sync();paint()}ctlPoke()}
-$("#tgo").onclick=go;$("#trs").onclick=reset;$("#tsk").onclick=skip;
+$("#tgo").onclick=go;$("#trs").onclick=reset;$("#tsk").onclick=skip;$("#hzb").onclick=hzToggle;
+/* Özel süre paneli */
+var CTV=0,CTH1=0,CTH2=0;
+function ctShow(){$("#ctmm").textContent=p2(Math.floor(CTV/60));$("#ctms").textContent=p2(CTV%60)}
+function ctOpen(){CTV=Math.round(ST.cd.cd/1000);ctShow();$("#ctm").classList.add("on")}
+function ctStop(){clearTimeout(CTH1);clearInterval(CTH2)}
+function ctClose(){ctStop();$("#ctm").classList.remove("on")}
+function ctStep(b){var m=Math.floor(CTV/60),sc=CTV%60,d=+b.dataset.d;if(b.dataset.ct==="m")m=Math.max(0,Math.min(720,m+d));else sc=(sc+d*5+60)%60;CTV=Math.min(43200,m*60+sc);ctShow()}
+$("#ctm").addEventListener("pointerdown",function(e){var b=e.target.closest("[data-ct]");if(!b)return;e.preventDefault();ctStop();ctStep(b);CTH1=setTimeout(function(){CTH2=setInterval(function(){ctStep(b)},90)},420)});
+$("#ctm").addEventListener("click",function(e){
+  var b=e.target.closest("[data-ct]");if(b){if(e.detail===0)ctStep(b);return}
+  if(e.target.closest("#ctk")){setCd(Math.max(10,CTV)*1000);ctClose()}
+  else if(e.target===this||e.target.closest("#ctx"))ctClose();
+});
+window.addEventListener("pointerup",ctStop);window.addEventListener("pointercancel",ctStop);
+window.addEventListener("keydown",function(e){if(!$("#ctm").classList.contains("on")||e.key==="Tab"||e.key==="Enter"||e.key===" ")return;e.stopImmediatePropagation();if(e.key==="Escape"){e.preventDefault();ctClose()}},true);
 /* ===== Hub > Dersler: ders ders süre. Ana kronometre kesilmez; çalıştığı her an aktif derse yazılır ===== */
 var DSD=null,DSV=null,DSC="";
 function dsData(){if(!DSD){try{DSD=JSON.parse(localStorage.getItem("dd-lstudy"))}catch(e){}if(!DSD||!DSD.d)DSD={sel:"",d:{},log:[]}}return DSD}
@@ -7832,18 +7906,21 @@ function pcl(x){var o={},k,v;for(k in PDF){v=x?Math.round(+x[k]):NaN;o[k]=isNaN(
 function pdur(){return[PS.f*6e4,PS.s*6e4,PS.l*6e4]}
 (function(){
   var R=[["f","Pomodoro süresi","Odaklanma turu"],["s","Mola süresi","Kısa mola"],["l","Uzun mola","Süre"]];
-  $("#pml").innerHTML=R.map(function(r){return'<div class="pm-row"><div><b>'+r[1]+'</b><small>'+r[2]+'</small></div><div class="pm-stp"><button data-pk="'+r[0]+'" data-d="-1" aria-label="'+r[1]+' azalt">−</button><output data-pv="'+r[0]+'"></output><button data-pk="'+r[0]+'" data-d="1" aria-label="'+r[1]+' artır">+</button></div></div>'}).join("")+'<div class="pm-row pm-cr"><div><b>Uzun mola sıklığı</b><small id="pmrs"></small></div><div class="pm-pick" id="pmr">'+[2,3,4,5,6,7,8].map(function(n){return'<button class="chip" data-pr="'+n+'" aria-label="Her '+n+' odak turunda bir">'+n+'</button>'}).join("")+'</div></div>';
+  $("#pml").innerHTML=R.map(function(r){return(r[0]==="l"?'<div class="pm-row pm-lo"><div><b>Uzun mola kullan</b><small>Kapalıyken yalnızca kısa molalar verilir</small></div><button class="tg" data-lo role="switch" aria-label="Uzun mola kullan"><i></i></button></div>':'')+'<div class="pm-row'+(r[0]==="l"?' pm-lg':'')+'"><div><b>'+r[1]+'</b><small>'+r[2]+'</small></div><div class="pm-stp"><button data-pk="'+r[0]+'" data-d="-1" aria-label="'+r[1]+' azalt">−</button><output data-pv="'+r[0]+'"></output><button data-pk="'+r[0]+'" data-d="1" aria-label="'+r[1]+' artır">+</button></div></div>'}).join("")+'<div class="pm-row pm-cr pm-lg"><div><b>Uzun mola sıklığı</b><small id="pmrs"></small></div><div class="pm-pick" id="pmr">'+[2,3,4,5,6,7,8].map(function(n){return'<button class="chip" data-pr="'+n+'" aria-label="Her '+n+' odak turunda bir">'+n+'</button>'}).join("")+'</div></div>';
 })();
 /* Süre ayarları sayfası: sesler, Pomodoro ve kronometre ayarları tek sayfada; her değişiklik anında uygulanır ve kaydedilir */
 function pRender(){
   $$("#sup [data-pv]").forEach(function(o){var k=o.dataset.pv;o.textContent=PS[k]+" "+PL[k][2]});
   $$("#sup [data-pr]").forEach(function(b){var o=+b.dataset.pr===PS.r;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
   $("#pmrs").textContent="Her "+PS.r+" odak turundan sonra";
+  $$("#sup [data-lo]").forEach(function(b){b.classList.toggle("on",!!PS.u);b.setAttribute("aria-checked",!!PS.u)});
+  $$("#sup .pm-lg").forEach(function(r){r.classList.toggle("hz-dim",!PS.u)});
   $$("#sup [data-pk]").forEach(function(b){var k=b.dataset.pk;b.disabled=+b.dataset.d<0?PS[k]<=PL[k][0]:PS[k]>=PL[k][1]});
 }
 function pApply(n){
   var p=ST.pm,old=PD[p.ph];
   PS=pcl(n);PD=pdur();
+  if(!PS.u&&p.ph===2){p.ph=1;p.run=false;p.acc=0;p.done=false;old=PD[1]}
   if(PD[p.ph]!==old){p.run=false;p.acc=0;p.done=false}
   p.cd=PD[p.ph];
   wk();savT();sync();paint();pRender();
@@ -7857,7 +7934,7 @@ function pStop(){clearTimeout(PH1);clearInterval(PH2)}
 function sRender(){$$("#sup [data-sk]").forEach(function(b){var o=!!SS[b.dataset.sk];b.classList.toggle("on",o);b.setAttribute("aria-checked",o)})}
 function sApply(){sRender();savT();paint()}
 function suOpen(){
-  mnSet(false);snR();pRender();sRender();
+  mnSet(false);snR();pRender();sRender();hzRender();
   var g=$("#sup");$("#susc").scrollTop=0;var sbd=$("#subody");if(sbd)sbd.scrollTop=0;g.classList.add("on");g.setAttribute("aria-hidden","false");
 }
 function suClose(){
@@ -7880,6 +7957,19 @@ $("#sup").addEventListener("click",function(e){
   if(c){var n=pcl(PS);n.r=+c.dataset.pr;pApply(n);try{navigator.vibrate&&navigator.vibrate(3)}catch(x){}return}
   var b=e.target.closest("[data-pk]");if(b){if(e.detail===0)pStep(b);return}
   if(e.target.closest("#pdf")){pApply(pcl(PDF));return}
+  if(e.target.closest("[data-lo]")){var u=pcl(PS);u.u=PS.u?0:1;pApply(u);return}
+  var h=e.target.closest("[data-hz]");
+  if(h){if(h.dataset.hz==="on")hzToggle();else{HZ.sc=!HZ.sc;hzSave();sync();hzRender()}return}
+  var g=e.target.closest("[data-hzs]");if(g){if(e.detail===0)hzStep(g);return}
+});
+function hzStep(b){
+  var v=HZ.gap,d=+b.dataset.hzs,n=Math.max(1,Math.min(600,d>0?(v<60?v+1:v+15):(v<=60?v-1:v-15)));
+  if(n===v)return false;HZ.gap=n;hzSave();hzRender();return true;
+}
+$("#sup").addEventListener("pointerdown",function(e){
+  var b=e.target.closest("[data-hzs]");if(!b||b.disabled)return;
+  e.preventDefault();pStop();if(!hzStep(b))return;
+  PH1=setTimeout(function(){PH2=setInterval(function(){if(!hzStep(b))pStop()},90)},420);
 });
 /* Artı / eksi düğmesine basılı tutunca değer hızla değişir */
 $("#sup").addEventListener("pointerdown",function(e){
@@ -8200,6 +8290,7 @@ $("#fsb").onclick=function(){
   var app=$(".app"),els=[];
   [].forEach.call(document.querySelectorAll("#tswt .swt-page"),function(pg){[["clk",1],["ts",0],["fold",0]].forEach(function(c){var e=pg.querySelector("."+c[0]);if(e)els.push([e,c[1]])})});
   var tc=$(".tctl");if(tc)els.push([tc,0]);
+  els.push([$("#hzb"),0]);
   var r0=els.map(function(x){return x[0].getBoundingClientRect()});
   els.forEach(function(x){(x[0]._fz||[]).forEach(function(a){try{a.cancel()}catch(e){}});x[0]._fz=[]});
   clearTimeout(FZ);app.classList.add("fzx");
@@ -8710,18 +8801,18 @@ function lsRefresh(){
 window.PaceTimer={
   hold:function(on){STH=on?1:0;if(!on)tick()},
   read:function(){
-    var o={sw:pk(ST.sw),cd:pk(ST.cd),pm:pk(ST.pm),cfg:{pc:{f:PS.f,s:PS.s,l:PS.l,r:PS.r},sx:{c:!!SS.c,h:!!SS.h},goal:S.goal>=30&&S.goal<=960?Math.round(S.goal):0,vz:window.PaceVz?PaceVz.get():"classic"},study:S.study&&typeof S.study==="object"?S.study:{}};
-    o.cd.cd=ST.cd.cd;o.pm.ph=ST.pm.ph;o.pm.n=ST.pm.n;o.les=lesRead();o.lst=lsRead();
+    var o={sw:pk(ST.sw),cd:pk(ST.cd),pm:pk(ST.pm),cfg:{pc:{f:PS.f,s:PS.s,l:PS.l,r:PS.r,u:PS.u},sx:{c:!!SS.c,h:!!SS.h},goal:S.goal>=30&&S.goal<=960?Math.round(S.goal):0,vz:window.PaceVz?PaceVz.get():"classic"},study:S.study&&typeof S.study==="object"?S.study:{}};
+    o.cd.cd=ST.cd.cd;o.cd.lap=ST.cd.lap;o.cd.gt=ST.cd.gt;o.pm.ph=ST.pm.ph;o.pm.n=ST.pm.n;o.les=lesRead();o.lst=lsRead();
     ["sw","cd","pm"].forEach(function(m){if(!o[m].run)o[m].t0=0});
     return o;
   },
-  busy:function(){return!!(ST.sw.run||ST.cd.run||ST.pm.run)},
+  busy:function(){return!!(ST.sw.run||ST.cd.run||ST.cd.gt||ST.pm.run)},
   applyT:function(m,d,upto){
     var t=ST[m];if(!t)return;
     stTrack(upto);
     t.run=!!d.run;t.t0=t.run?Math.min(+d.t0||Date.now(),Date.now()):0;
     t.acc=d.acc>0&&d.acc<1e10?+d.acc:0;t.done=!!d.done;
-    if(m==="cd"&&d.cd>=6e4)t.cd=Math.min(+d.cd,432e5);
+    if(m==="cd"){if(d.cd>=1e4)t.cd=Math.min(+d.cd,432e5);t.lap=d.lap>0?d.lap|0:1;t.gt=d.gt>0?+d.gt:0}
     if(m==="pm"){if(d.ph>=0&&d.ph<3)t.ph=d.ph|0;if(d.n>=0&&d.n<1e6)t.n=d.n|0;t.cd=PD[t.ph]}
     SL=Date.now();
     if(ST.cd.run&&el(ST.cd)>=ST.cd.cd)finish(ST.cd,true);
