@@ -4943,7 +4943,7 @@ html.kmd:not(.sure) body>#dylp{display:none}
 </style>
 </head>
 
-<body>
+<body tabindex="-1" autofocus>
 <div id="pcauth" role="dialog" aria-modal="true" aria-labelledby="pch1">
   <div class="pcbg" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="pcgr" aria-hidden="true"></div>
@@ -10932,7 +10932,7 @@ try{setTimeout(function(){var b=window.ddSheetGuard();if(b.length)console.warn("
 window.ddLessons=function(){return vis().map(function(l){return{g:l.g,n:l.n,c:l.c,ct:l.ct}})};
 (function(){
   /* Sürüm değişince eski servis çalışanı ve önbellek temizlenir: güncel dosya her zaman yüklenir */
-  var BUILD="2026-12-22-devam";
+  var BUILD="2026-12-22-klavye";
   if(!("serviceWorker" in navigator)||location.protocol.indexOf("http")!==0)return;
   var last=null;try{last=localStorage.getItem("dd-build")}catch(e){}
   var reg=function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})};
@@ -21691,6 +21691,22 @@ var done=0;
 function end(){if(done)return;done=1;finish();if(window.tCenter)step(window.tCenter);finish();show();arm()}
 requestAnimationFrame(function(){requestAnimationFrame(end)});
 setTimeout(end,600);
+})();
+</script>
+<script>
+/* Yenilemeden sonra donanım klavyesi: dokunmayı beklemeden odağı sayfaya al */
+(function(){
+  function grab(){
+    var a=document.activeElement;
+    if(document.hidden||(a&&a!==document.body&&a!==document.documentElement))return;
+    try{window.focus();document.body.focus({preventScroll:true})}catch(e){}
+  }
+  function burst(){[0,150,500,1200,2500,4500].forEach(function(t){setTimeout(grab,t)})}
+  burst();
+  window.addEventListener("load",burst);
+  window.addEventListener("pageshow",burst);
+  window.addEventListener("focus",grab);
+  document.addEventListener("visibilitychange",burst);
 })();
 </script>
 </body>
