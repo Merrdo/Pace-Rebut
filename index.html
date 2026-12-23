@@ -21738,20 +21738,5 @@ requestAnimationFrame(function(){requestAnimationFrame(end)});
 setTimeout(end,600);
 })();
 </script>
-<script>
-/* Kısayoldan yeniden açılınca fiziksel klavye dokunmadan çalışsın: odağı sayfaya geri al */
-(function(){
-  function f(){
-    if(document.hidden)return;
-    var a=document.activeElement;
-    if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;
-    try{window.focus();if(a&&a!==document.body)a.blur();document.body.tabIndex=-1;document.body.style.outline="none";document.body.focus({preventScroll:true})}catch(e){}
-  }
-  function later(){[0,150,500].forEach(function(t){setTimeout(f,t)})}
-  ["visibilitychange","resume"].forEach(function(n){document.addEventListener(n,later)});
-  ["focus","pageshow"].forEach(function(n){window.addEventListener(n,later)});
-  if(window.launchQueue)window.launchQueue.setConsumer(later);
-})();
-</script>
 </body>
 </html>
