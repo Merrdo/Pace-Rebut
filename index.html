@@ -3217,8 +3217,6 @@ html.vz-ufuk #ufk{display:block;position:fixed;inset:0;z-index:-1;pointer-events
 html.vz-ufuk .app.ufk-on{isolation:isolate;--fg:#243b40;--dim:#546a6b}
 html.vz-ufuk .app.ufk-on #ufk{visibility:visible;opacity:1;transition-delay:0s}
 html[data-theme=dark].vz-ufuk .app.ufk-on{--fg:#eee7d3;--dim:#a3aea9}
-/* dev rakamların boyut/dolgu geçişi her karede yerleşim hesaplatıyordu */
-html.vz-ufuk #v-timer .clk,html.vz-ufuk #v-timer .tw,html.vz-ufuk #v-timer .swt-page{transition:none!important}
 html.vz-ufuk .clk,.vzuf b{font-family:Nunito,ui-rounded,"SF Pro Rounded",system-ui,sans-serif!important;font-weight:300!important}
 .uf{position:absolute;inset:0;overflow:hidden;contain:strict;--r:min(6.5vmin,48px);
  --s1:#b7cdc6;--s2:#dbe0cf;--s3:#efdfc0;--orb:#d9784a;--mark:#c4673d;--sea:#86a9a4;--w1:#76999a;--w2:#5f8589;--w3:#476e75;--carve:#c9d9cc;--land:#4a625c;--paper:#f3ead6;--lamp:#b9553a}
@@ -3235,7 +3233,8 @@ html[data-theme=dark] .uf .st,html[data-theme=dark] .uf .tw1{display:block}
 .uf .beam{left:calc(min(30vw,340px)*.2);bottom:calc(26% + min(30vw,340px)*.36);width:34vw;height:44px;margin-bottom:-22px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(242,205,130,.3),rgba(242,205,130,0));clip-path:polygon(0 46%,100% 0,100% 100%,0 54%);animation:ufbm 14s linear infinite;display:none}
 html[data-theme=dark] .uf .beam{display:block}
 .uf .wave{left:0;right:0;bottom:0;will-change:transform;animation:ufbob 7s ease-in-out infinite alternate}
-.uf .wave svg{display:block;width:200%;height:100%;will-change:transform;animation:ufwv linear infinite}
+.uf .wave .run{left:0;top:0;width:200%;height:100%;will-change:transform;animation:ufwv linear infinite}
+.uf .wave svg{display:block;width:100%;height:100%}
 .uf .rf{left:0;top:74%;width:0;height:20%;will-change:transform,opacity}
 .uf .rf i{height:3px;border-radius:3px;background:var(--orb);animation:ufrf 4s ease-in-out infinite alternate}
 @keyframes ufop{from{opacity:.1;transform:scale(.6)}}
@@ -8908,7 +8907,7 @@ window.PaceVz={get:vzGet,set:vzSet,has:function(v){return/^[\w-]{1,24}$/.test(v)
       c+="M"+cx+" "+cy+"q"+l/2+" -5 "+l+" 0q-"+l/2+" -2 -"+l+" 0z";
       x+=L;
     }
-    return '<div class="wave" style="height:'+h+'%;animation-delay:-'+seed%5+'s"><svg viewBox="0 0 2400 100" preserveAspectRatio="none" style="animation-duration:'+sec+'s"><path fill="'+color+'" d="'+d+'V100H0Z"/><path fill="var(--carve)" opacity="'+ink+'" d="'+c+'"/></svg></div>';
+    return '<div class="wave" style="height:'+h+'%;animation-delay:-'+seed%5+'s"><div class="run" style="animation-duration:'+sec+'s"><svg viewBox="0 0 2400 100" preserveAspectRatio="none"><path fill="'+color+'" d="'+d+'V100H0Z"/><path fill="var(--carve)" opacity="'+ink+'" d="'+c+'"/></svg></div></div>';
   }
   function build(el){
     var R=rnd(91),h='<div class="sky"></div><svg class="st" width="100%" height="55%">',i;
@@ -8927,32 +8926,18 @@ window.PaceVz={get:vzGet,set:vzSet,has:function(v){return/^[\w-]{1,24}$/.test(v)
       wave(11,30,9,22,"var(--w1)",46,.5)+
       wave(29,28,12,16,"var(--w2)",34,.4)+wave(47,30,15,10,"var(--w3)",26,.28);
     var u=document.createElement("div");u.className="uf";u.setAttribute("aria-hidden","true");u.innerHTML=h;el.appendChild(u);
-    return{u:u,orb:u.querySelector(".orb"),rf:u.querySelector(".rf"),k:""};
+    var o={u:u,orb:u.querySelector(".orb"),rf:u.querySelector(".rf"),k:"",w:0,h:0,r:0};
+    new ResizeObserver(function(){o.w=u.clientWidth;o.h=u.clientHeight;o.r=o.orb.firstChild.getBoundingClientRect().width/3.6;o.k=""}).observe(u);
+    return o;
   }
   var host=document.createElement("div");host.id="ufk";app.insertBefore(host,app.firstChild);
-  var main=build(host),mini=card?build(card):null,test=0,shown=.012,last=0,seen=0,box=null,wasFs=app.classList.contains("fs");
+  var main=build(host),mini=card?build(card):null,test=0,shown=.012,last=0,z=0;
   var btn=document.createElement("button");btn.id="ufkt";btn.type="button";btn.textContent="1 dk test";app.appendChild(btn);
   btn.onclick=function(e){e.stopPropagation();test=test?0:performance.now();if(!test)btn.textContent="1 dk test"};
-  function measure(){
-    var c=$('.clk[data-m="'+MODE+'"]'),b=$(".tctl");if(!c||!b)return null;
-    return{c:c,b:b,cr:c.getBoundingClientRect(),br:b.getBoundingClientRect()};
-  }
-  function glide(el,a,b,scale){
-    if(!el.animate||!b.width||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-    var k=scale?a.width/b.width:1,x=a.left+a.width/2-b.left-b.width/2,y=a.top+a.height/2-b.top-b.height/2;
-    el.animate([{translate:x+"px "+y+"px",scale:String(k)},{translate:"0px 0px",scale:"1"}],{duration:800,easing:"cubic-bezier(.22,1,.36,1)"});
-  }
-  new MutationObserver(function(){
-    var fs=app.classList.contains("fs");if(fs===wasFs)return;wasFs=fs;
-    var old=box;if(!old||!app.classList.contains("ufk-on"))return;
-    var now=measure();if(!now||now.c!==old.c)return;
-    glide(now.c,old.cr,now.cr,true);glide(now.b,old.br,now.br,false);
-    box=now;seen=performance.now();
-  }).observe(app,{attributes:true,attributeFilter:["class"]});
   /* yol iki uçta da denizin altında biter: döngü başa dönerken görünmez. Tepede rakamların üstünden geçer */
   function place(o,p){
-    var w=o.u.clientWidth,h=o.u.clientHeight;if(!w)return;
-    var r=o.orb.firstChild.getBoundingClientRect().width/3.6,base=h*.74+r*2.1,up=Math.pow(Math.max(0,Math.sin(Math.PI*p)),.6);
+    var w=o.w,h=o.h;if(!w)return;
+    var r=o.r,base=h*.74+r*2.1,up=Math.pow(Math.max(0,Math.sin(Math.PI*p)),.6);
     var x=(w*(.5-.42*Math.cos(Math.PI*p))).toFixed(1),y=(base-(base-h*.15)*up).toFixed(1),k=x+","+y;
     if(k===o.k)return;o.k=k;
     o.orb.style.transform="translate3d("+x+"px,"+y+"px,0)";
@@ -8963,7 +8948,6 @@ window.PaceVz={get:vzGet,set:vzSet,has:function(v){return/^[\w-]{1,24}$/.test(v)
     var dt=Math.min(.05,(now-last)/1000);last=now;
     var on=document.documentElement.classList.contains("vz-ufuk")&&$("#v-timer").classList.contains("on");
     if(on!==app.classList.contains("ufk-on")){app.classList.toggle("ufk-on",on)}
-    if(on&&now-seen>250){seen=now;box=measure()}
     if(mini&&$("#vzp").classList.contains("on"))place(mini,.16);
     if(!on)return;
     if(test){
