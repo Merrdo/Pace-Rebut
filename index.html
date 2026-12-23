@@ -3213,9 +3213,9 @@ try{["500","700","800"].forEach(function(w){document.fonts.load(w+" 16px \"Baloo
 <style id="ufk-css">
 /* ===== Süre görünümü: Ufuk (ahşap baskı) ===== */
 #ufk,#ufkt{display:none}
-html.vz-ufuk #ufk{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;visibility:hidden}
+html.vz-ufuk #ufk{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s .45s}
 html.vz-ufuk .app.ufk-on{isolation:isolate;--fg:#243b40;--dim:#546a6b}
-html.vz-ufuk .app.ufk-on #ufk{visibility:visible}
+html.vz-ufuk .app.ufk-on #ufk{visibility:visible;opacity:1;transition-delay:0s}
 html[data-theme=dark].vz-ufuk .app.ufk-on{--fg:#eee7d3;--dim:#a3aea9}
 /* dev rakamların boyut/dolgu geçişi her karede yerleşim hesaplatıyordu */
 html.vz-ufuk #v-timer .clk,html.vz-ufuk #v-timer .tw,html.vz-ufuk #v-timer .swt-page{transition:none!important}
@@ -3236,22 +3236,17 @@ html[data-theme=dark] .uf .st,html[data-theme=dark] .uf .tw1{display:block}
 html[data-theme=dark] .uf .beam{display:block}
 .uf .wave{left:0;right:0;bottom:0;will-change:transform;animation:ufbob 7s ease-in-out infinite alternate}
 .uf .wave svg{display:block;width:200%;height:100%;will-change:transform;animation:ufwv linear infinite}
-.uf .boat{left:0;width:64px;bottom:15.5%;animation:ufsail 240s linear infinite;animation-delay:-168s;will-change:transform}
-.uf .boat svg{display:block;width:100%;transform-origin:50% 90%;animation:ufrock 5.5s ease-in-out infinite alternate;will-change:transform}
 .uf .rf{left:0;top:74%;width:0;height:20%;will-change:transform,opacity}
 .uf .rf i{height:3px;border-radius:3px;background:var(--orb);animation:ufrf 4s ease-in-out infinite alternate}
-.uf.hold *{animation-play-state:paused!important}
 @keyframes ufop{from{opacity:.1;transform:scale(.6)}}
 @keyframes ufbob{to{transform:translate3d(0,5px,0)}}
 @keyframes ufwv{to{transform:translate3d(-50%,0,0)}}
-@keyframes ufsail{from{transform:translate3d(-80px,0,0)}to{transform:translate3d(105vw,0,0)}}
-@keyframes ufrock{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes ufrf{from{transform:translateX(-7px) scaleX(.7)}to{transform:translateX(7px) scaleX(1)}}
 @keyframes ufbm{0%{transform:scaleX(1)}25%{transform:scaleX(.04)}50%{transform:scaleX(-1)}75%{transform:scaleX(-.04)}100%{transform:scaleX(1)}}
 html.vz-ufuk #ufkt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:8;border:0;border-radius:20px;padding:9px 16px;font:600 13px Inter,system-ui,sans-serif;color:#eee7d3;background:rgba(9,18,26,.6)}
 html.vz-ufuk.kmd.sure #ufkt,html.vz-ufuk .app.fs #ufkt{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
 html.vz-ufuk .app.ufk-on #ufkt{display:block}
-.vzuf{position:relative;overflow:hidden}.vzuf>div{position:absolute;inset:0}.vzuf .uf{--r:13px}.vzuf .land{min-width:0;width:30%}.vzuf .boat{width:30px}.vzuf .beam{display:none!important}
+.vzuf{position:relative;overflow:hidden}.vzuf>div{position:absolute;inset:0}.vzuf .uf{--r:13px}.vzuf .land{min-width:0;width:30%}.vzuf .beam{display:none!important}
 .vzuf b{position:absolute;left:0;right:0;top:24%;text-align:center;font-size:42px;color:#243b40}
 html[data-theme=dark] .vzuf b{color:#eee7d3}
 @media (prefers-reduced-motion:reduce){.uf *{animation:none!important}}
@@ -8930,18 +8925,30 @@ window.PaceVz={get:vzGet,set:vzSet,has:function(v){return/^[\w-]{1,24}$/.test(v)
       '<path fill="var(--paper)" d="M58 97l5-49h15l5 49Z"/><path fill="var(--lamp)" d="M61 67h19l1 11H60Z"/><path fill="var(--land)" d="M59 48h23v-4H59zM60 33l10.500-12L81 33Z"/><path fill="var(--lamp)" d="M64 33h13v11H64Z"/>'+
       '<path fill="var(--land)" d="M104 108V88l17-14 17 14v24ZM24 101l9-31 10 27ZM146 126l8-28 9 31Z"/><path fill="var(--lamp)" d="M114 92h7v9h-7zM127 92h6v9h-6z"/></svg>'+
       wave(11,30,9,22,"var(--w1)",46,.5)+
-      '<div class="boat"><svg viewBox="0 0 64 56"><path fill="var(--paper)" d="M31 3Q52 21 53 41H31ZM28 12Q16 26 12 41h16Z"/><path fill="var(--land)" d="M29 2h2v43h-2zM5 44h54q-7 11-17 11H18Q9 53 5 44Z"/><circle cx="55" cy="40" r="2.5" fill="var(--lamp)"/></svg></div>'+
       wave(29,28,12,16,"var(--w2)",34,.4)+wave(47,30,15,10,"var(--w3)",26,.28);
     var u=document.createElement("div");u.className="uf";u.setAttribute("aria-hidden","true");u.innerHTML=h;el.appendChild(u);
     return{u:u,orb:u.querySelector(".orb"),rf:u.querySelector(".rf"),k:""};
   }
   var host=document.createElement("div");host.id="ufk";app.insertBefore(host,app.firstChild);
-  var main=build(host),mini=card?build(card):null,test=0,shown=.012,last=0,held=0,wasFs=false;
+  var main=build(host),mini=card?build(card):null,test=0,shown=.012,last=0,seen=0,box=null,wasFs=app.classList.contains("fs");
   var btn=document.createElement("button");btn.id="ufkt";btn.type="button";btn.textContent="1 dk test";app.appendChild(btn);
   btn.onclick=function(e){e.stopPropagation();test=test?0:performance.now();if(!test)btn.textContent="1 dk test"};
-  /* geçiş sürerken sahne bekler, işlemci ve ekran kartı geçişe kalır */
-  function hold(){main.u.classList.add("hold");clearTimeout(held);held=setTimeout(function(){main.u.classList.remove("hold")},700)}
-  app.addEventListener("pointerdown",function(e){if(e.target!==btn)hold()},{passive:true});
+  function measure(){
+    var c=$('.clk[data-m="'+MODE+'"]'),b=$(".tctl");if(!c||!b)return null;
+    return{c:c,b:b,cr:c.getBoundingClientRect(),br:b.getBoundingClientRect()};
+  }
+  function glide(el,a,b,scale){
+    if(!el.animate||!b.width||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    var k=scale?a.width/b.width:1,x=a.left+a.width/2-b.left-b.width/2,y=a.top+a.height/2-b.top-b.height/2;
+    el.animate([{translate:x+"px "+y+"px",scale:String(k)},{translate:"0px 0px",scale:"1"}],{duration:800,easing:"cubic-bezier(.22,1,.36,1)"});
+  }
+  new MutationObserver(function(){
+    var fs=app.classList.contains("fs");if(fs===wasFs)return;wasFs=fs;
+    var old=box;if(!old||!app.classList.contains("ufk-on"))return;
+    var now=measure();if(!now||now.c!==old.c)return;
+    glide(now.c,old.cr,now.cr,true);glide(now.b,old.br,now.br,false);
+    box=now;seen=performance.now();
+  }).observe(app,{attributes:true,attributeFilter:["class"]});
   /* yol iki uçta da denizin altında biter: döngü başa dönerken görünmez. Tepede rakamların üstünden geçer */
   function place(o,p){
     var w=o.u.clientWidth,h=o.u.clientHeight;if(!w)return;
@@ -8954,9 +8961,9 @@ window.PaceVz={get:vzGet,set:vzSet,has:function(v){return/^[\w-]{1,24}$/.test(v)
   function frame(now){
     requestAnimationFrame(frame);
     var dt=Math.min(.05,(now-last)/1000);last=now;
-    var on=document.documentElement.classList.contains("vz-ufuk")&&$("#v-timer").classList.contains("on"),fs=app.classList.contains("fs");
-    if(on!==app.classList.contains("ufk-on")){app.classList.toggle("ufk-on",on);hold()}
-    if(fs!==wasFs){wasFs=fs;hold()}
+    var on=document.documentElement.classList.contains("vz-ufuk")&&$("#v-timer").classList.contains("on");
+    if(on!==app.classList.contains("ufk-on")){app.classList.toggle("ufk-on",on)}
+    if(on&&now-seen>250){seen=now;box=measure()}
     if(mini&&$("#vzp").classList.contains("on"))place(mini,.16);
     if(!on)return;
     if(test){
