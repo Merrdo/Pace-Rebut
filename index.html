@@ -9109,7 +9109,19 @@ void main(){
   }
   var orbX=.5,orbA=0,box=null,soft=0,boxAt=0,side=1800,test=null,last=0,sum=0,cnt=0,cardAt=0;
   var btn=document.createElement("button");btn.id="ufkt";btn.type="button";btn.textContent="Günü hızlı izle";app.appendChild(btn);
-  btn.onclick=function(e){e.stopPropagation();var d=new Date();test=test?null:{t:performance.now(),from:d.getHours()+d.getMinutes()/60};if(!test)btn.textContent="Günü hızlı izle"};
+  /* test: dokun = başlat / durdur / devam, basılı tut = sıfırla (gerçek saat). test.t===null: duraklatıldı */
+  var hold=0,held=false;
+  function unhold(){clearTimeout(hold);btn.style.scale=""}
+  btn.style.cssText="user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:scale .6s ease";
+  btn.addEventListener("pointerdown",function(){unhold();held=false;if(!test)return;btn.style.scale=".92";
+    hold=setTimeout(function(){held=true;test=null;btn.textContent="Günü hızlı izle";btn.style.scale="";try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}},600)});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(n){btn.addEventListener(n,unhold)});
+  btn.addEventListener("contextmenu",function(e){e.preventDefault()});
+  btn.onclick=function(e){e.stopPropagation();if(held){held=false;return}
+    var now=performance.now(),d=new Date();
+    if(!test)test={t:now,from:d.getHours()+d.getMinutes()/60};
+    else if(test.t===null)test.t=now;
+    else{test.from=(test.from+(now-test.t)/2500)%24;test.t=null}};
   function frame(now){
     requestAnimationFrame(frame);
     var dt=now-last;last=now;
@@ -9117,7 +9129,7 @@ void main(){
     if(on!==app.classList.contains("ufk-on"))app.classList.toggle("ufk-on",on);
     if(!on&&!pick)return;
     var d=new Date(),hr=d.getHours()+d.getMinutes()/60+(d.getSeconds()+d.getMilliseconds()/1000)/3600;
-    if(test){hr=(test.from+(now-test.t)/2500)%24;var mm=Math.floor(hr*6)*10,l="Test "+p2(Math.floor(mm/60))+":"+p2(mm%60)+"  (durdur)";if(btn.textContent!==l)btn.textContent=l}
+    if(test){hr=test.t===null?test.from:(test.from+Math.max(0,now-test.t)/2500)%24;var mm=Math.floor(hr*6)*10,l="Test "+p2(Math.floor(mm/60))+":"+p2(mm%60)+(test.t===null?"  (devam)":"  (durdur)");if(btn.textContent!==l)btn.textContent=l}
     if(pick&&card&&now-cardAt>500&&card.clientWidth){
       cardAt=now;var cw=card.clientWidth*2,ch=card.clientHeight*2;card.width=cw;card.height=ch;
       render(cw,ch,hr,now/1000);var cg=card.getContext("2d");cg.drawImage(cv,0,0);scene(cg,cw,ch,0);if(mood_n>.4)scene(cg,cw,ch,1);
