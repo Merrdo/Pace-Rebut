@@ -6024,7 +6024,7 @@ var D=[
 ["AYT","Fizik","Vektörler|Bağıl Hareket|Newton'un Hareket Yasaları|Atışlar|İş, Güç, Enerji|İtme ve Momentum|Tork ve Denge|Basit Makineler|Elektriksel Kuvvet ve Alan|Elektriksel Potansiyel|Sığa|Manyetizma|Elektromanyetik İndüksiyon|Alternatif Akım ve Transformatörler|Çembersel Hareket|Dönme ve Öteleme|Kütle Çekim|Basit Harmonik Hareket|Dalga Mekaniği|Modern Fizik"],
 ["AYT","Kimya","Modern Atom Teorisi|Gazlar|Sıvı Çözeltiler|Kimyasal Tepkimelerde Enerji|Tepkime Hızı|Kimyasal Denge|Asit - Baz Dengesi|Çözünürlük Dengesi|Kimya ve Elektrik|Karbon Kimyasına Giriş|Organik Bileşikler|Enerji Kaynakları"],
 ["AYT","Biyoloji","Sinir Sistemi|Endokrin Sistem|Duyu Organları|Destek ve Hareket|Sindirim Sistemi|Dolaşım Sistemi|Solunum Sistemi|Boşaltım Sistemi|Üreme ve Gelişim|Komünite ve Popülasyon Ekolojisi|Genden Proteine|Fotosentez ve Kemosentez|Hücresel Solunum|Bitki Biyolojisi"]
-].map(function(r,i){return{id:i,g:r[0],n:r[1],t:r[2].split("|"),c:COL[r[1]][0],ct:COL[r[1]][1]}});
+].map(function(r,i){return{id:i,g:r[0],n:r[1],o:r[1],t:r[2].split("|"),c:COL[r[1]][0],ct:COL[r[1]][1]}});
 
 var S={done:{},date:"2027-06-19",sel:0};
 try{var raw=localStorage.getItem("dd-state");if(raw)Object.assign(S,JSON.parse(raw))}catch(e){}
@@ -6076,12 +6076,13 @@ function kbSave(){try{localStorage.setItem("dd-kb",JSON.stringify(KB))}catch(e){
 function kbGet(id){return Object.prototype.hasOwnProperty.call(KB.map,id)?KB.map[id]:KDEF[id]}
 function kbPut(id,key){if(key===KDEF[id])delete KB.map[id];else KB.map[id]=key}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
-if(!Array.isArray(S.extra))S.extra=[];if(!Array.isArray(S.order))S.order=[];if(!S.col||typeof S.col!=="object")S.col={};if(!S.gone||typeof S.gone!=="object")S.gone={};
+if(!Array.isArray(S.extra))S.extra=[];if(!Array.isArray(S.order))S.order=[];if(!S.col||typeof S.col!=="object")S.col={};if(!S.ren||typeof S.ren!=="object")S.ren={};if(!S.gone||typeof S.gone!=="object")S.gone={};
 function addL(e){var id=D.length;D.push({id:id,g:e.g,n:e.n,t:e.t,c:e.c,ct:e.ct,x:1});return id}
 S.extra=S.extra.filter(function(e){return e&&(e.g==="TYT"||e.g==="AYT")&&typeof e.n==="string"&&Array.isArray(e.t)&&typeof e.c==="string"&&typeof e.ct==="string"});
 S.extra.forEach(function(e){if(e.c==="#ffe066"){e.c="#ffd84a";e.ct="#b88700"}});
 S.extra.forEach(addL);
 D.forEach(function(s){var k=S.col[s.id];if(k&&typeof k[0]==="string"&&typeof k[1]==="string"){if(k[0]==="#ffe066"){k=S.col[s.id]=["#ffd84a","#b88700"]}s.c=k[0];s.ct=k[1]}});
+Object.keys(S.ren).forEach(function(k){var x=D[+k];if(x&&!x.x&&typeof S.ren[k]==="string"&&S.ren[k])x.n=S.ren[k]});
 function vis(){var out=[];["TYT","AYT"].forEach(function(g){var ids=D.filter(function(s){return s.g===g&&!S.gone[s.id]}).map(function(s){return s.id}),o=S.order.filter(function(i,n){return ids.indexOf(i)>-1&&S.order.indexOf(i)===n});ids.forEach(function(i){if(o.indexOf(i)<0)o.push(i)});o.forEach(function(i){out.push(D[i])})});return out}
 function norm(){S.order=vis().map(function(s){return s.id})}
 function cur(){if(!D[S.sel]||S.gone[S.sel])S.sel=vis()[0].id;return D[S.sel]}
@@ -6514,7 +6515,7 @@ function drag(e,g,w){
 }
 
 /* Ders düzeni: okuma / uzak değişikliği uygulama / telefon sayfası için küçük API. Bulut eşitleme ("les" anahtarı) bunu kullanır. */
-function lesRead(){return JSON.parse(JSON.stringify({extra:S.extra.map(function(e){return{g:e.g,n:e.n,t:e.t,c:e.c,ct:e.ct}}),order:vis().map(function(x){return x.id}),col:S.col,gone:S.gone}))}
+function lesRead(){return JSON.parse(JSON.stringify({extra:S.extra.map(function(e){return{g:e.g,n:e.n,t:e.t,c:e.c,ct:e.ct}}),order:vis().map(function(x){return x.id}),col:S.col,gone:S.gone,ren:S.ren}))}
 function lesApply(d){
   if(!d||typeof d!=="object")return;
   var base=0;while(base<D.length&&!D[base].x)base++;
@@ -6522,13 +6523,16 @@ function lesApply(d){
   S.extra=(Array.isArray(d.extra)?d.extra:[]).filter(function(e){return e&&(e.g==="TYT"||e.g==="AYT")&&typeof e.n==="string"&&Array.isArray(e.t)&&typeof e.c==="string"&&typeof e.ct==="string"}).slice(0,60).map(function(e){return{g:e.g,n:e.n,t:e.t.map(String),c:e.c,ct:e.ct}});
   S.extra.forEach(function(e){if(e.c==="#ffe066"){e.c="#ffd84a";e.ct="#b88700"}});
   S.extra.forEach(addL);
-  D.forEach(function(x){if(!x.x&&COL[x.n]){x.c=COL[x.n][0];x.ct=COL[x.n][1]}});
+  D.forEach(function(x){if(!x.x&&x.o)x.n=x.o;if(!x.x&&COL[x.o||x.n]){x.c=COL[x.o||x.n][0];x.ct=COL[x.o||x.n][1]}});
   var col={};
   if(d.col&&typeof d.col==="object")Object.keys(d.col).forEach(function(k){var v=d.col[k];if(D[+k]&&v&&typeof v[0]==="string"&&typeof v[1]==="string")col[k]=[v[0],v[1]]});
   S.col=col;D.forEach(function(x){var k=col[x.id];if(k){x.c=k[0];x.ct=k[1]}});
   var gone={};
   if(d.gone&&typeof d.gone==="object")Object.keys(d.gone).forEach(function(k){if(D[+k]&&d.gone[k])gone[k]=1});
   S.gone=gone;
+  var ren={};
+  if(d.ren&&typeof d.ren==="object")Object.keys(d.ren).forEach(function(k){var v=d.ren[k];if(D[+k]&&!D[+k].x&&typeof v==="string"&&v.trim()){ren[k]=v.trim().slice(0,24);D[+k].n=ren[k]}});
+  S.ren=ren;
   S.order=(Array.isArray(d.order)?d.order:[]).filter(function(i){return Number.isInteger(i)&&D[i]});
   norm();cur();save();
   refresh();if($("#sheet").classList.contains("on"))buildSheet();
@@ -6540,6 +6544,10 @@ window.PaceLessons={
   color:function(id,k){var x=D[id],q=PAL[k];if(!x||!q)return;x.c=q[0];x.ct=q[1];S.col[x.id]=q;save();refresh()},
   order:function(ids){S.order=ids.filter(function(i){return D[i]&&!S.gone[i]});norm();save();refresh()},
   add:function(g,n,t,k){var q=PAL[k]||PAL[0],e={g:g==="AYT"?"AYT":"TYT",n:String(n).slice(0,24),t:(t||[]).slice(0,80),c:q[0],ct:q[1]};S.extra.push(e);var id=addL(e);norm();save();refresh();return id},
+  rename:function(id,n){var x=D[id];n=String(n==null?"":n).replace(/\s+/g," ").trim().slice(0,24);if(!x||!n||S.gone[id])return false;
+    if(x.x){var b=0;while(b<D.length&&!D[b].x)b++;var e=S.extra[id-b];if(!e)return false;e.n=n}
+    else{if(n===x.o)delete S.ren[id];else S.ren[id]=n}
+    x.n=n;save();refresh();return true},
   remove:function(id){if(!D[id])return;S.gone[id]=1;for(var q in S.done)if(q.indexOf(id+"_")===0)delete S.done[q];norm();save();refresh()}
 };
 
@@ -7099,7 +7107,7 @@ setInterval(function(){if(DSP.classList.contains("on")&&dsRun()&&DSV===dsData().
 
 /* ===== Dersler > Ders ekle paneli =====
    Tabletlerde ortada yüzen kart, telefonda alttan çıkan sayfa. Canlı önizleme, TYT/AYT seçici, renk seçici ve isteğe bağlı konular. */
-var DAD=null,DADG="TYT",DADC=0,DADF=0;
+var DAD=null,DADG="TYT",DADC=0,DADF=0,DADE=null,DADCU=true,DADCO="";
 function dadQ(q){return DAD.querySelector(q)}
 function dadMk(){
   if(DAD)return DAD;
@@ -7125,14 +7133,14 @@ function dadMk(){
     if(b.classList.contains("dad-ok"))return dadSubmit();
     if(b.classList.contains("dad-more")){var o=!DAD.classList.contains("mo");DAD.classList.toggle("mo",o);b.setAttribute("aria-expanded",o);if(o)setTimeout(function(){var ta=dadQ("textarea");if(DAD.classList.contains("on")&&DAD.classList.contains("mo"))try{ta.focus({preventScroll:true})}catch(x){}},320);return}
     if(b.dataset.g){DADG=b.dataset.g;dadSync();return}
-    if(b.dataset.p){DADC=+b.dataset.p;dadSync();return}
+    if(b.dataset.p){DADC=+b.dataset.p;DADCU=true;dadSync();return}
   });
   inp.addEventListener("input",function(){dadErr("");dadSync()});
   return DAD;
 }
 function dadSync(){
   if(!DAD)return;
-  var pal=PaceLessons.pal,c=(pal[DADC]||pal[0])[0],n=dadQ("input").value.trim();
+  var pal=PaceLessons.pal,c=DADE&&!DADCU?DADCO:(pal[DADC]||pal[0])[0],n=dadQ("input").value.trim();
   var sh=dadQ(".dad-sh");sh.style.setProperty("--c",c);sh.style.setProperty("--ink",dsInk(c));
   var pv=dadQ(".dad-pv");pv.firstChild.textContent=n||"Ders adı";pv.classList.toggle("ph",!n);pv.lastChild.textContent=DADG;
   dadQ(".dad-f em").textContent=dadQ("input").value.length+"/24";
@@ -7150,6 +7158,8 @@ function dadErr(t){
 function dadOpen(){
   if(!window.PaceLessons)return;
   var first=!DAD;dadMk();
+  DADE=null;DADCU=true;DAD.classList.remove("ed");
+  dadQ("header h2").textContent="Yeni ders";dadQ("header p").textContent="Süre, Konular ve istatistiklerde görünür.";dadQ(".dad-sh").setAttribute("aria-label","Ders ekle");dadQ(".dad-ok").textContent="Ekle";
   var cur=dsFind(DSV),used={};
   PaceLessons.list().forEach(function(x){used[x.c]=1});
   DADG=cur&&cur.g==="AYT"?"AYT":"TYT";
@@ -7167,6 +7177,7 @@ function dadClose(fast){
   var a=document.activeElement;if(a&&DAD.contains(a))a.blur();
 }
 function dadSubmit(){
+  if(DADE)return dadSaveEdit();
   var inp=dadQ("input"),n=inp.value.replace(/\s+/g," ").trim();
   if(!n){dadErr("Ders adını yaz.");try{inp.focus({preventScroll:true})}catch(e){}return}
   var all=PaceLessons.list(),lc=function(t){return t.toLocaleLowerCase("tr")};
@@ -7187,6 +7198,64 @@ function dadSubmit(){
     }
   },230);
 }
+/* Dersi düzenle: aynı panel, ad + renk. Kategori (TYT/AYT) ve konular değişmez. */
+function dadEdit(k){
+  var x=dsFind(k);if(!x||!window.PaceLessons||dsRun())return;
+  if(DAD&&DAD.classList.contains("on"))return;
+  var first=!DAD,si;dadMk();
+  DADE=k;DADG=x.g;si=PaceLessons.sel(x.c);DADCU=si>-1;DADC=si>-1?si:0;DADCO=x.c;
+  DAD.classList.add("ed");DAD.classList.remove("mo");
+  dadQ("header h2").textContent="Dersi düzenle";dadQ("header p").textContent="Adını ve rengini değiştir.";
+  dadQ(".dad-sh").setAttribute("aria-label","Dersi düzenle");dadQ(".dad-ok").textContent="Kaydet";
+  dadQ("input").value=x.n;dadQ("textarea").value="";dadErr("");
+  dadSync();
+  DAD.inert=false;DAD.removeAttribute("aria-hidden");
+  if(first)void DAD.offsetWidth;
+  DAD.classList.add("on");
+  clearTimeout(DADF);DADF=setTimeout(function(){if(DAD.classList.contains("on"))try{var i=dadQ("input");i.focus({preventScroll:true});i.select()}catch(e){}},460);
+}
+/* Ders adı Süre kayıtlarında anahtar (TYT|Ad); ad değişince kayıtlar yeni anahtara taşınır */
+function dsRekey(a,b){
+  var L=dsData(),day,m;
+  for(day in L.d){m=L.d[day];if(m&&a in m){m[b]=(m[b]||0)+m[a];delete m[a]}}
+  (L.log||[]).forEach(function(q){if(q[0]===a)q[0]=b});
+  if(L.sel===a)L.sel=b;
+  [L.pl,L.hd].forEach(function(o){if(!o)return;for(day in o){if(Array.isArray(o[day]))o[day]=o[day].map(function(v){return v===a?b:v}).filter(function(v,i,r){return r.indexOf(v)===i})}});
+  dsSave();
+}
+/* Soru galerisindeki kayıtların ders adı da yeni ada taşınır (eski etiketler sayfa yenilenince güncellenir) */
+function dsRekeyQ(g,a,b){
+  try{
+    var r=indexedDB.open("dd-q",1);
+    r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains("q"))r.result.createObjectStore("q",{keyPath:"id"})};
+    r.onsuccess=function(){
+      var db=r.result,t,st,c;
+      try{t=db.transaction("q","readwrite");st=t.objectStore("q");c=st.openCursor()}catch(e){db.close();return}
+      c.onsuccess=function(){var u=c.result;if(!u)return;var v=u.value;if(v&&v.g===g&&v.ders===a){v.ders=b;delete v.sy;v.ua=Date.now();u.update(v)}u.continue()};
+      t.oncomplete=t.onerror=t.onabort=function(){db.close()};
+    };
+    r.onerror=function(){};
+  }catch(e){}
+}
+function dadSaveEdit(){
+  var inp=dadQ("input"),n=inp.value.replace(/\s+/g," ").trim(),k=DADE,x=k&&dsFind(k);
+  if(!x){dadClose();return}
+  if(!n){dadErr("Ders adını yaz.");try{inp.focus({preventScroll:true})}catch(e){}return}
+  var lc=function(t){return t.toLocaleLowerCase("tr")};
+  if(PaceLessons.list().some(function(y){return y.id!==x.id&&y.g===x.g&&lc(y.n)===lc(n)})){dadErr("Bu kategoride aynı isimde bir ders zaten var.");return}
+  var id=x.id,g=x.g,old=x.n,rn=n!==old,ci=DADC,cc=DADCU&&PaceLessons.pal[ci][0]!==x.c;
+  dadClose();
+  if(!rn&&!cc)return;
+  setTimeout(function(){
+    var nk=k;
+    if(rn&&PaceLessons.rename(id,n)){nk=dsKey(x);dsRekey(k,nk);dsRekeyQ(g,old,n);if(DSV===k)DSV=nk}
+    if(cc)PaceLessons.color(id,ci);
+    DSC="";dsChip();dsRight();dsLeft();
+    try{document.dispatchEvent(new CustomEvent("pace-lessons"))}catch(e){}
+    var t=[].filter.call(DSP.querySelectorAll(".dst"),function(b){return b.dataset.k===nk})[0];
+    if(t&&t.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)t.animate([{transform:"scale(.94)"},{transform:"scale(1.04)",offset:.55},{transform:"none"}],{duration:560,easing:"cubic-bezier(.22,1,.36,1)"});
+  },230);
+}
 /* ===== Dersler > derse basılı tutma menüsü (Süreyi sıfırla / Süre ekle / Sırala) + Süre ekle paneli =====
    Menü: karoya ~0,4 sn basılı tutunca (fare ile sağ tık) karonun yanında açılır. Karo seçilmez, tıklama yutulur.
    Sırala yalnızca dsSortStart tanımlıysa görünür (2. aşama). */
@@ -7199,7 +7268,7 @@ function dmnMk(){
   if(DMN)return DMN;
   DMN=document.createElement("div");DMN.id="dmn";DMN.inert=true;DMN.setAttribute("aria-hidden","true");
   DMN.innerHTML='<div class="dmn-bd"></div><div class="dmn-mn" role="menu" aria-label="Ders işlemleri" tabindex="-1">'+
-    '<div class="dmn-hd"><i></i><span><b></b><small></small></span></div>'+
+    '<div class="dmn-hd"><i></i><span><b></b><small></small></span><button type="button" class="dmn-ed" data-a="edit" aria-label="Dersi düzenle" title="Düzenle">'+dmnIc('<path d="M4 20l1-4.2L16.4 4.4a2.1 2.1 0 0 1 3 3L7.9 19z"/><path d="M14.4 6.4l3.2 3.2"/>')+'</button></div>'+
     '<div class="dmn-st"><div class="dmn-ls">'+
       '<button type="button" role="menuitem" data-a="reset" style="--i:0">'+dmnIcN('<path d="M3.6 12a8.4 8.4 0 1 0 2.5-6L3.8 8.3"/><path d="M3.6 3.8v4.6h4.6"/><path d="M12 7.8V12l3 1.9"/>')+dmnIc('<path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><path d="M3.5 4.5V9H8"/>')+"<span>Süreyi sıfırla</span></button>"+
       '<button type="button" role="menuitem" data-a="add" style="--i:1">'+dmnIcN('<path d="M9.6 2.8h4.8M12 2.8V6M18.3 7.2l1.5-1.5"/><circle cx="12" cy="13.6" r="7.6"/><path d="M12 10.6v6M9 13.6h6"/>')+dmnIc('<circle cx="10.5" cy="13.5" r="7"/><path d="M10.5 9.8v3.9l2.6 1.6"/><path d="M19 3.5v5M16.5 6h5"/>')+"<span>Süre ekle</span></button>"+
@@ -7225,6 +7294,7 @@ function dmnMk(){
     if(a==="no"){dmnMode(false);return}
     if(a==="yes"){var w=DMW;dmnClose();setTimeout(function(){if(w==="del")dsDeleteLesson(k);else dsResetLesson(k)},200);return}
     if(a==="add"){dmnClose();setTimeout(function(){dtmOpen(k)},140);return}
+    if(a==="edit"){dmnClose();setTimeout(function(){dadEdit(k)},140);return}
     if(a==="sort"&&typeof dsSortStart==="function"){dmnClose(1);setTimeout(function(){dsSortStart(k)},140)}
   });
   return DMN;
@@ -7286,7 +7356,7 @@ function dmnMode(cf){
   else try{mn.focus({preventScroll:true})}catch(e){}
 }
 function dmnTrap(e,root){
-  var its=[].filter.call(root.querySelectorAll("button"),function(b){return!b.hidden&&b.getAttribute("aria-disabled")!=="true"&&b.offsetParent!==null}),i=its.indexOf(document.activeElement),d=e.shiftKey?-1:1;
+  var its=[].filter.call(root.querySelectorAll("button"),function(b){return!b.hidden&&b.getAttribute("aria-disabled")!=="true"&&b.offsetParent!==null&&(root.classList.contains("dmn-cf")||!b.closest(".dmn-cf"))}),i=its.indexOf(document.activeElement),d=e.shiftKey?-1:1;
   if(!its.length)return;
   e.preventDefault();
   i=i<0?(d>0?0:its.length-1):(i+d+its.length)%its.length;
@@ -7299,7 +7369,7 @@ function dmnKey(e){
     var its=[].filter.call(DMN.querySelectorAll(cf?".dmn-cf button":".dmn-ls button"),function(b){return!b.hidden&&b.getAttribute("aria-disabled")!=="true"}),i=its.indexOf(document.activeElement);
     e.preventDefault();if(!its.length)return;
     i=i<0?(k==="ArrowDown"?0:its.length-1):(i+(k==="ArrowDown"?1:-1)+its.length)%its.length;its[i].focus({preventScroll:true})}
-  else if(k==="Tab")dmnTrap(e,DMN.querySelector(cf?".dmn-cf":".dmn-ls"));
+  else if(k==="Tab")dmnTrap(e,DMN.querySelector(cf?".dmn-cf":".dmn-mn"));
 }
 /* Basılı tutma algılama: parmak 9 px'den fazla kayarsa ya da kaydırma başlarsa iptal; menü açılınca ardından gelen tıklama yutulur */
 function dmnPrClr(){
@@ -21555,6 +21625,13 @@ html.kmd.sure #dsc::after{content:none}
 #dmn .dmn-hd span{min-width:0;display:flex;flex-direction:column;gap:3px}
 #dmn .dmn-hd b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;line-height:1.15;font-weight:800}
 #dmn .dmn-hd small{color:var(--dim);font-size:12.5px;font-weight:700}
+#dmn .dmn-hd{position:relative;padding-right:68px}
+#dmn .dmn-ed{position:absolute;top:13px;right:11px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--ink);-webkit-tap-highlight-color:transparent;transition:transform .3s var(--sp),opacity .2s,visibility 0s}
+#dmn .dmn-ed svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#dmn .dmn-ed:active{transform:scale(.88)}
+#dmn.on .dmn-ed{animation:dmnin .5s var(--ease) backwards;animation-delay:90ms}
+#dmn.cf .dmn-ed{opacity:0;visibility:hidden;pointer-events:none}
+#dad.ed .dad-seg,#dad.ed .dad-more,#dad.ed .dad-tp{display:none}
 #dmn .dmn-st{position:relative;transition:height .45s var(--ease)}
 #dmn .dmn-ls{display:flex;flex-direction:column;gap:2px;transition:opacity .28s var(--ease) .06s,transform .5s var(--ease) .06s,visibility 0s}
 #dmn.cf .dmn-ls{opacity:0;transform:translateY(-8px) scale(.98);visibility:hidden;pointer-events:none;transition:opacity .18s,transform .32s var(--ease),visibility 0s .18s}
