@@ -35,6 +35,8 @@ window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJI
   }
   var cur="light";try{if(localStorage.getItem("dd-theme")==="dark")cur="dark"}catch(e){}
   paint(cur==="dark");
+  /* Yenilenecek bir ekran durumu varsa (tablet) içerik, yerine oturana kadar gösterilmez; 4 sn'de her koşulda açılır */
+  try{var o=JSON.parse(localStorage.getItem("pace-resume-lg"));if(o&&Date.now()-o.t<72e5){h.classList.add("pr-wait");setTimeout(function(){h.classList.remove("pr-wait")},4000)}}catch(e){}
   window.DDTheme={
     get:function(){return h.getAttribute("data-theme")==="dark"?"dark":"light"},
     set:function(t){
@@ -54,6 +56,13 @@ window.PACE_SB={url:"https://msqoxykuttugmujvzvzk.supabase.co",key:"eyJhbGciOiJI
 function ph(){var s=Math.min(screen.width||9999,screen.height||9999),c=false;try{c=matchMedia("(pointer:coarse)").matches}catch(e){}return mq.matches||(s<600&&c)}
 H.classList.toggle("kmd",ph())})();
 </script>
+<style id="boot-theme-css">
+/* İlk boyama: asıl stiller dosyanın ilerisinde; o gelene kadar beyaz/krem görünmesin */
+html{background:#f4f2ee}
+html[data-theme=dark]{background:#000;color-scheme:dark}
+html[data-theme=dark] body{background:#000}
+html.pr-wait:not(.kmd) body{opacity:0}
+</style>
 <style id="kmd-gate-css">
 /* Açılış kapısı: dosyanın sonundaki stiller ve betikler yerleşene kadar telefon arayüzü gizli kalır, giriş animasyonları da bekler (stilsiz "Not/Kapat" paneli ve başlık kayması görünmez). */
 html.kmd:not(.kmr) #kmd{visibility:hidden!important}
@@ -4933,15 +4942,18 @@ html.kmd:not(.sure) body>#dylp{display:none}
 @media (prefers-reduced-motion:reduce){#dylp,#dylp *,#dylp *::before{transition:none!important;animation:none!important}}
 </style>
 <style>
-.pnr{padding:6px 0}.pnr+.pnr{border-top:1.5px solid var(--surf2)}
-.pnr .pm-row{border:0;padding:8px 0}
-.pnr-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px}
-.pnr-f>span{display:flex;flex-wrap:wrap;gap:8px}
+.pnsub{margin-top:14px}
+.pncd.pnsub .pnr{padding:14px 0}.pnr+.pnr{border-top:1.5px solid var(--surf2)}
+.pnr-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.pnr-h b{font-size:17px;font-weight:700}
+.pnr-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pnr.x .pnr-f{display:none}
-.pnex,.pnch{flex:none;border:0;border-radius:999px;padding:9px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;color:var(--fg);background:var(--surf2)}
-.pnex{margin-left:auto;background:transparent;box-shadow:inset 0 0 0 1.5px var(--surf2)}
+.pnr .pnsel,.pnch,.pnex{border:0;border-radius:999px!important;padding:8px 14px!important;font:600 14px Inter,system-ui,sans-serif!important;cursor:pointer;color:var(--fg);background:var(--surf2)}
 .pnch{opacity:.55}.pnch.on{opacity:1;background:var(--fg);color:var(--bg)}
-.pnex:disabled{opacity:.5}
+.pntry{margin:22px 4px 0}
+.pntry small{display:block;margin-bottom:10px;font-size:13px;font-weight:600;color:var(--dim)}
+.pntry div{display:flex;flex-wrap:wrap;gap:8px}
+.pnex{background:var(--surf)}.pnex:disabled{opacity:.5}
 </style>
 </head>
 
@@ -7862,7 +7874,7 @@ window.addEventListener("keydown",function(e){
   else if(!fm&&!DYL.querySelector(".dylm.on")&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();dylGo(DYLO+(e.key==="ArrowRight"?1:-1))}
   if(!fm)e.stopImmediatePropagation();
 },true);
-DYLB.onclick=dylOpen;
+DYLB.onclick=dylOpen;window.DYLOPEN=dylOpen;
 /* Sağa/sola kaydır: parmağı izler, yeterince kayınca gün değişir (sola = sonraki gün, sağa = önceki gün); uçlarda lastik gibi direnir */
 (function(){
   var vp=DYL.querySelector(".dylvp"),ll=DYL.querySelector(".dyll"),d=null;
@@ -10750,6 +10762,7 @@ $$(".db").forEach(function(b,n){b.onclick=function(){
   $$(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+b.dataset.v)});
   ap.classList.toggle("c1on",b.dataset.v==="cal");ap.classList.remove("c1dk");
   (function(q){q.inert=!q.classList.contains("on");q.setAttribute("aria-hidden",q.inert?"true":"false")})($("#v-questions"));
+  try{localStorage.setItem("ui-lastview",JSON.stringify({v:b.dataset.v,t:Date.now()}))}catch(e){}
 }});
 
 /* Klavye kısayolları: atamalar KA listesinde, kullanıcının değişiklikleri KB.map'te (Ayarlar > Klavye kısa yolları) */
@@ -10915,7 +10928,7 @@ try{setTimeout(function(){var b=window.ddSheetGuard();if(b.length)console.warn("
 window.ddLessons=function(){return vis().map(function(l){return{g:l.g,n:l.n,c:l.c,ct:l.ct}})};
 (function(){
   /* Sürüm değişince eski servis çalışanı ve önbellek temizlenir: güncel dosya her zaman yüklenir */
-  var BUILD="2026-12-05-push";
+  var BUILD="2026-12-22-devam";
   if(!("serviceWorker" in navigator)||location.protocol.indexOf("http")!==0)return;
   var last=null;try{last=localStorage.getItem("dd-build")}catch(e){}
   var reg=function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})};
@@ -15858,25 +15871,26 @@ function sendTest(n,kind){
     throw e})}
 function testPush(b,kind){
   if(!P.on||!perm()){paintStatus("Önce bildirimleri aç.","bad");b.scrollIntoView({block:"nearest"});return}
-  b.disabled=true;b.textContent="Gönderiliyor…";
-  sendTest(0,kind).then(function(){paintStatus("Test bildirimi gönderildi. Birkaç saniye içinde gelmeli.","ok")})
+  var label=b.textContent;b.disabled=true;b.textContent="Gönderiliyor…";
+  sendTest(0,kind).then(function(){paintStatus("Örnek gönderildi.","ok")})
     .catch(function(e){var st=subState();paintStatus("Test gönderilemedi: "+e.message+" ["+st+"]","bad");if(/not subscribed/.test(e.message))swHint().then(function(h){if(h)paintStatus("Test gönderilemedi, cihaz OneSignal'e abone değil ["+st+"]"+h,"bad")})})
-    .then(function(){b.disabled=false;b.textContent="Örnek gönder"})}
+    .then(function(){b.disabled=false;b.textContent=label})}
 /* Mobil sayfa ve tablet bolumu ayni kontrolleri paylasir; tablet ayarlari yeniden cizilince mount() tekrar baglar */
 function rows(){
   function p2(n){return(n<10?"0":"")+n}
   function sel(k,l,o){return'<select class="pnsel" data-pn-sel="'+k+'" aria-label="'+l+'">'+o.map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select>'}
   function hrs(a){return a.map(function(h){return[h,p2(h)+":00"]})}
-  function row(k,t,d,sw,ctl){return'<div class="pnr"'+(sw?' data-row="'+k+'"':'')+'><div class="pm-row"><div><b>'+t+'</b><small>'+d+'</small></div>'+
+  function row(k,t,sw,ctl){return'<div class="pnr"'+(sw?' data-row="'+k+'"':'')+'><div class="pnr-h"><b>'+t+'</b>'+
     (sw?'<button class="tg" type="button" role="switch" aria-checked="false" aria-label="'+t+'" data-pn="'+k+'"><i></i></button>':'')+
-    '</div><div class="pnr-f"><span>'+ctl+'</span><button type="button" class="pnex" data-pn-test="'+k+'">Örnek gönder</button></div></div>'}
+    '</div><div class="pnr-f">'+ctl+'</div></div>'}
   return'<div class="pncd pnsub">'+
-    row("ev","Etkinlikler","Takvimdeki saatli etkinlikler",1,sel("lead","Ne kadar önce",[[0,"Tam zamanında"],[5,"5 dk önce"],[10,"10 dk önce"],[15,"15 dk önce"],[30,"30 dk önce"],[60,"1 saat önce"]]))+
-    row("rem","Hatırlatıcılar","Tamamlanmazsa tekrar",0,sel("rm","Tekrar",[[0,"Tek sefer"],[1,"10 ve 30 dk sonra"],[2,"Sürekli"]]))+
-    row("hab","Alışkanlık ve görevler","Saati her birinde ayrı seçilir",0,"")+
-    row("bd","Doğum günleri","O günün sabahı",1,sel("bdh","Doğum günü saati",hrs([7,8,9,10,12,18]))+'<button type="button" class="pnch" role="switch" aria-checked="false" data-pn="bdb">1 gün önce de</button>')+
-    row("sum","Günlük özet","Günün etkinlik ve görevleri",1,sel("sumh","Özet saati",hrs([6,7,8,9,10])))+
-  '</div>'}
+    row("ev","Etkinlikler",1,sel("lead","Ne kadar önce",[[0,"Tam zamanında"],[5,"5 dk önce"],[10,"10 dk önce"],[15,"15 dk önce"],[30,"30 dk önce"],[60,"1 saat önce"]]))+
+    row("rem","Hatırlatıcı tekrarı",0,sel("rm","Tekrar",[[0,"Tekrar yok"],[1,"10 ve 30 dk sonra"],[2,"Sürekli"]]))+
+    row("bd","Doğum günleri",1,sel("bdh","Doğum günü saati",hrs([7,8,9,10,12,18]))+'<button type="button" class="pnch" role="switch" aria-checked="false" data-pn="bdb">1 gün önce de</button>')+
+    row("sum","Günlük özet",1,sel("sumh","Özet saati",hrs([6,7,8,9,10])))+
+  '</div><div class="pntry pnsub"><small>Örnek bildirim gönder</small><div>'+
+    [["ev","Etkinlik"],["rem","Hatırlatıcı"],["hab","Alışkanlık"],["bd","Doğum günü"],["sum","Özet"]].map(function(x){return'<button type="button" class="pnex" data-pn-test="'+x[0]+'">'+x[1]+'</button>'}).join("")+
+  '</div></div>'}
 function mount(){
   all("[data-pn-rows]").forEach(function(e){e.innerHTML=rows()});
   all("[data-pn]").forEach(function(b){var k=b.getAttribute("data-pn");b.onclick=function(){if(k==="on"){if(P.on)disable();else enable()}else toggle(k)}});
@@ -21319,6 +21333,45 @@ if(window.ResizeObserver){var r=new ResizeObserver(center);r.observe(v);v.queryS
 v.addEventListener("transitionend",function(e){if(e.propertyName!=="translate")center()});
 })();
 </script>
+<script>
+/* Süre ekranını yenilemeden sonra geri getirir: klavye uyku moduna girip bağlantısı kopunca sayfa yeniden yüklense de
+   Süre sayfası, tam ekran ve Dersler paneli kaldığı yerden açılır. Kronometrenin kendisi zaten kayıtlıdır (S.tm). */
+(function(){
+var H=document.documentElement,K="pace-resume",MAXAGE=2*36e5,live=0;
+function rd(){try{var o=JSON.parse(localStorage.getItem(K));return o&&Date.now()-o.t<MAXAGE?o:null}catch(e){return null}}
+function wr(){
+  if(!live)return;
+  var o={t:Date.now(),sure:H.classList.contains("sure")&&!H.classList.contains("surex")};
+  try{
+    if(o.sure){var a=document.querySelector(".app"),d=document.getElementById("dsp");o.fs=!!(a&&a.classList.contains("fs"));o.ds=!!(d&&d.classList.contains("on"));if(o.ds&&window.DSX)o.v=window.DSX.v()}
+    localStorage.setItem(K,JSON.stringify(o));
+  }catch(e){}
+}
+function arm(){
+  live=1;wr();
+  var mo=new MutationObserver(wr),a=document.querySelector(".app"),d=document.getElementById("dsp");
+  mo.observe(H,{attributes:true,attributeFilter:["class"]});
+  if(a)mo.observe(a,{attributes:true,attributeFilter:["class"]});
+  if(d)mo.observe(d,{attributes:true,attributeFilter:["class"]});
+  setInterval(wr,6e4);
+  document.addEventListener("visibilitychange",wr);window.addEventListener("pagehide",wr);
+}
+function restore(){
+  var o=rd(),b=document.getElementById("kmhs");
+  if(!o||!o.sure||!b||!H.classList.contains("kmd")||H.classList.contains("sure")){arm();return}
+  try{b.click()}catch(e){}
+  setTimeout(function(){
+    try{
+      var a=document.querySelector(".app"),f=document.getElementById("fsb");
+      if(o.fs&&a&&!a.classList.contains("fs")&&f)f.click();
+      if(o.ds&&window.DSX)window.DSX.resume(o.v);
+    }catch(e){}
+    setTimeout(arm,700);
+  },900);
+}
+if(document.readyState==="complete")setTimeout(restore,350);else window.addEventListener("load",function(){setTimeout(restore,350)});
+})();
+</script>
 <style id="ders-v2-css">
 /* =====================================================================
    Dersler v2: hazır panel, sade ders etiketi, "Ders ekle" paneli
@@ -21597,5 +21650,61 @@ html:not(.kmd) #dsc span.ls b{align-self:center;padding:1px 17px 0 8px}
 .tzcs svg,.wkcs svg,.gn-dot svg,#dad .dad-sw svg{opacity:0;transition:stroke-dashoffset .09s ease-in,opacity .08s linear}
 .tzcs.on svg,.wkcs.on svg,.tzo.on .gn-dot svg,#dad .dad-sw button[aria-checked=true] svg{opacity:1;transition:stroke-dashoffset .38s var(--ease) .06s,opacity .01s linear}
 </style>
+<script>
+/* Tarayıcı arka plandaki sekmeyi bellekten attığında ya da uygulama yeniden başlatıldığında, kaldığın sayfaya (12 saat içindeyse) geri dönülür */
+(function(){
+  var K="ui-lastview",MAX=432e5;
+  function stamp(){try{var j=JSON.parse(localStorage.getItem(K)||"null");if(j&&j.v){j.t=Date.now();localStorage.setItem(K,JSON.stringify(j))}}catch(e){}}
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stamp()});
+  window.addEventListener("pagehide",stamp);
+  try{
+    var j=JSON.parse(localStorage.getItem(K)||"null");
+    if(!j||!j.v||j.v==="topics"||!(Date.now()-j.t<MAX))return;
+    var b=document.querySelector('.db[data-v="'+j.v+'"]');
+    if(b&&!b.classList.contains("on")&&b.onclick){var ap=document.querySelector(".app");b.onclick();if(ap){ap.classList.remove("navx");clearTimeout(ap._nx)}}
+  }catch(e){}
+})();
+</script>
+<script>
+/* Büyük sayfa: yenilenince (klavye bağlanınca/kopunca) tam ekran ve açık paneller geri gelir. Sayfanın kendisini "ui-lastview" açar. */
+(function(){
+var H=document.documentElement,K="pace-resume-lg",MAX=2*36e5;
+function show(){H.classList.remove("pr-wait")}
+if(H.classList.contains("kmd")){show();return}
+function el(q){return document.querySelector(q)}
+function has(q,c){var e=el(q);return !!(e&&e.classList.contains(c))}
+function wr(){
+  var o={t:Date.now(),fs:has(".app","fs"),cf:has(".app","c1dk"),ds:has("#dsp","on"),dy:has("#dylp","on"),st:has("#stsheet","on")};
+  try{
+    if(o.ds&&window.DSX)o.v=window.DSX.v();
+    if(o.fs||o.cf||o.ds||o.dy||o.st)localStorage.setItem(K,JSON.stringify(o));else localStorage.removeItem(K);
+  }catch(e){}
+}
+function arm(){
+  wr();
+  var mo=new MutationObserver(wr);
+  [".app","#dsp","#dylp","#stsheet"].forEach(function(q){var e=el(q);if(e)mo.observe(e,{attributes:true,attributeFilter:["class"]})});
+  document.addEventListener("click",function(){setTimeout(wr,60)},true);
+  document.addEventListener("visibilitychange",wr);window.addEventListener("pagehide",wr);
+  setInterval(wr,6e4);
+}
+function finish(){try{document.getAnimations().forEach(function(a){var t=a.effect&&a.effect.getComputedTiming();if(t&&isFinite(t.endTime))a.finish()})}catch(e){}}
+var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!o||!(Date.now()-o.t<MAX)){show();arm();return}
+function step(f){try{f()}catch(e){}}
+var v=el(".view.on"),id=v?v.id:"";
+if(id==="v-timer"){
+  if(o.fs&&!has(".app","fs"))step(function(){el("#fsb").click()});
+  if(o.ds&&window.DSX)step(function(){window.DSX.resume(o.v)});
+  if(o.dy&&window.DYLOPEN)step(window.DYLOPEN);
+  if(o.st)step(function(){el("#stb").click()});
+}
+if(id==="v-cal"&&o.cf)el(".app").classList.add("c1dk");
+var done=0;
+function end(){if(done)return;done=1;finish();if(window.tCenter)step(window.tCenter);finish();show();arm()}
+requestAnimationFrame(function(){requestAnimationFrame(end)});
+setTimeout(end,600);
+})();
+</script>
 </body>
 </html>
