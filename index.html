@@ -8875,14 +8875,15 @@ float h(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
 /* sırtlar iki kenarda yükselir, ortası açık deniz: güneşin doğup battığı yer */
+float sm(vec2 p,vec2 c,float r){return smoothstep(r,r*.45,length(p-c));}
 float ridge(float x,float k){float e=smoothstep(.17-k*.07,.5,abs(x-.5));
  return HY+e*(mix(.075,.04,k)+mix(.09,.055,k)*fb(vec2(x*mix(6.,9.,k)+k*31.,k*5.)))-.002;}
 vec3 sky(vec2 p,float A){
  float y=clamp((p.y-HY)/(1.-HY),0.,1.);
  vec3 c=mix(S2,S1,smoothstep(0.,.34,y));c=mix(c,S0,smoothstep(.22,1.,y));
  vec2 d=(p-O)*vec2(A,1.);float r=length(d);
- c+=LC*Al*(exp(-r*r*38.)*mix(.42,.2,Moon)+exp(-r*3.2)*mix(.26,.1,Moon));
- c+=LC*Al*(1.-Moon)*exp(-y*11.)*exp(-d.x*d.x*3.)*.22;
+ c+=LC*Al*(exp(-r*r*46.)*mix(.2,.09,Moon)+exp(-r*3.6)*mix(.15,.06,Moon));
+ c+=LC*Al*(1.-Moon)*exp(-y*11.)*exp(-d.x*d.x*3.)*.15;
  return c;}
 void main(){
  vec2 p=gl_FragCoord.xy/R;float A=R.x/R.y,px=1.5/R.y;
@@ -8895,37 +8896,47 @@ void main(){
    c+=N*smoothstep(.09,0.,d)*(.45+.55*sin(T*(.4+s)+s*90.))*(s-.86)*6.*smoothstep(HY,.6,p.y);}
   vec2 q=(p-O)*vec2(A,1.)/Or;float r=length(q);
   if(Moon<.5){
-   float an=atan(q.y,q.x);
-   float ray=n(vec2(an*5.+T*.07,T*.11))*n(vec2(an*11.-T*.05,3.));
-   c+=LC*Al*ray*exp(-(r-1.)*.75)*smoothstep(.95,1.6,r)*.36;
-   vec3 sc=mix(vec3(1.,.98,.9),LC,smoothstep(.2,1.,r));
-   sc+=(fb(q*5.+T*.08)-.5)*.09;
-   c=mix(c,sc,smoothstep(1.03,.97,r));
-  }else{
-   float m=smoothstep(1.02,.98,r);
+   float ray=n(vec2(atan(q.y,q.x)*5.+T*.07,T*.11));
+   c+=LC*Al*ray*exp(-(r-1.)*1.3)*smoothstep(.95,1.6,r)*.11;
+   float m=smoothstep(1.+px/Or,1.-px/Or,r);
    if(m>0.){
-    float z=sqrt(max(0.,1.-r*r));vec2 u=q/(.55+.45*z);
-    vec3 mc=vec3(.94,.92,.85)-smoothstep(.45,.68,fb(u*2.1+4.))*vec3(.2,.19,.16);
-    mc+=(fb(u*9.)-.5)*.13;
-    for(int i=0;i<7;i++){float f=float(i);vec2 cp=vec2(h(vec2(f,1.)),h(vec2(f,2.)))*1.5-.75;
-     float cr=.07+.13*h(vec2(f,3.));vec2 v=(u-cp)/cr;float l=length(v);
-     mc+=exp(-(l-1.)*(l-1.)*14.)*dot(v/(l+.001),vec2(-.6,.6))*.11-smoothstep(1.,0.,l)*.05;}
-    mc*=.66+.34*smoothstep(-.5,.7,dot(vec3(q,z),vec3(-.55,.4,.72)));
+    vec2 wp=vec2(fb(q*2.4+T*.035),fb(q*2.4+5.-T*.03));
+    float g=fb(q*3.6+wp*2.6);
+    vec3 sc=mix(vec3(1.,.87,.57),mix(LC,vec3(.92,.47,.27),.4),smoothstep(.05,1.05,r));
+    sc+=(g-.47)*vec3(.24,.21,.12)+(fb(q*11.+wp*3.)-.5)*.07;
+    c=mix(c,sc,m);
+   }
+  }else{
+   float m=smoothstep(1.+px/Or,1.-px/Or,r);
+   if(m>0.){
+    float z=sqrt(max(0.,1.-r*r));vec2 u=q/(.7+.3*z);
+    vec2 wp=u+(vec2(fb(u*3.2),fb(u*3.2+8.))-.5)*.34;
+    /* denizler: gerçek ayın yerleşimine benzeyen yumuşak lekeler */
+    float sea=max(max(sm(wp,vec2(-.34,.34),.34),sm(wp,vec2(.1,.44),.24)),max(sm(wp,vec2(.32,.14),.27),sm(wp,vec2(-.56,-.04),.26)));
+    sea=max(sea,max(sm(wp,vec2(.56,-.16),.17),sm(wp,vec2(-.1,.02),.2)));
+    vec3 mc=mix(vec3(.93,.91,.85),vec3(.69,.69,.69),sea*.85);
+    mc+=(fb(u*6.)-.5)*.11+(n(u*22.)-.5)*.035;
+    for(int i=0;i<14;i++){float f=float(i);vec2 cp=vec2(h(vec2(f,1.)),h(vec2(f,2.)))*1.6-.8;
+     float k=h(vec2(f,3.)),cr=.03+.1*k*k;vec2 v=(u-cp)/cr;float l=length(v);
+     mc+=exp(-(l-1.)*(l-1.)*11.)*dot(v/(l+.001),vec2(-.6,.6))*.1-smoothstep(1.,0.,l)*.035;}
+    vec2 ty=u-vec2(-.1,-.56);float tl=length(ty);
+    mc+=smoothstep(.45,.9,n(vec2(atan(ty.y,ty.x)*7.,2.)))*exp(-tl*3.6)*.1+smoothstep(.08,.02,tl)*.13;
+    mc*=.64+.33*smoothstep(-.5,.75,dot(vec3(q,z),vec3(-.55,.4,.72)));
     c=mix(c,mc,m);
    }
-   c+=LC*Al*exp(-pow((r-2.6)*2.2,2.))*.045;
+   c+=LC*Al*exp(-pow((r-2.6)*2.2,2.))*.014*Moon;
   }
   /* ince bulut perdeleri, ışığa yakınken aydınlanır */
-  float cl=smoothstep(.5,.85,fb(vec2(p.x*A*1.7+T*.008,p.y*9.)))*smoothstep(HY+.02,.45,p.y)*smoothstep(1.,.62,p.y);
+  float cl=p.y<HY+.02?0.:smoothstep(.5,.85,fb(vec2(p.x*A*1.7+T*.008,p.y*9.)))*smoothstep(HY+.02,.45,p.y)*smoothstep(1.,.62,p.y);
   float near=exp(-length((p-O)*vec2(A,1.))*2.4)*Al;
   c=mix(c,mix(S2*1.12,LC,near),cl*mix(.55,.22,N));
-  for(int i=0;i<2;i++){float k=float(i),t=ridge(p.x,k);
+  if(p.y<HY+.24)for(int i=0;i<2;i++){float k=float(i),t=ridge(p.x,k);
    vec3 m=mix(MT,S2,mix(.55,.08,k));m=mix(m,S2,exp(-(p.y-HY)*38.)*.45);
    c=mix(c,m,smoothstep(t+px,t-px,p.y));}
   /* deniz feneri */
   vec2 l=(p-vec2(.915,ridge(.915,1.)-.008))*vec2(A,1.);
   float tw=.011-.05*clamp(l.y,0.,.09);
-  if(l.y>0.&&l.y<.09&&abs(l.x)<tw)c=mix(vec3(.93,.9,.84),MT,.18+.62*N+.2*smoothstep(-tw,tw,l.x));
+  c=mix(c,mix(vec3(.93,.9,.84),MT,.18+.62*N+.2*smoothstep(-tw,tw,l.x)),step(0.,l.y)*step(l.y,.09)*smoothstep(tw+px*.6,tw-px*.6,abs(l.x)));
   vec2 la=l-vec2(0.,.098);
   c=mix(c,mix(MT,vec3(1.,.82,.5),N),step(abs(la.x),.0055)*step(abs(la.y),.0075));
   vec2 cap=la-vec2(0.,.0075);c=mix(c,mix(vec3(.62,.27,.22),MT,.2+.6*N),smoothstep(.0095,.0075,length(cap))*step(0.,cap.y));
@@ -8934,7 +8945,7 @@ void main(){
  }
  if(p.y<HY+px){
   float d=max(HY-p.y,0.),z=1./(d+.035);
-  float w=n(vec2(p.x*A*z*1.3+T*.12,z*3.+T*.45))-.5,w2=n(vec2(p.x*A*z*3.-T*.2,z*8.-T*.6))-.5;
+  float w=n(vec2(p.x*A*z*1.3+T*.12,z*3.+T*.45))-.5,w2=(n(vec2(p.x*A*z*3.-T*.2,z*8.-T*.6))-.5)*smoothstep(0.,.07,d);
   vec2 m=vec2(p.x+w*d*.09,HY+d+w2*d*.25+.002);
   vec3 s=sky(m,A);
   for(int i=0;i<2;i++){float k=float(i);s=mix(s,mix(MT,S2,mix(.4,.05,k)),smoothstep(.006,-.006,m.y-ridge(m.x,k)));}
@@ -8943,11 +8954,11 @@ void main(){
   /* ışık yolu: derine indikçe genişleyen pırıltılar */
   float dx=(p.x-O.x)*A,wd=Or*.7+d*.32;
   float gl=smoothstep(.05,.42,w+w2*.8)+.16;
-  s+=LC*Al*exp(-dx*dx/(wd*wd))*gl*mix(.95,.55,Moon)*(1.-d*1.8);
+  s+=LC*Al*exp(-dx*dx/(wd*wd))*gl*mix(.62,.42,Moon)*(1.-d*1.8);
   c=mix(c,s,smoothstep(HY+px,HY-px,p.y));
  }
  c*=1.-.22*dot(p-.5,p-.5);
- gl_FragColor=vec4(c+(h(gl_FragCoord.xy)-.5)/200.,1.);}`;
+ gl_FragColor=vec4(c+(h(gl_FragCoord.xy)-.5)/255.,1.);}`;
 
   var cv=document.createElement("canvas"),gl=cv.getContext("webgl",{antialias:false,depth:false,powerPreference:"high-performance"}),U={};
   cv.id="ufk";cv.setAttribute("aria-hidden","true");app.insertBefore(cv,app.firstChild);
@@ -8994,7 +9005,7 @@ void main(){
     ["S0","S1","S2","SEA","MT"].forEach(function(k,j){gl.uniform3fv(U[k],m.c[j])});gl.uniform3fv(U.LC,lc);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
-  var side=1300,test=null,last=0,sum=0,cnt=0,cardAt=0;
+  var side=2048,half=false,odd=0,test=null,last=0,sum=0,cnt=0,cardAt=0;
   var btn=document.createElement("button");btn.id="ufkt";btn.type="button";btn.textContent="Günü hızlı izle";app.appendChild(btn);
   btn.onclick=function(e){e.stopPropagation();var d=new Date();test=test?null:{t:performance.now(),from:d.getHours()+d.getMinutes()/60};if(!test)btn.textContent="Günü hızlı izle"};
   function frame(now){
@@ -9011,7 +9022,8 @@ void main(){
     }
     if(!on)return;
     /* akıcılık önce gelir: kare süresi uzarsa çözünürlük kademeli düşer */
-    if(dt<100){sum+=dt;if(++cnt===45){if(sum/cnt>18.5&&side>640)side=Math.round(side*.82);sum=cnt=0}}
+    if(dt<100){sum+=dt;if(++cnt===90){var av=sum/cnt;half=half?av<12:av<9.5;if(av>19&&side>1366)side=Math.round(side*.88);sum=cnt=0}}
+    if(half&&(odd^=1))return; /* 120 Hz ekranda 60 kare: daha az pil */
     var W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
     var k=Math.min(window.devicePixelRatio||1,side/Math.max(W,H));
     render(Math.round(W*k),Math.round(H*k),hr,now/1000);
