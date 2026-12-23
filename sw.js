@@ -1,9 +1,10 @@
 importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); // OneSignal bildirimleri (en üstte kalmalı)
-const CACHE = 'dd-v4'; // dosyaları değiştirince sürümü artır
+const CACHE = 'dd-v5'; // dosyaları değiştirince sürümü artır
 const ASSETS = [
   './', './index.html', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png',
-  './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
+  './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
+  './gokada/cekirdek.js', './gokada/sahne.js'
 ];
 
 self.addEventListener('install', e => {
