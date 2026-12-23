@@ -9107,7 +9107,7 @@ void main(){
     ["S0","S1","S2","SEA","MT"].forEach(function(k,j){gl.uniform3fv(U[k],m.c[j])});gl.uniform3fv(U.LC,lc);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
-  var orbX=.5,orbA=0,box=null,soft=0,boxAt=0,side=1800,test=null,last=0,sum=0,cnt=0,cardAt=0;
+  var drawn=0,orbX=.5,orbA=0,box=null,soft=0,boxAt=0,side=1800,test=null,last=0,sum=0,cnt=0,cardAt=0;
   var btn=document.createElement("button");btn.id="ufkt";btn.type="button";btn.textContent="Günü hızlı izle";app.appendChild(btn);
   /* test: dokun = başlat / durdur / devam, basılı tut = sıfırla (gerçek saat). test.t===null: duraklatıldı */
   var hold=0,held=false;
@@ -9131,12 +9131,14 @@ void main(){
     var d=new Date(),hr=d.getHours()+d.getMinutes()/60+(d.getSeconds()+d.getMilliseconds()/1000)/3600;
     if(test){hr=test.t===null?test.from:(test.from+Math.max(0,now-test.t)/2500)%24;var mm=Math.floor(hr*6)*10,l="Test "+p2(Math.floor(mm/60))+":"+p2(mm%60)+(test.t===null?"  (devam)":"  (durdur)");if(btn.textContent!==l)btn.textContent=l}
     if(pick&&card&&now-cardAt>500&&card.clientWidth){
-      cardAt=now;var cw=card.clientWidth*2,ch=card.clientHeight*2;card.width=cw;card.height=ch;
+      cardAt=now;drawn=0;var cw=card.clientWidth*2,ch=card.clientHeight*2;card.width=cw;card.height=ch;
       render(cw,ch,hr,now/1000);var cg=card.getContext("2d");cg.drawImage(cv,0,0);scene(cg,cw,ch,0);if(mood_n>.4)scene(cg,cw,ch,1);
     }
     if(!on)return;
     /* akıcılık önce gelir: kare süresi uzarsa çözünürlük kademeli düşer */
     if(dt<100){sum+=dt;if(++cnt===45){if(sum/cnt>18&&side>1280)side=Math.max(1280,Math.round(side*.86));sum=cnt=0}}
+    /* 30 kare/sn yeterli; test akarken güneş hızlı hareket ettiği için sınır yok */
+    if((!test||test.t===null)&&now-drawn<30)return;drawn=now;
     if(now-boxAt>400){boxAt=now;var ck=$('.clk[data-m="'+MODE+'"]');if(ck){var q=ck.getBoundingClientRect();box={l:q.left,r:q.right,t:q.top,b:q.bottom,W:cv.clientWidth,H:cv.clientHeight}}}
     var W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
     var k=Math.min(window.devicePixelRatio||1,side/Math.max(W,H));
