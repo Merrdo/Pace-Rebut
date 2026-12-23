@@ -3225,7 +3225,7 @@ html.vz-ufuk .app.ufk-on #ufkf{visibility:visible;opacity:1;transition-delay:0s}
 #ufkf{display:none}
 #ufkf canvas{position:absolute;left:0;top:0;width:100%;height:100%}#ufkf .lit,#ufkf .rim{opacity:0;transition:opacity 1s linear}
 #ufkf .birds{position:absolute;left:0;top:8%;width:90px;fill:none;stroke:#1b2844;stroke-width:1.8;stroke-linecap:round;opacity:calc(.8 - var(--n,0)*2);animation:ufgo 80s linear infinite;animation-delay:-25s;will-change:transform}
-#ufkf i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 8px 2px rgba(255,210,120,.45);opacity:0;transition:opacity 2s}
+#ufkf i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 3px rgba(255,210,120,.35);opacity:0;transition:opacity 2s}
 #ufkf.dark i{opacity:.8;animation:uffly 11s ease-in-out infinite alternate}
 @keyframes ufgo{from{transform:translate3d(-120px,0,0)}to{transform:translate3d(105vw,-6vh,0)}}
 @keyframes uffly{50%{transform:translate3d(20px,-26px,0);opacity:.15}to{transform:translate3d(-16px,-44px,0)}}
@@ -8891,7 +8891,7 @@ vec3 sky(vec2 p,float A){
  float y=clamp((p.y-HY)/(1.-HY),0.,1.);
  vec3 c=mix(S2,S1,smoothstep(0.,.34,y));c=mix(c,S0,smoothstep(.22,1.,y));
  vec2 d=(p-O)*vec2(A,1.);float r=length(d);
- c+=LC*Al*(exp(-r*r*14.)*mix(.15,.08,Moon)+exp(-r*2.1)*mix(.17,.09,Moon));
+ c+=LC*Al*(exp(-r*r*14.)*mix(.15,.025,Moon)+exp(-r*2.1)*mix(.17,.02,Moon));
  c+=LC*Al*(1.-Moon)*exp(-y*11.)*exp(-d.x*d.x*3.)*.15;
  return c;}
 void main(){
@@ -8911,11 +8911,11 @@ void main(){
    float k=1.-.6*Dim;c=c*(1.-tx.a*k)+tx.rgb*k;
   }
   if(Moon>.5){
-   c+=LC*Al*exp(-pow((r-2.6)*2.2,2.))*.014*Moon;
+   
   }
   /* ince bulut perdeleri, ışığa yakınken aydınlanır */
   float cl=p.y<HY+.02?0.:smoothstep(.5,.85,fb(vec2(p.x*A*1.7+T*.008,p.y*9.)))*smoothstep(HY+.02,.45,p.y)*smoothstep(1.,.62,p.y);
-  float near=exp(-length((p-O)*vec2(A,1.))*2.4)*Al;
+  float near=exp(-length((p-O)*vec2(A,1.))*2.4)*Al*(1.-.75*Moon);
   c=mix(c,mix(S2*1.12,LC,near),cl*mix(.55,.22,N));
   if(p.y<HY+.24)for(int i=0;i<2;i++){float k=float(i),t=ridge(p.x,k);
    vec3 m=mix(MT,S2,mix(.55,.08,k));m=mix(m,S2,exp(-(p.y-HY)*38.)*.45);
@@ -8955,7 +8955,7 @@ void main(){
       glow(214,206,0,120,"rgba(255,250,228,.55)","rgba(255,250,228,0)");
       return c;
     }
-    glow(256,256,194,248,"rgba(214,222,240,.22)","rgba(214,222,240,0)");
+    
     disc(256,256,198,"#e6e1d0");g.save();g.clip();
     g.fillStyle="#cbc9c2";
     ["M120 150C160 96 236 100 252 146S214 204 236 234 214 300 170 286 148 238 116 228 98 182 120 150Z",
@@ -8976,14 +8976,13 @@ void main(){
     function P(d,c){g.fillStyle=c||ink;g.fill(new Path2D(d))}
     function L(d,w,c){g.strokeStyle=c||ink;g.lineWidth=w;g.lineCap=g.lineJoin="round";g.stroke(new Path2D(d))}
     function at(x,y,f){g.save();g.translate(x,y);g.scale(u,u);f();g.restore()}
+    /* gece: yalnızca ışık kaynağının kendisi ve yansımaları; aydınlatma lightUp() içinde yüzeylere düşer */
     if(mode===1){at(px,py,function(){
-      var q=g.createRadialGradient(76,-60,0,76,-60,170);q.addColorStop(0,"rgba(255,192,112,.34)");q.addColorStop(.35,"rgba(255,172,92,.1)");q.addColorStop(1,"rgba(255,172,92,0)");
-      g.fillStyle=q;g.fillRect(-100,-230,350,340);P("M68-73Q76-77 84-73L82-50H70Z","#f6cd8c");
-      for(i=0;i<7;i++)P("M"+(62+(i*5)%11)+" "+(48+i*8)+"h"+(27-i*3)+"v2h-"+(27-i*3)+"Z","rgba(246,190,112,"+(.34-i*.042)+")");
-    });at(W,H,function(){
-      var q=g.createRadialGradient(-256,-67,0,-256,-67,58);q.addColorStop(0,"rgba(255,190,105,.5)");q.addColorStop(1,"rgba(255,170,90,0)");
-      g.fillStyle=q;g.fillRect(-316,-127,120,120);P("M-262-73h12v11h-12Z","#ffd694");
-    });return}
+      P("M68-73Q76-77 84-73L82-50H70Z","#f6cd8c");
+      var q=g.createLinearGradient(-30,0,150,0);q.addColorStop(0,"rgba(255,190,115,0)");q.addColorStop(.59,"rgba(255,190,115,.6)");q.addColorStop(1,"rgba(255,190,115,0)");
+      g.fillStyle=q;g.fillRect(-30,0,180,2);
+      [[-2,58,19,.3],[3,66,10,.22],[-3,78,14,.14],[2,92,7,.09]].forEach(function(r){P("M"+(76+r[0]-r[2]/2)+" "+r[1]+"q"+r[2]/2+" -1.6 "+r[2]+" 0q"+(-r[2]/2)+" 1.6 "+(-r[2])+" 0Z","rgba(246,190,112,"+r[3]+")")});
+    });at(W,H,function(){P("M-262-73h12v11h-12Z","#ffd694");L("M-256-73v11",1.4,"#8a6a48")});return}
     /* ladin: az katlı, yuvarlak uçlu, sakin siluet */
     function fir(x,y,h,c){
       var R="",S="",n=6,j,pw=0,pp=-h;
@@ -9046,6 +9045,15 @@ void main(){
     g.globalCompositeOperation="destination-out";g.drawImage(mask,-dir*1.6*k,1.6*k);
   }
   var mask=document.createElement("canvas");
+  function lightUp(lit,W,H,k){
+    var u=Math.min(W,H*1.6)/1000,t=document.createElement("canvas");t.width=mask.width;t.height=mask.height;
+    var g=t.getContext("2d");g.scale(k,k);
+    [[Math.max(W*.2,205*u)+76*u,H-166*u,200*u,.55],[W-256*u,H-66*u,90*u,.5]].forEach(function(l){
+      var q=g.createRadialGradient(l[0],l[1],0,l[0],l[1],l[2]);q.addColorStop(0,"rgba(255,184,104,"+l[3]+")");q.addColorStop(.5,"rgba(255,170,90,"+l[3]*.35+")");q.addColorStop(1,"rgba(255,170,90,0)");
+      g.fillStyle=q;g.fillRect(0,0,W,H)});
+    g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="destination-in";g.drawImage(mask,0,0);
+    var c=lit.getContext("2d");c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(t,0,0);c.restore();
+  }
   function init(){
     var pr=gl.createProgram();
     [[gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"],[gl.FRAGMENT_SHADER,FS]].forEach(function(x){
@@ -9072,7 +9080,7 @@ void main(){
     var W=front.clientWidth,H=front.clientHeight,k=Math.min(1.75,window.devicePixelRatio||1);if(!W)return;
     [[fg,0],[lit,1],[mask,0],[rl],[rr]].forEach(function(a,i){var c=a[0];c.width=W*k;c.height=H*k;if(i<3){var g=c.getContext("2d");g.scale(k,k);scene(g,W,H,a[1])}});
     shade.width=W*k;shade.height=H*k;var sg=shade.getContext("2d");sg.drawImage(mask,0,0);sg.globalCompositeOperation="source-in";sg.fillStyle="#070d1b";sg.fillRect(0,0,shade.width,shade.height);
-    rim(rl,W,H,k,-1);rim(rr,W,H,k,1);
+    rim(rl,W,H,k,-1);rim(rr,W,H,k,1);lightUp(lit,W,H,k);
   }).observe(front);
   cv.addEventListener("webglcontextlost",function(e){e.preventDefault()});cv.addEventListener("webglcontextrestored",init);
 
