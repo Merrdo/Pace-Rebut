@@ -7,7 +7,7 @@ import * as hunt from './hunt.js';
 import { openShop, STALL } from './shop.js';
 import { openWiki, BOOK } from './wiki.js';
 import { LEVELS, SPECIAL } from './levels.js';
-import { FIRE, aura, ember, torch, newHeat, drawRain } from './alev.js';
+import { FIRE, blaze, torch, newHeat, drawRain } from './alev.js';
 import { ITEMS as GOODS } from './catalog.js';
 import { paintBall, paintIron, active, skin } from './skins.js';
 import { pickTaunt, tauntGroup } from './taunts.js';
@@ -857,9 +857,8 @@ export function createSapan(root, onExit, start, onHome) {
   }
   function drawPeg(p, colors) {
     var t = colors || theme(), r = p.r * p.pop;
-    if (p.fire) aura(g, p.x, p.y, r, clock + p.x * 0.13);
+    if (p.fire) return blaze(g, p.x, p.y, r, clock, p.x * 0.13 + p.y * 0.07, t[p.col] || t[2], t[1]);
     if (p.type === 'z') drawOrb(g, p, r, t[1], clock); else drawBase(p, colors);
-    if (p.fire) ember(g, p.x, p.y, r, clock + p.x * 0.13);
     if (p.ice) drawShell(g, p, r, clock);
   }
   function drawBase(p, colors) {
@@ -1123,7 +1122,7 @@ export function createSapan(root, onExit, start, onHome) {
       var s = b.iron ? -b.squash * 0.06 : Math.min(0.28, Math.hypot(b.vx, b.vy) / 3200) - b.squash * 0.3; // demir esnemez
       if (b.torch > 0 || b.burn) { // alev topu / tutuşmuş top
         g.restore(); g.save(); g.translate(b.x, b.y);
-        if (b.torch > 0) torch(g, BR + 2, clock, Math.atan2(-b.vy, -b.vx)); else { aura(g, 0, 0, BR + 1, clock); ember(g, 0, 0, BR + 1, clock); }
+        if (b.torch > 0) torch(g, BR + 2, clock, Math.atan2(-b.vy, -b.vx)); else blaze(g, 0, 0, BR + 1, clock, 0, PAPER);
       } else { g.scale(1 + s, 1 - s); orb(0, 0, b.iron ? IR : worn === 'klasik' ? BR : BR + 1, b.age * (b.iron ? 4 : 9), b.iron); } g.restore();
       g.restore();
     });

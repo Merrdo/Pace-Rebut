@@ -10,20 +10,20 @@ function tongue(g, a, r, len, t, c) {
   g.bezierCurveTo(len * 0.55, r * 0.35 + w, len * 0.3, r * 1.2 + w2, 0, r);
   g.arc(0, 0, r, Math.PI / 2, Math.PI * 1.5); g.fill(); g.restore();
 }
-// yanan hedefin arkasındaki alev
-export function aura(g, x, y, r, t) {
-  g.save(); g.translate(x, y); var up = -Math.PI / 2;
-  [[-0.55, 0.8], [0.6, 0.9], [0, 1.45]].forEach(function (q, i) {
-    tongue(g, up + q[0], r * 0.82, r * (q[1] + 0.55), t + i * 1.7, '#FF6B57');
-  });
-  tongue(g, up, r * 0.7, r * 1.5, t * 1.2 + 4, '#FFC93C'); g.restore();
-  for (var i = 0; i < 2; i++) { var q = (t * 1.1 + i * 0.5) % 1; dot(g, x + Math.sin(i * 4 + t * 3) * r * 0.7, y - r - q * r * 1.3, 2.2 * (1 - q), '#FFC93C'); }
+// yanan top: kendi rengi ortada, arkasında tek parça dalgalanan düz alev
+function lick(g, x, y, r, t, seed, c) {
+  g.fillStyle = c; g.beginPath();
+  for (var n = 0; n <= 90; n++) {
+    var a = n / 90 * TAU, up = Math.max(0, -Math.sin(a)), s = Math.pow(Math.abs(Math.sin(a * 3.5 + Math.sin(t * 4.2 + seed) * 1.1)), 4);
+    var R = r * (1.16 + up * up * (0.15 + 0.95 * s));
+    g[n ? 'lineTo' : 'moveTo'](x + Math.cos(a) * R + up * up * Math.sin(t * 8.4 + a * 2 + seed) * r * 0.18, y + Math.sin(a) * R);
+  }
+  g.fill();
 }
-// yanan hedefin kendisi: kor gövde ve önünde oynayan alev
-export function ember(g, x, y, r, t) {
-  dot(g, x, y, r, '#8E2A1C'); dot(g, x, y + r * 0.16, r * 0.76, '#D8492C');
-  g.save(); g.translate(x, y + r * 0.3);
-  tongue(g, -Math.PI / 2, r * 0.5, r * 1.15, t * 1.3, '#FFC93C'); tongue(g, -Math.PI / 2, r * 0.27, r * 0.6, t * 1.7 + 1, '#FFF6E4'); g.restore();
+export function blaze(g, x, y, r, t, seed, color, shade) {
+  if (shade) lick(g, x + 3, y + 5, r, t, seed, shade);
+  lick(g, x, y, r, t, seed, '#FF7A2F'); dot(g, x, y, r * 0.9, color);
+  g.save(); g.beginPath(); g.arc(x, y, r * 0.9, 0, TAU); g.clip(); g.globalAlpha *= 0.3; dot(g, x, y - r * 0.45, r, color); g.restore();
 }
 // alev topu: kor çekirdek + dönen çatlaklar; a: kuyruğun yönü
 export function torch(g, r, t, a) {
