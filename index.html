@@ -6944,7 +6944,9 @@ window.addEventListener("keydown",function(e){if(!$("#ctm").classList.contains("
 /* ===== Hub > Dersler: ders ders süre. Ana kronometre kesilmez; çalıştığı her an aktif derse yazılır ===== */
 var DSD=null,DSV=null,DSC="";
 function dsData(){if(!DSD){try{DSD=JSON.parse(localStorage.getItem("dd-lstudy"))}catch(e){}if(!DSD||!DSD.d)DSD={sel:"",d:{},log:[]}}return DSD}
-function dsRun(){return !!(ST.sw.run||ST.cd.run||(ST.pm.run&&ST.pm.ph===0))}
+/* hız modunda geri sayım süre tutmaz: yalnızca tur sayılır */
+function dsCd(){return ST.cd.run&&!HZ.on}
+function dsRun(){return !!(ST.sw.run||dsCd()||(ST.pm.run&&ST.pm.ph===0))}
 function dsSave(){try{if(DSD)localStorage.setItem("dd-lstudy",JSON.stringify(DSD))}catch(e){}try{window.__ptChange&&window.__ptChange()}catch(e){}}
 /* Bir günün ders sürelerini ve oturum kayıtlarını siler */
 function dsClearDay(k){var L=dsData();delete L.d[k];L.log=L.log.filter(function(q){return dk(new Date(q[1]))!==k});dsSave();DSC="";dsChip()}
@@ -8267,7 +8269,7 @@ function stTrack(u){
   if(STH&&!u)return;           /* bulutla eşitlenirken (uyandıktan sonra) uzak değişiklik gelene kadar sayma */
   if(u&&SL&&u<=SL)return;
   var n=u||Date.now(),d=SL?n-SL:0,k,o;SL=n;
-  if(d<=0||d>432e5||!(ST.sw.run||ST.cd.run||(ST.pm.run&&ST.pm.ph===0)))return;
+  if(d<=0||d>432e5||!(ST.sw.run||dsCd()||(ST.pm.run&&ST.pm.ph===0)))return;
   if(!S.study||typeof S.study!=="object")S.study={};
   o=S.study;k=dk(new Date(n));o[k]=(o[k]||0)+d/1000;
   dsAdd(n,d);
@@ -8277,7 +8279,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden){stTr
 /* Uygulama sayaç çalışırken yeniden yüklendiyse (iPad belleği temizleyebilir), kapalı kalan süre de istatistiğe işlensin */
 (function(){
   var l=+S.lt||0,t=[],n=Date.now(),a,k;
-  [ST.sw,ST.cd].forEach(function(x){if(x.run)t.push(x.t0)});if(ST.pm.run&&ST.pm.ph===0)t.push(ST.pm.t0);
+  [ST.sw,ST.cd].forEach(function(x){if(x.run&&!(x===ST.cd&&HZ.on))t.push(x.t0)});if(ST.pm.run&&ST.pm.ph===0)t.push(ST.pm.t0);
   if(!l||!t.length)return;a=Math.max(l,Math.min.apply(null,t));
   if(n-a<=0||n-a>432e5)return;
   if(!S.study||typeof S.study!=="object")S.study={};
@@ -9395,7 +9397,7 @@ window.PaceTimer={
     if(!S.study||typeof S.study!=="object")S.study={};
     for(k in m){
       v=+m[k]||0;
-      if(k===tk){if(ST.sw.run||ST.cd.run||(ST.pm.run&&ST.pm.ph===0))v=Math.max(v,S.study[k]||0);SL=Date.now()}
+      if(k===tk){if(ST.sw.run||dsCd()||(ST.pm.run&&ST.pm.ph===0))v=Math.max(v,S.study[k]||0);SL=Date.now()}
       if(v>0)S.study[k]=v;else{delete S.study[k];dsClearDay(k)}
     }
     save();
