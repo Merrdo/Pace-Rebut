@@ -377,7 +377,11 @@ html:not(.kmd) .tswt{overflow-x:clip;overflow-y:visible}
 .hzact.hzskip.on{transition-delay:.18s}
 .hzact.on.hid{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,14px);transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s .45s}
 .hzact.on:active{transform:translate(-50%,0) scale(.95)}
-.hzplus u{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;background:var(--fg);color:var(--bg);clip-path:inset(100% 0 0 0);pointer-events:none}
+.hzplus{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(#fff,#000)}
+.hzplus u{position:absolute;inset:0;overflow:hidden;text-decoration:none;background:var(--fg);color:var(--bg);transform:translate3d(0,100%,0);will-change:transform;pointer-events:none}
+.hzplus u span{position:absolute;inset:0;display:grid;place-items:center;will-change:transform}
+.hzplus .gh{position:absolute;inset:0;overflow:hidden;text-decoration:none;background:var(--fg);color:var(--bg);pointer-events:none}
+.hzplus .gh span{position:absolute;inset:0;display:grid;place-items:center}
 .app.fs .hzact{bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
 .hzhint,.hzask{position:absolute;left:50%;z-index:8;transform:translate(-50%,-6px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s var(--ease),transform .4s var(--sp),visibility 0s .25s}
 .hzhint.on,.hzask.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
@@ -6832,17 +6836,19 @@ function hzAdd(){
 }
 /* düğme, kaybolacağı ana kadar aşağıdan yukarı dolar */
 function hzFill(btn,left,total){
-  var u=btn.lastChild;
+  /* yalnızca transform canlandırılır: GPU'da çalışır, sayaç güncellemeleri dolumu takmaz. Yazı ters yönde kayarak yerinde durur */
+  var u=btn.querySelector("u"),t=u.firstChild;
   if(HZF){
     if(fxOk()){
-      var g=u.cloneNode(true);g.style.clipPath=getComputedStyle(u).clipPath;btn.appendChild(g);btn.insertBefore(u,null);
+      var g=u.cloneNode(true);g.className="gh";g.style.transform=getComputedStyle(u).transform;g.firstChild.style.transform=getComputedStyle(t).transform;btn.appendChild(g);
       g.animate([{opacity:1},{opacity:0}],{duration:320,easing:"ease-out",fill:"forwards"}).onfinish=function(){g.remove()};
     }
-    HZF.cancel();HZF=null;
+    HZF.forEach(function(a){a.cancel()});HZF=null;
   }
   if(!u.animate)return;
-  HZF=u.animate([{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0% 0 0 0)"}],{duration:total,easing:"linear",fill:"forwards"});
-  HZF.currentTime=Math.max(0,total-left);
+  var o={duration:total,easing:"linear",fill:"both"};
+  HZF=[u.animate([{transform:"translate3d(0,100%,0)"},{transform:"translate3d(0,0,0)"}],o),t.animate([{transform:"translate3d(0,-100%,0)"},{transform:"translate3d(0,0,0)"}],o)];
+  HZF.forEach(function(a){a.currentTime=Math.max(0,total-left)});
 }
 function hzUi(){
   var o=HZX||(HZX=hzMk()),c=ST.cd,now=Date.now(),on=HZ.on&&(TB?MS[TB.index]:MODE)==="cd",add=false,skip=false,n=0,k="";
