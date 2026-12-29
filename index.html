@@ -8015,7 +8015,7 @@ function dylTick(){
   if(key!==DYLK){DYLK=key;if(dylSync()){dylRender();return}}
   if(run){r=DYL.querySelector(".dylr.on");if(r){v=t[r.dataset.k]||0;s=dylF(v);e=r.querySelector(".dylv");if(e.textContent!==s)e.textContent=s;f=v?Math.max(.04,Math.min(1,v/gsec())).toFixed(3):"0";if(r.__f!==f){r.__f=f;r.style.setProperty("--f",f)}}}
 }
-/* Dersi başlatınca liste kapanır, Kronometre tam ekranda açılır. Çalışan dersi duraklatmak sayfayı kapatmaz */
+/* Dersi başlatınca sayfa değişmez, süre bu listede işler */
 /* Dersi listeden başlattıysan tam ekrandan çıkınca yine o liste (bugün) açılır */
 var DYLRET=0;
 /* Liste görünümünden başlatılan kronometre çalışırken tam ekrandan çıkılamaz; önce duraklatılmalı */
@@ -8049,8 +8049,7 @@ function dylPlay(k){
   if(run&&L.sel===k){go();dsChip();dylTick();return}
   stTrack();L.sel=k;dsSave();
   if(!run)go();else{savT();sync();paint()}
-  dsChip();DYLK="";
-  DYLRET=1;dylClose(true);dylFs();
+  dsChip();DYLK="";dylTick();
 }
 var DYLET=0,DYLFX=0;
 function dylOpen(){
